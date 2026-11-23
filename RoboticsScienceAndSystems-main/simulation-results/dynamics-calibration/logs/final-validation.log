@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "closed_loop_trajectories_checked": 1326,
+  "failures_retained": 488,
+  "control_period_samples_checked": 1833840,
+  "strict_goal_mm": 5,
+  "fixed_angle_gain_pwm_cases": 45,
+  "max_mean_pwm_spread_from_rounding": 0.5,
+  "report_control_characters": 0,
+  "python_syntax_valid": true
+}
+

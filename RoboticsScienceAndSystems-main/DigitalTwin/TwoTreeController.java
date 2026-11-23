@@ -1,6 +1,12 @@
 /** Java port of the deployed Tree1 geometry and Tree2 motor adapter.
  * SI units here; the course simulation converts its millimetre pose at entry. */
 public final class TwoTreeController {
+  /** Optional simulator-only motor experiment. The no-argument constructor
+   * retains the deployed policy, including the tree2.legacy system switch. */
+  public interface MotorPolicy { boolean apply(Decision out,int previousLeft,int previousRight); }
+  private final MotorPolicy experimentalMotorPolicy;
+  public TwoTreeController() { this(null); }
+  public TwoTreeController(MotorPolicy policy) { experimentalMotorPolicy=policy; }
   public static final int CAPACITY=4096;
   private final double[] px=new double[CAPACITY], py=new double[CAPACITY], arc=new double[CAPACITY];
   private int count=0, progress=0;
@@ -107,6 +113,7 @@ public final class TwoTreeController {
     return out;
   }
   private boolean motors(Decision out,int prevL,int prevR) {
+    if(experimentalMotorPolicy!=null) return experimentalMotorPolicy.apply(out,prevL,prevR);
     if(out.action==TreeModels.STOP) return true;
     double a=out.angle%(2*Math.PI);
     if(a<=-Math.PI) a+=2*Math.PI; if(a>Math.PI) a-=2*Math.PI;

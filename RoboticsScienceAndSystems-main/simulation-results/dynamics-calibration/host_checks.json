@@ -1,0 +1,68 @@
+{
+  "first_tree_independent_reference": "SKIPPED: external checkout missing; no fabricated replacement",
+  "builds": {
+    "experiment": {
+      "passed": true,
+      "exe_sha256": "4f2bc3894b1fbfce8062118db0a015f3814eb72d40c237d514980e04d289c7fb"
+    },
+    "parity_measured": {
+      "passed": true,
+      "exe_sha256": "700fea3ea24d7d564b560f7b95b82c9fd4e23d7cf4636cc66c1315c20d6f1099"
+    },
+    "parity_legacy": {
+      "passed": true,
+      "exe_sha256": "d989f1c87f447e7df94282daa21f1d6ba6cf912d1d8aec3fbd336749b8d683c8"
+    },
+    "cycles_measured": {
+      "passed": true,
+      "exe_sha256": "4648561ddd5b3fa09851400616ddc020169ed00cb9050dfed4bc8e6bd1ba962e"
+    },
+    "cycles_legacy": {
+      "passed": true,
+      "exe_sha256": "f1538eea363fc23d8bbefeec79d72f3c978dec4b9a63f12461077a5279a68e1b"
+    },
+    "routes": {
+      "passed": true,
+      "exe_sha256": "585503fae3eca62748d8e3bb6de90ea92bba12e78c81ae12cf847925782c785d"
+    }
+  },
+  "checks": {
+    "cycles_measured": {
+      "passed": true,
+      "stdout": "PASS: 233 controller cycle checks using actual Controller.cpp and odometry"
+    },
+    "cycles_legacy": {
+      "passed": true,
+      "stdout": "PASS: 233 controller cycle checks using actual Controller.cpp and odometry"
+    },
+    "routes": {
+      "passed": true,
+      "stdout": "PASS: 402 route protocol checks"
+    },
+    "java_cpp_measured": {
+      "passed": true,
+      "cases": 11070,
+      "max_geometry_error": 1.7763568394002505e-15,
+      "discrete_mismatches": 0,
+      "coverage": "continuous progress, crossings, closed paths, forward/reverse/rotation, random previous PWM, endpoints"
+    },
+    "java_cpp_legacy": {
+      "passed": true,
+      "cases": 11070,
+      "max_geometry_error": 1.7763568394002505e-15,
+      "discrete_mismatches": 0,
+      "coverage": "continuous progress, crossings, closed paths, forward/reverse/rotation, random previous PWM, endpoints"
+    },
+    "experimental_java_cpp": {
+      "passed": true,
+      "cases": 18118,
+      "integer_pwm_mismatches": 0,
+      "history_75_cases": 802,
+      "history_75_wrong_sign": 0
+    },
+    "processing_logic": {
+      "passed": true,
+      "stdout": "PASS: 86 checks executing actual RouteEditor/TCPTelemetry PDE source with Java API stubs\nPASS: sketch mouse/telemetry/world-view wiring checks; headless PDE logic only (no GUI rendering)."
+    }
+  }
+}

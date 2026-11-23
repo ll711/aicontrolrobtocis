@@ -37,6 +37,8 @@ def main():
     parser.add_argument('--tree1-source', type=Path, help='Independent first_tree checkout')
     parser.add_argument('--results-dir', type=Path, default=ROOT/'simulation-results')
     parser.add_argument('--legacy', action='store_true', help='Build and test the archived motor policy')
+    parser.add_argument('--skip-cpp', action='store_true',
+                        help='Skip the CMake/C++ parity build (needs the external first_tree checkout)')
     args=parser.parse_args()
     output=ROOT/'build-host'/('processing-'+uuid.uuid4().hex)
     jdk, cp = compile_processing_tests(args.processing_root.resolve(), output)
@@ -45,24 +47,29 @@ def main():
     rollouts=subprocess.run([java,'-Dtree2.legacy='+str(args.legacy).lower(),'-cp',cp,'ProcessingSimulationTests',str(results)])
     if rollouts.returncode not in (0,2): raise RuntimeError('Processing rollout harness failed')
     build=args.cpp_build_dir.resolve()
-    cmake=['cmake','-S',str(ROOT),'-B',str(build),'-DTREE2_USE_LEGACY='+('ON' if args.legacy else 'OFF')]
-    if args.tree1_source:
-        cmake.append('-DTREE1_SOURCE_DIR='+str(args.tree1_source.resolve()))
-    subprocess.run(cmake,check=True)
-    subprocess.run(['cmake','--build',str(build),'--config','Release'],check=True)
-    subprocess.run([sys.executable,str(ROOT/'tests/check_processing_parity.py'),
-                    '--build-dir',str(output),'--java-home',str(jdk),'--cpp-exe',str(build/'Release/processing_parity.exe'),
-                    '--report',str(results/'java_cpp_parity.json'),*(['--legacy'] if args.legacy else [])],check=True)
+    parity=None
+    if not args.skip_cpp:
+        cmake=['cmake','-S',str(ROOT),'-B',str(build),'-DTREE2_USE_LEGACY='+('ON' if args.legacy else 'OFF')]
+        if args.tree1_source:
+            cmake.append('-DTREE1_SOURCE_DIR='+str(args.tree1_source.resolve()))
+        subprocess.run(cmake,check=True)
+        subprocess.run(['cmake','--build',str(build),'--config','Release'],check=True)
+        subprocess.run([sys.executable,str(ROOT/'tests/check_processing_parity.py'),
+                        '--build-dir',str(output),'--java-home',str(jdk),'--cpp-exe',str(build/'Release/processing_parity.exe'),
+                        '--report',str(results/'java_cpp_parity.json'),*(['--legacy'] if args.legacy else [])],check=True)
+        parity=json.loads((results/'java_cpp_parity.json').read_text())
     subprocess.run([sys.executable,str(ROOT/'tests/run_processing_logic_checks.py'),
                     '--java-home',str(jdk)],check=True)
-    subprocess.run(['ctest','--test-dir',str(build),'-C','Release','--output-on-failure'],check=True)
+    if not args.skip_cpp:
+        subprocess.run(['ctest','--test-dir',str(build),'-C','Release','--output-on-failure'],check=True)
     with (results/'rollouts.csv').open() as stream: rows=list(csv.DictReader(stream))
     report={'tested_at_utc':datetime.now(timezone.utc).isoformat(),'tree2':'legacy' if args.legacy else 'measured-forward-v1',
             'platform':'Processing 4.5.7, real Java-mode compiler and core; course PDE physics',
             'physics_step_ms':10,'control_step_ms':50,'goal_tolerance_mm':5,
             'motor_model':'Course linear PWM-to-wheel-speed model; no measured friction or slip',
             'passed_routes':sum(row['success']=='true' for row in rows),'routes':rows,
-            'java_cpp_parity':json.loads((results/'java_cpp_parity.json').read_text()),
+            'java_cpp_parity':parity,
+            'java_cpp_parity_skipped':bool(args.skip_cpp),
             'processing_logic_checks':86,
             'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
                              for p in sorted((ROOT/'DigitalTwin').glob('*')) if p.suffix in ('.java','.pde')}}

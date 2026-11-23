@@ -1,0 +1,10 @@
+{
+  "protected_existing_files": 142,
+  "changed_protected_files": [],
+  "old_firmware_sha256": {
+    "artifacts/tree2-v1/stampc3/firmware.bin": "5898864a136522c5f4c0a7ff4462a229a1da8834432825f029d61114cf6ec834",
+    "artifacts/tree2-v1/stampc3_legacy/firmware.bin": "33c7c8e7ba194a50d875cb5bac3bd737027ea576479a92426f5261ee81966ad2"
+  },
+  "tree1_untouched": true,
+  "raw_data_untouched": true
+}

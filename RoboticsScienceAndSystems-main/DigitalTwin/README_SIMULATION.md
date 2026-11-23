@@ -53,3 +53,25 @@ Java 与实际 C++ 适配器对照 **11070 组**：动作、进度、目标索�
 退出码 2 表示测试完成但至少一条路线未达到严格终点条件，失败详情仍会写入报告。其他编译或断言错误会中止检查。
 
 训练命令会调用 `tools/export_processing_models.py` 更新 `TreeModels.java` 并记录 C++ 模型和控制规则的 SHA256。`TwoTreeController.java` 实现与固件对应的连续进度、特征和 PWM 分配。
+
+## 可复现的 GUI 运行与运行轨迹
+
+`RunSimulation.ps1` 增加了三个可选参数，默认行为不变：
+
+```powershell
+# 脚本化按钮 + 轨迹 CSV + 软件 2D（无人值守桌面 / 远程会话）
+$env:DIGITALTWIN_SIZE = '780x470'
+.\RunSimulation.ps1 -SimulationScript '8:15000,10:19000,7:23000,4:27000,5:33000' `
+    -TracePath simulation-results\gui-square-measured.csv -Software2D
+```
+
+| 参数 / 环境变量 | 作用 |
+|---|---|
+| `-SimulationScript "编号:延时ms,..."`（`DIGITALTWIN_SCRIPT`） | 按延时调用与鼠标点击相同的 `RouteEditor_c.activate()`，编号即界面按钮顺序（8 Simulation、10 Square demo、7 Reset pose、4 Load into sim、5 START） |
+| `-TracePath PATH`（`DIGITALTWIN_TRACE`） | 每个 10 ms 物理步写一行 `t_ms,x_mm,y_mm,yaw_rad,tree1_action,left_pwm,right_pwm,diff_pwm,progress,...` |
+| `-Software2D` | 通过 `_JAVA_OPTIONS=-Dsun.java2d.d3d=false` 关闭 D3D 管线；Processing 4.5.7 在 HiDPI 桌面上移动/遮挡窗口后会出现 `BltBufferStrategy ... backBuffers is null` 崩溃，`draw()` 会永久停摆 |
+| `DIGITALTWIN_SIZE=WIDTHxHEIGHT` | 覆盖窗口尺寸（草图单位）。200% 缩放下 `780x470` 等于 1560×940 物理像素，能完整显示底部按钮 |
+
+`RunSimulation.ps1` 在系统 `%APPDATA%` / `HOME` 不可写时会自动把 Processing 设置目录和 sketchbook 重定向到 `.tools/host`，避免 `Settings issues` / `You forgot your sketchbook` 启动失败。
+
+新旧模型对照的完整结果、A/B/C 消融和 Java/C++ 一致性数据见上一级 `docs/DIGITAL_TWIN_TREE2_COMPARISON.md`。

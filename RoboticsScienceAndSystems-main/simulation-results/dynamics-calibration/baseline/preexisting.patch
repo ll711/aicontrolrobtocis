@@ -1,0 +1,348 @@
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/DigitalTwin.pde b/RoboticsScienceAndSystems-main/DigitalTwin/DigitalTwin.pde
+index 985f120..512a1c8 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/DigitalTwin.pde
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/DigitalTwin.pde
+@@ -14,9 +14,28 @@ final float SURFACE_OFFSET_Y_MM = 0.0;
+ /** @brief Application-level owner of the simulated robot and UI. */
+ Simulator simulator;
+ 
+-/** @brief Configures Processing's initial drawing surface. */
++/** @brief Optional scripted UI actions used for reproducible GUI runs. */
++Automation_c automation;
++
++/** @brief Configures Processing's initial drawing surface.
++ *  @details DIGITALTWIN_SIZE=WIDTHxHEIGHT overrides the window in sketch units.
++ *  A HiDPI display renders it at pixelDensity(2), so 780x470 is 1560x940 px. */
+ void settings() {
+-  size(WINDOW_WIDTH, WINDOW_HEIGHT);
++  int canvasWidth = WINDOW_WIDTH;
++  int canvasHeight = WINDOW_HEIGHT;
++  String override = System.getenv("DIGITALTWIN_SIZE");
++  if (override != null && override.indexOf('x') > 0) {
++    String[] parts = override.trim().split("x");
++    try {
++      canvasWidth = Integer.parseInt(parts[0].trim());
++      canvasHeight = Integer.parseInt(parts[1].trim());
++    }
++    catch (Exception ignored) {
++      canvasWidth = WINDOW_WIDTH;
++      canvasHeight = WINDOW_HEIGHT;
++    }
++  }
++  size(canvasWidth, canvasHeight);
+ }
+ 
+ /** @brief Creates the resizable simulator window and its application state. */
+@@ -31,12 +50,14 @@ void setup() {
+   //surface.setLocation(0, 0);
+   surface.setTitle("Robot Route Studio - Two-tree simulation / physical robot");
+   simulator = new Simulator(this, SURFACE_OFFSET_X_MM, SURFACE_OFFSET_Y_MM);
++  automation = new Automation_c(simulator);
+   
+ }
+ 
+ /** @brief Advances the application state and renders one frame. */
+ void draw() {
+   simulator.update();
++  automation.update();
+   simulator.draw();
+ }
+ 
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/README_SIMULATION.md b/RoboticsScienceAndSystems-main/DigitalTwin/README_SIMULATION.md
+index 46a6f32..52b9f6d 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/README_SIMULATION.md
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/README_SIMULATION.md
+@@ -53,3 +53,25 @@ Java 与实际 C++ 适配器对照 **11070 组**：动作、进度、目标索
+ 退出码 2 表示测试完成但至少一条路线未达到严格终点条件，失败详情仍会写入报告。其他编译或断言错误会中止检查。
+ 
+ 训练命令会调用 `tools/export_processing_models.py` 更新 `TreeModels.java` 并记录 C++ 模型和控制规则的 SHA256。`TwoTreeController.java` 实现与固件对应的连续进度、特征和 PWM 分配。
++
++## 可复现的 GUI 运行与运行轨迹
++
++`RunSimulation.ps1` 增加了三个可选参数，默认行为不变：
++
++```powershell
++# 脚本化按钮 + 轨迹 CSV + 软件 2D（无人值守桌面 / 远程会话）
++$env:DIGITALTWIN_SIZE = '780x470'
++.\RunSimulation.ps1 -SimulationScript '8:15000,10:19000,7:23000,4:27000,5:33000' `
++    -TracePath simulation-results\gui-square-measured.csv -Software2D
++```
++
++| 参数 / 环境变量 | 作用 |
++|---|---|
++| `-SimulationScript "编号:延时ms,..."`（`DIGITALTWIN_SCRIPT`） | 按延时调用与鼠标点击相同的 `RouteEditor_c.activate()`，编号即界面按钮顺序（8 Simulation、10 Square demo、7 Reset pose、4 Load into sim、5 START） |
++| `-TracePath PATH`（`DIGITALTWIN_TRACE`） | 每个 10 ms 物理步写一行 `t_ms,x_mm,y_mm,yaw_rad,tree1_action,left_pwm,right_pwm,diff_pwm,progress,...` |
++| `-Software2D` | 通过 `_JAVA_OPTIONS=-Dsun.java2d.d3d=false` 关闭 D3D 管线；Processing 4.5.7 在 HiDPI 桌面上移动/遮挡窗口后会出现 `BltBufferStrategy ... backBuffers is null` 崩溃，`draw()` 会永久停摆 |
++| `DIGITALTWIN_SIZE=WIDTHxHEIGHT` | 覆盖窗口尺寸（草图单位）。200% 缩放下 `780x470` 等于 1560×940 物理像素，能完整显示底部按钮 |
++
++`RunSimulation.ps1` 在系统 `%APPDATA%` / `HOME` 不可写时会自动把 Processing 设置目录和 sketchbook 重定向到 `.tools/host`，避免 `Settings issues` / `You forgot your sketchbook` 启动失败。
++
++新旧模型对照的完整结果、A/B/C 消融和 Java/C++ 一致性数据见上一级 `docs/DIGITAL_TWIN_TREE2_COMPARISON.md`。
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/Simulator.pde b/RoboticsScienceAndSystems-main/DigitalTwin/Simulator.pde
+index 99ad1f7..b41d8ff 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/Simulator.pde
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/Simulator.pde
+@@ -61,6 +61,12 @@ class Simulator {
+   volatile boolean tcpAttemptFailed = false;
+   volatile Socket pendingTcpSocket = null;
+ 
++  /** @brief Optional run trace, enabled with -Ddigitaltwin.trace=PATH or DIGITALTWIN_TRACE. */
++  final String tracePath = resolveTracePath();
++  PrintWriter traceWriter;
++  boolean traceOpenAttempted = false;
++  int traceRow = 0;
++
+   /**
+    * @brief Creates the supplied baseline Digital Twin application.
+    * @param appletIn Parent Processing application used for networking.
+@@ -132,7 +138,57 @@ class Simulator {
+       robot.updatePhysics(simulationUpdateIntervalMs);
+       simulationAccumulatorMs -= simulationUpdateIntervalMs;
+       steps++;
++      recordTraceRow();
++    }
++  }
++
++  /**
++   * @brief Resolves the optional trace target from a system property or env var.
++   * @details Processing's --run launcher starts the sketch in a child JVM, so an
++   * external driver is more reliable with an environment variable.
++   */
++  String resolveTracePath() {
++    String path = System.getProperty("digitaltwin.trace", "").trim();
++    if (path.length() == 0) {
++      String fromEnvironment = System.getenv("DIGITALTWIN_TRACE");
++      if (fromEnvironment != null) path = fromEnvironment.trim();
++    }
++    return path;
++  }
++
++  /**
++   * @brief Appends one control-cycle row to the optional run trace.
++   * @details The row is written after the controller decision and the resulting
++   * motor command, matching the columns of the headless rollout harness.
++   */
++  void recordTraceRow() {
++    if (tracePath.length() == 0) return;
++    if (!traceOpenAttempted) {
++      traceOpenAttempted = true;
++      try {
++        traceWriter = createWriter(tracePath);
++        traceWriter.println("t_ms,x_mm,y_mm,yaw_rad,tree1_action,left_pwm,right_pwm,"
++          + "diff_pwm,progress,samples,goal_mm,remaining_mm,running,status");
++      }
++      catch (Exception error) {
++        traceWriter = null;
++        println("trace disabled: " + error);
++      }
+     }
++    if (traceWriter == null) return;
++    RobotPose_c pose = robot.odometry.pose;
++    double goalMm = controller.decision.features[7] * 1000.0;
++    double remainingMm = controller.decision.features[8] * 1000.0;
++    traceWriter.println(String.format(java.util.Locale.US,
++      "%d,%.6f,%.6f,%.9f,%s,%.0f,%.0f,%.0f,%d,%d,%.6f,%.6f,%b,%s",
++      robot.getMillis(), pose.x, pose.y, pose.theta, controller.decision.name(),
++      robot.motors.left.pwm, robot.motors.right.pwm,
++      robot.motors.right.pwm - robot.motors.left.pwm,
++      controller.decision.progress, controller.core.sampleCount(),
++      goalMm, remainingMm, controller.running, controller.status));
++    // Flush every row so a killed window still leaves usable data behind.
++    traceWriter.flush();
++    traceRow++;
+   }
+ 
+   /** @brief Renders the surface, simulated robot, optional ghost, and UI. */
+diff --git a/RoboticsScienceAndSystems-main/RunSimulation.ps1 b/RoboticsScienceAndSystems-main/RunSimulation.ps1
+index b372bcb..238a787 100644
+--- a/RoboticsScienceAndSystems-main/RunSimulation.ps1
++++ b/RoboticsScienceAndSystems-main/RunSimulation.ps1
+@@ -1,5 +1,8 @@
+ param(
+     [string]$ProcessingRoot = (Join-Path $PSScriptRoot '.tools/processing4/Processing'),
++    [string]$SimulationScript = '',
++    [string]$TracePath = '',
++    [switch]$Software2D,
+     [switch]$BuildOnly
+ )
+ $ErrorActionPreference = 'Stop'
+@@ -9,10 +12,81 @@ $processingJava = Join-Path $processingResources 'jdk/bin/java.exe'
+ if (-not (Test-Path -LiteralPath $processingJava)) {
+     throw 'Expected Processing 4 distribution with app/resources/jdk. Pass -ProcessingRoot PATH.'
+ }
++
++# Processing keeps its settings in %APPDATA% and its sketchbook in
++# <home>/Documents. Restricted shells cannot create folders there and Processing
++# then refuses to start ("Settings issues" / "You forgot your sketchbook"), so
++# fall back to project-local folders when the system ones are not writable.
++function Test-WritableFolder([string]$Path) {
++    if ([string]::IsNullOrWhiteSpace($Path)) { return $false }
++    try {
++        if (-not (Test-Path -LiteralPath $Path)) { return $false }
++        # Processing creates sub-folders, so probe a directory, not a file.
++        $probe = Join-Path $Path ("processing-probe-" + [Guid]::NewGuid().ToString('N'))
++        New-Item -ItemType Directory -Path $probe -ErrorAction Stop | Out-Null
++        Remove-Item -LiteralPath $probe -ErrorAction SilentlyContinue
++        return $true
++    }
++    catch { return $false }
++}
++
++$jvmArguments = @()
++$systemHome = [Environment]::GetFolderPath('UserProfile')
++if (-not (Test-WritableFolder $env:APPDATA) -or -not (Test-WritableFolder $env:LOCALAPPDATA) `
++    -or -not (Test-WritableFolder (Join-Path $systemHome 'Documents'))) {
++    $hostRoot = Join-Path $PSScriptRoot '.tools/host'
++    $userHome = (New-Item -ItemType Directory -Force -Path (Join-Path $hostRoot 'home')).FullName
++    $sketchbook = (New-Item -ItemType Directory -Force -Path (Join-Path $hostRoot 'sketchbook')).FullName
++    $env:APPDATA = (New-Item -ItemType Directory -Force -Path (Join-Path $hostRoot 'Roaming')).FullName
++    $env:LOCALAPPDATA = (New-Item -ItemType Directory -Force -Path (Join-Path $hostRoot 'Local')).FullName
++    New-Item -ItemType Directory -Force -Path (Join-Path $userHome 'Documents') | Out-Null
++    $jvmArguments += "-Duser.home=$userHome"
++    $env:USERPROFILE = $userHome
++    if (-not (Test-WritableFolder $env:TEMP)) {
++        $env:TEMP = (New-Item -ItemType Directory -Force -Path (Join-Path $hostRoot 'tmp')).FullName
++        $env:TMP = $env:TEMP
++    }
++    # Processing only reads sketchbook.path from its preferences file.
++    $preferencesDirectory = Join-Path $env:APPDATA 'Processing'
++    New-Item -ItemType Directory -Force -Path $preferencesDirectory | Out-Null
++    $preferencesFile = Join-Path $preferencesDirectory 'preferences.txt'
++    $preferences = @()
++    if (Test-Path -LiteralPath $preferencesFile) {
++        $preferences = @(Get-Content -LiteralPath $preferencesFile |
++            Where-Object { $_ -notmatch '^sketchbook\.path=' })
++    }
++    $preferences += ('sketchbook.path=' + ($sketchbook -replace '\\', '/'))
++    Set-Content -LiteralPath $preferencesFile -Value $preferences -Encoding ASCII
++}
++
+ $processingBuild = Join-Path $PSScriptRoot ('build-host/processing-' + [Guid]::NewGuid().ToString('N'))
+ $processingAction = if ($BuildOnly) { '--build' } else { '--run' }
+-& $processingJava "-Dcompose.application.resources.dir=$processingResources" '-Dprocessing.version=4.5.7' `
++# Optional reproducible GUI automation and run trace (see DigitalTwin/Automation.pde).
++# The --run launcher starts the sketch in a child JVM, so pass both a system
++# property and an environment variable; the sketch accepts either.
++if ($SimulationScript) {
++    $jvmArguments += "-Ddigitaltwin.script=$SimulationScript"
++    $env:DIGITALTWIN_SCRIPT = $SimulationScript
++}
++if ($TracePath) {
++    $jvmArguments += "-Ddigitaltwin.trace=$TracePath"
++    $env:DIGITALTWIN_TRACE = $TracePath
++}
++# Processing 4.5.7 renders through a volatile-image BufferStrategy. On a HiDPI
++# Windows desktop that strategy throws
++#   NullPointerException ... BltBufferStrategy.revalidate ... backBuffers is null
++# as soon as the window is moved, re-stacked or occluded, which freezes draw().
++# Forcing the software 2D pipeline avoids the crash. It must reach the child JVM
++# that Processing starts for the sketch, so it goes through _JAVA_OPTIONS.
++if ($Software2D) { $env:_JAVA_OPTIONS = '-Dsun.java2d.d3d=false' }
++# Processing writes progress and warnings to stderr; with ErrorActionPreference
++# Stop that would abort the launcher before the sketch window opens.
++$previousPreference = $ErrorActionPreference
++$ErrorActionPreference = 'Continue'
++& $processingJava @jvmArguments "-Dcompose.application.resources.dir=$processingResources" '-Dprocessing.version=4.5.7' `
+     -cp (Join-Path $processingLocation 'app/*') processing.mode.java.Commander `
+     "--sketch=$(Join-Path $PSScriptRoot 'DigitalTwin')" "--output=$processingBuild" $processingAction
+-if ($LASTEXITCODE -ne 0) { throw "Processing failed with exit code $LASTEXITCODE" }
++$processingExit = $LASTEXITCODE
++$ErrorActionPreference = $previousPreference
++if ($processingExit -ne 0) { throw "Processing failed with exit code $processingExit" }
+ Write-Output "Processing build: $processingBuild"
+diff --git a/RoboticsScienceAndSystems-main/docs/tree2_ablation.json b/RoboticsScienceAndSystems-main/docs/tree2_ablation.json
+index 6ce727c..ef50449 100644
+--- a/RoboticsScienceAndSystems-main/docs/tree2_ablation.json
++++ b/RoboticsScienceAndSystems-main/docs/tree2_ablation.json
+@@ -830,25 +830,26 @@
+     }
+   },
+   "source_sha256": {
+-    "DigitalTwin/Controller.pde": "49394df41a41ff780b9aea5ee6d49241cc1dc0dee4cc1f28c82b166b3ed1bb08",
+-    "DigitalTwin/DigitalTwin.pde": "c81ba8a61adf20a322db764c6fabb736b73d02883a9f4abd48482d2b1d5c5bea",
++    "DigitalTwin/Automation.pde": "cc9db7ce5106f0bba18737d5af6f955c676a10dfe711a6ce3fbde3588e47d285",
++    "DigitalTwin/Controller.pde": "0c5b33452b44ee7d130a6ba0f7a99f407aa9db2677d4eb3935c0dc8986f01445",
++    "DigitalTwin/DigitalTwin.pde": "99e302f51e2e84b7a1608f505e3f01dcad37bc200cb02e388f2e3b121554e7a5",
+     "DigitalTwin/Graphing.pde": "281a61f8eaeac6413e86f1619dd780243ec611263e631cf3afb3f81176ed3b95",
+     "DigitalTwin/MotorsModel.pde": "c6d0a6b621201d154b4a63204b570f1ef201bc4dbcdabf15967ce9b273029152",
+     "DigitalTwin/OdometryModel.pde": "1e83ed6f1f32d12f217d42594587210d79fc39a9245b9b64817065b4da9d5ba9",
+     "DigitalTwin/RobotSimulation.pde": "7f9ad31c50ff3e4f6b966db44abfc0f6472eb0d36323e3229ea32821ea21da11",
+-    "DigitalTwin/RouteEditor.pde": "5433f86b7175a33c8e955f22bdda3e950ce46b28028515d49837380b40f54a68",
+-    "DigitalTwin/Simulator.pde": "991c161aaf05c44da35a5b1538b69e374298197ca4cea06150d12857ed5174d8",
++    "DigitalTwin/RouteEditor.pde": "b89b86d63360a3a381108ac6d6af4946d0c69a4b54d46a7bd978ad08086c9fb0",
++    "DigitalTwin/Simulator.pde": "e10850660fdcf4bf761377a5df20100d2e276c60c787774654cdc66acf82b9e4",
+     "DigitalTwin/SurfaceSensorModel.pde": "c54836e3815437807fd88772b6d04430f1246f9dd1a117390dd4bf445d9ab104",
+     "DigitalTwin/TCPTelemetry.pde": "4ea2bfffa1534e8ea6a668731018018e081ad24b18f2bd8834bfe2af2c72075b",
+     "DigitalTwin/TreeModels.java": "7d3ab9eb75c56fa9bf6a2a630b04be0569ec80e494ae756848679fd0b61a5456",
+-    "DigitalTwin/TwoTreeController.java": "3918b480b957c9759743e821516b5f3c133aec79751f2568b7f9d394c480c4e2",
+-    "tests/ProcessingSimulationTests.java": "ba86537c80720547eac06637e8e62789ef8822d1b708a485a2fbf69bc709fc0e",
+-    "tests/Tree2AblationProbe.java": "359ccf6f45c69db68177767abcb44bafe4e1166ab27ea6b6897d60610eff68c1",
+-    "tests/run_processing_simulation_checks.py": "f1c782fd6e3fc3b99e3e3c4360c0022067379f8c88fe67c21b56ef4ffe2ae36e",
+-    "tests/run_tree2_ablation.py": "a71eb5dacfd72216b5e656f12d1a2cca4840261b133fa318c585a2e080ab202d",
+-    "tools/export_processing_models.py": "60a51de62c44535cf65e809013625c73256d20c9e12c3304043ed5b920d553f2",
+-    "tools/train_tree2.py": "ac0cd9040fa1c229d667c292edd29550068c16f5b89623443f6c6cbf47364e26",
+-    "tools/tree2_data.py": "06aeb7a1466ebaf546e11ab7a4e0dbbcd486abf8c522e19f13f8856d31e91e20",
++    "DigitalTwin/TwoTreeController.java": "003170c12a7ae2d7264713d13e511d0be2c0ec968029d48ecb564a3d614c2bcb",
++    "tests/ProcessingSimulationTests.java": "290c95644d5e075674aea4eff97705892e8725ee997a1ba1c53ec954095209f3",
++    "tests/Tree2AblationProbe.java": "a22afd0239b4f215d9dee358047de17b60292798a8b761b90100a296c87eb048",
++    "tests/run_processing_simulation_checks.py": "3cde1329c8d362fbf5d74b523248870d5f9f2cd24463b85d5879a0b0d2630308",
++    "tests/run_tree2_ablation.py": "275c5d00ace4f42803bb1af17cb496b01f84dc1d68852c6944c5aa6a7a72ff3b",
++    "tools/export_processing_models.py": "cb512cba64aba0d65effb336006b8acb116d99034e6a5a6006fa42a69e5e2a52",
++    "tools/train_tree2.py": "0e7d950ad478cb66b7142458390896ecc2cf81c0ee4378eb6b2621eb75c275df",
++    "tools/tree2_data.py": "b7ddf0d82270a9c87eb9672db57280944948e869e0155567861669671545b4ae",
+     "StampC3_Template/Tree2MeasuredModel.h": "884a9747222f21a872ac27db00f3a013573f3adbef5b170bcc15ccdd37a6448d",
+     "StampC3_Template/Tree2ControlPolicy.h": "0b7a8bddcf215b5857eaaae0e6db815328c67deab61c7d25daa9ff84b8dbfdd5",
+     "StampC3_Template/Tree2Model.h": "87b85b9611441f7698b73249838e8b2632a8f63787b2b032232d14e23f53aff7",
+diff --git a/RoboticsScienceAndSystems-main/tests/run_processing_simulation_checks.py b/RoboticsScienceAndSystems-main/tests/run_processing_simulation_checks.py
+index 5f7d9fa..e5e11a4 100644
+--- a/RoboticsScienceAndSystems-main/tests/run_processing_simulation_checks.py
++++ b/RoboticsScienceAndSystems-main/tests/run_processing_simulation_checks.py
+@@ -37,6 +37,8 @@ def main():
+     parser.add_argument('--tree1-source', type=Path, help='Independent first_tree checkout')
+     parser.add_argument('--results-dir', type=Path, default=ROOT/'simulation-results')
+     parser.add_argument('--legacy', action='store_true', help='Build and test the archived motor policy')
++    parser.add_argument('--skip-cpp', action='store_true',
++                        help='Skip the CMake/C++ parity build (needs the external first_tree checkout)')
+     args=parser.parse_args()
+     output=ROOT/'build-host'/('processing-'+uuid.uuid4().hex)
+     jdk, cp = compile_processing_tests(args.processing_root.resolve(), output)
+@@ -45,24 +47,29 @@ def main():
+     rollouts=subprocess.run([java,'-Dtree2.legacy='+str(args.legacy).lower(),'-cp',cp,'ProcessingSimulationTests',str(results)])
+     if rollouts.returncode not in (0,2): raise RuntimeError('Processing rollout harness failed')
+     build=args.cpp_build_dir.resolve()
+-    cmake=['cmake','-S',str(ROOT),'-B',str(build),'-DTREE2_USE_LEGACY='+('ON' if args.legacy else 'OFF')]
+-    if args.tree1_source:
+-        cmake.append('-DTREE1_SOURCE_DIR='+str(args.tree1_source.resolve()))
+-    subprocess.run(cmake,check=True)
+-    subprocess.run(['cmake','--build',str(build),'--config','Release'],check=True)
+-    subprocess.run([sys.executable,str(ROOT/'tests/check_processing_parity.py'),
+-                    '--build-dir',str(output),'--java-home',str(jdk),'--cpp-exe',str(build/'Release/processing_parity.exe'),
+-                    '--report',str(results/'java_cpp_parity.json'),*(['--legacy'] if args.legacy else [])],check=True)
++    parity=None
++    if not args.skip_cpp:
++        cmake=['cmake','-S',str(ROOT),'-B',str(build),'-DTREE2_USE_LEGACY='+('ON' if args.legacy else 'OFF')]
++        if args.tree1_source:
++            cmake.append('-DTREE1_SOURCE_DIR='+str(args.tree1_source.resolve()))
++        subprocess.run(cmake,check=True)
++        subprocess.run(['cmake','--build',str(build),'--config','Release'],check=True)
++        subprocess.run([sys.executable,str(ROOT/'tests/check_processing_parity.py'),
++                        '--build-dir',str(output),'--java-home',str(jdk),'--cpp-exe',str(build/'Release/processing_parity.exe'),
++                        '--report',str(results/'java_cpp_parity.json'),*(['--legacy'] if args.legacy else [])],check=True)
++        parity=json.loads((results/'java_cpp_parity.json').read_text())
+     subprocess.run([sys.executable,str(ROOT/'tests/run_processing_logic_checks.py'),
+                     '--java-home',str(jdk)],check=True)
+-    subprocess.run(['ctest','--test-dir',str(build),'-C','Release','--output-on-failure'],check=True)
++    if not args.skip_cpp:
++        subprocess.run(['ctest','--test-dir',str(build),'-C','Release','--output-on-failure'],check=True)
+     with (results/'rollouts.csv').open() as stream: rows=list(csv.DictReader(stream))
+     report={'tested_at_utc':datetime.now(timezone.utc).isoformat(),'tree2':'legacy' if args.legacy else 'measured-forward-v1',
+             'platform':'Processing 4.5.7, real Java-mode compiler and core; course PDE physics',
+             'physics_step_ms':10,'control_step_ms':50,'goal_tolerance_mm':5,
+             'motor_model':'Course linear PWM-to-wheel-speed model; no measured friction or slip',
+             'passed_routes':sum(row['success']=='true' for row in rows),'routes':rows,
+-            'java_cpp_parity':json.loads((results/'java_cpp_parity.json').read_text()),
++            'java_cpp_parity':parity,
++            'java_cpp_parity_skipped':bool(args.skip_cpp),
+             'processing_logic_checks':86,
+             'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
+                              for p in sorted((ROOT/'DigitalTwin').glob('*')) if p.suffix in ('.java','.pde')}}

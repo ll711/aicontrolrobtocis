@@ -61,6 +61,12 @@ class Simulator {
   volatile boolean tcpAttemptFailed = false;
   volatile Socket pendingTcpSocket = null;
 
+  /** @brief Optional run trace, enabled with -Ddigitaltwin.trace=PATH or DIGITALTWIN_TRACE. */
+  final String tracePath = resolveTracePath();
+  PrintWriter traceWriter;
+  boolean traceOpenAttempted = false;
+  int traceRow = 0;
+
   /**
    * @brief Creates the supplied baseline Digital Twin application.
    * @param appletIn Parent Processing application used for networking.
@@ -132,7 +138,57 @@ class Simulator {
       robot.updatePhysics(simulationUpdateIntervalMs);
       simulationAccumulatorMs -= simulationUpdateIntervalMs;
       steps++;
+      recordTraceRow();
     }
+  }
+
+  /**
+   * @brief Resolves the optional trace target from a system property or env var.
+   * @details Processing's --run launcher starts the sketch in a child JVM, so an
+   * external driver is more reliable with an environment variable.
+   */
+  String resolveTracePath() {
+    String path = System.getProperty("digitaltwin.trace", "").trim();
+    if (path.length() == 0) {
+      String fromEnvironment = System.getenv("DIGITALTWIN_TRACE");
+      if (fromEnvironment != null) path = fromEnvironment.trim();
+    }
+    return path;
+  }
+
+  /**
+   * @brief Appends one control-cycle row to the optional run trace.
+   * @details The row is written after the controller decision and the resulting
+   * motor command, matching the columns of the headless rollout harness.
+   */
+  void recordTraceRow() {
+    if (tracePath.length() == 0) return;
+    if (!traceOpenAttempted) {
+      traceOpenAttempted = true;
+      try {
+        traceWriter = createWriter(tracePath);
+        traceWriter.println("t_ms,x_mm,y_mm,yaw_rad,tree1_action,left_pwm,right_pwm,"
+          + "diff_pwm,progress,samples,goal_mm,remaining_mm,running,status");
+      }
+      catch (Exception error) {
+        traceWriter = null;
+        println("trace disabled: " + error);
+      }
+    }
+    if (traceWriter == null) return;
+    RobotPose_c pose = robot.odometry.pose;
+    double goalMm = controller.decision.features[7] * 1000.0;
+    double remainingMm = controller.decision.features[8] * 1000.0;
+    traceWriter.println(String.format(java.util.Locale.US,
+      "%d,%.6f,%.6f,%.9f,%s,%.0f,%.0f,%.0f,%d,%d,%.6f,%.6f,%b,%s",
+      robot.getMillis(), pose.x, pose.y, pose.theta, controller.decision.name(),
+      robot.motors.left.pwm, robot.motors.right.pwm,
+      robot.motors.right.pwm - robot.motors.left.pwm,
+      controller.decision.progress, controller.core.sampleCount(),
+      goalMm, remainingMm, controller.running, controller.status));
+    // Flush every row so a killed window still leaves usable data behind.
+    traceWriter.flush();
+    traceRow++;
   }
 
   /** @brief Renders the surface, simulated robot, optional ghost, and UI. */

@@ -1,0 +1,77 @@
+# Processing 4 双树路线仿真
+
+默认运行 **Simulation**。灰色小车由 Tree 1 + Tree 2 控制，紫色线显示仿真运动轨迹；课程原有的二维差速运动模型保留。物理更新周期 10 ms，双树决策周期 50 ms。地图上的黑线不决定路线，也不代表障碍物。
+
+## 打开与操作
+
+用 Processing 4 打开 `DigitalTwin.pde` 并点击运行。当前电脑也可以在上一级目录的 PowerShell 中运行 `./RunSimulation.ps1`，使用项目 `.tools` 内已从本机安装包解出的 Processing 4.5.7；无需安装 Gazebo。
+
+1. 保持 **Simulation**，点击 **Square demo** 可加载方形示例，或用 **Points / Freehand** 自己画路线。
+2. 点击 **Reset pose**，使仿真小车回到原点、车头朝 +X。
+3. 点击 **Load into sim → START**。灰色小车执行路线，底部显示 Tree 1 动作、左右 PWM 和路线进度。
+4. **STOP / 空格**立即停仿真。修改路线后重新 Load；按 **Reset pose** 后可重跑。
+
+左键添加点、拖动点，右键删除点，Undo 撤销，中键平移，滚轮缩放。每条路线最多 256 个控制点、总长 4 米。车端和仿真均按 1 mm 重采样。STOP 重置进度，属于停止后重启，不是保持进度的暂停。运行中的路线不能编辑；**Load into sim** 可以停止当前仿真并重新加载草稿。
+
+## 实车 TCP
+
+点击 **Physical TCP** 才会尝试连接机器人。默认仿真模式不会连接实车；切换目标前必须停车。实车使用 **Upload route → START**，重新选择目标后需要重新加载或上传。原有 WiFi/TCP 遥测、橙色实车轨迹、G 键遥测图保留。模拟小车不会因收到实车启动信号而自行启动。
+
+## 实测 Tree2 与旧版仿真
+
+默认版本为 `measured-forward-v1`。八条理想动力学路线中，新旧版各有七条达到几何终点，新版闭合方形在 5.011 mm 处收到 Tree1 STOP。两版的路线时间、误差和复现命令见[训练报告](../docs/TREE2_RETRAINING_REPORT.md)。
+
+## 2026-10-19 合成 Tree2 基线
+
+已使用真实 Processing 4.5.7 编译器编译完整草图；自动闭环测试直接调用编译后的 `Controller_c`、`RobotSimulation_c`、`MotorsModel_c` 和 `OdometryModel_c`，不使用另一套 Python 动力学。
+
+| 路线 | 严格 5 mm 终点检查 | 仿真用时 | 终点距离 |
+|---|---|---:|---:|
+| 直线 | 通过 | 5.50 s | 4.750 mm |
+| 直角转弯 | 通过 | 7.70 s | 4.901 mm |
+| 闭合方形 | 通过 | 15.45 s | 4.903 mm |
+| S 形折线 | 通过 | 9.90 s | 4.818 mm |
+| 交叉路线 | **未通过**，Tree 1 提前 STOP | 18.25 s | 5.060 mm |
+| 初始车头反向、倒车 | 通过 | 7.05 s | 4.875 mm |
+| 初始原地转向 | 通过 | 6.60 s | 4.412 mm |
+| 含重复点的折线 | 通过 | 6.30 s | 4.752 mm |
+
+本轮 **7/8** 达到严格终点条件。交叉路线并未跳过交叉路段；它在终点附近由已训练 Tree 1 的 STOP 类提前停车，约比 5 mm 条件多 0.06 mm。保留此结果，没有修改阈值或忽略失败。界面会显示 `Tree1 STOP before geometric endpoint`。
+
+Java 与实际 C++ 适配器对照 **11070 组**：动作、进度、目标索引、终点状态、整数 PWM 均无差异；连续几何量最大误差约 1.78e-15。另有 **86 项**鼠标、模式选择和 TCP 协议逻辑检查及原有 3 组 C++ 测试。
+
+该历史基线的逐步轨迹位于上一级 `simulation-results/`。课程运动模型采用理想线性电机响应，实车的摩擦、打滑和时延需要独立测量。
+
+## 重跑检查和同步模型
+
+在上一级项目目录运行（Python 路径按本机布局）：
+
+```powershell
+& ../../second_decision_tree/.venv/Scripts/python.exe tests/run_processing_simulation_checks.py --tree1-source ../../first_tree --cpp-build-dir build-host/tree2-v1 --results-dir build-host/tree2-v1/verification
+```
+
+退出码 2 表示测试完成但至少一条路线未达到严格终点条件，失败详情仍会写入报告。其他编译或断言错误会中止检查。
+
+训练命令会调用 `tools/export_processing_models.py` 更新 `TreeModels.java` 并记录 C++ 模型和控制规则的 SHA256。`TwoTreeController.java` 实现与固件对应的连续进度、特征和 PWM 分配。
+
+## 可复现的 GUI 运行与运行轨迹
+
+`RunSimulation.ps1` 增加了三个可选参数，默认行为不变：
+
+```powershell
+# 脚本化按钮 + 轨迹 CSV + 软件 2D（无人值守桌面 / 远程会话）
+$env:DIGITALTWIN_SIZE = '780x470'
+.\RunSimulation.ps1 -SimulationScript '8:15000,10:19000,7:23000,4:27000,5:33000' `
+    -TracePath simulation-results\gui-square-measured.csv -Software2D
+```
+
+| 参数 / 环境变量 | 作用 |
+|---|---|
+| `-SimulationScript "编号:延时ms,..."`（`DIGITALTWIN_SCRIPT`） | 按延时调用与鼠标点击相同的 `RouteEditor_c.activate()`，编号即界面按钮顺序（8 Simulation、10 Square demo、7 Reset pose、4 Load into sim、5 START） |
+| `-TracePath PATH`（`DIGITALTWIN_TRACE`） | 每个 10 ms 物理步写一行 `t_ms,x_mm,y_mm,yaw_rad,tree1_action,left_pwm,right_pwm,diff_pwm,progress,...` |
+| `-Software2D` | 通过 `_JAVA_OPTIONS=-Dsun.java2d.d3d=false` 关闭 D3D 管线；Processing 4.5.7 在 HiDPI 桌面上移动/遮挡窗口后会出现 `BltBufferStrategy ... backBuffers is null` 崩溃，`draw()` 会永久停摆 |
+| `DIGITALTWIN_SIZE=WIDTHxHEIGHT` | 覆盖窗口尺寸（草图单位）。200% 缩放下 `780x470` 等于 1560×940 物理像素，能完整显示底部按钮 |
+
+`RunSimulation.ps1` 在系统 `%APPDATA%` / `HOME` 不可写时会自动把 Processing 设置目录和 sketchbook 重定向到 `.tools/host`，避免 `Settings issues` / `You forgot your sketchbook` 启动失败。
+
+新旧模型对照的完整结果、A/B/C 消融和 Java/C++ 一致性数据见上一级 `docs/DIGITAL_TWIN_TREE2_COMPARISON.md`。

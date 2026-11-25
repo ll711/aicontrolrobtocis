@@ -17,12 +17,40 @@ std::int16_t pwm(double value) {
 }
 }  // namespace
 
+const char* branchName(Branch b) {
+    switch (b) {
+        case Branch::Stop: return "STOP";
+        case Branch::Rotate: return "ROTATE";
+        case Branch::ForwardMeasured: return "FORWARD_MEASURED_CART";
+        case Branch::ForwardLegacy: return "FORWARD_LEGACY";
+        case Branch::Reverse: return "REVERSE_TEACHER";
+        default: return "INVALID";
+    }
+}
+
 bool predict(const tree1_embedded::Output& decision,
              std::int16_t previousLeft, std::int16_t previousRight,
              Command& command) {
+    return predict(decision, previousLeft, previousRight, nullptr, nullptr, command, nullptr);
+}
+
+bool predict(const tree1_embedded::Output& decision,
+             std::int16_t previousLeft, std::int16_t previousRight,
+             const tree2_feasibility::Feedback* feedback,
+             tree2_feasibility::MotionState* state,
+             Command& command, Diagnostics* diagnostics) {
+    Diagnostics local;
+    Diagnostics& diag = diagnostics ? *diagnostics : local;
+    diag = Diagnostics{};
     command = {};
     using Action = tree1_model::Action;
-    if (decision.mode == Action::STOP) return true;
+    diag.targetHeadingCwRad = decision.target_heading_cw;
+    if (decision.mode == Action::STOP) {
+        // STOP keeps the highest priority: zero command, stall state cleared.
+        if (state) state->reset();
+        diag.branch = Branch::Stop;
+        return true;
+    }
     if (!std::isfinite(decision.delta_theta)) return false;
 
     // Use the same shortest clockwise angle for both the learned moving modes
@@ -31,12 +59,18 @@ bool predict(const tree1_embedded::Output& decision,
     double angle = std::fmod(decision.delta_theta, 2.0 * pi);
     if (angle <= -pi) angle += 2.0 * pi;
     if (angle > pi) angle -= 2.0 * pi;
+    diag.headingErrorRad = angle;
 
     if (decision.mode == Action::ROTATE) {
         // Positive clockwise error requires left wheel faster than right.
+        // Unchanged: no reverse-wheel calibration exists (see failure report).
+        if (state) state->reset();
         const double turn = clamp(45.0 * angle,
                                   -ROTATE_PWM_LIMIT, ROTATE_PWM_LIMIT);
         command = {pwm(turn), pwm(-turn)};
+        diag.branch = Branch::Rotate;
+        diag.preLeft = diag.finalLeft = command.left;
+        diag.preRight = diag.finalRight = command.right;
         return true;
     }
     if (decision.mode != Action::FORWARD && decision.mode != Action::REVERSE)
@@ -52,24 +86,54 @@ bool predict(const tree1_embedded::Output& decision,
     const std::int8_t direction = decision.mode == Action::FORWARD ? 1 : -1;
 #if TREE2_USE_LEGACY
     const float difference = Tree2Model::predict(static_cast<float>(angle), direction, previousLeft, previousRight);
+    diag.branch = direction > 0 ? Branch::ForwardLegacy : Branch::Reverse;
 #else
     const float difference = tree2_measured::predict(static_cast<float>(angle), direction, previousLeft, previousRight);
+    diag.branch = direction > 0 ? Branch::ForwardMeasured : Branch::Reverse;
+    if (direction > 0) {
+        const float a = static_cast<float>(angle);
+        diag.leafId = static_cast<int>(tree2_measured::leafIndex(a));
+        diag.leafValue = tree2_measured::LEAVES[diag.leafId].difference;
+        diag.interpolated = tree2_measured::interpolate(a);
+        diag.envelope = tree2_measured::GAIN * (std::abs(a) - tree2_measured::DEADBAND_RAD);
+    }
 #endif
     if (!std::isfinite(difference)) return false;
+    diag.difference = difference;
 
     const double distanceToGo = goal > remaining ? goal : remaining;
-    double base = (direction > 0 ? FORWARD_PWM : -REVERSE_PWM)
-        * clamp(std::cos(angle), 0.0, 1.0)
-        * clamp(distanceToGo / tree1::Config{}.lookahead_distance, 0.0, 1.0);
+    diag.cosScale = clamp(std::cos(angle), 0.0, 1.0);
+    diag.distanceScale = clamp(distanceToGo / tree1::Config{}.lookahead_distance, 0.0, 1.0);
+    double base = (direction > 0 ? FORWARD_PWM : -REVERSE_PWM) * diag.cosScale * diag.distanceScale;
 #if !TREE2_USE_LEGACY
-    if (direction > 0) base *= tree2_measured::forwardSpeedScale(static_cast<float>(angle), difference);
+    if (direction > 0) {
+        diag.speedScale = tree2_measured::forwardSpeedScale(static_cast<float>(angle), difference);
+        base *= diag.speedScale;
+    }
 #endif
+    diag.base = base;
     // Reserve equal headroom around the requested base. Clipping each wheel
     // independently would change the average forward/reverse speed when a
     // requested difference exceeds the available motor range.
     const double differentialLimit = 2.0 * (PWM_LIMIT - std::abs(base));
     const double differential = clamp(difference, -differentialLimit, differentialLimit);
     command = {pwm(base - differential / 2.0), pwm(base + differential / 2.0)};
+    diag.preLeft = command.left;
+    diag.preRight = command.right;
+#if TREE2_MOTOR_FEASIBILITY
+    if (direction > 0) {
+        diag.feasibility = tree2_feasibility::allocateForward(
+            base, differential, previousLeft, previousRight,
+            FORWARD_PWM * diag.distanceScale, feedback, state, PWM_LIMIT);
+        command = {diag.feasibility.left, diag.feasibility.right};
+    } else if (state) {
+        state->reset();  // REVERSE unchanged: no reverse dead-zone data
+    }
+#else
+    (void)feedback; (void)state;
+#endif
+    diag.finalLeft = command.left;
+    diag.finalRight = command.right;
     return true;
 }
 }  // namespace tree2_motor

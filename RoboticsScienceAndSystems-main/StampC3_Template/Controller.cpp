@@ -136,6 +136,11 @@ void Controller_c::reset() {
     decision = {};
     error = "";
     path_controller.reset();
+    decision_counts_valid = false;
+    motion_state.reset();
+    diagnostics = {};
+    last_action = tree1_model::Action::STOP;
+    last_status = tree2_feasibility::Status::NotApplied;
 }
 
 uint8_t Controller_c::getSignal() const { return signal; }
@@ -191,7 +196,7 @@ void Controller_c::update(Robot_c& robot, RobotWifiAP_c& server) {
             if (!robot.setMotorPWM(0, 0)) stopWithError(robot, "motor write failed");
         } else if (model_timer.isReady(now)) {
             model_timer.resetTimer(now);
-            runDecisionTrees(robot);
+            runDecisionTrees(robot, server, now);
         }
     } else {
         if (!robot.setMotorPWM(0, 0)) error = "motor stop write failed";
@@ -203,7 +208,7 @@ void Controller_c::update(Robot_c& robot, RobotWifiAP_c& server) {
     }
 }
 
-void Controller_c::runDecisionTrees(Robot_c& robot) {
+void Controller_c::runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsigned long now) {
     // Local odometry is in millimetres; Tree 1 was trained in metres.
     // Both pose interfaces use CCW-positive yaw. Do not negate theta here.
     const tree1_embedded::Pose pose = {
@@ -214,16 +219,68 @@ void Controller_c::runDecisionTrees(Robot_c& robot) {
         return;
     }
 
+    // Wheel motion since the previous decision (forward counts positive).
+    const int32_t left_count = robot.getLeftEncoderCount();
+    const int32_t right_count = robot.getRightEncoderCount();
+    tree2_feasibility::Feedback feedback;
+    feedback.valid = decision_counts_valid;
+    feedback.left = decision_counts_valid ? left_count - decision_left_count : 0;
+    feedback.right = decision_counts_valid ? right_count - decision_right_count : 0;
+    decision_left_count = left_count;
+    decision_right_count = right_count;
+    decision_counts_valid = true;
+
     tree2_motor::Command command;
-    if (!tree2_motor::predict(decision, robot.getLeftMotorPWM(),
-                             robot.getRightMotorPWM(), command)) {
+    if (!tree2_motor::predict(decision, robot.getLeftMotorPWM(), robot.getRightMotorPWM(),
+                              &feedback, &motion_state, command, &diagnostics)) {
         stopWithError(robot, "invalid Tree 2 input or output");
         return;
     }
+    const char* reason = decision.mode != last_action ? "TREE1_ACTION_CHANGE" :
+        diagnostics.feasibility.status != last_status ? "FEASIBILITY_STATUS_CHANGE" :
+        (diagnostics.feasibility.boostLeft || diagnostics.feasibility.boostRight) ? "STALL_RECOVERY_BOOST" : "-";
+    last_action = decision.mode;
+    last_status = diagnostics.feasibility.status;
     if (decision.mode == tree1_model::Action::STOP) mode = STOPPED;
     if (!robot.setMotorPWM(command.left, command.right)) {
         stopWithError(robot, "motor write failed");
+        return;
     }
+#if TREE2_DEBUG_TELEMETRY
+    publishDebug(robot, server, now, feedback.left, feedback.right, reason);
+#else
+    (void)server; (void)now; (void)reason;
+#endif
+}
+
+void Controller_c::publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned long now,
+                                int32_t delta_left, int32_t delta_right, const char* reason) {
+    constexpr double deg = 57.29577951308232;
+    const char* action = decision.mode == tree1_model::Action::FORWARD ? "FORWARD" :
+        decision.mode == tree1_model::Action::REVERSE ? "REVERSE" :
+        decision.mode == tree1_model::Action::ROTATE ? "ROTATE" : "STOP";
+    const auto& d = diagnostics;
+    const auto& f = d.feasibility;
+    // DBG,t_ms,action,branch,target_heading_ccw_deg,heading_error_cw_deg,leaf_id,
+    // leaf_value,interpolated,envelope,tree2_difference,speed_scale,cos_scale,
+    // distance_scale,base,pre_left,pre_right,feasibility,min_left,min_right,
+    // boost_left,boost_right,moving_left,moving_right,base_min,final_left,
+    // final_right,enc_delta_left,enc_delta_right,reason
+    const char* format = "DBG,%lu,%s,%s,%.2f,%.2f,%d,%.3f,%.3f,%.3f,%.3f,%.4f,%.4f,%.4f,%.3f,"
+                         "%d,%d,%s,%d,%d,%d,%d,%d,%d,%.2f,%d,%d,%ld,%ld,%s\n";
+#define TREE2_DEBUG_ARGS now, action, tree2_motor::branchName(d.branch), \
+        -d.targetHeadingCwRad * deg, d.headingErrorRad * deg, d.leafId, \
+        static_cast<double>(d.leafValue), static_cast<double>(d.interpolated), \
+        static_cast<double>(d.envelope), static_cast<double>(d.difference), \
+        static_cast<double>(d.speedScale), d.cosScale, d.distanceScale, d.base, \
+        d.preLeft, d.preRight, tree2_feasibility::statusName(f.status), f.minLeft, f.minRight, \
+        f.boostLeft, f.boostRight, f.movingLeft ? 1 : 0, f.movingRight ? 1 : 0, f.baseMin, \
+        d.finalLeft, d.finalRight, static_cast<long>(delta_left), static_cast<long>(delta_right), reason
+    if (remote_connected && !server.printf(format, TREE2_DEBUG_ARGS)) {
+        loseRemoteConnection(robot, server, "remote debug write failed; upload route again");
+    }
+    if (Serial) Serial.printf(format, TREE2_DEBUG_ARGS);
+#undef TREE2_DEBUG_ARGS
 }
 
 void Controller_c::publishTelemetry(Robot_c &robot, RobotWifiAP_c &server, unsigned long timestamp_ms) {

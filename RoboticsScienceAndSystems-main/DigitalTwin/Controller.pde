@@ -6,11 +6,15 @@ class Controller_c {
   int signal=0;
   boolean running=false;
   long lastUpdateMs=0,lastModelMs=0;
+  // Integer encoder counts at the previous decision (firmware-equivalent feedback).
+  long decisionLeftCount=0,decisionRightCount=0;
+  boolean decisionCountsValid=false;
   String status="Load a route to simulate";
   void reset() {
     signal=0; running=false; core.reset();
     decision=new TwoTreeController.Decision();
     lastUpdateMs=lastModelMs=0;
+    decisionCountsValid=false;
     status=core.ready()?"Ready":"Load a route to simulate";
   }
   boolean loadRoute(ArrayList<PVector> points) {
@@ -36,8 +40,12 @@ class Controller_c {
     if(now-lastModelMs<MODEL_INTERVAL_MS) return;
     lastModelMs=now;
     RobotPose_c p=robot.odometry.pose;
+    long leftCount=(long)Math.floor(robot.odometry.encoders.left), rightCount=(long)Math.floor(robot.odometry.encoders.right);
+    MotorFeasibility.Feedback feedback=new MotorFeasibility.Feedback(decisionCountsValid,
+      (int)(leftCount-decisionLeftCount),(int)(rightCount-decisionRightCount));
+    decisionLeftCount=leftCount;decisionRightCount=rightCount;decisionCountsValid=true;
     decision=core.step(p.x/1000.0d,p.y/1000.0d,p.theta,
-      (int)robot.motors.left.pwm,(int)robot.motors.right.pwm);
+      (int)robot.motors.left.pwm,(int)robot.motors.right.pwm,feedback);
     if(!decision.valid) { running=false;status=core.error;robot.setMotorPWM(0,0);return; }
     robot.setMotorPWM(decision.left,decision.right);
     if(decision.action==TreeModels.STOP) {

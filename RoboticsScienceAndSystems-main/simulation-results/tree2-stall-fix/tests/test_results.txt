@@ -1,0 +1,23 @@
+# Offline build and test log, 2026-11-25T18:09:25Z. No firmware upload, no serial/TCP connection to the robot.
+# Host: Linux 6.8.0-149-generic, g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, openjdk version "11.0.33.1" 2026-11-17
+## C++ build feas1 (flags: see report)
+PASS: 263 controller cycle checks using actual Controller.cpp and odometry
+PASS: 402 route protocol checks
+PASS: 36814 Tree2 feasibility checks
+## C++ build feas0 (flags: see report)
+PASS: 233 controller cycle checks using actual Controller.cpp and odometry
+PASS: 402 route protocol checks
+SKIP: feasibility layer disabled in this build
+## C++ build legacy (flags: see report)
+PASS: 233 controller cycle checks using actual Controller.cpp and odometry
+PASS: 402 route protocol checks
+SKIP: feasibility layer disabled in this build
+## feasibility OFF vs original firmware (HEAD) on 11,070 parity inputs
+byte-identical (11070 lines)
+## Java (DigitalTwin) vs C++ parity
+feasibility ON : {  "passed": true,  "cases": 11070,  "max_geometry_error": 1.7763568394002505e-15,  "discrete_mismatches": 0,  "coverage": "continuous progress, crossings, closed paths, forward/reverse/rotation, random previous PWM, endpoints"}
+feasibility OFF: {  "passed": true,  "cases": 11070,  "max_geometry_error": 1.7763568394002505e-15,  "discrete_mismatches": 0,  "coverage": "continuous progress, crossings, closed paths, forward/reverse/rotation, random previous PWM, endpoints"}
+legacy         : {  "passed": true,  "cases": 11070,  "max_geometry_error": 1.7763568394002505e-15,  "discrete_mismatches": 0,  "coverage": "continuous progress, crossings, closed paths, forward/reverse/rotation, random previous PWM, endpoints"}
+## Headless DigitalTwin vs archived Processing 4 rollouts (original policy, ideal+calibrated, 34 traces, 16,356 rows): max abs difference 0
+## Firmware -fno-exceptions -Wall -Wextra -Wpedantic: no warnings
+## NOT RUN: PlatformIO ESP32-C3 cross-compile (no toolchain/network in this offline environment); tree_models_tests (needs external first_tree checkout).

@@ -1,0 +1,207 @@
+// Unit tests for the FORWARD dead-zone / stall feasibility layer and the
+// diagnostics chain. Includes the exact inputs that stalled the physical robot.
+#include "Tree2MotorController.h"
+#include "Tree2ControlPolicy.h"
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+
+#if TREE2_MOTOR_FEASIBILITY && !TREE2_USE_LEGACY
+namespace {
+int checks = 0;
+void require(bool ok, const char* what) {
+    ++checks;
+    if (!ok) { std::printf("FAIL: %s\n", what); std::exit(1); }
+}
+using namespace tree2_feasibility;
+constexpr double kPi = 3.14159265358979323846;
+
+tree1_embedded::Output forward(double angle, double distance) {
+    tree1_embedded::Output o{};
+    o.mode = tree1_model::Action::FORWARD;
+    o.delta_theta = angle;
+    o.geometry.features[7] = o.geometry.features[8] = distance;
+    return o;
+}
+
+// Unconstrained measured-forward-v1 request with an arbitrary FORWARD_PWM
+// (the tested hardware build used 80). Mirrors Tree2MotorController.cpp.
+void request(double angle, double forwardPwm, double& base, double& diff) {
+    const float a = static_cast<float>(angle);
+    diff = tree2_measured::predict(a, 1, 0, 0);
+    base = forwardPwm * std::fmax(0.0, std::fmin(1.0, std::cos(angle))) *
+           tree2_measured::forwardSpeedScale(a, static_cast<float>(diff));
+}
+
+void physicalStallInputs() {
+    // physical-1795627750891 (FORWARD 80, ROTATE 45): delta -66.901 deg -> (-4,16)
+    // physical-1795627938649 (FORWARD 80, ROTATE 60): delta -62.757 deg -> (-3,18)
+    struct Case { double deg; int left, right; } cases[] = {{-66.901, -4, 16}, {-62.757, -3, 18}};
+    for (const auto& c : cases) {
+        double base, diff;
+        request(c.deg * kPi / 180, 80, base, diff);
+        require(std::lround(base - diff / 2) == c.left && std::lround(base + diff / 2) == c.right,
+                "unconstrained chain reproduces the logged physical dead command");
+        Feedback stopped; stopped.valid = true;  // encoders were not moving
+        MotionState state;
+        const Result r = allocateForward(base, diff, c.left, c.right, 80, &stopped, &state, 100);
+        // The policy asked for counter-rotation (c_req > 1): the closest executable
+        // forward motion is a pivot on the left (inner) wheel, not a wide fast arc.
+        require(r.curvatureRequested > 1.0, "logged dead command requested counter-rotation");
+        require(r.status == Status::Pivot, "physical stall input becomes an inner-wheel pivot");
+        require(r.left == 0, "inner wheel is a true stop, not a dead-zone command");
+        require(r.right >= FORWARD_LIMITS.right.start && r.right > 23, "outer wheel above start threshold and dead zone 23");
+        require(r.right - r.left >= diff - 0.5, "pivot keeps at least the Tree2 difference");
+        require(r.right <= 30, "pivot does not hide the problem behind a large PWM");
+        request(c.deg * kPi / 180, 45, base, diff);
+        const Result s = allocateForward(base, diff, 0, 0, 45, &stopped, nullptr, 100);
+        require(s.status == Status::Pivot && s.left == 0 && s.right >= 27, "repository constants pivot as well");
+    }
+}
+
+void anomalyTable() {
+    const int table[][2] = {{2, 21}, {-4, 16}, {-5, 15}, {-6, 13}, {-7, 11}, {-7, 12}, {16, 1}, {13, -2}};
+    for (const auto& row : table) {
+        const double base = (row[0] + row[1]) / 2.0, diff = row[1] - row[0];
+        const Result r = allocateForward(base, diff, 0, 0, 45, nullptr, nullptr, 100);
+        require(r.status == Status::Pivot, "reported anomaly (tight turn request) becomes a pivot");
+        const int inner = diff > 0 ? r.left : r.right, outer = diff > 0 ? r.right : r.left;
+        require(inner == 0 && outer >= 26, "anomaly: inner wheel stopped, outer above start threshold");
+        require((r.right - r.left) * diff > 0 && std::abs(r.right - r.left) >= std::abs(diff) - 0.5, "anomaly direction and difference kept");
+    }
+}
+
+void feasibleRequestsUntouched() {
+    const double pairs[][2] = {{45, 45}, {35, 55}, {55, 35}, {30, 26}, {22, 40}};
+    for (const auto& p : pairs) {
+        Feedback moving; moving.valid = true; moving.left = moving.right = 10;
+        const Result r = allocateForward((p[0] + p[1]) / 2, p[1] - p[0], 40, 40, 45, &moving, nullptr, 100);
+        require(r.status == Status::Unchanged && r.left == p[0] && r.right == p[1], "feasible request unchanged");
+    }
+    const Result idle = allocateForward(0, 0, 0, 0, 45, nullptr, nullptr, 100);
+    require(idle.status == Status::Idle && idle.left == 0 && idle.right == 0, "zero request never creates motion");
+}
+
+void startVersusSustain() {
+    Feedback moving; moving.valid = true; moving.left = moving.right = 8;
+    Feedback stopped; stopped.valid = true;
+    const Result a = allocateForward(10, 0, 30, 30, 45, &moving, nullptr, 100);
+    require(a.minLeft == 22 && a.minRight == 25 && a.left == 25 && a.right == 25, "moving wheels use sustain thresholds");
+    const Result b = allocateForward(10, 0, 30, 30, 45, &stopped, nullptr, 100);
+    require(b.minLeft == 26 && b.minRight == 27 && b.left == 27 && b.right == 27, "stopped wheels use start thresholds");
+    Feedback backwards; backwards.valid = true; backwards.left = -6; backwards.right = 8;
+    const Result c = allocateForward(10, 0, -45, 45, 45, &backwards, nullptr, 100);
+    require(c.minLeft == 26 && c.minRight == 25, "a wheel coasting backwards (after ROTATE) must restart forward");
+    const Result d = allocateForward(10, 0, 30, 10, 45, nullptr, nullptr, 100);
+    require(d.minLeft == 22 && d.minRight == 27, "without encoders a previous command below sustain means stopped");
+}
+
+void stallRecovery() {
+    // A gentle left arc (c_req < 1) whose wheels the encoders report as stuck.
+    MotionState state;
+    Feedback stopped; stopped.valid = true;
+    std::int16_t left = 26, right = 40;
+    int boosts[8] = {};
+    for (int cycle = 0; cycle < 8; ++cycle) {
+        const Result r = allocateForward(30, 14, left, right, 45, &stopped, &state, 100);
+        boosts[cycle] = r.boostLeft;
+        require(r.status == Status::Lifted || r.status == Status::Unchanged, "gentle arc stays an arc");
+        require(r.right - r.left >= 13 && r.right - r.left <= 15, "boost keeps the difference");
+        left = r.left; right = r.right;
+    }
+    require(boosts[0] == 0 && boosts[1] == 0 && boosts[2] == 2 && boosts[3] == 4, "boost starts after 3 stalled decisions");
+    require(boosts[7] == FORWARD_LIMITS.stallBoostMax, "boost is bounded");
+    require(left <= FORWARD_LIMITS.left.start + FORWARD_LIMITS.stallBoostMax, "boosted wheel stays bounded");
+    Feedback moving; moving.valid = true; moving.left = 4; moving.right = 9;
+    const Result r = allocateForward(30, 14, left, right, 45, &moving, &state, 100);
+    require(r.boostLeft == 0 && r.boostRight == 0 && state.stalled[0] == 0, "motion clears the stall boost");
+    require(r.left == 23 && r.right == 37, "moving wheels return to the unconstrained arc");
+    // Pivot outer wheel stuck: its minimum is raised the same way.
+    MotionState pivot; std::int16_t pl = 0, pr = 27;
+    for (int cycle = 0; cycle < 6; ++cycle) {
+        const Result q = allocateForward(5.87, 19.55, pl, pr, 80, &stopped, &pivot, 100);
+        require(q.status == Status::Pivot && q.left == 0, "pivot keeps the inner wheel stopped");
+        pl = q.left; pr = q.right;
+    }
+    require(pr == 27 + 2 * 4 && pivot.boost[0] == 0, "stalled pivot outer wheel boosted, idle inner wheel not");
+}
+
+void nearGoal() {
+    // Straight approach 8 mm before the goal: request 18/18 (both below 25).
+    Feedback moving; moving.valid = true; moving.left = moving.right = 9;
+    const Result s = allocateForward(18, 0, 25, 25, 45 * 0.4, &moving, nullptr, 100);
+    require(s.status == Status::Lifted && s.left == 25 && s.right == 25, "straight creep at the lowest moving command");
+    // Sharp turn 6 mm before the goal: forward arc would exceed the cap -> pivot.
+    const Result p = allocateForward(4, 19.5, 0, 0, 45 * 0.3, nullptr, nullptr, 100);
+    require(p.status == Status::Pivot && p.left == 0 && p.right >= 27, "infeasible curvature pivots on the inner wheel");
+    const Result q = allocateForward(4, -19.5, 0, 0, 45 * 0.3, nullptr, nullptr, 100);
+    require(q.status == Status::Pivot && q.right == 0 && q.left >= 26, "right pivot mirrors");
+}
+
+void adapterBranches() {
+    tree2_motor::Command c; tree2_motor::Diagnostics d; MotionState state; state.boost[0] = 6;
+    tree1_embedded::Output o{}; o.mode = tree1_model::Action::STOP;
+    require(tree2_motor::predict(o, 40, 40, nullptr, &state, c, &d) && c.left == 0 && c.right == 0, "STOP outputs zero");
+    require(d.branch == tree2_motor::Branch::Stop && state.boost[0] == 0, "STOP clears the stall state");
+    o.mode = tree1_model::Action::ROTATE; o.delta_theta = -1.4;
+    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, c, &d) && c.left == -35 && c.right == 35, "ROTATE unchanged");
+    require(d.feasibility.status == Status::NotApplied, "ROTATE not passed through the forward layer");
+    o = forward(-66.901 * kPi / 180, 0.2);
+    require(tree2_motor::predict(o, -45, 45, nullptr, nullptr, c, &d), "forward accepted");
+    require(d.branch == tree2_motor::Branch::ForwardMeasured && d.leafId == 2, "stall angle uses measured leaf 2");
+    require(std::abs(d.leafValue - 20.470953f) < 1e-4f && std::abs(d.difference - 19.5452f) < 1e-3f, "leaf and prediction logged");
+    require(d.preLeft == -6 && d.preRight == 13, "pre-compensation command logged (FORWARD_PWM=45)");
+    require(c.left == d.finalLeft && c.right == d.finalRight && c.left == 0 && c.right >= 25, "final command logged and feasible (pivot)");
+    require(d.feasibility.status == Status::Pivot, "pivot status logged");
+    o.mode = tree1_model::Action::REVERSE; o.delta_theta = 0.3;
+    tree2_motor::Command plain;
+    require(tree2_motor::predict(o, -30, -30, nullptr, nullptr, c, &d) && tree2_motor::predict(o, -30, -30, plain),
+            "reverse accepted");
+    require(c.left == d.preLeft && c.right == d.preRight && c.left == plain.left, "REVERSE unchanged (no reverse calibration)");
+}
+
+void sweep() {
+    // Grid over angle, distance and previous commands: no forward wheel is ever left
+    // strictly inside (0, minimum), never reversed, never with inverted turn sense,
+    // and the pre-compensation values equal the original formula.
+    long cases = 0;
+    for (int tenth = -890; tenth <= 890; tenth += 7) {
+        for (const double distance : {0.002, 0.006, 0.01, 0.015, 0.02, 0.2}) {
+            for (const int prev : {-45, 0, 23, 40}) {
+                const double angle = tenth / 10.0 * kPi / 180;
+                tree2_motor::Command c; tree2_motor::Diagnostics d;
+                require(tree2_motor::predict(forward(angle, distance), prev, prev, nullptr, nullptr, c, &d), "grid accepted");
+                const float a = static_cast<float>(angle);
+                const float diff = tree2_measured::predict(a, 1, prev, prev);
+                double base = 45.0 * std::fmax(0.0, std::fmin(1.0, std::cos(angle))) *
+                              std::fmin(1.0, distance / 0.02) * tree2_measured::forwardSpeedScale(a, diff);
+                require(d.preLeft == std::lround(base - diff / 2) && d.preRight == std::lround(base + diff / 2),
+                        "pre-compensation equals measured-forward-v1");
+                for (int w = 0; w < 2; ++w) {
+                    const int v = w ? c.right : c.left, m = w ? d.feasibility.minRight : d.feasibility.minLeft;
+                    require(v == 0 || v >= m, "no forward wheel inside its dead zone");
+                }
+                const int req = d.preRight - d.preLeft, out = c.right - c.left;
+                require(req == 0 || req * out > 0, "turn direction never inverted");
+                require((c.left + c.right) / 2.0 <= std::fmax(45 * std::fmin(1.0, distance / 0.02), 27.0) + 0.5,
+                        "average PWM never above the straight request or the creep minimum");
+                ++cases;
+            }
+        }
+    }
+    require(cases > 5000, "grid size");
+}
+}  // namespace
+#endif
+
+int main() {
+#if !TREE2_MOTOR_FEASIBILITY || TREE2_USE_LEGACY
+    std::puts("SKIP: feasibility layer disabled in this build");
+    return 0;
+#else
+    physicalStallInputs(); anomalyTable(); feasibleRequestsUntouched(); startVersusSustain();
+    stallRecovery(); nearGoal(); adapterBranches(); sweep();
+    std::printf("PASS: %d Tree2 feasibility checks\n", checks);
+    return 0;
+#endif
+}

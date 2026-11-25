@@ -10,6 +10,10 @@
 #include "TaskTimer.h"
 #include "OdometryModel.h"
 
+#ifndef TREE2_DEBUG_TELEMETRY
+#define TREE2_DEBUG_TELEMETRY 1
+#endif
+
 /** Path -> frozen HAT action/angle -> Tree 2 PWM difference -> motors. */
 class Controller_c {
 public:
@@ -67,7 +71,18 @@ private:
     void serviceRemote(Robot_c& robot, RobotWifiAP_c& server, unsigned long now);
     bool publishStatus(RobotWifiAP_c& server);
 
-    void runDecisionTrees(Robot_c& robot);
+    void runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsigned long now);
+    // Encoder counts at the previous Tree decision, for wheel-motion feedback.
+    int32_t decision_left_count = 0, decision_right_count = 0;
+    bool decision_counts_valid = false;
+    tree2_feasibility::MotionState motion_state;
+    tree2_motor::Diagnostics diagnostics{};
+    tree1_model::Action last_action = tree1_model::Action::STOP;
+    tree2_feasibility::Status last_status = tree2_feasibility::Status::NotApplied;
+    // One "DBG,..." line per decision (TCP and Serial); the 14-field telemetry
+    // line is unchanged, so existing CSV loggers ignore these lines.
+    void publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned long now,
+                      int32_t delta_left, int32_t delta_right, const char* reason);
     void stopWithError(Robot_c& robot, const char* message);
     // Original 14 CSV columns: x/y in mm, theta CCW radians. Final signal is
     // start state, not the model direction; inspect lastDecision() for direction.

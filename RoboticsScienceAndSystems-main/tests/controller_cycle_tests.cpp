@@ -231,8 +231,28 @@ void deployedTree2At75Degrees() {
         const double diff = TREE2_USE_LEGACY ? old : measured;
         double base = tree2_motor::FORWARD_PWM * std::cos(d.delta_theta);
         if (!TREE2_USE_LEGACY) base *= tree2_measured::forwardSpeedScale(static_cast<float>(d.delta_theta), measured);
-        require(f.robot.left_pwm == std::lround(base - diff / 2) &&
-                f.robot.right_pwm == std::lround(base + diff / 2),
+        long expectedLeft = std::lround(base - diff / 2), expectedRight = std::lround(base + diff / 2);
+#if TREE2_MOTOR_FEASIBILITY
+        if (!TREE2_USE_LEGACY) {
+            // The unconstrained request at 75 degrees puts both wheels in the dead
+            // zone; the feasibility layer must lift it, keeping the difference.
+            require(std::abs(expectedLeft) < 22 && std::abs(expectedRight) < 25,
+                    "unconstrained 75 degree request lies inside the measured dead zone");
+            // This is the first Tree decision of the run: no encoder delta exists
+            // yet, so the layer judges motion from the previous command.
+            const auto r = tree2_feasibility::allocateForward(base, diff, -50 * side, 50 * side,
+                tree2_motor::FORWARD_PWM, nullptr, nullptr, tree2_motor::PWM_LIMIT);
+            expectedLeft = r.left; expectedRight = r.right;
+            // 75 degrees asks for counter-rotation: an inner-wheel pivot is the
+            // closest executable forward motion.
+            require(r.status == tree2_feasibility::Status::Pivot, "75 degree request pivots on the inner wheel");
+            require((r.left == 0 && r.right >= 25) || (r.right == 0 && r.left >= 22),
+                    "inner wheel stopped, outer wheel above its motion threshold");
+            require((r.right - r.left) * (diff > 0 ? 1 : -1) > 0, "turn direction preserved");
+            require(std::abs(r.right - r.left) >= std::abs(diff) - 0.5, "Tree2 difference kept or enlarged to the minimum");
+        }
+#endif
+        require(f.robot.left_pwm == expectedLeft && f.robot.right_pwm == expectedRight,
                 "selected Tree2 reaches the left/right hardware boundary in Controller.cpp");
     }
 }
@@ -470,10 +490,23 @@ void motorAngleAndSaturationRegressions() {
                 base *= tree2_measured::forwardSpeedScale(a, tree2_measured::predict(a, 1, 0, 0));
             }
             for (const int previous : {-100, 100}) {
+                tree2_motor::Diagnostics diag;
                 require(tree2_motor::predict(output, static_cast<int16_t>(previous),
-                                            static_cast<int16_t>(-previous), actual), "extreme previous difference accepted");
-                require(std::abs((actual.left + actual.right) / 2.0 - base) <= 0.5,
+                                            static_cast<int16_t>(-previous), nullptr, nullptr, actual, &diag),
+                        "extreme previous difference accepted");
+                // Mixing/saturation is checked before dead-zone compensation.
+                require(std::abs((diag.preLeft + diag.preRight) / 2.0 - base) <= 0.5,
                         "saturated differential preserves requested average translation speed");
+#if TREE2_MOTOR_FEASIBILITY
+                if (mode == tree1_model::Action::FORWARD && !TREE2_USE_LEGACY) {
+                    const bool idle = actual.left == 0 && actual.right == 0;
+                    require(idle || (actual.left >= diag.feasibility.minLeft && actual.right >= diag.feasibility.minRight) ||
+                            diag.feasibility.status == tree2_feasibility::Status::Pivot,
+                            "forward command never leaves a wheel inside its dead zone");
+                    const int requested = diag.preRight - diag.preLeft, delivered = actual.right - actual.left;
+                    require(requested == 0 || requested * delivered > 0, "dead-zone compensation keeps turn direction");
+                }
+#endif
                 require(std::abs(actual.left) <= 100 && std::abs(actual.right) <= 100,
                         "saturated differential keeps both motors inside PWM bounds");
             }

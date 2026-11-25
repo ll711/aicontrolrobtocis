@@ -1,0 +1,64 @@
+{
+  "physics_step_ms": 10,
+  "control_step_ms": 50,
+  "timeout_s": 300,
+  "goal_tolerance_mm": 5.0,
+  "success": "controller stopped AND Tree1 terminal AND endpoint distance <= 5.0 mm (unchanged)",
+  "groups": {
+    "A_original": "1:1:0",
+    "B_original_plus_constraint": "1:1:1",
+    "C_no_speedscale": "1:0:0",
+    "D_no_speedscale_plus_constraint": "1:0:1",
+    "E_no_cosine": "0:1:0",
+    "F_no_cosine_plus_constraint": "0:1:1"
+  },
+  "dynamics": {
+    "ideal": {
+      "mode": "ideal",
+      "parameters": {}
+    },
+    "calibrated": {
+      "mode": "calibrated",
+      "parameters": {}
+    },
+    "deadzone_reported_20_23": {
+      "mode": "deadzone",
+      "parameters": {
+        "stiction.left.sustain": 20,
+        "stiction.left.start": 20,
+        "stiction.right.sustain": 23,
+        "stiction.right.start": 23
+      }
+    },
+    "deadzone_evidence": {
+      "mode": "deadzone",
+      "parameters": {
+        "stiction.left.sustain": 22,
+        "stiction.left.start": 24,
+        "stiction.right.sustain": 25,
+        "stiction.right.start": 26
+      }
+    },
+    "deadzone_harsh": {
+      "mode": "deadzone",
+      "parameters": {
+        "stiction.left.sustain": 25,
+        "stiction.left.start": 30,
+        "stiction.right.sustain": 27,
+        "stiction.right.start": 32
+      }
+    }
+  },
+  "configs": {
+    "repo_45_35": [
+      45,
+      35
+    ],
+    "physical_80_45": [
+      80,
+      45
+    ]
+  },
+  "deadzone_reference_for_command_metrics": "sustain thresholds of each dead-zone dynamics; 20/23 (reported) for ideal and calibrated",
+  "tree2_weights": "StampC3_Template/Tree2MeasuredModel.h unchanged"
+}

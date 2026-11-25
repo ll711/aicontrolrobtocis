@@ -1,0 +1,214 @@
+{
+  "physical-1795627750891.csv": {
+    "rows": 425,
+    "run_rows": 300,
+    "run_start_ms": 30539,
+    "run_end_ms": 45500,
+    "straight_cmd_mean": [
+      81.2,
+      78.13333333333334
+    ],
+    "straight_base_mean": 79.66666666666667,
+    "straight_speed_mm_s": 269.35452503008213,
+    "rotate_command": [
+      -45,
+      45
+    ],
+    "rotate_rows": 4,
+    "rotate_start_ms": 31339,
+    "rotate_end_ms": 31489,
+    "yaw_at_rotate_start_deg": 1.4289567410562731,
+    "yaw_at_rotate_exit_deg": 34.652487449512186,
+    "rotate_mean_yaw_rate_deg_s": 132.89412283382367,
+    "commands_after_rotate": [
+      {
+        "left": -4,
+        "right": 16,
+        "rows": 279
+      },
+      {
+        "left": -5,
+        "right": 14,
+        "rows": 1
+      }
+    ],
+    "dominant_low_command": [
+      -4,
+      16
+    ],
+    "dominant_low_command_rows": 279,
+    "stall_start_ms": 31739,
+    "stall_end_ms": 45500,
+    "stall_duration_s": 13.761,
+    "stall_rows": 276,
+    "stall_yaw_deg": 38.22487930215287,
+    "final_yaw_deg": 38.22487930215287,
+    "final_xy_mm": [
+      205.49,
+      -0.31
+    ],
+    "rows_both_encoders_static_with_nonzero_cmd": 276,
+    "coast_after_rotate_counts": [
+      -27,
+      34
+    ],
+    "fit": {
+      "best": {
+        "forward_pwm": 80.0,
+        "rotate_limit": 45.0,
+        "decision_lead_ms": 30.0,
+        "exact": 0.9866666666666667,
+        "within1": 0.9933333333333333
+      },
+      "note": "Firmware source of this run was not provided; parameters are inferred by replay."
+    },
+    "stall_branch": {
+      "actions": {
+        "FORWARD": 276
+      },
+      "delta_theta_deg": -66.901,
+      "leaf_id": 2,
+      "leaf_value": 20.471,
+      "interpolated": 19.5452,
+      "envelope": 104.5228,
+      "difference": 19.5452,
+      "speed_scale": 0.186995,
+      "cos_scale": 0.392317,
+      "distance_scale": 1.0,
+      "base": 5.8689,
+      "target_heading_ccw_deg": 105.126,
+      "predicted": [
+        -4,
+        16
+      ],
+      "exact_match_rate": 1.0
+    },
+    "rotate_to_forward": [
+      {
+        "t_ms": 31539,
+        "yaw_deg": 34.652487449512186,
+        "delta_theta_deg": -72.311,
+        "base": 4.0373,
+        "left_pred": -5,
+        "right_pred": 13,
+        "logged_left": -5,
+        "logged_right": 14
+      }
+    ],
+    "match_all_rows": {
+      "exact": 0.9866666666666667,
+      "within1": 0.9933333333333333
+    }
+  },
+  "physical-1795627938649.csv": {
+    "rows": 384,
+    "run_rows": 206,
+    "run_start_ms": 26953,
+    "run_end_ms": 37214,
+    "straight_cmd_mean": [
+      81.6,
+      78.2
+    ],
+    "straight_base_mean": 79.9,
+    "straight_speed_mm_s": 272.1603013324788,
+    "rotate_command": [
+      -60,
+      60
+    ],
+    "rotate_rows": 4,
+    "rotate_start_ms": 27756,
+    "rotate_end_ms": 27906,
+    "yaw_at_rotate_start_deg": 0.35752566416163367,
+    "yaw_at_rotate_exit_deg": 47.334908244732965,
+    "rotate_mean_yaw_rate_deg_s": 187.90953032228532,
+    "commands_after_rotate": [
+      {
+        "left": -3,
+        "right": 18,
+        "rows": 183
+      },
+      {
+        "left": -5,
+        "right": 14,
+        "rows": 1
+      },
+      {
+        "left": -3,
+        "right": 17,
+        "rows": 1
+      },
+      {
+        "left": -2,
+        "right": 18,
+        "rows": 1
+      }
+    ],
+    "dominant_low_command": [
+      -3,
+      18
+    ],
+    "dominant_low_command_rows": 183,
+    "stall_start_ms": 28159,
+    "stall_end_ms": 37214,
+    "stall_duration_s": 9.055,
+    "stall_rows": 182,
+    "stall_yaw_deg": 51.26425280374015,
+    "final_yaw_deg": 51.26425280374015,
+    "final_xy_mm": [
+      208.94,
+      1.94
+    ],
+    "rows_both_encoders_static_with_nonzero_cmd": 182,
+    "coast_after_rotate_counts": [
+      -31,
+      43
+    ],
+    "fit": {
+      "best": {
+        "forward_pwm": 80.0,
+        "rotate_limit": 60.0,
+        "decision_lead_ms": 40.0,
+        "exact": 0.9854368932038835,
+        "within1": 1.0
+      },
+      "note": "Firmware source of this run was not provided; parameters are inferred by replay."
+    },
+    "stall_branch": {
+      "actions": {
+        "FORWARD": 182
+      },
+      "delta_theta_deg": -62.757,
+      "leaf_id": 2,
+      "leaf_value": 20.471,
+      "interpolated": 20.1379,
+      "envelope": 98.0122,
+      "difference": 20.1379,
+      "speed_scale": 0.205464,
+      "cos_scale": 0.457773,
+      "distance_scale": 1.0,
+      "base": 7.5245,
+      "target_heading_ccw_deg": 114.021,
+      "predicted": [
+        -3,
+        18
+      ],
+      "exact_match_rate": 1.0
+    },
+    "rotate_to_forward": [
+      {
+        "t_ms": 27956,
+        "yaw_deg": 47.334908244732965,
+        "delta_theta_deg": -71.215,
+        "base": 4.3813,
+        "left_pred": -5,
+        "right_pred": 14,
+        "logged_left": -5,
+        "logged_right": 14
+      }
+    ],
+    "match_all_rows": {
+      "exact": 0.9854368932038835,
+      "within1": 1.0
+    }
+  }
+}

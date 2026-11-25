@@ -19,7 +19,9 @@ add_library(tree_adapters OBJECT
   "${STAMP_DIR}/RouteCommandParser.cpp")
 target_include_directories(tree_adapters PUBLIC "${STAMP_DIR}")
 option(TREE2_USE_LEGACY "Build the original synthetic Tree2 motor policy" OFF)
-target_compile_definitions(tree_adapters PUBLIC TREE2_USE_LEGACY=$<BOOL:${TREE2_USE_LEGACY}>)
+option(TREE2_MOTOR_FEASIBILITY "FORWARD dead-zone/stall feasibility layer" ON)
+target_compile_definitions(tree_adapters PUBLIC TREE2_USE_LEGACY=$<BOOL:${TREE2_USE_LEGACY}>
+  TREE2_MOTOR_FEASIBILITY=$<BOOL:${TREE2_MOTOR_FEASIBILITY}>)
 # Compile the actual embedded adapters without C++ exception support, like ESP32.
 if(MSVC)
   target_compile_options(tree_adapters PRIVATE /W4 /EHs-c-)
@@ -46,6 +48,10 @@ target_include_directories(controller_cycle_tests PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/tests/arduino_stubs")
 target_link_libraries(controller_cycle_tests PRIVATE tree_adapters)
 add_test(NAME controller_cycles COMMAND controller_cycle_tests)
+
+add_executable(tree2_feasibility_tests tests/tree2_feasibility_tests.cpp)
+target_link_libraries(tree2_feasibility_tests PRIVATE tree_adapters)
+add_test(NAME tree2_feasibility COMMAND tree2_feasibility_tests)
 
 add_executable(route_command_tests tests/route_command_tests.cpp)
 target_link_libraries(route_command_tests PRIVATE tree_adapters)

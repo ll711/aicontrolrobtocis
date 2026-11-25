@@ -1,0 +1,1119 @@
+diff --git a/RoboticsScienceAndSystems-main/CMakeLists.txt b/RoboticsScienceAndSystems-main/CMakeLists.txt
+index 308c61e..dce8143 100644
+--- a/RoboticsScienceAndSystems-main/CMakeLists.txt
++++ b/RoboticsScienceAndSystems-main/CMakeLists.txt
+@@ -19,7 +19,9 @@ add_library(tree_adapters OBJECT
+   "${STAMP_DIR}/RouteCommandParser.cpp")
+ target_include_directories(tree_adapters PUBLIC "${STAMP_DIR}")
+ option(TREE2_USE_LEGACY "Build the original synthetic Tree2 motor policy" OFF)
+-target_compile_definitions(tree_adapters PUBLIC TREE2_USE_LEGACY=$<BOOL:${TREE2_USE_LEGACY}>)
++option(TREE2_MOTOR_FEASIBILITY "FORWARD dead-zone/stall feasibility layer" ON)
++target_compile_definitions(tree_adapters PUBLIC TREE2_USE_LEGACY=$<BOOL:${TREE2_USE_LEGACY}>
++  TREE2_MOTOR_FEASIBILITY=$<BOOL:${TREE2_MOTOR_FEASIBILITY}>)
+ # Compile the actual embedded adapters without C++ exception support, like ESP32.
+ if(MSVC)
+   target_compile_options(tree_adapters PRIVATE /W4 /EHs-c-)
+@@ -47,6 +49,10 @@ target_include_directories(controller_cycle_tests PRIVATE
+ target_link_libraries(controller_cycle_tests PRIVATE tree_adapters)
+ add_test(NAME controller_cycles COMMAND controller_cycle_tests)
+ 
++add_executable(tree2_feasibility_tests tests/tree2_feasibility_tests.cpp)
++target_link_libraries(tree2_feasibility_tests PRIVATE tree_adapters)
++add_test(NAME tree2_feasibility COMMAND tree2_feasibility_tests)
++
+ add_executable(route_command_tests tests/route_command_tests.cpp)
+ target_link_libraries(route_command_tests PRIVATE tree_adapters)
+ add_test(NAME route_commands COMMAND route_command_tests)
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/Controller.pde b/RoboticsScienceAndSystems-main/DigitalTwin/Controller.pde
+index cd45a82..6ea970e 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/Controller.pde
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/Controller.pde
+@@ -6,11 +6,15 @@ class Controller_c {
+   int signal=0;
+   boolean running=false;
+   long lastUpdateMs=0,lastModelMs=0;
++  // Integer encoder counts at the previous decision (firmware-equivalent feedback).
++  long decisionLeftCount=0,decisionRightCount=0;
++  boolean decisionCountsValid=false;
+   String status="Load a route to simulate";
+   void reset() {
+     signal=0; running=false; core.reset();
+     decision=new TwoTreeController.Decision();
+     lastUpdateMs=lastModelMs=0;
++    decisionCountsValid=false;
+     status=core.ready()?"Ready":"Load a route to simulate";
+   }
+   boolean loadRoute(ArrayList<PVector> points) {
+@@ -36,8 +40,12 @@ class Controller_c {
+     if(now-lastModelMs<MODEL_INTERVAL_MS) return;
+     lastModelMs=now;
+     RobotPose_c p=robot.odometry.pose;
++    long leftCount=(long)Math.floor(robot.odometry.encoders.left), rightCount=(long)Math.floor(robot.odometry.encoders.right);
++    MotorFeasibility.Feedback feedback=new MotorFeasibility.Feedback(decisionCountsValid,
++      (int)(leftCount-decisionLeftCount),(int)(rightCount-decisionRightCount));
++    decisionLeftCount=leftCount;decisionRightCount=rightCount;decisionCountsValid=true;
+     decision=core.step(p.x/1000.0d,p.y/1000.0d,p.theta,
+-      (int)robot.motors.left.pwm,(int)robot.motors.right.pwm);
++      (int)robot.motors.left.pwm,(int)robot.motors.right.pwm,feedback);
+     if(!decision.valid) { running=false;status=core.error;robot.setMotorPWM(0,0);return; }
+     robot.setMotorPWM(decision.left,decision.right);
+     if(decision.action==TreeModels.STOP) {
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/MotorsModel.pde b/RoboticsScienceAndSystems-main/DigitalTwin/MotorsModel.pde
+index 2c7c9c7..06d5ade 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/MotorsModel.pde
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/MotorsModel.pde
+@@ -9,15 +9,18 @@ class MotorsModel_c {
+   String dynamicsMode = "ideal";
+   long physicsUpdates = 0, unsupportedLeft = 0, unsupportedRight = 0;
+   long negativeLeft = 0, negativeRight = 0;
++  // Optional dead-zone/static-friction hypothesis (mode "deadzone" only).
++  MotorStiction stiction = new MotorStiction();
+   MotorsModel_c() {
+     String mode=System.getProperty("digitaltwin.dynamics", "");
+     if(mode.length()==0) mode=System.getenv("DIGITALTWIN_DYNAMICS");
+     setMode(mode==null || mode.length()==0 ? "ideal" : mode);
+   }
+   void setMode(String mode) {
+-    if(!mode.equals("ideal") && !mode.equals("calibrated"))
+-      throw new IllegalArgumentException("dynamics must be ideal or calibrated");
++    if(!mode.equals("ideal") && !mode.equals("calibrated") && !mode.equals("deadzone"))
++      throw new IllegalArgumentException("dynamics must be ideal, calibrated or deadzone");
+     dynamicsMode=mode;
++    stiction=new MotorStiction();
+     physicsUpdates=unsupportedLeft=unsupportedRight=negativeLeft=negativeRight=0;
+   }
+   // Deliberately simple starting assumption for student-led refinement.
+@@ -34,13 +37,17 @@ class MotorsModel_c {
+   /** @brief Updates both ideal wheel-speed estimates for the current PWM. */
+   void update() {
+     physicsUpdates++;
+-    if(dynamicsMode.equals("calibrated")) {
++    if(dynamicsMode.equals("calibrated") || dynamicsMode.equals("deadzone")) {
+       if(!MotorCalibration.supported(left.pwm,true)) unsupportedLeft++;
+       if(!MotorCalibration.supported(right.pwm,false)) unsupportedRight++;
+       if(left.pwm<0) negativeLeft++;
+       if(right.pwm<0) negativeRight++;
+       left.speedMmPerMs=(float)(MotorCalibration.speedMmS(left.pwm,true)/1000.0);
+       right.speedMmPerMs=(float)(MotorCalibration.speedMmS(right.pwm,false)/1000.0);
++      if(dynamicsMode.equals("deadzone")) {
++        if(!stiction.left(left.pwm)) left.speedMmPerMs=0;
++        if(!stiction.right(right.pwm)) right.speedMmPerMs=0;
++      }
+       return;
+     }
+     left.update(maximumWheelSpeedMmPerMs);
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java b/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
+index 903e33f..51f2467 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
+@@ -3,7 +3,16 @@
+ public final class TwoTreeController {
+   /** Optional simulator-only motor experiment. The no-argument constructor
+    * retains the deployed policy, including the tree2.legacy system switch. */
+-  public interface MotorPolicy { boolean apply(Decision out,int previousLeft,int previousRight); }
++  public interface MotorPolicy {
++    boolean apply(Decision out,int previousLeft,int previousRight);
++    default boolean apply(Decision out,int previousLeft,int previousRight,MotorFeasibility.Feedback feedback,MotorFeasibility.State state) {
++      return apply(out,previousLeft,previousRight);
++    }
++  }
++  /** Mirrors TREE2_MOTOR_FEASIBILITY (default on; rollback builds use tree2.legacy or -Dtree2.feasibility=false). */
++  public static final boolean FEASIBILITY=Boolean.parseBoolean(System.getProperty("tree2.feasibility",
++    Boolean.getBoolean("tree2.legacy")?"false":"true"));
++  public final MotorFeasibility.State motionState=new MotorFeasibility.State();
+   private final MotorPolicy experimentalMotorPolicy;
+   public TwoTreeController() { this(null); }
+   public TwoTreeController(MotorPolicy policy) { experimentalMotorPolicy=policy; }
+@@ -18,6 +27,9 @@ public final class TwoTreeController {
+     public double angle=0, targetX=0, targetY=0;
+     public double[] features=new double[11];
+     public boolean terminal=false, valid=false;
++    // Diagnostics (mirror of tree2_motor::Diagnostics).
++    public int preLeft=0, preRight=0, feasibility=MotorFeasibility.NOT_APPLIED, minLeft=0, minRight=0, boostLeft=0, boostRight=0;
++    public double base=0, difference=0, speedScale=1;
+     public String name() { return new String[]{"FORWARD","REVERSE","ROTATE","STOP"}[action]; }
+   }
+   private static double clamp(double x,double lo,double hi) { return Math.max(lo,Math.min(hi,x)); }
+@@ -28,7 +40,7 @@ public final class TwoTreeController {
+     x=clamp(x,-100,100);
+     return (int)Math.copySign(Math.floor(Math.abs(x)+0.5),x);
+   }
+-  public void reset() { progress=0; havePrevious=false; credit=0; }
++  public void reset() { progress=0; havePrevious=false; credit=0; motionState.reset(); }
+   public boolean ready() { return count>=2; }
+   public int sampleCount() { return count; }
+   private boolean fail(String reason) { count=0; reset(); error=reason; return false; }
+@@ -65,7 +77,8 @@ public final class TwoTreeController {
+     if(Math.hypot(px[count-1]-x,py[count-1]-y)>1e-12 && !append(x,y)) return false;
+     error=""; return ready();
+   }
+-  public Decision step(double x,double y,double yaw,int prevL,int prevR) {
++  public Decision step(double x,double y,double yaw,int prevL,int prevR) { return step(x,y,yaw,prevL,prevR,null); }
++  public Decision step(double x,double y,double yaw,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
+     Decision out=new Decision();
+     if(!ready() || !Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(yaw)) {
+       error="invalid path or pose"; return out;
+@@ -109,25 +122,35 @@ public final class TwoTreeController {
+     if(!havePrevious) credit=limit;
+     else credit=clamp(allowance-(arc[nextProgress]-arc[progress]),0,limit);
+     previousX=x;previousY=y;havePrevious=true;progress=nextProgress;
+-    out.valid=motors(out,prevL,prevR); error=out.valid?"":"invalid motor input";
++    out.valid=motors(out,prevL,prevR,feedback); error=out.valid?"":"invalid motor input";
+     return out;
+   }
+-  private boolean motors(Decision out,int prevL,int prevR) {
+-    if(experimentalMotorPolicy!=null) return experimentalMotorPolicy.apply(out,prevL,prevR);
+-    if(out.action==TreeModels.STOP) return true;
++  private boolean motors(Decision out,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
++    if(experimentalMotorPolicy!=null) return experimentalMotorPolicy.apply(out,prevL,prevR,feedback,motionState);
++    if(out.action==TreeModels.STOP) { motionState.reset(); return true; }
+     double a=out.angle%(2*Math.PI);
+     if(a<=-Math.PI) a+=2*Math.PI; if(a>Math.PI) a-=2*Math.PI;
+     if(out.action==TreeModels.ROTATE) {
++      motionState.reset();
+       double turn=clamp(45*a,-35,35);out.left=pwm(turn);out.right=pwm(-turn);return true;
+     }
+     if(Math.abs(prevL)>100 || Math.abs(prevR)>100) return false;
+     int signal=out.action==TreeModels.FORWARD?1:-1;
+     float difference=TreeModels.difference((float)a,signal,prevL,prevR);
+     if(!Float.isFinite(difference)) return false;
+-    double base=(signal>0?45:-35)*clamp(Math.cos(a),0,1)
+-      *clamp(Math.max(out.features[7],out.features[8])/TreeModels.LOOKAHEAD,0,1);
+-    if(signal>0) base*=TreeModels.forwardSpeedScale((float)a,difference);
++    double distance=clamp(Math.max(out.features[7],out.features[8])/TreeModels.LOOKAHEAD,0,1);
++    double base=(signal>0?45:-35)*clamp(Math.cos(a),0,1)*distance;
++    if(signal>0) { out.speedScale=TreeModels.forwardSpeedScale((float)a,difference); base*=out.speedScale; }
+     double limit=2*(100-Math.abs(base)),diff=clamp(difference,-limit,limit);
+-    out.left=pwm(base-diff/2);out.right=pwm(base+diff/2);return true;
++    out.left=pwm(base-diff/2);out.right=pwm(base+diff/2);
++    out.preLeft=out.left;out.preRight=out.right;out.base=base;out.difference=difference;
++    if(FEASIBILITY) {
++      if(signal>0) {
++        MotorFeasibility.Result r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,45*distance,feedback,motionState,100);
++        out.left=r.left;out.right=r.right;out.feasibility=r.status;
++        out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
++      } else motionState.reset();
++    }
++    return true;
+   }
+ }
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp
+index cb0ee40..cea86a9 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp
+@@ -136,6 +136,11 @@ void Controller_c::reset() {
+     decision = {};
+     error = "";
+     path_controller.reset();
++    decision_counts_valid = false;
++    motion_state.reset();
++    diagnostics = {};
++    last_action = tree1_model::Action::STOP;
++    last_status = tree2_feasibility::Status::NotApplied;
+ }
+ 
+ uint8_t Controller_c::getSignal() const { return signal; }
+@@ -191,7 +196,7 @@ void Controller_c::update(Robot_c& robot, RobotWifiAP_c& server) {
+             if (!robot.setMotorPWM(0, 0)) stopWithError(robot, "motor write failed");
+         } else if (model_timer.isReady(now)) {
+             model_timer.resetTimer(now);
+-            runDecisionTrees(robot);
++            runDecisionTrees(robot, server, now);
+         }
+     } else {
+         if (!robot.setMotorPWM(0, 0)) error = "motor stop write failed";
+@@ -203,7 +208,7 @@ void Controller_c::update(Robot_c& robot, RobotWifiAP_c& server) {
+     }
+ }
+ 
+-void Controller_c::runDecisionTrees(Robot_c& robot) {
++void Controller_c::runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsigned long now) {
+     // Local odometry is in millimetres; Tree 1 was trained in metres.
+     // Both pose interfaces use CCW-positive yaw. Do not negate theta here.
+     const tree1_embedded::Pose pose = {
+@@ -214,16 +219,68 @@ void Controller_c::runDecisionTrees(Robot_c& robot) {
+         return;
+     }
+ 
++    // Wheel motion since the previous decision (forward counts positive).
++    const int32_t left_count = robot.getLeftEncoderCount();
++    const int32_t right_count = robot.getRightEncoderCount();
++    tree2_feasibility::Feedback feedback;
++    feedback.valid = decision_counts_valid;
++    feedback.left = decision_counts_valid ? left_count - decision_left_count : 0;
++    feedback.right = decision_counts_valid ? right_count - decision_right_count : 0;
++    decision_left_count = left_count;
++    decision_right_count = right_count;
++    decision_counts_valid = true;
++
+     tree2_motor::Command command;
+-    if (!tree2_motor::predict(decision, robot.getLeftMotorPWM(),
+-                             robot.getRightMotorPWM(), command)) {
++    if (!tree2_motor::predict(decision, robot.getLeftMotorPWM(), robot.getRightMotorPWM(),
++                              &feedback, &motion_state, command, &diagnostics)) {
+         stopWithError(robot, "invalid Tree 2 input or output");
+         return;
+     }
++    const char* reason = decision.mode != last_action ? "TREE1_ACTION_CHANGE" :
++        diagnostics.feasibility.status != last_status ? "FEASIBILITY_STATUS_CHANGE" :
++        (diagnostics.feasibility.boostLeft || diagnostics.feasibility.boostRight) ? "STALL_RECOVERY_BOOST" : "-";
++    last_action = decision.mode;
++    last_status = diagnostics.feasibility.status;
+     if (decision.mode == tree1_model::Action::STOP) mode = STOPPED;
+     if (!robot.setMotorPWM(command.left, command.right)) {
+         stopWithError(robot, "motor write failed");
++        return;
++    }
++#if TREE2_DEBUG_TELEMETRY
++    publishDebug(robot, server, now, feedback.left, feedback.right, reason);
++#else
++    (void)server; (void)now; (void)reason;
++#endif
++}
++
++void Controller_c::publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned long now,
++                                int32_t delta_left, int32_t delta_right, const char* reason) {
++    constexpr double deg = 57.29577951308232;
++    const char* action = decision.mode == tree1_model::Action::FORWARD ? "FORWARD" :
++        decision.mode == tree1_model::Action::REVERSE ? "REVERSE" :
++        decision.mode == tree1_model::Action::ROTATE ? "ROTATE" : "STOP";
++    const auto& d = diagnostics;
++    const auto& f = d.feasibility;
++    // DBG,t_ms,action,branch,target_heading_ccw_deg,heading_error_cw_deg,leaf_id,
++    // leaf_value,interpolated,envelope,tree2_difference,speed_scale,cos_scale,
++    // distance_scale,base,pre_left,pre_right,feasibility,min_left,min_right,
++    // boost_left,boost_right,moving_left,moving_right,base_min,final_left,
++    // final_right,enc_delta_left,enc_delta_right,reason
++    const char* format = "DBG,%lu,%s,%s,%.2f,%.2f,%d,%.3f,%.3f,%.3f,%.3f,%.4f,%.4f,%.4f,%.3f,"
++                         "%d,%d,%s,%d,%d,%d,%d,%d,%d,%.2f,%d,%d,%ld,%ld,%s\n";
++#define TREE2_DEBUG_ARGS now, action, tree2_motor::branchName(d.branch), \
++        -d.targetHeadingCwRad * deg, d.headingErrorRad * deg, d.leafId, \
++        static_cast<double>(d.leafValue), static_cast<double>(d.interpolated), \
++        static_cast<double>(d.envelope), static_cast<double>(d.difference), \
++        static_cast<double>(d.speedScale), d.cosScale, d.distanceScale, d.base, \
++        d.preLeft, d.preRight, tree2_feasibility::statusName(f.status), f.minLeft, f.minRight, \
++        f.boostLeft, f.boostRight, f.movingLeft ? 1 : 0, f.movingRight ? 1 : 0, f.baseMin, \
++        d.finalLeft, d.finalRight, static_cast<long>(delta_left), static_cast<long>(delta_right), reason
++    if (remote_connected && !server.printf(format, TREE2_DEBUG_ARGS)) {
++        loseRemoteConnection(robot, server, "remote debug write failed; upload route again");
+     }
++    if (Serial) Serial.printf(format, TREE2_DEBUG_ARGS);
++#undef TREE2_DEBUG_ARGS
+ }
+ 
+ void Controller_c::publishTelemetry(Robot_c &robot, RobotWifiAP_c &server, unsigned long timestamp_ms) {
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h
+index cd1af7c..8b4f73f 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h
+@@ -10,6 +10,10 @@
+ #include "TaskTimer.h"
+ #include "OdometryModel.h"
+ 
++#ifndef TREE2_DEBUG_TELEMETRY
++#define TREE2_DEBUG_TELEMETRY 1
++#endif
++
+ /** Path -> frozen HAT action/angle -> Tree 2 PWM difference -> motors. */
+ class Controller_c {
+ public:
+@@ -67,7 +71,18 @@ private:
+     void serviceRemote(Robot_c& robot, RobotWifiAP_c& server, unsigned long now);
+     bool publishStatus(RobotWifiAP_c& server);
+ 
+-    void runDecisionTrees(Robot_c& robot);
++    void runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsigned long now);
++    // Encoder counts at the previous Tree decision, for wheel-motion feedback.
++    int32_t decision_left_count = 0, decision_right_count = 0;
++    bool decision_counts_valid = false;
++    tree2_feasibility::MotionState motion_state;
++    tree2_motor::Diagnostics diagnostics{};
++    tree1_model::Action last_action = tree1_model::Action::STOP;
++    tree2_feasibility::Status last_status = tree2_feasibility::Status::NotApplied;
++    // One "DBG,..." line per decision (TCP and Serial); the 14-field telemetry
++    // line is unchanged, so existing CSV loggers ignore these lines.
++    void publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned long now,
++                      int32_t delta_left, int32_t delta_right, const char* reason);
+     void stopWithError(Robot_c& robot, const char* message);
+     // Original 14 CSV columns: x/y in mm, theta CCW radians. Final signal is
+     // start state, not the model direction; inspect lastDecision() for direction.
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.cpp b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.cpp
+index 97c6a1b..8837423 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.cpp
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.cpp
+@@ -17,12 +17,40 @@ std::int16_t pwm(double value) {
+ }
+ }  // namespace
+ 
++const char* branchName(Branch b) {
++    switch (b) {
++        case Branch::Stop: return "STOP";
++        case Branch::Rotate: return "ROTATE";
++        case Branch::ForwardMeasured: return "FORWARD_MEASURED_CART";
++        case Branch::ForwardLegacy: return "FORWARD_LEGACY";
++        case Branch::Reverse: return "REVERSE_TEACHER";
++        default: return "INVALID";
++    }
++}
++
+ bool predict(const tree1_embedded::Output& decision,
+              std::int16_t previousLeft, std::int16_t previousRight,
+              Command& command) {
++    return predict(decision, previousLeft, previousRight, nullptr, nullptr, command, nullptr);
++}
++
++bool predict(const tree1_embedded::Output& decision,
++             std::int16_t previousLeft, std::int16_t previousRight,
++             const tree2_feasibility::Feedback* feedback,
++             tree2_feasibility::MotionState* state,
++             Command& command, Diagnostics* diagnostics) {
++    Diagnostics local;
++    Diagnostics& diag = diagnostics ? *diagnostics : local;
++    diag = Diagnostics{};
+     command = {};
+     using Action = tree1_model::Action;
+-    if (decision.mode == Action::STOP) return true;
++    diag.targetHeadingCwRad = decision.target_heading_cw;
++    if (decision.mode == Action::STOP) {
++        // STOP keeps the highest priority: zero command, stall state cleared.
++        if (state) state->reset();
++        diag.branch = Branch::Stop;
++        return true;
++    }
+     if (!std::isfinite(decision.delta_theta)) return false;
+ 
+     // Use the same shortest clockwise angle for both the learned moving modes
+@@ -31,12 +59,18 @@ bool predict(const tree1_embedded::Output& decision,
+     double angle = std::fmod(decision.delta_theta, 2.0 * pi);
+     if (angle <= -pi) angle += 2.0 * pi;
+     if (angle > pi) angle -= 2.0 * pi;
++    diag.headingErrorRad = angle;
+ 
+     if (decision.mode == Action::ROTATE) {
+         // Positive clockwise error requires left wheel faster than right.
++        // Unchanged: no reverse-wheel calibration exists (see failure report).
++        if (state) state->reset();
+         const double turn = clamp(45.0 * angle,
+                                   -ROTATE_PWM_LIMIT, ROTATE_PWM_LIMIT);
+         command = {pwm(turn), pwm(-turn)};
++        diag.branch = Branch::Rotate;
++        diag.preLeft = diag.finalLeft = command.left;
++        diag.preRight = diag.finalRight = command.right;
+         return true;
+     }
+     if (decision.mode != Action::FORWARD && decision.mode != Action::REVERSE)
+@@ -52,24 +86,54 @@ bool predict(const tree1_embedded::Output& decision,
+     const std::int8_t direction = decision.mode == Action::FORWARD ? 1 : -1;
+ #if TREE2_USE_LEGACY
+     const float difference = Tree2Model::predict(static_cast<float>(angle), direction, previousLeft, previousRight);
++    diag.branch = direction > 0 ? Branch::ForwardLegacy : Branch::Reverse;
+ #else
+     const float difference = tree2_measured::predict(static_cast<float>(angle), direction, previousLeft, previousRight);
++    diag.branch = direction > 0 ? Branch::ForwardMeasured : Branch::Reverse;
++    if (direction > 0) {
++        const float a = static_cast<float>(angle);
++        diag.leafId = static_cast<int>(tree2_measured::leafIndex(a));
++        diag.leafValue = tree2_measured::LEAVES[diag.leafId].difference;
++        diag.interpolated = tree2_measured::interpolate(a);
++        diag.envelope = tree2_measured::GAIN * (std::abs(a) - tree2_measured::DEADBAND_RAD);
++    }
+ #endif
+     if (!std::isfinite(difference)) return false;
++    diag.difference = difference;
+ 
+     const double distanceToGo = goal > remaining ? goal : remaining;
+-    double base = (direction > 0 ? FORWARD_PWM : -REVERSE_PWM)
+-        * clamp(std::cos(angle), 0.0, 1.0)
+-        * clamp(distanceToGo / tree1::Config{}.lookahead_distance, 0.0, 1.0);
++    diag.cosScale = clamp(std::cos(angle), 0.0, 1.0);
++    diag.distanceScale = clamp(distanceToGo / tree1::Config{}.lookahead_distance, 0.0, 1.0);
++    double base = (direction > 0 ? FORWARD_PWM : -REVERSE_PWM) * diag.cosScale * diag.distanceScale;
+ #if !TREE2_USE_LEGACY
+-    if (direction > 0) base *= tree2_measured::forwardSpeedScale(static_cast<float>(angle), difference);
++    if (direction > 0) {
++        diag.speedScale = tree2_measured::forwardSpeedScale(static_cast<float>(angle), difference);
++        base *= diag.speedScale;
++    }
+ #endif
++    diag.base = base;
+     // Reserve equal headroom around the requested base. Clipping each wheel
+     // independently would change the average forward/reverse speed when a
+     // requested difference exceeds the available motor range.
+     const double differentialLimit = 2.0 * (PWM_LIMIT - std::abs(base));
+     const double differential = clamp(difference, -differentialLimit, differentialLimit);
+     command = {pwm(base - differential / 2.0), pwm(base + differential / 2.0)};
++    diag.preLeft = command.left;
++    diag.preRight = command.right;
++#if TREE2_MOTOR_FEASIBILITY
++    if (direction > 0) {
++        diag.feasibility = tree2_feasibility::allocateForward(
++            base, differential, previousLeft, previousRight,
++            FORWARD_PWM * diag.distanceScale, feedback, state, PWM_LIMIT);
++        command = {diag.feasibility.left, diag.feasibility.right};
++    } else if (state) {
++        state->reset();  // REVERSE unchanged: no reverse dead-zone data
++    }
++#else
++    (void)feedback; (void)state;
++#endif
++    diag.finalLeft = command.left;
++    diag.finalRight = command.right;
+     return true;
+ }
+ }  // namespace tree2_motor
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.h b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.h
+index 66bdbdd..e689de9 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.h
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.h
+@@ -1,12 +1,19 @@
+ #pragma once
+ 
+ #include "Tree1PathController.h"
++#include "Tree2MotorFeasibility.h"
+ #include <cstdint>
+ 
+ #ifndef TREE2_USE_LEGACY
+ #define TREE2_USE_LEGACY 0
+ #endif
+ 
++// 1: FORWARD commands pass through the measured dead-zone/stall feasibility
++// layer (Tree2MotorFeasibility.h). 0: bit-identical to measured-forward-v1.
++#ifndef TREE2_MOTOR_FEASIBILITY
++#define TREE2_MOTOR_FEASIBILITY 1
++#endif
++
+ namespace tree2_motor {
+ 
+ struct Command {
+@@ -20,6 +27,29 @@ constexpr double FORWARD_PWM = 45.0;
+ constexpr double REVERSE_PWM = 35.0;
+ constexpr double ROTATE_PWM_LIMIT = 35.0;
+ 
++enum class Branch : std::uint8_t {
++    Invalid = 0, Stop = 1, Rotate = 2, ForwardMeasured = 3, ForwardLegacy = 4, Reverse = 5
++};
++const char* branchName(Branch b);
++
++// Every intermediate value of one decision, for the DBG telemetry line.
++struct Diagnostics {
++    Branch branch = Branch::Invalid;
++    double headingErrorRad = 0;     // wrapped delta_theta, clockwise positive
++    double targetHeadingCwRad = 0;  // Tree 1 target heading, clockwise positive
++    int leafId = -1;                // measured CART leaf (FORWARD only)
++    float leafValue = 0;            // raw CART leaf mean, right-minus-left PWM
++    float interpolated = 0;         // after leaf interpolation / zero anchor
++    float envelope = 0;             // 90 PWM/rad angle envelope
++    float difference = 0;           // final Tree 2 prediction used for mixing
++    float speedScale = 1;           // forwardSpeedScale
++    double cosScale = 0, distanceScale = 0;
++    double base = 0;                // average PWM before feasibility
++    std::int16_t preLeft = 0, preRight = 0;  // before dead-zone compensation
++    tree2_feasibility::Result feasibility{};
++    std::int16_t finalLeft = 0, finalRight = 0;
++};
++
+ // Tree 2 predicts right-minus-left PWM, not two independent motor commands.
+ // STOP bypasses inference. ROTATE uses a separate signed rotation controller:
+ // the measured forward-turn experiments contain no in-place rotation.
+@@ -30,4 +60,12 @@ bool predict(const tree1_embedded::Output& decision,
+              std::int16_t previousLeft, std::int16_t previousRight,
+              Command& command);
+ 
++// Same, with encoder feedback (counts since the previous decision), the per-run
++// stall state and an optional diagnostics record. feedback/state may be null.
++bool predict(const tree1_embedded::Output& decision,
++             std::int16_t previousLeft, std::int16_t previousRight,
++             const tree2_feasibility::Feedback* feedback,
++             tree2_feasibility::MotionState* state,
++             Command& command, Diagnostics* diagnostics);
++
+ }  // namespace tree2_motor
+diff --git a/RoboticsScienceAndSystems-main/platformio.ini b/RoboticsScienceAndSystems-main/platformio.ini
+index f3ec6e5..979c2c3 100644
+--- a/RoboticsScienceAndSystems-main/platformio.ini
++++ b/RoboticsScienceAndSystems-main/platformio.ini
+@@ -22,4 +22,9 @@ upload_speed = 460800
+ 
+ [env:stampc3_legacy]
+ extends = env:stampc3
+-build_flags = ${env:stampc3.build_flags} -DTREE2_USE_LEGACY=1
++build_flags = ${env:stampc3.build_flags} -DTREE2_USE_LEGACY=1 -DTREE2_MOTOR_FEASIBILITY=0
++
++; Rollback: measured-forward-v1 exactly as before the dead-zone feasibility layer.
++[env:stampc3_no_feasibility]
++extends = env:stampc3
++build_flags = ${env:stampc3.build_flags} -DTREE2_MOTOR_FEASIBILITY=0
+diff --git a/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp b/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
+index efff684..e621671 100644
+--- a/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
++++ b/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
+@@ -231,8 +231,28 @@ void deployedTree2At75Degrees() {
+         const double diff = TREE2_USE_LEGACY ? old : measured;
+         double base = tree2_motor::FORWARD_PWM * std::cos(d.delta_theta);
+         if (!TREE2_USE_LEGACY) base *= tree2_measured::forwardSpeedScale(static_cast<float>(d.delta_theta), measured);
+-        require(f.robot.left_pwm == std::lround(base - diff / 2) &&
+-                f.robot.right_pwm == std::lround(base + diff / 2),
++        long expectedLeft = std::lround(base - diff / 2), expectedRight = std::lround(base + diff / 2);
++#if TREE2_MOTOR_FEASIBILITY
++        if (!TREE2_USE_LEGACY) {
++            // The unconstrained request at 75 degrees puts both wheels in the dead
++            // zone; the feasibility layer must lift it, keeping the difference.
++            require(std::abs(expectedLeft) < 22 && std::abs(expectedRight) < 25,
++                    "unconstrained 75 degree request lies inside the measured dead zone");
++            // This is the first Tree decision of the run: no encoder delta exists
++            // yet, so the layer judges motion from the previous command.
++            const auto r = tree2_feasibility::allocateForward(base, diff, -50 * side, 50 * side,
++                tree2_motor::FORWARD_PWM, nullptr, nullptr, tree2_motor::PWM_LIMIT);
++            expectedLeft = r.left; expectedRight = r.right;
++            // 75 degrees asks for counter-rotation: an inner-wheel pivot is the
++            // closest executable forward motion.
++            require(r.status == tree2_feasibility::Status::Pivot, "75 degree request pivots on the inner wheel");
++            require((r.left == 0 && r.right >= 25) || (r.right == 0 && r.left >= 22),
++                    "inner wheel stopped, outer wheel above its motion threshold");
++            require((r.right - r.left) * (diff > 0 ? 1 : -1) > 0, "turn direction preserved");
++            require(std::abs(r.right - r.left) >= std::abs(diff) - 0.5, "Tree2 difference kept or enlarged to the minimum");
++        }
++#endif
++        require(f.robot.left_pwm == expectedLeft && f.robot.right_pwm == expectedRight,
+                 "selected Tree2 reaches the left/right hardware boundary in Controller.cpp");
+     }
+ }
+@@ -470,10 +490,23 @@ void motorAngleAndSaturationRegressions() {
+                 base *= tree2_measured::forwardSpeedScale(a, tree2_measured::predict(a, 1, 0, 0));
+             }
+             for (const int previous : {-100, 100}) {
++                tree2_motor::Diagnostics diag;
+                 require(tree2_motor::predict(output, static_cast<int16_t>(previous),
+-                                            static_cast<int16_t>(-previous), actual), "extreme previous difference accepted");
+-                require(std::abs((actual.left + actual.right) / 2.0 - base) <= 0.5,
++                                            static_cast<int16_t>(-previous), nullptr, nullptr, actual, &diag),
++                        "extreme previous difference accepted");
++                // Mixing/saturation is checked before dead-zone compensation.
++                require(std::abs((diag.preLeft + diag.preRight) / 2.0 - base) <= 0.5,
+                         "saturated differential preserves requested average translation speed");
++#if TREE2_MOTOR_FEASIBILITY
++                if (mode == tree1_model::Action::FORWARD && !TREE2_USE_LEGACY) {
++                    const bool idle = actual.left == 0 && actual.right == 0;
++                    require(idle || (actual.left >= diag.feasibility.minLeft && actual.right >= diag.feasibility.minRight) ||
++                            diag.feasibility.status == tree2_feasibility::Status::Pivot,
++                            "forward command never leaves a wheel inside its dead zone");
++                    const int requested = diag.preRight - diag.preLeft, delivered = actual.right - actual.left;
++                    require(requested == 0 || requested * delivered > 0, "dead-zone compensation keeps turn direction");
++                }
++#endif
+                 require(std::abs(actual.left) <= 100 && std::abs(actual.right) <= 100,
+                         "saturated differential keeps both motors inside PWM bounds");
+             }
+--- /dev/null
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorFeasibility.h
+@@ -0,0 +1,191 @@
++#pragma once
++// Physical-feasibility layer for FORWARD Tree 2 commands (header only, no heap).
++//
++// Problem it fixes (see TREE2_PHYSICAL_FAILURE_ANALYSIS.md): after ROTATE hands
++// a 62-76 deg heading error to FORWARD, base = FORWARD_PWM * cos * distance *
++// forwardSpeedScale collapses to 3-8 PWM while the measured Tree 2 difference
++// stays ~20 PWM. base +/- difference/2 then puts BOTH wheels inside the motor
++// dead zone, e.g. (-4,16). The robot stops, its pose stops changing, Tree 1 and
++// Tree 2 receive identical inputs and output the same dead command forever.
++//
++// Rule implemented here (forward only; reverse/ROTATE are unchanged because
++// no reverse-wheel calibration exists):
++//   1. Keep a request whose wheels are all at/above their effective minimum.
++//   2. Otherwise compare the two physically executable forward options against
++//      the curvature the policy asked for, c_req = |d| / (2 base) (commanded-PWM
++//      proxy; c = 1 is a pivot, c > 1 needs the inner wheel to reverse):
++//      a) LIFT: keep d, raise the base to the lowest value that moves both wheels,
++//           base_min = max(min_L + d/2, min_R - d/2),   c_lift = |d| / (2 base_min)
++//         allowed only if base_min <= max(FORWARD_PWM * distance scale, creep).
++//      b) PIVOT: inner wheel = 0 exactly (a real stop, not a dead command),
++//         outer = max(|d|, its minimum), c = 1, the tightest turn without reversing.
++//      LIFT is used when c_req <= 1 and c_lift is closer to c_req than the pivot
++//      in ratio terms (c_req^2 <= c_lift); otherwise PIVOT. Thus a turn the motors
++//      cannot make is never "completed" by driving a wider, faster arc.
++//   4. A wheel that the encoders show as stopped must clear its START threshold;
++//      a moving wheel only its SUSTAIN threshold. If a wheel is commanded at its
++//      minimum but the encoder still does not move for STALL_CYCLES decisions, its
++//      minimum is raised by STALL_STEP per decision, bounded by STALL_BOOST_MAX,
++//      and cleared as soon as it moves. This is the active recovery that was missing.
++// The difference is preserved exactly (up to integer rounding / the minimums), so
++// the turning direction is never inverted; STOP never reaches this code.
++#include <cstdint>
++#include <cmath>
++
++namespace tree2_feasibility {
++
++struct WheelLimit {
++    std::int16_t start;    // minimum PWM to break away from rest
++    std::int16_t sustain;  // minimum PWM to keep an already turning wheel turning
++};
++
++struct Limits {
++    WheelLimit left;
++    WheelLimit right;
++    std::int16_t stallStep;     // PWM added per stalled decision after detection
++    std::int16_t stallBoostMax; // bound on the added PWM
++    std::uint8_t stallCycles;   // decisions without encoder motion before boosting
++};
++
++// FORWARD direction only. Provenance (controldata/, 720 ground turns, and
++// simulation-results/tree2-stall-fix/audit/phase1_audit.json):
++//  - sustain L22/R25: the inner wheel was held at exactly these commands in all
++//    43,198 TURN rows and kept turning (only 2 rows report zero speed).
++//  - start   L26/R27: 90th percentile of the PWM at first encoder motion in the
++//    720 start-up ramps (median 24 / 26).
++//  - The separately reported physical dead zone (left 20, right 23) lies below
++//    both, so these values are not a margin-free guess.
++// No value below 22/25 has ever been observed to move the robot on the ground.
++inline constexpr Limits FORWARD_LIMITS{{26, 22}, {27, 25}, 2, 10, 3};
++
++enum class Status : std::uint8_t {
++    NotApplied = 0,  // STOP / ROTATE / REVERSE, or the layer is disabled
++    Unchanged = 1,   // request already physically feasible
++    Lifted = 2,      // base raised to base_min, difference kept
++    Pivot = 3,       // required curvature infeasible within the speed cap
++    Idle = 4         // the policy asked for (0,0): never create motion
++};
++
++inline const char* statusName(Status s) {
++    switch (s) {
++        case Status::Unchanged: return "UNCHANGED";
++        case Status::Lifted: return "LIFT_DEADZONE";
++        case Status::Pivot: return "PIVOT_INFEASIBLE_CURVATURE";
++        case Status::Idle: return "IDLE_ZERO_REQUEST";
++        default: return "NOT_APPLIED";
++    }
++}
++
++// Encoder counts accumulated since the previous decision (forward positive).
++struct Feedback {
++    bool valid = false;
++    std::int32_t left = 0;
++    std::int32_t right = 0;
++};
++
++// Persistent per-run state owned by the caller; reset at every start/stop.
++struct MotionState {
++    std::uint8_t stalled[2] = {0, 0};
++    std::int16_t boost[2] = {0, 0};
++    void reset() { stalled[0] = stalled[1] = 0; boost[0] = boost[1] = 0; }
++};
++
++struct Result {
++    std::int16_t left = 0, right = 0;
++    Status status = Status::NotApplied;
++    std::int16_t minLeft = 0, minRight = 0;
++    std::int16_t boostLeft = 0, boostRight = 0;
++    bool movingLeft = false, movingRight = false;
++    double baseMin = 0, baseCap = 0;
++    double curvatureRequested = 0, curvatureLift = 0;  // |d| / (2 base) proxies
++};
++
++inline std::int16_t roundPwm(double value, int limit) {
++    if (value < -limit) value = -limit;
++    if (value > limit) value = limit;
++    return static_cast<std::int16_t>(std::lround(value));
++}
++
++// base, difference: the unconstrained Tree 2 request (difference already within
++// the PWM headroom). previous*: last written commands. straightCap: FORWARD_PWM *
++// distance scale. state may be null (stateless use, e.g. Java/C++ parity tests).
++inline Result allocateForward(double base, double difference,
++                              std::int16_t previousLeft, std::int16_t previousRight,
++                              double straightCap, const Feedback* feedback,
++                              MotionState* state, int pwmLimit,
++                              const Limits& limits = FORWARD_LIMITS) {
++    Result r;
++    const WheelLimit wheel[2] = {limits.left, limits.right};
++    const std::int16_t previous[2] = {previousLeft, previousRight};
++    bool moving[2];
++    std::int16_t minimum[2];
++    for (int i = 0; i < 2; ++i) {
++        const std::int16_t start = wheel[i].start > wheel[i].sustain ? wheel[i].start : wheel[i].sustain;
++        if (feedback && feedback->valid) {
++            const std::int32_t delta = i == 0 ? feedback->left : feedback->right;
++            moving[i] = delta >= 1;  // forward motion only; backward coasting must restart
++            if (state) {
++                if (moving[i]) {
++                    state->stalled[i] = 0;
++                    state->boost[i] = 0;
++                } else if (previous[i] >= wheel[i].sustain) {
++                    // Commanded at/above a motion threshold, yet no encoder motion.
++                    if (state->stalled[i] < 255) ++state->stalled[i];
++                    if (state->stalled[i] >= limits.stallCycles) {
++                        const int boosted = state->boost[i] + limits.stallStep;
++                        state->boost[i] = static_cast<std::int16_t>(
++                            boosted > limits.stallBoostMax ? limits.stallBoostMax : boosted);
++                    }
++                } else {
++                    state->stalled[i] = 0;  // not commanded to move: nothing to diagnose
++                }
++            }
++        } else {
++            // No encoder information: the allocator only ever outputs 0 or a
++            // value >= its minimum, so a previous command >= sustain implies the
++            // wheel was being driven above a motion threshold.
++            moving[i] = previous[i] >= wheel[i].sustain;
++        }
++        const std::int16_t boost = state ? state->boost[i] : 0;
++        minimum[i] = static_cast<std::int16_t>((moving[i] ? wheel[i].sustain : start) + boost);
++    }
++    r.movingLeft = moving[0]; r.movingRight = moving[1];
++    r.minLeft = minimum[0]; r.minRight = minimum[1];
++    r.boostLeft = state ? state->boost[0] : 0; r.boostRight = state ? state->boost[1] : 0;
++
++    const std::int16_t left0 = roundPwm(base - difference / 2.0, pwmLimit);
++    const std::int16_t right0 = roundPwm(base + difference / 2.0, pwmLimit);
++    r.left = left0; r.right = right0;
++    if (left0 == 0 && right0 == 0) { r.status = Status::Idle; return r; }
++    if (left0 >= minimum[0] && right0 >= minimum[1]) { r.status = Status::Unchanged; return r; }
++
++    const double creep = minimum[0] > minimum[1] ? minimum[0] : minimum[1];
++    r.baseMin = std::fmax(minimum[0] + difference / 2.0, minimum[1] - difference / 2.0);
++    r.baseCap = std::fmax(straightCap, creep);
++    const double magnitude = std::fabs(difference);
++    r.curvatureRequested = base > 1e-9 ? magnitude / (2.0 * base) : (magnitude > 0 ? 1e9 : 0.0);
++    r.curvatureLift = r.baseMin > 1e-9 ? magnitude / (2.0 * r.baseMin) : 0.0;
++    const bool liftWithinCap = r.baseMin <= r.baseCap + 1e-9;
++    const bool liftCloser = r.curvatureRequested <= 1.0 &&
++        r.curvatureRequested * r.curvatureRequested <= r.curvatureLift + 1e-12;
++    if (liftWithinCap && (liftCloser || magnitude < 0.5)) {
++        std::int16_t left = roundPwm(r.baseMin - difference / 2.0, pwmLimit);
++        std::int16_t right = roundPwm(r.baseMin + difference / 2.0, pwmLimit);
++        if (left < minimum[0]) left = minimum[0];
++        if (right < minimum[1]) right = minimum[1];
++        r.left = left; r.right = right; r.status = Status::Lifted;
++        return r;
++    }
++    // Curvature not reachable with both wheels forward inside the speed cap.
++    if (difference > 0) {
++        const std::int16_t outer = roundPwm(difference, pwmLimit);
++        r.left = 0; r.right = outer > minimum[1] ? outer : minimum[1];
++    } else {
++        const std::int16_t outer = roundPwm(-difference, pwmLimit);
++        r.right = 0; r.left = outer > minimum[0] ? outer : minimum[0];
++    }
++    r.status = Status::Pivot;
++    return r;
++}
++
++}  // namespace tree2_feasibility
+--- /dev/null
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/MotorFeasibility.java
+@@ -0,0 +1,66 @@
++/** Java mirror of StampC3_Template/Tree2MotorFeasibility.h (FORWARD only).
++ * Keeps the Tree 2 difference; lifts the base out of the measured motor dead
++ * zone when that keeps the requested curvature, otherwise pivots on the inner wheel,
++ * and raises a stalled wheel's minimum (bounded) until its encoder moves.
++ * Constants and provenance: see the C++ header. Must stay numerically identical. */
++public final class MotorFeasibility {
++  public static final int LEFT_START=26, LEFT_SUSTAIN=22, RIGHT_START=27, RIGHT_SUSTAIN=25;
++  public static final int STALL_STEP=2, STALL_BOOST_MAX=10, STALL_CYCLES=3;
++  public static final int NOT_APPLIED=0, UNCHANGED=1, LIFTED=2, PIVOT=3, IDLE=4;
++  public static final String[] NAMES={"NOT_APPLIED","UNCHANGED","LIFT_DEADZONE","PIVOT_INFEASIBLE_CURVATURE","IDLE_ZERO_REQUEST"};
++  /** Encoder counts since the previous decision; forward positive. */
++  public static final class Feedback {
++    public final boolean valid; public final int left, right;
++    public Feedback(boolean v,int l,int r){valid=v;left=l;right=r;}
++  }
++  public static final class State {
++    public final int[] stalled=new int[2], boost=new int[2];
++    public void reset(){stalled[0]=stalled[1]=0;boost[0]=boost[1]=0;}
++  }
++  public static final class Result {
++    public int left,right,status=NOT_APPLIED,minLeft,minRight,boostLeft,boostRight;
++    public boolean movingLeft,movingRight; public double baseMin,baseCap,curvatureRequested,curvatureLift;
++  }
++  static int round(double v,int limit){ v=Math.max(-limit,Math.min(limit,v)); return (int)Math.copySign(Math.floor(Math.abs(v)+0.5),v); }
++  public static Result allocateForward(double base,double difference,int prevL,int prevR,double straightCap,
++                                       Feedback fb,State state,int limit) {
++    Result r=new Result();
++    int[] start={Math.max(LEFT_START,LEFT_SUSTAIN),Math.max(RIGHT_START,RIGHT_SUSTAIN)}, sustain={LEFT_SUSTAIN,RIGHT_SUSTAIN};
++    int[] prev={prevL,prevR}; boolean[] moving=new boolean[2]; int[] min=new int[2];
++    for(int i=0;i<2;i++){
++      if(fb!=null && fb.valid){
++        int delta=i==0?fb.left:fb.right; moving[i]=delta>=1;
++        if(state!=null){
++          if(moving[i]){state.stalled[i]=0;state.boost[i]=0;}
++          else if(prev[i]>=sustain[i]){
++            if(state.stalled[i]<255)state.stalled[i]++;
++            if(state.stalled[i]>=STALL_CYCLES)state.boost[i]=Math.min(STALL_BOOST_MAX,state.boost[i]+STALL_STEP);
++          } else state.stalled[i]=0;
++        }
++      } else moving[i]=prev[i]>=sustain[i];
++      min[i]=(moving[i]?sustain[i]:start[i])+(state!=null?state.boost[i]:0);
++    }
++    r.movingLeft=moving[0];r.movingRight=moving[1];r.minLeft=min[0];r.minRight=min[1];
++    r.boostLeft=state!=null?state.boost[0]:0;r.boostRight=state!=null?state.boost[1]:0;
++    int l0=round(base-difference/2.0,limit), r0=round(base+difference/2.0,limit);
++    r.left=l0;r.right=r0;
++    if(l0==0 && r0==0){r.status=IDLE;return r;}
++    if(l0>=min[0] && r0>=min[1]){r.status=UNCHANGED;return r;}
++    double creep=Math.max(min[0],min[1]);
++    r.baseMin=Math.max(min[0]+difference/2.0,min[1]-difference/2.0);
++    r.baseCap=Math.max(straightCap,creep);
++    double magnitude=Math.abs(difference);
++    r.curvatureRequested=base>1e-9?magnitude/(2.0*base):(magnitude>0?1e9:0.0);
++    r.curvatureLift=r.baseMin>1e-9?magnitude/(2.0*r.baseMin):0.0;
++    boolean liftWithinCap=r.baseMin<=r.baseCap+1e-9;
++    boolean liftCloser=r.curvatureRequested<=1.0 && r.curvatureRequested*r.curvatureRequested<=r.curvatureLift+1e-12;
++    if(liftWithinCap && (liftCloser || magnitude<0.5)){
++      r.left=Math.max(round(r.baseMin-difference/2.0,limit),min[0]);
++      r.right=Math.max(round(r.baseMin+difference/2.0,limit),min[1]);
++      r.status=LIFTED;return r;
++    }
++    if(difference>0){r.left=0;r.right=Math.max(round(difference,limit),min[1]);}
++    else{r.right=0;r.left=Math.max(round(-difference,limit),min[0]);}
++    r.status=PIVOT;return r;
++  }
++}
+--- /dev/null
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/MotorStiction.java
+@@ -0,0 +1,37 @@
++/** Simulator-only static-friction / dead-zone hypothesis layered on the
++ * calibrated forward mapping (DIGITALTWIN_DYNAMICS=deadzone). Not a measured
++ * model: thresholds are parameters (-Dstiction.left.start=.. etc.).
++ * A stopped wheel stays at 0 until |PWM| >= start; a turning wheel stops as soon
++ * as |PWM| < sustain or the sign reverses. Reverse uses the same magnitudes
++ * (no reverse calibration exists). Defaults = physically reported dead zone
++ * left 20 / right 23 used for both start and sustain. */
++public final class MotorStiction {
++  public final float leftStart, leftSustain, rightStart, rightSustain;
++  private boolean leftMoving=false, rightMoving=false;
++  private int leftSign=0, rightSign=0;
++  public long stalledLeft=0, stalledRight=0;
++  static float prop(String key,float fallback){
++    String v=System.getProperty(key,""); if(v.length()==0){String e=System.getenv(key.toUpperCase().replace('.','_'));if(e!=null)v=e;}
++    return v.length()==0?fallback:Float.parseFloat(v);
++  }
++  public MotorStiction(){
++    leftSustain=prop("stiction.left.sustain",20f); rightSustain=prop("stiction.right.sustain",23f);
++    leftStart=Math.max(leftSustain,prop("stiction.left.start",20f)); rightStart=Math.max(rightSustain,prop("stiction.right.start",23f));
++  }
++  public void reset(){leftMoving=rightMoving=false;leftSign=rightSign=0;stalledLeft=stalledRight=0;}
++  /** @return true when this wheel produces motion for the commanded PWM. */
++  public boolean left(float pwm){
++    int s=pwm>0?1:pwm<0?-1:0; float m=Math.abs(pwm);
++    if(leftMoving && (s!=leftSign || m<leftSustain)) leftMoving=false;
++    if(!leftMoving && s!=0 && m>=leftStart){leftMoving=true;leftSign=s;}
++    if(!leftMoving && s!=0) stalledLeft++;
++    return leftMoving;
++  }
++  public boolean right(float pwm){
++    int s=pwm>0?1:pwm<0?-1:0; float m=Math.abs(pwm);
++    if(rightMoving && (s!=rightSign || m<rightSustain)) rightMoving=false;
++    if(!rightMoving && s!=0 && m>=rightStart){rightMoving=true;rightSign=s;}
++    if(!rightMoving && s!=0) stalledRight++;
++    return rightMoving;
++  }
++}
+--- /dev/null
++++ b/RoboticsScienceAndSystems-main/tests/tree2_feasibility_tests.cpp
+@@ -0,0 +1,207 @@
++// Unit tests for the FORWARD dead-zone / stall feasibility layer and the
++// diagnostics chain. Includes the exact inputs that stalled the physical robot.
++#include "Tree2MotorController.h"
++#include "Tree2ControlPolicy.h"
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++
++#if TREE2_MOTOR_FEASIBILITY && !TREE2_USE_LEGACY
++namespace {
++int checks = 0;
++void require(bool ok, const char* what) {
++    ++checks;
++    if (!ok) { std::printf("FAIL: %s\n", what); std::exit(1); }
++}
++using namespace tree2_feasibility;
++constexpr double kPi = 3.14159265358979323846;
++
++tree1_embedded::Output forward(double angle, double distance) {
++    tree1_embedded::Output o{};
++    o.mode = tree1_model::Action::FORWARD;
++    o.delta_theta = angle;
++    o.geometry.features[7] = o.geometry.features[8] = distance;
++    return o;
++}
++
++// Unconstrained measured-forward-v1 request with an arbitrary FORWARD_PWM
++// (the tested hardware build used 80). Mirrors Tree2MotorController.cpp.
++void request(double angle, double forwardPwm, double& base, double& diff) {
++    const float a = static_cast<float>(angle);
++    diff = tree2_measured::predict(a, 1, 0, 0);
++    base = forwardPwm * std::fmax(0.0, std::fmin(1.0, std::cos(angle))) *
++           tree2_measured::forwardSpeedScale(a, static_cast<float>(diff));
++}
++
++void physicalStallInputs() {
++    // physical-1795627750891 (FORWARD 80, ROTATE 45): delta -66.901 deg -> (-4,16)
++    // physical-1795627938649 (FORWARD 80, ROTATE 60): delta -62.757 deg -> (-3,18)
++    struct Case { double deg; int left, right; } cases[] = {{-66.901, -4, 16}, {-62.757, -3, 18}};
++    for (const auto& c : cases) {
++        double base, diff;
++        request(c.deg * kPi / 180, 80, base, diff);
++        require(std::lround(base - diff / 2) == c.left && std::lround(base + diff / 2) == c.right,
++                "unconstrained chain reproduces the logged physical dead command");
++        Feedback stopped; stopped.valid = true;  // encoders were not moving
++        MotionState state;
++        const Result r = allocateForward(base, diff, c.left, c.right, 80, &stopped, &state, 100);
++        // The policy asked for counter-rotation (c_req > 1): the closest executable
++        // forward motion is a pivot on the left (inner) wheel, not a wide fast arc.
++        require(r.curvatureRequested > 1.0, "logged dead command requested counter-rotation");
++        require(r.status == Status::Pivot, "physical stall input becomes an inner-wheel pivot");
++        require(r.left == 0, "inner wheel is a true stop, not a dead-zone command");
++        require(r.right >= FORWARD_LIMITS.right.start && r.right > 23, "outer wheel above start threshold and dead zone 23");
++        require(r.right - r.left >= diff - 0.5, "pivot keeps at least the Tree2 difference");
++        require(r.right <= 30, "pivot does not hide the problem behind a large PWM");
++        request(c.deg * kPi / 180, 45, base, diff);
++        const Result s = allocateForward(base, diff, 0, 0, 45, &stopped, nullptr, 100);
++        require(s.status == Status::Pivot && s.left == 0 && s.right >= 27, "repository constants pivot as well");
++    }
++}
++
++void anomalyTable() {
++    const int table[][2] = {{2, 21}, {-4, 16}, {-5, 15}, {-6, 13}, {-7, 11}, {-7, 12}, {16, 1}, {13, -2}};
++    for (const auto& row : table) {
++        const double base = (row[0] + row[1]) / 2.0, diff = row[1] - row[0];
++        const Result r = allocateForward(base, diff, 0, 0, 45, nullptr, nullptr, 100);
++        require(r.status == Status::Pivot, "reported anomaly (tight turn request) becomes a pivot");
++        const int inner = diff > 0 ? r.left : r.right, outer = diff > 0 ? r.right : r.left;
++        require(inner == 0 && outer >= 26, "anomaly: inner wheel stopped, outer above start threshold");
++        require((r.right - r.left) * diff > 0 && std::abs(r.right - r.left) >= std::abs(diff) - 0.5, "anomaly direction and difference kept");
++    }
++}
++
++void feasibleRequestsUntouched() {
++    const double pairs[][2] = {{45, 45}, {35, 55}, {55, 35}, {30, 26}, {22, 40}};
++    for (const auto& p : pairs) {
++        Feedback moving; moving.valid = true; moving.left = moving.right = 10;
++        const Result r = allocateForward((p[0] + p[1]) / 2, p[1] - p[0], 40, 40, 45, &moving, nullptr, 100);
++        require(r.status == Status::Unchanged && r.left == p[0] && r.right == p[1], "feasible request unchanged");
++    }
++    const Result idle = allocateForward(0, 0, 0, 0, 45, nullptr, nullptr, 100);
++    require(idle.status == Status::Idle && idle.left == 0 && idle.right == 0, "zero request never creates motion");
++}
++
++void startVersusSustain() {
++    Feedback moving; moving.valid = true; moving.left = moving.right = 8;
++    Feedback stopped; stopped.valid = true;
++    const Result a = allocateForward(10, 0, 30, 30, 45, &moving, nullptr, 100);
++    require(a.minLeft == 22 && a.minRight == 25 && a.left == 25 && a.right == 25, "moving wheels use sustain thresholds");
++    const Result b = allocateForward(10, 0, 30, 30, 45, &stopped, nullptr, 100);
++    require(b.minLeft == 26 && b.minRight == 27 && b.left == 27 && b.right == 27, "stopped wheels use start thresholds");
++    Feedback backwards; backwards.valid = true; backwards.left = -6; backwards.right = 8;
++    const Result c = allocateForward(10, 0, -45, 45, 45, &backwards, nullptr, 100);
++    require(c.minLeft == 26 && c.minRight == 25, "a wheel coasting backwards (after ROTATE) must restart forward");
++    const Result d = allocateForward(10, 0, 30, 10, 45, nullptr, nullptr, 100);
++    require(d.minLeft == 22 && d.minRight == 27, "without encoders a previous command below sustain means stopped");
++}
++
++void stallRecovery() {
++    // A gentle left arc (c_req < 1) whose wheels the encoders report as stuck.
++    MotionState state;
++    Feedback stopped; stopped.valid = true;
++    std::int16_t left = 26, right = 40;
++    int boosts[8] = {};
++    for (int cycle = 0; cycle < 8; ++cycle) {
++        const Result r = allocateForward(30, 14, left, right, 45, &stopped, &state, 100);
++        boosts[cycle] = r.boostLeft;
++        require(r.status == Status::Lifted || r.status == Status::Unchanged, "gentle arc stays an arc");
++        require(r.right - r.left >= 13 && r.right - r.left <= 15, "boost keeps the difference");
++        left = r.left; right = r.right;
++    }
++    require(boosts[0] == 0 && boosts[1] == 0 && boosts[2] == 2 && boosts[3] == 4, "boost starts after 3 stalled decisions");
++    require(boosts[7] == FORWARD_LIMITS.stallBoostMax, "boost is bounded");
++    require(left <= FORWARD_LIMITS.left.start + FORWARD_LIMITS.stallBoostMax, "boosted wheel stays bounded");
++    Feedback moving; moving.valid = true; moving.left = 4; moving.right = 9;
++    const Result r = allocateForward(30, 14, left, right, 45, &moving, &state, 100);
++    require(r.boostLeft == 0 && r.boostRight == 0 && state.stalled[0] == 0, "motion clears the stall boost");
++    require(r.left == 23 && r.right == 37, "moving wheels return to the unconstrained arc");
++    // Pivot outer wheel stuck: its minimum is raised the same way.
++    MotionState pivot; std::int16_t pl = 0, pr = 27;
++    for (int cycle = 0; cycle < 6; ++cycle) {
++        const Result q = allocateForward(5.87, 19.55, pl, pr, 80, &stopped, &pivot, 100);
++        require(q.status == Status::Pivot && q.left == 0, "pivot keeps the inner wheel stopped");
++        pl = q.left; pr = q.right;
++    }
++    require(pr == 27 + 2 * 4 && pivot.boost[0] == 0, "stalled pivot outer wheel boosted, idle inner wheel not");
++}
++
++void nearGoal() {
++    // Straight approach 8 mm before the goal: request 18/18 (both below 25).
++    Feedback moving; moving.valid = true; moving.left = moving.right = 9;
++    const Result s = allocateForward(18, 0, 25, 25, 45 * 0.4, &moving, nullptr, 100);
++    require(s.status == Status::Lifted && s.left == 25 && s.right == 25, "straight creep at the lowest moving command");
++    // Sharp turn 6 mm before the goal: forward arc would exceed the cap -> pivot.
++    const Result p = allocateForward(4, 19.5, 0, 0, 45 * 0.3, nullptr, nullptr, 100);
++    require(p.status == Status::Pivot && p.left == 0 && p.right >= 27, "infeasible curvature pivots on the inner wheel");
++    const Result q = allocateForward(4, -19.5, 0, 0, 45 * 0.3, nullptr, nullptr, 100);
++    require(q.status == Status::Pivot && q.right == 0 && q.left >= 26, "right pivot mirrors");
++}
++
++void adapterBranches() {
++    tree2_motor::Command c; tree2_motor::Diagnostics d; MotionState state; state.boost[0] = 6;
++    tree1_embedded::Output o{}; o.mode = tree1_model::Action::STOP;
++    require(tree2_motor::predict(o, 40, 40, nullptr, &state, c, &d) && c.left == 0 && c.right == 0, "STOP outputs zero");
++    require(d.branch == tree2_motor::Branch::Stop && state.boost[0] == 0, "STOP clears the stall state");
++    o.mode = tree1_model::Action::ROTATE; o.delta_theta = -1.4;
++    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, c, &d) && c.left == -35 && c.right == 35, "ROTATE unchanged");
++    require(d.feasibility.status == Status::NotApplied, "ROTATE not passed through the forward layer");
++    o = forward(-66.901 * kPi / 180, 0.2);
++    require(tree2_motor::predict(o, -45, 45, nullptr, nullptr, c, &d), "forward accepted");
++    require(d.branch == tree2_motor::Branch::ForwardMeasured && d.leafId == 2, "stall angle uses measured leaf 2");
++    require(std::abs(d.leafValue - 20.470953f) < 1e-4f && std::abs(d.difference - 19.5452f) < 1e-3f, "leaf and prediction logged");
++    require(d.preLeft == -6 && d.preRight == 13, "pre-compensation command logged (FORWARD_PWM=45)");
++    require(c.left == d.finalLeft && c.right == d.finalRight && c.left == 0 && c.right >= 25, "final command logged and feasible (pivot)");
++    require(d.feasibility.status == Status::Pivot, "pivot status logged");
++    o.mode = tree1_model::Action::REVERSE; o.delta_theta = 0.3;
++    tree2_motor::Command plain;
++    require(tree2_motor::predict(o, -30, -30, nullptr, nullptr, c, &d) && tree2_motor::predict(o, -30, -30, plain),
++            "reverse accepted");
++    require(c.left == d.preLeft && c.right == d.preRight && c.left == plain.left, "REVERSE unchanged (no reverse calibration)");
++}
++
++void sweep() {
++    // Grid over angle, distance and previous commands: no forward wheel is ever left
++    // strictly inside (0, minimum), never reversed, never with inverted turn sense,
++    // and the pre-compensation values equal the original formula.
++    long cases = 0;
++    for (int tenth = -890; tenth <= 890; tenth += 7) {
++        for (const double distance : {0.002, 0.006, 0.01, 0.015, 0.02, 0.2}) {
++            for (const int prev : {-45, 0, 23, 40}) {
++                const double angle = tenth / 10.0 * kPi / 180;
++                tree2_motor::Command c; tree2_motor::Diagnostics d;
++                require(tree2_motor::predict(forward(angle, distance), prev, prev, nullptr, nullptr, c, &d), "grid accepted");
++                const float a = static_cast<float>(angle);
++                const float diff = tree2_measured::predict(a, 1, prev, prev);
++                double base = 45.0 * std::fmax(0.0, std::fmin(1.0, std::cos(angle))) *
++                              std::fmin(1.0, distance / 0.02) * tree2_measured::forwardSpeedScale(a, diff);
++                require(d.preLeft == std::lround(base - diff / 2) && d.preRight == std::lround(base + diff / 2),
++                        "pre-compensation equals measured-forward-v1");
++                for (int w = 0; w < 2; ++w) {
++                    const int v = w ? c.right : c.left, m = w ? d.feasibility.minRight : d.feasibility.minLeft;
++                    require(v == 0 || v >= m, "no forward wheel inside its dead zone");
++                }
++                const int req = d.preRight - d.preLeft, out = c.right - c.left;
++                require(req == 0 || req * out > 0, "turn direction never inverted");
++                require((c.left + c.right) / 2.0 <= std::fmax(45 * std::fmin(1.0, distance / 0.02), 27.0) + 0.5,
++                        "average PWM never above the straight request or the creep minimum");
++                ++cases;
++            }
++        }
++    }
++    require(cases > 5000, "grid size");
++}
++}  // namespace
++#endif
++
++int main() {
++#if !TREE2_MOTOR_FEASIBILITY || TREE2_USE_LEGACY
++    std::puts("SKIP: feasibility layer disabled in this build");
++    return 0;
++#else
++    physicalStallInputs(); anomalyTable(); feasibleRequestsUntouched(); startVersusSustain();
++    stallRecovery(); nearGoal(); adapterBranches(); sweep();
++    std::printf("PASS: %d Tree2 feasibility checks\n", checks);
++    return 0;
++#endif
++}

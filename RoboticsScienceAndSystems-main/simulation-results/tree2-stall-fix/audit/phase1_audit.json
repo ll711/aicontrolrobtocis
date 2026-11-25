@@ -1,0 +1,431 @@
+{
+  "loader_duplicates_excluded": {
+    "20261117_133504_817716_L_05(1).csv": "20261117_133504_817716_L_05.csv",
+    "20261117_133504_817716_L_05_angle_bins(1).csv": "20261117_133504_817716_L_05_angle_bins.csv",
+    "20261117_133504_817716_L_05_summary(1).csv": "20261117_133504_817716_L_05_summary.csv"
+  },
+  "phases": {
+    "WAIT": 141543,
+    "STRAIGHT": 103060,
+    "TURN": 43198,
+    "SETTLE": 35988,
+    "DONE": 36
+  },
+  "leakage": {
+    "sessions_in_more_than_one_split": 0,
+    "targets_by_split": {
+      "test": [
+        20,
+        50,
+        75,
+        85
+      ],
+      "train": [
+        5,
+        10,
+        25,
+        30,
+        35,
+        40,
+        55,
+        60,
+        65,
+        70,
+        90
+      ],
+      "validation": [
+        15,
+        45,
+        80
+      ]
+    },
+    "sessions_by_split": {
+      "test": 8,
+      "train": 22,
+      "validation": 6
+    },
+    "note": "Split is by target angle block; every trial of a session stays in one split. Adjacent target angles (e.g. train 10 deg / validation 15 deg) are correlated conditions, not leaked samples."
+  },
+  "labels": {
+    "trials": 720,
+    "trials_with_constant_target_wheel_speeds_in_turn": 720,
+    "target_speed_pairs_mm_s": {
+      "L": {
+        "40.0/120.0": 19668
+      },
+      "R": {
+        "120.0/40.0": 23530
+      }
+    },
+    "within_trial_corr_label_vs_abs_remaining_angle": {
+      "p00": -0.9457145179125442,
+      "p01": -0.9206638322053743,
+      "p05": -0.786632170396659,
+      "p50": -0.1127183452791578,
+      "p95": 0.8255294380935524,
+      "p99": 0.8882064036629025,
+      "p100": 0.9244221409683483,
+      "n": 720,
+      "mean": -0.009230207321479769
+    },
+    "label_right_minus_left_by_direction": {
+      "L": {
+        "p00": 14.0,
+        "p01": 15.0,
+        "p05": 16.0,
+        "p50": 18.0,
+        "p95": 25.0,
+        "p99": 27.0,
+        "p100": 51.0,
+        "n": 19668,
+        "mean": 18.83338417734391
+      },
+      "R": {
+        "p00": -25.0,
+        "p01": -23.0,
+        "p05": -22.0,
+        "p50": -14.0,
+        "p95": -13.0,
+        "p99": -12.0,
+        "p100": -11.0,
+        "n": 23530,
+        "mean": -14.958733531661709
+      }
+    },
+    "label_by_remaining_angle_bin": {
+      "L": {
+        "(0, 10]": 18.319,
+        "(10, 20]": 18.42,
+        "(20, 40]": 18.583,
+        "(40, 60]": 19.039,
+        "(60, 80]": 20.077,
+        "(80, 95]": 23.266
+      },
+      "R": {
+        "(0, 10]": -14.491,
+        "(10, 20]": -14.569,
+        "(20, 40]": -14.781,
+        "(40, 60]": -15.169,
+        "(60, 80]": -15.994,
+        "(80, 95]": -19.0
+      }
+    },
+    "wrong_direction_labels": 0,
+    "interpretation": "The acquisition controller held fixed target wheel speeds for the whole TURN; the inner wheel PWM sat on a floor and the outer wheel was regulated. The label is that regulator's PWM difference, almost independent of the remaining angle."
+  },
+  "turn_operating_point": {
+    "L": {
+      "inner_wheel": "left",
+      "inner_pwm": {
+        "p00": 22.0,
+        "p01": 22.0,
+        "p05": 22.0,
+        "p50": 22.0,
+        "p95": 22.0,
+        "p99": 22.0,
+        "p100": 34.0,
+        "n": 19668,
+        "mean": 22.014795607077485
+      },
+      "inner_pwm_value_counts": {
+        "22": 19605,
+        "24": 14,
+        "25": 12,
+        "31": 7,
+        "29": 6
+      },
+      "inner_speed_mm_s": {
+        "p00": 0.0,
+        "p01": 44.89,
+        "p05": 47.7,
+        "p50": 53.31,
+        "p95": 80.56,
+        "p99": 84.17,
+        "p100": 89.78,
+        "n": 19668,
+        "mean": 56.545711816148064
+      },
+      "inner_speed_zero_rows": 2,
+      "outer_pwm": {
+        "p00": 36.0,
+        "p01": 37.0,
+        "p05": 38.0,
+        "p50": 40.0,
+        "p95": 47.0,
+        "p99": 49.0,
+        "p100": 73.0,
+        "n": 19668,
+        "mean": 40.8481797844214
+      },
+      "base_pwm": {
+        "p00": 29.0,
+        "p01": 29.5,
+        "p05": 30.0,
+        "p50": 31.0,
+        "p95": 35.0,
+        "p99": 35.5,
+        "p100": 51.5,
+        "n": 19668,
+        "mean": 31.43148769574944
+      }
+    },
+    "R": {
+      "inner_wheel": "right",
+      "inner_pwm": {
+        "p00": 25.0,
+        "p01": 25.0,
+        "p05": 25.0,
+        "p50": 25.0,
+        "p95": 25.0,
+        "p99": 25.0,
+        "p100": 25.0,
+        "n": 23530,
+        "mean": 25.0
+      },
+      "inner_pwm_value_counts": {
+        "25": 23530
+      },
+      "inner_speed_mm_s": {
+        "p00": 56.12,
+        "p01": 58.92,
+        "p05": 58.92,
+        "p50": 64.53,
+        "p95": 81.37,
+        "p99": 84.17,
+        "p100": 89.78,
+        "n": 23530,
+        "mean": 66.73810964725882
+      },
+      "inner_speed_zero_rows": 0,
+      "outer_pwm": {
+        "p00": 36.0,
+        "p01": 37.0,
+        "p05": 38.0,
+        "p50": 39.0,
+        "p95": 47.0,
+        "p99": 48.0,
+        "p100": 50.0,
+        "n": 23530,
+        "mean": 39.95873353166171
+      },
+      "base_pwm": {
+        "p00": 30.5,
+        "p01": 31.0,
+        "p05": 31.5,
+        "p50": 32.0,
+        "p95": 36.0,
+        "p99": 36.5,
+        "p100": 37.5,
+        "n": 23530,
+        "mean": 32.479366765830854
+      }
+    }
+  },
+  "transients": {
+    "turn_rows_first_500ms": 16501,
+    "turn_rows": 43198,
+    "label_mean_first_500ms": {
+      "L": 19.976647511920774,
+      "R": -16.47548666186013
+    },
+    "label_mean_after_500ms": {
+      "L": 18.01949691008791,
+      "R": -14.128748027354025
+    }
+  },
+  "stall_like_samples": {
+    "left": {
+      "nonzero_pwm_rows": 145538,
+      "zero_reported_speed_rows": 2856,
+      "zero_speed_rows_by_phase": {
+        "STRAIGHT": 2854,
+        "TURN": 2
+      },
+      "zero_speed_pwm": {
+        "p00": 23.0,
+        "p01": 23.0,
+        "p05": 23.0,
+        "p50": 26.0,
+        "p95": 36.0,
+        "p99": 42.0,
+        "p100": 70.0,
+        "n": 2856,
+        "mean": 26.499299719887954
+      },
+      "min_nonzero_pwm": 22
+    },
+    "right": {
+      "nonzero_pwm_rows": 145538,
+      "zero_reported_speed_rows": 2934,
+      "zero_speed_rows_by_phase": {
+        "STRAIGHT": 2934
+      },
+      "zero_speed_pwm": {
+        "p00": 25.0,
+        "p01": 25.0,
+        "p05": 25.0,
+        "p50": 26.0,
+        "p95": 35.0,
+        "p99": 42.0,
+        "p100": 70.0,
+        "n": 2934,
+        "mean": 27.085207907293796
+      },
+      "min_nonzero_pwm": 25
+    }
+  },
+  "stall_note": "Zero reported speed with nonzero PWM occurs at start-up (speed telemetry lags ~100 ms) and is not a sustained stall: only 2 of 43,198 TURN rows report zero inner-wheel speed.",
+  "startup_from_rest": {
+    "left": {
+      "first_positive_pwm": {
+        "23": 715,
+        "22": 4,
+        "33": 1
+      },
+      "first_motion_pwm": {
+        "p00": 23.0,
+        "p05": 24.0,
+        "p25": 24.0,
+        "p50": 24.0,
+        "p75": 26.0,
+        "p90": 26.0,
+        "p95": 32.0,
+        "p100": 38.0,
+        "n": 720,
+        "mean": 25.40972222222222
+      },
+      "first_motion_delay_ms": {
+        "p00": 0.0,
+        "p01": 20.0,
+        "p05": 20.0,
+        "p50": 40.0,
+        "p95": 120.0,
+        "p99": 160.0,
+        "p100": 200.0,
+        "n": 720,
+        "mean": 36.77361111111111
+      }
+    },
+    "right": {
+      "first_positive_pwm": {
+        "25": 719,
+        "33": 1
+      },
+      "first_motion_pwm": {
+        "p00": 25.0,
+        "p05": 25.0,
+        "p25": 25.0,
+        "p50": 26.0,
+        "p75": 26.0,
+        "p90": 27.0,
+        "p95": 30.049999999999955,
+        "p100": 70.0,
+        "n": 720,
+        "mean": 26.15972222222222
+      },
+      "first_motion_delay_ms": {
+        "p00": 0.0,
+        "p01": 20.0,
+        "p05": 20.0,
+        "p50": 40.0,
+        "p95": 100.0,
+        "p99": 180.0,
+        "p100": 600.0,
+        "n": 720,
+        "mean": 40.833333333333336
+      }
+    }
+  },
+  "deployment_forward_turn_distribution": {
+    "ideal/A": {
+      "forward_turn_samples": 3709,
+      "base_pwm": {
+        "p00": 2.0,
+        "p01": 2.0,
+        "p05": 3.0,
+        "p50": 8.5,
+        "p95": 45.0,
+        "p99": 45.0,
+        "p100": 45.0,
+        "n": 3709,
+        "mean": 15.828660016176867
+      },
+      "inner_pwm": {
+        "p00": -7.0,
+        "p01": -7.0,
+        "p05": -6.0,
+        "p50": 0.0,
+        "p95": 41.0,
+        "p99": 44.0,
+        "p100": 44.0,
+        "n": 3709,
+        "mean": 7.713939067133999
+      },
+      "fraction_inner_below_training_floor": 0.8188190887031545,
+      "fraction_any_wheel_low": 0.8188190887031545,
+      "fraction_both_wheels_low_or_zero": 0.6470746832030196,
+      "fraction_inner_reverse": 0.48476678349959557
+    },
+    "calibrated/A": {
+      "forward_turn_samples": 1790,
+      "base_pwm": {
+        "p00": 1.5,
+        "p01": 2.0,
+        "p05": 2.0,
+        "p50": 7.5,
+        "p95": 44.5,
+        "p99": 45.0,
+        "p100": 45.0,
+        "n": 1790,
+        "mean": 13.741340782122904
+      },
+      "inner_pwm": {
+        "p00": -7.0,
+        "p01": -7.0,
+        "p05": -7.0,
+        "p50": -1.0,
+        "p95": 41.0,
+        "p99": 43.0,
+        "p100": 44.0,
+        "n": 1790,
+        "mean": 5.565921787709497
+      },
+      "fraction_inner_below_training_floor": 0.8636871508379889,
+      "fraction_any_wheel_low": 0.8636871508379889,
+      "fraction_both_wheels_low_or_zero": 0.6726256983240223,
+      "fraction_inner_reverse": 0.5301675977653632
+    }
+  },
+  "calibrated_dynamics_low_pwm_mm_s": {
+    "left": {
+      "1": 2.495,
+      "2": 4.989,
+      "5": 12.473,
+      "10": 24.947,
+      "15": 37.42,
+      "20": 49.893,
+      "22": 54.882,
+      "25": 66.406,
+      "-5": -6.25,
+      "-10": -12.5
+    },
+    "right": {
+      "1": 2.658,
+      "2": 5.317,
+      "5": 13.292,
+      "10": 26.583,
+      "15": 39.875,
+      "20": 53.167,
+      "22": 58.484,
+      "25": 66.459,
+      "-5": -6.25,
+      "-10": -12.5
+    }
+  },
+  "calibrated_dynamics_findings": [
+    "0<PWM<support_min is a straight bridge through (0,0): any positive PWM moves the wheel (no dead zone).",
+    "No static/kinetic distinction, no start-up threshold, no stopped state, no restart hysteresis.",
+    "Negative PWM uses the ideal 1.25 mm/s/PWM line (uncalibrated) - small reverse commands also move.",
+    "Therefore neither ideal nor calibrated dynamics can reproduce a stall; both report motion for (-5, 15)."
+  ]
+}

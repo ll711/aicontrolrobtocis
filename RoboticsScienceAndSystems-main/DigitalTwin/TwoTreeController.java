@@ -3,7 +3,16 @@
 public final class TwoTreeController {
   /** Optional simulator-only motor experiment. The no-argument constructor
    * retains the deployed policy, including the tree2.legacy system switch. */
-  public interface MotorPolicy { boolean apply(Decision out,int previousLeft,int previousRight); }
+  public interface MotorPolicy {
+    boolean apply(Decision out,int previousLeft,int previousRight);
+    default boolean apply(Decision out,int previousLeft,int previousRight,MotorFeasibility.Feedback feedback,MotorFeasibility.State state) {
+      return apply(out,previousLeft,previousRight);
+    }
+  }
+  /** Mirrors TREE2_MOTOR_FEASIBILITY (default on; rollback builds use tree2.legacy or -Dtree2.feasibility=false). */
+  public static final boolean FEASIBILITY=Boolean.parseBoolean(System.getProperty("tree2.feasibility",
+    Boolean.getBoolean("tree2.legacy")?"false":"true"));
+  public final MotorFeasibility.State motionState=new MotorFeasibility.State();
   private final MotorPolicy experimentalMotorPolicy;
   public TwoTreeController() { this(null); }
   public TwoTreeController(MotorPolicy policy) { experimentalMotorPolicy=policy; }
@@ -18,6 +27,9 @@ public final class TwoTreeController {
     public double angle=0, targetX=0, targetY=0;
     public double[] features=new double[11];
     public boolean terminal=false, valid=false;
+    // Diagnostics (mirror of tree2_motor::Diagnostics).
+    public int preLeft=0, preRight=0, feasibility=MotorFeasibility.NOT_APPLIED, minLeft=0, minRight=0, boostLeft=0, boostRight=0;
+    public double base=0, difference=0, speedScale=1;
     public String name() { return new String[]{"FORWARD","REVERSE","ROTATE","STOP"}[action]; }
   }
   private static double clamp(double x,double lo,double hi) { return Math.max(lo,Math.min(hi,x)); }
@@ -28,7 +40,7 @@ public final class TwoTreeController {
     x=clamp(x,-100,100);
     return (int)Math.copySign(Math.floor(Math.abs(x)+0.5),x);
   }
-  public void reset() { progress=0; havePrevious=false; credit=0; }
+  public void reset() { progress=0; havePrevious=false; credit=0; motionState.reset(); }
   public boolean ready() { return count>=2; }
   public int sampleCount() { return count; }
   private boolean fail(String reason) { count=0; reset(); error=reason; return false; }
@@ -65,7 +77,8 @@ public final class TwoTreeController {
     if(Math.hypot(px[count-1]-x,py[count-1]-y)>1e-12 && !append(x,y)) return false;
     error=""; return ready();
   }
-  public Decision step(double x,double y,double yaw,int prevL,int prevR) {
+  public Decision step(double x,double y,double yaw,int prevL,int prevR) { return step(x,y,yaw,prevL,prevR,null); }
+  public Decision step(double x,double y,double yaw,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
     Decision out=new Decision();
     if(!ready() || !Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(yaw)) {
       error="invalid path or pose"; return out;
@@ -109,25 +122,35 @@ public final class TwoTreeController {
     if(!havePrevious) credit=limit;
     else credit=clamp(allowance-(arc[nextProgress]-arc[progress]),0,limit);
     previousX=x;previousY=y;havePrevious=true;progress=nextProgress;
-    out.valid=motors(out,prevL,prevR); error=out.valid?"":"invalid motor input";
+    out.valid=motors(out,prevL,prevR,feedback); error=out.valid?"":"invalid motor input";
     return out;
   }
-  private boolean motors(Decision out,int prevL,int prevR) {
-    if(experimentalMotorPolicy!=null) return experimentalMotorPolicy.apply(out,prevL,prevR);
-    if(out.action==TreeModels.STOP) return true;
+  private boolean motors(Decision out,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
+    if(experimentalMotorPolicy!=null) return experimentalMotorPolicy.apply(out,prevL,prevR,feedback,motionState);
+    if(out.action==TreeModels.STOP) { motionState.reset(); return true; }
     double a=out.angle%(2*Math.PI);
     if(a<=-Math.PI) a+=2*Math.PI; if(a>Math.PI) a-=2*Math.PI;
     if(out.action==TreeModels.ROTATE) {
+      motionState.reset();
       double turn=clamp(45*a,-35,35);out.left=pwm(turn);out.right=pwm(-turn);return true;
     }
     if(Math.abs(prevL)>100 || Math.abs(prevR)>100) return false;
     int signal=out.action==TreeModels.FORWARD?1:-1;
     float difference=TreeModels.difference((float)a,signal,prevL,prevR);
     if(!Float.isFinite(difference)) return false;
-    double base=(signal>0?45:-35)*clamp(Math.cos(a),0,1)
-      *clamp(Math.max(out.features[7],out.features[8])/TreeModels.LOOKAHEAD,0,1);
-    if(signal>0) base*=TreeModels.forwardSpeedScale((float)a,difference);
+    double distance=clamp(Math.max(out.features[7],out.features[8])/TreeModels.LOOKAHEAD,0,1);
+    double base=(signal>0?45:-35)*clamp(Math.cos(a),0,1)*distance;
+    if(signal>0) { out.speedScale=TreeModels.forwardSpeedScale((float)a,difference); base*=out.speedScale; }
     double limit=2*(100-Math.abs(base)),diff=clamp(difference,-limit,limit);
-    out.left=pwm(base-diff/2);out.right=pwm(base+diff/2);return true;
+    out.left=pwm(base-diff/2);out.right=pwm(base+diff/2);
+    out.preLeft=out.left;out.preRight=out.right;out.base=base;out.difference=difference;
+    if(FEASIBILITY) {
+      if(signal>0) {
+        MotorFeasibility.Result r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,45*distance,feedback,motionState,100);
+        out.left=r.left;out.right=r.right;out.feasibility=r.status;
+        out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
+      } else motionState.reset();
+    }
+    return true;
   }
 }

@@ -1,0 +1,30 @@
+{
+  "version": "empirical-forward-static-v1",
+  "models": {
+    "left": {
+      "gain": 3.841193451594998,
+      "intercept": -29.623763378566704,
+      "support_min_pwm": 22.0,
+      "support_max_pwm": 41.0,
+      "selected": "affine",
+      "low_pwm": "unvalidated linear bridge to zero",
+      "negative_pwm": "uncalibrated original ideal fallback",
+      "high_pwm": "unvalidated proportional extension"
+    },
+    "right": {
+      "gain": 3.6021909445710736,
+      "intercept": -23.596223709593474,
+      "support_min_pwm": 25.0,
+      "support_max_pwm": 41.0,
+      "selected": "affine",
+      "low_pwm": "unvalidated linear bridge to zero",
+      "negative_pwm": "uncalibrated original ideal fallback",
+      "high_pwm": "unvalidated proportional extension"
+    }
+  },
+  "training": "train sessions only, equal trial weights, preceding 100 ms PWM, encoder increments, phase age >=500 ms",
+  "selection": "validation session RMSE",
+  "seed": 42,
+  "bootstrap_sessions": 160,
+  "mm_per_count": 0.2805776302396689
+}

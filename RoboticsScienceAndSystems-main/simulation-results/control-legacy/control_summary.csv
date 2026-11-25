@@ -1,0 +1,10 @@
+scenario,success,terminal,seconds,goal_error_mm,remaining_mm,reason,forward_rows,rotate_rows,stop_rows,reverse_rows,pwm_sign_flips
+cw_90,true,true,8.10,4.995862,4.000000,Reached endpoint,161,0,1,0,2
+cw_75,true,true,7.90,4.951331,4.000000,Reached endpoint,157,0,1,0,2
+ccw_75,true,true,7.90,4.951331,4.000000,Reached endpoint,157,0,1,0,2
+small_plus_5,false,false,9.05,4.842910,5.000001,Tree1 STOP before geometric endpoint,180,0,1,0,2
+small_minus_5,false,false,9.05,4.842910,5.000001,Tree1 STOP before geometric endpoint,180,0,1,0,2
+zigzag_turns,true,true,12.75,4.711281,3.999997,Reached endpoint,254,0,1,0,3
+turn_then_straight,true,true,12.30,4.839710,5.000000,Reached endpoint,245,0,1,0,5
+near_goal_offset,false,false,7.65,4.624674,5.066648,Tree1 STOP before geometric endpoint,152,0,1,0,1
+rotate_start_90,true,true,6.80,4.892138,5.000000,Reached endpoint,0,5,1,130,3

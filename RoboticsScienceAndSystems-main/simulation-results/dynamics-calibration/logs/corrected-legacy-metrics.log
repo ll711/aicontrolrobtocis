@@ -1,0 +1,19 @@
+measured
+  straight       v=  54.1mm/s avgPWM= 43.3 |diff|=  0.0 -
+  right_angle    v=  29.5mm/s avgPWM= 23.7 |diff|= 12.8 segment=1 status=not_settled first=0.0 dwell=0.0 sustained=None
+  closed_square  v=  22.8mm/s avgPWM= 18.3 |diff|= 15.8 segment=1 status=not_settled first=0.0 dwell=0.0 sustained=None, segment=2 status=not_settled first=0.5500000000000007 dwell=0.5500000000000007 sustained=None, segment=3 status=not_settled first=0.0 dwell=0.0 sustained=None
+  s_curve        v=  15.9mm/s avgPWM= 12.7 |diff|= 15.9 segment=1 status=not_settled first=0.0 dwell=0.0 sustained=None, segment=2 status=not_settled first=0.0 dwell=None sustained=None, segment=3 status=not_settled first=0.0 dwell=None sustained=None
+  crossing       v=  26.2mm/s avgPWM= 21.4 |diff|= 19.3 segment=1 status=not_settled first=0.0 dwell=0.0 sustained=None, segment=2 status=not_settled first=2.3999999999999986 dwell=None sustained=None, segment=3 status=not_settled first=0.0 dwell=1.9499999999999993 sustained=None
+  reverse        v=  42.1mm/s avgPWM= 33.7 |diff|=  0.0 -
+  rotate_start   v=  26.6mm/s avgPWM= 21.8 |diff|= 14.3 -
+  duplicates     v=  24.7mm/s avgPWM= 19.8 |diff|= 14.2 segment=1 status=not_settled first=0.0 dwell=0.0 sustained=None
+legacy
+  straight       v=  54.1mm/s avgPWM= 43.3 |diff|=  0.0 -
+  right_angle    v=  49.8mm/s avgPWM= 39.9 |diff|= 23.7 segment=1 status=not_settled first=0.0 dwell=None sustained=None
+  closed_square  v=  47.7mm/s avgPWM= 38.2 |diff|= 35.4 segment=1 status=not_settled first=0.0 dwell=None sustained=None, segment=2 status=not_settled first=0.0 dwell=None sustained=None, segment=3 status=not_settled first=0.0 dwell=None sustained=None
+  s_curve        v=  45.3mm/s avgPWM= 36.3 |diff|= 48.6 segment=1 status=insufficient_observation first=0.0 dwell=None sustained=None, segment=2 status=insufficient_observation first=0.0 dwell=None sustained=None, segment=3 status=insufficient_observation first=1.4999999999999991 dwell=None sustained=None
+  crossing       v=  44.9mm/s avgPWM= 37.7 |diff|= 37.5 segment=1 status=not_settled first=0.0 dwell=None sustained=None, segment=2 status=not_settled first=0.0 dwell=None sustained=None, segment=3 status=insufficient_observation first=0.0 dwell=None sustained=None
+  reverse        v=  42.1mm/s avgPWM= 33.7 |diff|=  0.0 -
+  rotate_start   v=  46.6mm/s avgPWM= 38.7 |diff|= 29.7 -
+  duplicates     v=  48.2mm/s avgPWM= 38.7 |diff|= 28.6 segment=1 status=not_settled first=0.0 dwell=None sustained=None
+wrote C:\Users\Lenovo\Desktop\github\aicontrolrobtocis\RoboticsScienceAndSystems-main\docs\tree2_analysis_details_corrected.json

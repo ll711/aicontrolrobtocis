@@ -1,0 +1,267 @@
+{
+  "note": "Simulations compared with held-out recorded acquisition encoder odometry; not independent physical validation. PWM updates quantized to next 10 ms tick, <10 ms alignment uncertainty; no lag/coasting model.",
+  "cases": {
+    "constant_30_30": {
+      "ideal": {
+        "duration_s": 2.0,
+        "x_mm": 74.999992371,
+        "y_mm": 0.0,
+        "delta_yaw_deg": 0.0,
+        "mean_left_mm_s": 37.499992371000005,
+        "mean_right_mm_s": 37.499992371000005
+      },
+      "calibrated": {
+        "duration_s": 2.0,
+        "x_mm": 170.063415527,
+        "y_mm": -2.148262262,
+        "delta_yaw_deg": -1.4547297577799658,
+        "mean_left_mm_s": 85.612045288,
+        "mean_right_mm_s": 84.46950531000002
+      }
+    },
+    "constant_22_35": {
+      "ideal": {
+        "duration_s": 2.0,
+        "x_mm": 69.72303009,
+        "y_mm": 12.662443161,
+        "delta_yaw_deg": 20.690102946900776,
+        "mean_left_mm_s": 27.50000381500001,
+        "mean_right_mm_s": 43.74998855599999
+      },
+      "calibrated": {
+        "duration_s": 2.0,
+        "x_mm": 129.818435669,
+        "y_mm": 75.405433655,
+        "delta_yaw_deg": 60.60362649576658,
+        "mean_left_mm_s": 54.88249206499999,
+        "mean_right_mm_s": 102.480453491
+      }
+    },
+    "constant_35_25": {
+      "ideal": {
+        "duration_s": 2.0,
+        "x_mm": 74.046401978,
+        "y_mm": -10.298436165,
+        "delta_yaw_deg": -15.9154882485693,
+        "mean_left_mm_s": 43.74998855599999,
+        "mean_right_mm_s": 31.25
+      },
+      "calibrated": {
+        "duration_s": 2.0,
+        "x_mm": 151.420761108,
+        "y_mm": -68.363517761,
+        "delta_yaw_deg": -48.8406814946782,
+        "mean_left_mm_s": 104.81800842300002,
+        "mean_right_mm_s": 66.4585495
+      }
+    },
+    "20261117_142228_719834_L_20": {
+      "ideal": {
+        "duration_s": 4.32,
+        "x_mm": 126.094390869,
+        "y_mm": 2.477965355,
+        "delta_yaw_deg": 8.307888659650512,
+        "mean_left_mm_s": 27.696755727240745,
+        "mean_right_mm_s": 30.717589307842598,
+        "encoder_odometry_position_rms_mm": 108.70315056596753,
+        "encoder_odometry_final_position_error_mm": 156.97854287164955,
+        "encoder_odometry_yaw_rms_deg": 6.874861711300472,
+        "encoder_odometry_final_yaw_error_deg": -13.48398812035522
+      },
+      "calibrated": {
+        "duration_s": 4.32,
+        "x_mm": 285.931396484,
+        "y_mm": 9.688724518,
+        "delta_yaw_deg": 21.71764345133611,
+        "mean_left_mm_s": 62.48162499174074,
+        "mean_right_mm_s": 70.37837833822222,
+        "encoder_odometry_position_rms_mm": 4.456379903300967,
+        "encoder_odometry_final_position_error_mm": 3.6191894629739774,
+        "encoder_odometry_yaw_rms_deg": 0.7071497426293348,
+        "encoder_odometry_final_yaw_error_deg": -0.07423332866962164
+      }
+    },
+    "20261117_164150_421076_L_50": {
+      "ideal": {
+        "duration_s": 5.04,
+        "x_mm": 156.07661438,
+        "y_mm": 4.835695744,
+        "delta_yaw_deg": 16.29747680416028,
+        "mean_left_mm_s": 28.546624032472224,
+        "mean_right_mm_s": 33.62599018651984,
+        "encoder_odometry_position_rms_mm": 124.09643375182691,
+        "encoder_odometry_final_position_error_mm": 181.07289959732566,
+        "encoder_odometry_yaw_rms_deg": 18.2913200232499,
+        "encoder_odometry_final_yaw_error_deg": -34.78801316749905
+      },
+      "calibrated": {
+        "duration_s": 5.04,
+        "x_mm": 348.402038574,
+        "y_mm": 18.682453156,
+        "delta_yaw_deg": 44.60700925687169,
+        "mean_left_mm_s": 64.09401551494841,
+        "mean_right_mm_s": 77.99649692707538,
+        "encoder_odometry_position_rms_mm": 21.387927256059925,
+        "encoder_odometry_final_position_error_mm": 29.676661666227222,
+        "encoder_odometry_yaw_rms_deg": 4.796238388670943,
+        "encoder_odometry_final_yaw_error_deg": -6.478480714787642
+      }
+    },
+    "20261117_170159_759357_L_75": {
+      "ideal": {
+        "duration_s": 5.63,
+        "x_mm": 178.116287231,
+        "y_mm": 17.871212006,
+        "delta_yaw_deg": 25.91041039868329,
+        "mean_left_mm_s": 28.485788342136768,
+        "mean_right_mm_s": 35.714919603637654,
+        "encoder_odometry_position_rms_mm": 134.07430705691573,
+        "encoder_odometry_final_position_error_mm": 191.84473417797366,
+        "encoder_odometry_yaw_rms_deg": 26.531262965009525,
+        "encoder_odometry_final_yaw_error_deg": -50.00363266717514
+      },
+      "calibrated": {
+        "duration_s": 5.63,
+        "x_mm": 374.531311035,
+        "y_mm": 80.14881134,
+        "delta_yaw_deg": 72.50798091844,
+        "mean_left_mm_s": 63.276220345230904,
+        "mean_right_mm_s": 83.50628246073357,
+        "encoder_odometry_position_rms_mm": 18.200222326028474,
+        "encoder_odometry_final_position_error_mm": 21.26239709774099,
+        "encoder_odometry_yaw_rms_deg": 2.577862542765488,
+        "encoder_odometry_final_yaw_error_deg": -3.4060621474184347
+      }
+    },
+    "20261117_170906_849232_L_85": {
+      "ideal": {
+        "duration_s": 5.83,
+        "x_mm": 184.027832031,
+        "y_mm": 15.533366203,
+        "delta_yaw_deg": 29.578942506698862,
+        "mean_left_mm_s": 28.096052794842198,
+        "mean_right_mm_s": 36.065609305524866,
+        "encoder_odometry_position_rms_mm": 136.8581907541139,
+        "encoder_odometry_final_position_error_mm": 192.5396944370674,
+        "encoder_odometry_yaw_rms_deg": 29.8356348083745,
+        "encoder_odometry_final_yaw_error_deg": -56.5165605786343
+      },
+      "calibrated": {
+        "duration_s": 5.83,
+        "x_mm": 373.455505371,
+        "y_mm": 93.657455444,
+        "delta_yaw_deg": 83.47227695492342,
+        "mean_left_mm_s": 61.897030472000004,
+        "mean_right_mm_s": 84.38727254189365,
+        "encoder_odometry_position_rms_mm": 12.549468578502907,
+        "encoder_odometry_final_position_error_mm": 13.965983702240049,
+        "encoder_odometry_yaw_rms_deg": 1.3744368624023193,
+        "encoder_odometry_final_yaw_error_deg": -2.6232261304097366
+      }
+    },
+    "20261119_132306_989523_R_20": {
+      "ideal": {
+        "duration_s": 4.39,
+        "x_mm": 132.057662964,
+        "y_mm": -1.485956788,
+        "delta_yaw_deg": -6.517398070880987,
+        "mean_left_mm_s": 31.258539491018222,
+        "mean_right_mm_s": 28.926533336371296,
+        "encoder_odometry_position_rms_mm": 108.75073364552092,
+        "encoder_odometry_final_position_error_mm": 159.21546042672668,
+        "encoder_odometry_yaw_rms_deg": 7.731040744351017,
+        "encoder_odometry_final_yaw_error_deg": 15.095715877043926
+      },
+      "calibrated": {
+        "duration_s": 4.39,
+        "x_mm": 302.318328857,
+        "y_mm": -18.624065399,
+        "delta_yaw_deg": -22.231423930850422,
+        "mean_left_mm_s": 73.20008283544419,
+        "mean_right_mm_s": 65.2453989363098,
+        "encoder_odometry_position_rms_mm": 13.904782248137996,
+        "encoder_odometry_final_position_error_mm": 14.710629763181728,
+        "encoder_odometry_yaw_rms_deg": 1.7372697619926663,
+        "encoder_odometry_final_yaw_error_deg": -0.6183099829255068
+      }
+    },
+    "20261119_134014_852323_R_50": {
+      "ideal": {
+        "duration_s": 5.25,
+        "x_mm": 165.521362305,
+        "y_mm": -12.288838387,
+        "delta_yaw_deg": -15.78817949020975,
+        "mean_left_mm_s": 34.0857131958781,
+        "mean_right_mm_s": 29.36190095458667,
+        "encoder_odometry_position_rms_mm": 132.3923730682031,
+        "encoder_odometry_final_position_error_mm": 196.42651138703826,
+        "encoder_odometry_yaw_rms_deg": 19.104471251076827,
+        "encoder_odometry_final_yaw_error_deg": 36.36931445884357
+      },
+      "calibrated": {
+        "duration_s": 5.25,
+        "x_mm": 365.335693359,
+        "y_mm": -68.181427002,
+        "delta_yaw_deg": -50.70033794419409,
+        "mean_left_mm_s": 80.81639040992,
+        "mean_right_mm_s": 65.64688026072382,
+        "encoder_odometry_position_rms_mm": 13.055813019544335,
+        "encoder_odometry_final_position_error_mm": 12.104397453529527,
+        "encoder_odometry_yaw_rms_deg": 0.9231674132696917,
+        "encoder_odometry_final_yaw_error_deg": 1.4571560048592256
+      }
+    },
+    "20261119_135724_754683_R_75": {
+      "ideal": {
+        "duration_s": 5.95,
+        "x_mm": 193.801452637,
+        "y_mm": -5.376107216,
+        "delta_yaw_deg": -24.135883617297477,
+        "mean_left_mm_s": 36.060925055836975,
+        "mean_right_mm_s": 29.68907223238151,
+        "encoder_odometry_position_rms_mm": 146.4591788162805,
+        "encoder_odometry_final_position_error_mm": 213.76473197357382,
+        "encoder_odometry_yaw_rms_deg": 27.970932944893246,
+        "encoder_odometry_final_yaw_error_deg": 52.671400708465676
+      },
+      "calibrated": {
+        "duration_s": 5.95,
+        "x_mm": 403.593231201,
+        "y_mm": -97.135108948,
+        "delta_yaw_deg": -76.38512495431043,
+        "mean_left_mm_s": 86.17103930556975,
+        "mean_right_mm_s": 66.00541806273614,
+        "encoder_odometry_position_rms_mm": 15.238645449839947,
+        "encoder_odometry_final_position_error_mm": 15.347682600896787,
+        "encoder_odometry_yaw_rms_deg": 1.4408112145022924,
+        "encoder_odometry_final_yaw_error_deg": 0.4221593714527314
+      }
+    },
+    "20261119_140445_862305_R_85": {
+      "ideal": {
+        "duration_s": 6.24,
+        "x_mm": 203.217041016,
+        "y_mm": -16.278110504,
+        "delta_yaw_deg": -26.769858493239642,
+        "mean_left_mm_s": 36.41426379870834,
+        "mean_right_mm_s": 29.675477578189103,
+        "encoder_odometry_position_rms_mm": 153.14512632308694,
+        "encoder_odometry_final_position_error_mm": 221.76961335532556,
+        "encoder_odometry_yaw_rms_deg": 31.771741806462938,
+        "encoder_odometry_final_yaw_error_deg": 59.682597355755796
+      },
+      "calibrated": {
+        "duration_s": 6.24,
+        "x_mm": 405.681243896,
+        "y_mm": -132.18270874,
+        "delta_yaw_deg": -84.39502559857317,
+        "mean_left_mm_s": 87.02301754096473,
+        "mean_right_mm_s": 65.77824925166026,
+        "encoder_odometry_position_rms_mm": 12.443929732815871,
+        "encoder_odometry_final_position_error_mm": 12.161147614977343,
+        "encoder_odometry_yaw_rms_deg": 1.2229122819491904,
+        "encoder_odometry_final_yaw_error_deg": 2.057430250422273
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "tested_at_utc": "2026-11-19T17:37:09.639767+00:00",
+  "tree2": "legacy",
+  "platform": "Processing 4.5.7, real Java-mode compiler and core; course PDE physics",
+  "physics_step_ms": 10,
+  "control_step_ms": 50,
+  "goal_tolerance_mm": 5,
+  "motor_model": "Course linear PWM-to-wheel-speed model; no measured friction or slip",
+  "passed_routes": 7,
+  "routes": [
+    {
+      "route": "straight",
+      "success": "true",
+      "terminal": "true",
+      "seconds": "5.50",
+      "goal_error_mm": "4.749878",
+      "remaining_mm": "5.000000",
+      "reason": "Reached endpoint"
+    },
+    {
+      "route": "right_angle",
+      "success": "true",
+      "terminal": "true",
+      "seconds": "7.70",
+      "goal_error_mm": "4.900857",
+      "remaining_mm": "5.000000",
+      "reason": "Reached endpoint"
+    },
+    {
+      "route": "closed_square",
+      "success": "true",
+      "terminal": "true",
+      "seconds": "15.45",
+      "goal_error_mm": "4.902673",
+      "remaining_mm": "5.000000",
+      "reason": "Reached endpoint"
+    },
+    {
+      "route": "s_curve",
+      "success": "true",
+      "terminal": "true",
+      "seconds": "9.90",
+      "goal_error_mm": "4.817867",
+      "remaining_mm": "3.420185",
+      "reason": "Reached endpoint"
+    },
+    {
+      "route": "crossing",
+      "success": "false",
+      "terminal": "false",
+      "seconds": "18.25",
+      "goal_error_mm": "5.059894",
+      "remaining_mm": "3.116882",
+      "reason": "Tree1 STOP before geometric endpoint"
+    },
+    {
+      "route": "reverse",
+      "success": "true",
+      "terminal": "true",
+      "seconds": "7.05",
+      "goal_error_mm": "4.875001",
+      "remaining_mm": "5.000000",
+      "reason": "Reached endpoint"
+    },
+    {
+      "route": "rotate_start",
+      "success": "true",
+      "terminal": "true",
+      "seconds": "6.60",
+      "goal_error_mm": "4.412288",
+      "remaining_mm": "4.000000",
+      "reason": "Reached endpoint"
+    },
+    {
+      "route": "duplicates",
+      "success": "true",
+      "terminal": "true",
+      "seconds": "6.30",
+      "goal_error_mm": "4.751507",
+      "remaining_mm": "4.000000",
+      "reason": "Reached endpoint"
+    }
+  ],
+  "java_cpp_parity": null,
+  "java_cpp_parity_skipped": true,
+  "processing_logic_checks": 86,
+  "source_sha256": {
+    "DigitalTwin\\Automation.pde": "cc9db7ce5106f0bba18737d5af6f955c676a10dfe711a6ce3fbde3588e47d285",
+    "DigitalTwin\\Controller.pde": "0c5b33452b44ee7d130a6ba0f7a99f407aa9db2677d4eb3935c0dc8986f01445",
+    "DigitalTwin\\DigitalTwin.pde": "99e302f51e2e84b7a1608f505e3f01dcad37bc200cb02e388f2e3b121554e7a5",
+    "DigitalTwin\\Graphing.pde": "281a61f8eaeac6413e86f1619dd780243ec611263e631cf3afb3f81176ed3b95",
+    "DigitalTwin\\MotorsModel.pde": "c6d0a6b621201d154b4a63204b570f1ef201bc4dbcdabf15967ce9b273029152",
+    "DigitalTwin\\OdometryModel.pde": "1e83ed6f1f32d12f217d42594587210d79fc39a9245b9b64817065b4da9d5ba9",
+    "DigitalTwin\\RobotSimulation.pde": "7f9ad31c50ff3e4f6b966db44abfc0f6472eb0d36323e3229ea32821ea21da11",
+    "DigitalTwin\\RouteEditor.pde": "b89b86d63360a3a381108ac6d6af4946d0c69a4b54d46a7bd978ad08086c9fb0",
+    "DigitalTwin\\Simulator.pde": "e10850660fdcf4bf761377a5df20100d2e276c60c787774654cdc66acf82b9e4",
+    "DigitalTwin\\SurfaceSensorModel.pde": "c54836e3815437807fd88772b6d04430f1246f9dd1a117390dd4bf445d9ab104",
+    "DigitalTwin\\TCPTelemetry.pde": "4ea2bfffa1534e8ea6a668731018018e081ad24b18f2bd8834bfe2af2c72075b",
+    "DigitalTwin\\TreeModels.java": "7d3ab9eb75c56fa9bf6a2a630b04be0569ec80e494ae756848679fd0b61a5456",
+    "DigitalTwin\\TwoTreeController.java": "003170c12a7ae2d7264713d13e511d0be2c0ec968029d48ecb564a3d614c2bcb"
+  }
+}

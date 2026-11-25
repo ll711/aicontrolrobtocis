@@ -1,0 +1,77 @@
+{
+  "rows": 323825,
+  "models": {
+    "left": {
+      "gain": 3.841193451594998,
+      "intercept": -29.623763378566704,
+      "support_min_pwm": 22.0,
+      "support_max_pwm": 41.0,
+      "selected": "affine",
+      "low_pwm": "unvalidated linear bridge to zero",
+      "negative_pwm": "uncalibrated original ideal fallback",
+      "high_pwm": "unvalidated proportional extension"
+    },
+    "right": {
+      "gain": 3.6021909445710736,
+      "intercept": -23.596223709593474,
+      "support_min_pwm": 25.0,
+      "support_max_pwm": 41.0,
+      "selected": "affine",
+      "low_pwm": "unvalidated linear bridge to zero",
+      "negative_pwm": "uncalibrated original ideal fallback",
+      "high_pwm": "unvalidated proportional extension"
+    }
+  },
+  "response": {
+    "noise": {
+      "left": {
+        "telemetry_change_gap_ms_median": 100.0,
+        "telemetry_change_gap_ms_p90": 200.0,
+        "count20_minus_count100_rms_mm_s": 6.283386642429314,
+        "telemetry_minus_encoder100_rms_mm_s": 3.2912928773871455
+      },
+      "right": {
+        "telemetry_change_gap_ms_median": 100.0,
+        "telemetry_change_gap_ms_p90": 200.0,
+        "count20_minus_count100_rms_mm_s": 6.279136356186651,
+        "telemetry_minus_encoder100_rms_mm_s": 3.035355757842773
+      }
+    },
+    "turn_half_response": {
+      "L_left": {
+        "measured_events": 224,
+        "median_s": 0.06,
+        "p90_s": 0.08
+      },
+      "L_right": {
+        "measured_events": 230,
+        "median_s": 0.06,
+        "p90_s": 0.08
+      },
+      "R_left": {
+        "measured_events": 254,
+        "median_s": 0.06,
+        "p90_s": 0.08
+      },
+      "R_right": {
+        "measured_events": 43,
+        "median_s": 0.08,
+        "p90_s": 0.1360000000000001
+      }
+    },
+    "startup_ramp": {
+      "left": {
+        "events": 720,
+        "median_first_motion_pwm": 24.0,
+        "median_first_encoder_motion_delay_ms": 40.0
+      },
+      "right": {
+        "events": 720,
+        "median_first_motion_pwm": 26.0,
+        "median_first_encoder_motion_delay_ms": 40.0
+      }
+    },
+    "yaw_count_increment_rmse_rad": 2.2230065135742e-06,
+    "yaw_count_increment_max_abs_rad": 9.88310045920565e-06
+  }
+}

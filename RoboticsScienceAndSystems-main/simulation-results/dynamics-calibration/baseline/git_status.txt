@@ -1,0 +1,26 @@
+ M DigitalTwin/DigitalTwin.pde
+ M DigitalTwin/README_SIMULATION.md
+ M DigitalTwin/Simulator.pde
+ M RunSimulation.ps1
+ M docs/tree2_ablation.json
+ M tests/run_processing_simulation_checks.py
+?? DigitalTwin/Automation.pde
+?? artifacts/gui-probe/
+?? artifacts/gui-square/
+?? docs/DIGITAL_TWIN_TREE2_COMPARISON.md
+?? docs/figures/
+?? docs/tree2_analysis_details.json
+?? docs/tree2_comparison_metrics.json
+?? simulation-results/control-legacy/
+?? simulation-results/control-measured/
+?? simulation-results/gui-probe-d3d.csv
+?? simulation-results/gui-square-measured.csv
+?? simulation-results/legacy-tree2/
+?? simulation-results/logs/
+?? simulation-results/measured-tree2/
+?? tests/ProcessingControlTests.java
+?? tests/__pycache__/
+?? tests/run_processing_control_checks.py
+?? tools/__pycache__/
+?? tools/analyze_tree2_runs.py
+?? tools/analyze_turn_details.py

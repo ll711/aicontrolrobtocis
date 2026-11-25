@@ -1,0 +1,9 @@
+route,success,terminal,seconds,goal_error_mm,remaining_mm,reason
+straight,true,true,5.50,4.749878,5.000000,Reached endpoint
+right_angle,true,true,12.90,4.713918,5.000000,Reached endpoint
+closed_square,false,false,31.90,5.011459,4.000000,Tree1 STOP before geometric endpoint
+s_curve,true,true,27.65,4.870454,4.420185,Reached endpoint
+crossing,true,true,30.75,4.978489,4.116882,Reached endpoint
+reverse,true,true,7.05,4.937408,5.000000,Reached endpoint
+rotate_start,true,true,11.45,4.699841,5.000000,Reached endpoint
+duplicates,true,true,12.20,4.985731,4.000000,Reached endpoint

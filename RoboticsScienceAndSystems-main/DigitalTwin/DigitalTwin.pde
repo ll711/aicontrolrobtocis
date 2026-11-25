@@ -14,9 +14,28 @@ final float SURFACE_OFFSET_Y_MM = 0.0;
 /** @brief Application-level owner of the simulated robot and UI. */
 Simulator simulator;
 
-/** @brief Configures Processing's initial drawing surface. */
+/** @brief Optional scripted UI actions used for reproducible GUI runs. */
+Automation_c automation;
+
+/** @brief Configures Processing's initial drawing surface.
+ *  @details DIGITALTWIN_SIZE=WIDTHxHEIGHT overrides the window in sketch units.
+ *  A HiDPI display renders it at pixelDensity(2), so 780x470 is 1560x940 px. */
 void settings() {
-  size(WINDOW_WIDTH, WINDOW_HEIGHT);
+  int canvasWidth = WINDOW_WIDTH;
+  int canvasHeight = WINDOW_HEIGHT;
+  String override = System.getenv("DIGITALTWIN_SIZE");
+  if (override != null && override.indexOf('x') > 0) {
+    String[] parts = override.trim().split("x");
+    try {
+      canvasWidth = Integer.parseInt(parts[0].trim());
+      canvasHeight = Integer.parseInt(parts[1].trim());
+    }
+    catch (Exception ignored) {
+      canvasWidth = WINDOW_WIDTH;
+      canvasHeight = WINDOW_HEIGHT;
+    }
+  }
+  size(canvasWidth, canvasHeight);
 }
 
 /** @brief Creates the resizable simulator window and its application state. */
@@ -31,12 +50,14 @@ void setup() {
   //surface.setLocation(0, 0);
   surface.setTitle("Robot Route Studio - Two-tree simulation / physical robot");
   simulator = new Simulator(this, SURFACE_OFFSET_X_MM, SURFACE_OFFSET_Y_MM);
+  automation = new Automation_c(simulator);
   
 }
 
 /** @brief Advances the application state and renders one frame. */
 void draw() {
   simulator.update();
+  automation.update();
   simulator.draw();
 }
 

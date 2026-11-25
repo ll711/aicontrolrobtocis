@@ -1,0 +1,8 @@
+host_time_s,t_ms,test_id,event,detail
+1795401632.0672,5906,0,ARMED,SERIAL
+1795401632.0808,5914,1,START,FWD;pwm_l=40;pwm_r=40;ms=1500;enc_l=8;enc_r=11
+1795401632.1290,5970,1,FIRST_COUNT,R;elapsed_ms=56
+1795401632.2008,6040,1,FIRST_COUNT,L;elapsed_ms=126
+1795401633.0788,6920,1,FAULT,no_encoder_motion_left
+1795401633.1816,7020,1,STILL,since_stop_ms=100;last_motion_ms=0;coast_l=0;coast_r=0
+1795401634.9077,8747,1,FAULT_CLEARED,no_encoder_motion_left

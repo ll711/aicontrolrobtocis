@@ -1,0 +1,8 @@
+air
+--serial
+COM3
+--pwm
+30
+--yes
+--operator-note
+operator confirmed in chat: wheels lifted, motor power cut-off at hand

@@ -1,0 +1,17 @@
+{
+  "mode": "air",
+  "serial": "COM3",
+  "tcp": false,
+  "host": "192.168.4.1",
+  "port": 80,
+  "pwm": 40,
+  "ms": 1500,
+  "dir": null,
+  "trial": 0,
+  "program": "AIR",
+  "yes": true,
+  "operator_note": "operator 02:40: test forward and reverse again (+-40, 1500 ms), wheels lifted",
+  "out": "D:\\Github\\aicontrolrobtocis\\RoboticsScienceAndSystems-main\\hardware_tests\\straight_test\\runs",
+  "started": "20261123_024029",
+  "mm_per_count_nominal": 0.2805776302396689
+}

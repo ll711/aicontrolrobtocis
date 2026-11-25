@@ -1,0 +1,16 @@
+{
+  "mode": "chain",
+  "serial": "COM3",
+  "tcp": false,
+  "host": "192.168.4.1",
+  "port": 80,
+  "pwm": 30,
+  "ms": 500,
+  "dir": null,
+  "trial": 0,
+  "yes": true,
+  "operator_note": "wheels lifted (operator), drive-chain diagnostic requested by operator",
+  "out": "D:\\Github\\aicontrolrobtocis\\RoboticsScienceAndSystems-main\\hardware_tests\\straight_test\\runs",
+  "started": "20261123_022356",
+  "mm_per_count_nominal": 0.2805776302396689
+}

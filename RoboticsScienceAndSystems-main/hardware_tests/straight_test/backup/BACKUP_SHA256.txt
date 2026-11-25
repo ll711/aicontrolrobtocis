@@ -1,0 +1,2 @@
+e2add47fb07d9a44c4e6e337f614c998a438ed57069a1becfe7055f20e95f281  stampc3_full_A.bin
+e2add47fb07d9a44c4e6e337f614c998a438ed57069a1becfe7055f20e95f281  stampc3_full_B.bin

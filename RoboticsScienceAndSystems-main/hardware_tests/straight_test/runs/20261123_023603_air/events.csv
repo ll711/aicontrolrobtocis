@@ -1,0 +1,7 @@
+host_time_s,t_ms,test_id,event,detail
+1795401366.2043,156579,2,ARMED,SERIAL
+1795401366.2180,156587,3,START,FWD;pwm_l=30;pwm_r=30;ms=500;enc_l=-989;enc_r=1009
+1795401366.4174,156792,3,FIRST_COUNT,L;elapsed_ms=205
+1795401366.7173,157092,3,END,DURATION_DONE;elapsed_ms=505;d_l=1;d_r=0
+1795401366.8230,157192,3,STILL,since_stop_ms=100;last_motion_ms=0;coast_l=0;coast_r=0
+1795401367.7162,158093,3,DISARMED,post_window_done

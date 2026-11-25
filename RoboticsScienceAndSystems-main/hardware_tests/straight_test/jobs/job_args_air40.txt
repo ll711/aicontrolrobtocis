@@ -1,0 +1,8 @@
+air
+--serial
+COM3
+--pwm
+40
+--yes
+--operator-note
+operator raised test PWM to 40 (chat 02:36); wheels lifted

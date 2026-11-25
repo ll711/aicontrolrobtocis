@@ -1,0 +1,1 @@
+AIR_RESULT: ABORT: reverse air run not clean (fault / sign / no stop confirmation)

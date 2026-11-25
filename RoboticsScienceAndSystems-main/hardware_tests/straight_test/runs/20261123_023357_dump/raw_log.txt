@@ -1,0 +1,10 @@
+1795401238.1409	RX	T,28518,0,DISARMED,0,0,0,0,0,1,1,0,0,0,0,0.0,0.0,0,none
+1795401238.6409	RX	T,29018,0,DISARMED,0,0,0,0,0,1,1,0,0,0,0,0.0,0.0,0,none
+1795401239.1409	RX	T,29518,0,DISARMED,0,0,0,0,0,1,1,0,0,0,0,0.0,0.0,0,none
+1795401239.3797	TX	ID
+1795401239.3920	RX	ACK ID straight_test v5 pwm_abs=20..100 dur_ms=100..2000 hb_ms=400 team=scuteam team_ok=1
+1795401239.3922	TX	DUMP
+1795401239.4004	RX	H,t_ms,test_id,state,dir,cmd_pwm_l,cmd_pwm_r,sent_pwm_l,sent_pwm_r,motor_ok,enc_ok,enc_l,enc_r,d_l,d_r,cps_l,cps_r,elapsed_ms,fault
+1795401239.5077	RX	ACK DUMP BEGIN source=none bytes=0
+1795401239.5078	RX	ACK DUMP END
+1795401239.5083	TX	STOP

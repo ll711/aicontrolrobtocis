@@ -1,0 +1,19 @@
+{
+  "diag_before": "ACK DIAG motion_ok=1 m_state=0 m_mode=0 m_ms=0 selftest_ok=1 st_state=0 motor_mask=0 enc_mask=0 surf_mask=0 st_dl=0 st_dr=0 geom_ok=1 rl=16.50 rr=16.50 sep=86.18 pose_ok=1 x=0.0 y=0.0 th=0.000 surf_ok=1 s=3410,568,1217,687,3410",
+  "diag_after_helper": "ACK DIAG motion_ok=1 m_state=4 m_mode=1 m_ms=2003 selftest_ok=1 st_state=0 motor_mask=0 enc_mask=0 surf_mask=0 st_dl=0 st_dr=0 geom_ok=1 rl=16.50 rr=16.50 sep=86.18 pose_ok=1 x=15.3 y=2.8 th=0.363 surf_ok=1 s=3410,537,1160,663,3410",
+  "diag_after_selftest": "ACK DIAG motion_ok=1 m_state=4 m_mode=1 m_ms=2003 selftest_ok=1 st_state=2 motor_mask=3 enc_mask=3 surf_mask=14 st_dl=-981 st_dr=893 geom_ok=1 rl=16.50 rr=16.50 sep=86.18 pose_ok=1 x=15.2 y=2.0 th=6.708 surf_ok=1 s=3410,564,1224,690,3410",
+  "static_after": {
+    "ok": true,
+    "enc_l": "-989",
+    "enc_r": "1009",
+    "drift_l": 0,
+    "drift_r": 0,
+    "sent_pwm": [
+      "0",
+      "0"
+    ],
+    "state": "DISARMED",
+    "enc_ok": "1",
+    "motor_ok": "1"
+  }
+}

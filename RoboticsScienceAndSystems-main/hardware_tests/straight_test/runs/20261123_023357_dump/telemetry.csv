@@ -1,0 +1,4 @@
+host_time_s,t_ms,test_id,state,dir,cmd_pwm_l,cmd_pwm_r,sent_pwm_l,sent_pwm_r,motor_ok,enc_ok,enc_l,enc_r,d_l,d_r,cps_l,cps_r,elapsed_ms,fault
+1795401238.1411,28518,0,DISARMED,0,0,0,0,0,1,1,0,0,0,0,0.0,0.0,0,none
+1795401238.6410,29018,0,DISARMED,0,0,0,0,0,1,1,0,0,0,0,0.0,0.0,0,none
+1795401239.1409,29518,0,DISARMED,0,0,0,0,0,1,1,0,0,0,0,0.0,0.0,0,none

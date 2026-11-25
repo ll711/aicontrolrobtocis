@@ -1,0 +1,17 @@
+{
+  "mode": "air",
+  "serial": "COM3",
+  "tcp": false,
+  "host": "192.168.4.1",
+  "port": 80,
+  "pwm": 40,
+  "ms": 500,
+  "dir": null,
+  "trial": 0,
+  "program": "AIR",
+  "yes": true,
+  "operator_note": "operator raised test PWM to 40 (chat 02:36); wheels lifted",
+  "out": "D:\\Github\\aicontrolrobtocis\\RoboticsScienceAndSystems-main\\hardware_tests\\straight_test\\runs",
+  "started": "20261123_023709",
+  "mm_per_count_nominal": 0.2805776302396689
+}

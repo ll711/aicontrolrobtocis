@@ -1,0 +1,43 @@
+session folder: D:\Github\aicontrolrobtocis\RoboticsScienceAndSystems-main\hardware_tests\straight_test\runs\20261123_024226_chain
+   ACK ID straight_test v5 pwm_abs=20..100 dur_ms=100..2000 hb_ms=400 team=scuteam team_ok=1
+   ACK STOP
+   ACK TELEM DISARMED fault=none
+   ACK TELEM DISARMED fault=none
+   static check: {'ok': True, 'enc_l': '9', 'enc_r': '13', 'drift_l': 0, 'drift_r': 0, 'sent_pwm': ('0', '0'), 'state': 'DISARMED', 'enc_ok': '1', 'motor_ok': '1'}
+
+DRIVE-CHAIN DIAGNOSTIC (wheels lifted): DIAG, HELPER +30 mm (32U4 internal PWM),
+DIAG, SELFTEST (~2 s in-place spin, 32U4 internal PWM), DIAG.
+   --yes given: operator confirmation recorded in chat (LIFTED)
+   ACK DIAG motion_ok=1 m_state=0 m_mode=0 m_ms=0 selftest_ok=1 st_state=0 motor_mask=0 enc_mask=0 surf_mask=0 st_dl=0 st_dr=0 geom_ok=1 rl=16.50 rr=16.50 sep=86.18 pose_ok=1 x=3.2 y=0.1 th=0.013 surf_ok=1 s=3410,918,1684,1028,3410
+   ACK ARM channel=SERIAL window_ms=10000
+   event ARMED SERIAL
+   ACK HELPER test_id=2 mm=30.0
+   event START HELPER;mm=30.0;enc_l=9;enc_r=13
+   event EXT_START HELPER;i2c_ok=1
+   event END EXTERNAL_TIMEOUT;elapsed_ms=2000;d_l=0;d_r=0
+   event STILL since_stop_ms=100;last_motion_ms=0;coast_l=0;coast_r=0
+   event DISARMED post_window_done
+   summary: {"label": "chain_helper_fwd_30mm", "test_id": 2, "command": "HELPER 30", "events": ["START:HELPER;mm=30.0;enc_l=9;enc_r=13", "EXT_START:HELPER;i2c_ok=1", "END:EXTERNAL_TIMEOUT;elapsed_ms=2000;d_l=0;d_r=0", "STILL:since_stop_ms=100;last_motion_ms=0;coast_l=0;coast_r=0", "DISARMED:post_window_done"], "d_l_counts_total": 0, "d_r_counts_total": 0, "max_abs_cps_l": 0.0, "max_abs_cps_r": 0.0, "host_wall_s": 3.13, "wheels_moved": false}
+   ACK STOP
+   ACK DIAG motion_ok=1 m_state=4 m_mode=1 m_ms=2003 selftest_ok=1 st_state=0 motor_mask=0 enc_mask=0 surf_mask=0 st_dl=0 st_dr=0 geom_ok=1 rl=16.50 rr=16.50 sep=86.18 pose_ok=1 x=3.2 y=0.1 th=0.013 surf_ok=1 s=3410,920,1687,1037,3410
+   ACK ARM channel=SERIAL window_ms=10000
+   event ARMED SERIAL
+   ACK SELFTEST test_id=3 mm=0.0
+   event START SELFTEST;mm=0.0;enc_l=9;enc_r=13
+   event EXT_START SELFTEST;i2c_ok=1
+   event FIRST_COUNT L;elapsed_ms=26
+   event FIRST_COUNT R;elapsed_ms=46
+   event EXT_STATUS SELFTEST_COMPLETE;state=2;motor_mask=3;enc_mask=3;surf_mask=14;mw_elapsed_ms=2000;mw_dl=-346;mw_dr=386;seen_running=1
+   event END SELFTEST_COMPLETE;elapsed_ms=2017;d_l=-346;d_r=386
+   event STILL since_stop_ms=120;last_motion_ms=20;coast_l=1;coast_r=0
+   event DISARMED post_window_done
+   summary: {"label": "chain_selftest", "test_id": 3, "command": "SELFTEST", "events": ["START:SELFTEST;mm=0.0;enc_l=9;enc_r=13", "EXT_START:SELFTEST;i2c_ok=1", "FIRST_COUNT:L;elapsed_ms=26", "FIRST_COUNT:R;elapsed_ms=46", "EXT_STATUS:SELFTEST_COMPLETE;state=2;motor_mask=3;enc_mask=3;surf_mask=14;mw_elapsed_ms=2000;mw_dl=-346;mw_dr=386;seen_running=1", "END:SELFTEST_COMPLETE;elapsed_ms=2017;d_l=-346;d_r=386", "STILL:since_stop_ms=120;last_motion_ms=20;coast_l=1;coast_r=0", "DISARMED:post_window_done"], "d_l_counts_total": -345, "d_r_counts_total": 386, "max_abs_cps_l": 400.0, "max_abs_cps_r": 280.0, "host_wall_s": 3.15, "wheels_moved": true}
+   ACK STOP
+   ACK DIAG motion_ok=1 m_state=4 m_mode=1 m_ms=2003 selftest_ok=1 st_state=2 motor_mask=3 enc_mask=3 surf_mask=14 st_dl=-346 st_dr=386 geom_ok=1 rl=16.50 rr=16.50 sep=86.18 pose_ok=1 x=-13.4 y=7.0 th=2.468 surf_ok=1 s=3410,808,1603,949,3410
+   ACK TELEM DISARMED fault=none
+   ACK TELEM DISARMED fault=none
+   static check: {'ok': True, 'enc_l': '-336', 'enc_r': '399', 'drift_l': 0, 'drift_r': 0, 'sent_pwm': ('0', '0'), 'state': 'DISARMED', 'enc_ok': '1', 'motor_ok': '1'}
+CHAIN_RESULT: moved=['chain_selftest'] static_after_ok=True
+saved in D:\Github\aicontrolrobtocis\RoboticsScienceAndSystems-main\hardware_tests\straight_test\runs\20261123_024226_chain
+EXIT=0 
+JOB_DONE 

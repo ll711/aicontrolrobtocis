@@ -1,0 +1,1 @@
+CHAIN_RESULT: moved=['chain_helper_fwd_30mm', 'chain_selftest'] static_after_ok=True

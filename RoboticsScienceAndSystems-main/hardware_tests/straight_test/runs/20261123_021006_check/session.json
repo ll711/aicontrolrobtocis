@@ -1,0 +1,16 @@
+{
+  "mode": "check",
+  "serial": "COM3",
+  "tcp": false,
+  "host": "192.168.4.1",
+  "port": 80,
+  "pwm": 30,
+  "ms": 500,
+  "dir": null,
+  "trial": 0,
+  "yes": false,
+  "operator_note": "static check after v2 (team name) flash",
+  "out": "D:\\Github\\aicontrolrobtocis\\RoboticsScienceAndSystems-main\\hardware_tests\\straight_test\\runs",
+  "started": "20261123_021006",
+  "mm_per_count_nominal": 0.2805776302396689
+}

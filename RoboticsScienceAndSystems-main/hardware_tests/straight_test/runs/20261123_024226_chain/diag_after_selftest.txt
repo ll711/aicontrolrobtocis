@@ -1,0 +1,1 @@
+ACK DIAG motion_ok=1 m_state=4 m_mode=1 m_ms=2003 selftest_ok=1 st_state=2 motor_mask=3 enc_mask=3 surf_mask=14 st_dl=-346 st_dr=386 geom_ok=1 rl=16.50 rr=16.50 sep=86.18 pose_ok=1 x=-13.4 y=7.0 th=2.468 surf_ok=1 s=3410,808,1603,949,3410

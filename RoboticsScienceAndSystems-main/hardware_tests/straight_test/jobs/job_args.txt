@@ -1,0 +1,6 @@
+chain
+--serial
+COM3
+--yes
+--operator-note
+operator 02:41: no movement, check again (self-test)

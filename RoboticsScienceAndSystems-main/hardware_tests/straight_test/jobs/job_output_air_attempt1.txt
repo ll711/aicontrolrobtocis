@@ -1,0 +1,31 @@
+session folder: D:\Github\aicontrolrobtocis\RoboticsScienceAndSystems-main\hardware_tests\straight_test\runs\20261123_020532_air
+   ACK ID straight_test v1 pwm_abs=28..40 dur_ms=100..2000 hb_ms=400
+   ACK STOP
+   ACK TELEM DISARMED fault=none
+   ACK TELEM DISARMED fault=none
+   static check: {'ok': True, 'enc_l': '0', 'enc_r': '-4', 'drift_l': 0, 'drift_r': 0, 'sent_pwm': ('0', '0'), 'state': 'DISARMED', 'enc_ok': '1', 'motor_ok': '1'}
+
+AIR TEST: both wheels OFF the ground, operator can cut motor power at once.
+Sequence: FWD +30 500 ms, stop 1000 ms, REV -30 500 ms, STOP, then
+STOP-command check and heartbeat-loss check (FWD +30).
+   --yes given: operator confirmation recorded in chat (LIFTED)
+   ACK ARM channel=SERIAL window_ms=10000
+   event ARMED SERIAL
+   ACK FWD test_id=1 pwm=30,30 ms=500
+   event START FWD;pwm_l=30;pwm_r=30;ms=500;enc_l=0;enc_r=-4
+   event FAULT no_encoder_motion_left
+   event STILL since_stop_ms=100;last_motion_ms=0;coast_l=0;coast_r=0
+   summary: {"label": "air_fwd", "test_id": 1, "direction": "fwd", "target_pwm_l": 30, "target_pwm_r": 30, "target_ms": 500, "pred_ground_fwd_mm_s_l": 87.7, "pred_ground_fwd_mm_s_r": 86.4, "pred_spin_cal_mm_s_l": 97.2, "pred_spin_cal_mm_s_r": 97.1, "prediction_note": "forward ground data", "host_wall_s": 2.36, "sent_pwm_l_values": ["30"], "sent_pwm_r_values": ["30"], "run_elapsed_ms_last": 486, "steady_cps_l": 0.0, "steady_cps_r": 0.0, "steady_mm_s_l_nominal_r16": 0.0, "steady_mm_s_r_nominal_r16": 0.0, "d_l_counts_total": 0, "d_r_counts_total": 0, "enc_dist_l_mm_nominal": 0.0, "enc_dist_r_mm_nominal": 0.0, "encoder_sign_ok": false, "first_count_l": null, "first_count_r": null, "end": null, "fault": "no_encoder_motion_left", "estop": null, "still": "since_stop_ms=100;last_motion_ms=0;coast_l=0;coast_r=0", "telemetry_rows": 28}
+   event FAULT_CLEARED no_encoder_motion_left
+   ACK STOP
+   ACK TELEM DISARMED fault=none
+   ACK TELEM DISARMED fault=none
+   static check: {'ok': True, 'enc_l': '0', 'enc_r': '-4', 'drift_l': 0, 'drift_r': 0, 'sent_pwm': ('0', '0'), 'state': 'DISARMED', 'enc_ok': '1', 'motor_ok': '1'}
+   ACK STOP
+   ACK TELEM DISARMED fault=none
+   ACK TELEM DISARMED fault=none
+   static check: {'ok': True, 'enc_l': '0', 'enc_r': '-4', 'drift_l': 0, 'drift_r': 0, 'sent_pwm': ('0', '0'), 'state': 'DISARMED', 'enc_ok': '1', 'motor_ok': '1'}
+AIR_RESULT: ABORT: forward air run not clean (fault / sign / no stop confirmation)
+saved in D:\Github\aicontrolrobtocis\RoboticsScienceAndSystems-main\hardware_tests\straight_test\runs\20261123_020532_air
+EXIT=0 
+JOB_DONE 

@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "enc_l": "9",
+  "enc_r": "13",
+  "drift_l": 0,
+  "drift_r": 0,
+  "sent_pwm": [
+    "0",
+    "0"
+  ],
+  "state": "DISARMED",
+  "enc_ok": "1",
+  "motor_ok": "1"
+}

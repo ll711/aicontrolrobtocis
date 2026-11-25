@@ -1,0 +1,16 @@
+==== where
+C:\Users\HERO\AppData\Local\Python\pythoncore-3.14-64\Scripts\pio.exe
+C:\Users\HERO\AppData\Local\Microsoft\WindowsApps\python.exe
+C:\Users\HERO\AppData\Local\Python\bin\python.exe
+C:\Users\HERO\AppData\Local\Microsoft\WindowsApps\py.exe
+==== python pyserial
+C:\Users\HERO\AppData\Local\Python\pythoncore-3.14-64\python.exe 3.14.7 pyserial 3.5
+==== py pyserial
+C:\Users\HERO\AppData\Local\Python\pythoncore-3.14-64\python.exe 3.14.7 pyserial 3.5
+==== pio python
+C:\Users\HERO\AppData\Local\Python\pythoncore-3.14-64\Scripts\pio.exe
+==== calibration report search D:\Github
+找不到文件
+==== esptool
+esptool.py
+DONE

@@ -1,0 +1,5 @@
+dump
+--serial
+COM3
+--operator-note
+download offline AIR log

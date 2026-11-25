@@ -1,0 +1,17 @@
+{
+  "mode": "dump",
+  "serial": "COM3",
+  "tcp": false,
+  "host": "192.168.4.1",
+  "port": 80,
+  "pwm": 30,
+  "ms": 500,
+  "dir": null,
+  "trial": 0,
+  "program": "AIR",
+  "yes": false,
+  "operator_note": "download offline AIR log",
+  "out": "D:\\Github\\aicontrolrobtocis\\RoboticsScienceAndSystems-main\\hardware_tests\\straight_test\\runs",
+  "started": "20261123_023357",
+  "mm_per_count_nominal": 0.2805776302396689
+}

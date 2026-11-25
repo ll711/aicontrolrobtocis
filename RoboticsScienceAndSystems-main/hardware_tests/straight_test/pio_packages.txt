@@ -1,0 +1,4 @@
+framework-arduinoespressif32
+tool-esptoolpy
+tool-scons
+toolchain-riscv32-esp

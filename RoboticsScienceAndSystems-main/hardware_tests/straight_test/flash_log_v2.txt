@@ -1,0 +1,133 @@
+==== 2026/11/23 ÖÜÒ»  2:09:35.85
+Processing straight_test (platform: espressif32@6.8.1; framework: arduino; board: esp32-c3-devkitm-1)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (6.8.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 1.40501.0 (4.5.1) 
+ - tool-mkfatfs @ 2.0.1 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-mkspiffs @ 2.230.0 (2.30) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ deep+, Compatibility ~ soft
+Found 33 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- Wire @ 2.0.0
+|-- WiFi @ 2.0.0
+Building in release mode
+Compiling .pio\build\straight_test\src\StraightTestCore.cpp.o
+Compiling .pio\build\straight_test\src\main.cpp.o
+Linking .pio\build\straight_test\firmware.elf
+Retrieving maximum program size .pio\build\straight_test\firmware.elf
+Checking size .pio\build\straight_test\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  12.2% (used 39892 bytes from 327680 bytes)
+Flash: [======    ]  58.7% (used 769648 bytes from 1310720 bytes)
+Building .pio\build\straight_test\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\straight_test\firmware.bin
+esptool.py v4.5.1
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, esp-bridge, esp-builtin, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
+CURRENT: upload_protocol = esptool
+Looking for upload port...
+Using manually specified: COM3
+Uploading .pio\build\straight_test\firmware.bin
+esptool.py v4.5.1
+Serial port COM3
+Connecting....
+Chip is ESP32-C3 (revision v0.4)
+Features: WiFi, BLE
+Crystal is 40MHz
+MAC: f0:9e:9e:ad:d3:70
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00003fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000e000 to 0x0000ffff...
+Flash will be erased from 0x00010000 to 0x000d0fff...
+Compressed 13248 bytes to 9568...
+Writing at 0x00000000... (100 %)
+Wrote 13248 bytes (9568 compressed) at 0x00000000 in 0.5 seconds (effective 234.8 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 146...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (146 compressed) at 0x00008000 in 0.1 seconds (effective 440.3 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 49...
+Writing at 0x0000e000... (100 %)
+Wrote 8192 bytes (49 compressed) at 0x0000e000 in 0.1 seconds (effective 583.1 kbit/s)...
+Hash of data verified.
+Compressed 790528 bytes to 472806...
+Writing at 0x00010000... (3 %)
+Writing at 0x0001c89a... (6 %)
+Writing at 0x0002662f... (10 %)
+Writing at 0x00030a2a... (13 %)
+Writing at 0x000370c9... (17 %)
+Writing at 0x0003e466... (20 %)
+Writing at 0x00044d32... (24 %)
+Writing at 0x0004af79... (27 %)
+Writing at 0x00050c65... (31 %)
+Writing at 0x000568cf... (34 %)
+Writing at 0x0005c7cc... (37 %)
+Writing at 0x00062b1d... (41 %)
+Writing at 0x00068940... (44 %)
+Writing at 0x0006eac4... (48 %)
+Writing at 0x00074b05... (51 %)
+Writing at 0x0007a258... (55 %)
+Writing at 0x000803fa... (58 %)
+Writing at 0x000866ec... (62 %)
+Writing at 0x0008c276... (65 %)
+Writing at 0x0009241d... (68 %)
+Writing at 0x000987b5... (72 %)
+Writing at 0x0009ece2... (75 %)
+Writing at 0x000a4df9... (79 %)
+Writing at 0x000ab1d9... (82 %)
+Writing at 0x000b1031... (86 %)
+Writing at 0x000b9023... (89 %)
+Writing at 0x000bf9c3... (93 %)
+Writing at 0x000c5463... (96 %)
+Writing at 0x000cb740... (100 %)
+Wrote 790528 bytes (472806 compressed) at 0x00010000 in 13.3 seconds (effective 475.6 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+========================= [SUCCESS] Took 20.16 seconds =========================
+UPLOAD_EXIT=0
+==== verify
+esptool.py v4.5.1
+Serial port COM3
+Connecting....
+Chip is ESP32-C3 (revision v0.4)
+Features: WiFi, BLE
+Crystal is 40MHz
+MAC: f0:9e:9e:ad:d3:70
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 921600
+Changed.
+Configuring flash size...
+Verifying 0x33c0 (13248) bytes @ 0x00000000 in flash against .pio\build\straight_test\bootloader.bin...
+-- verify OK (digest matched)
+Verifying 0xc00 (3072) bytes @ 0x00008000 in flash against .pio\build\straight_test\partitions.bin...
+-- verify OK (digest matched)
+Verifying 0xc1000 (790528) bytes @ 0x00010000 in flash against .pio\build\straight_test\firmware.bin...
+-- verify OK (digest matched)
+Hard resetting via RTS pin...
+VERIFY_EXIT=0
+DONE

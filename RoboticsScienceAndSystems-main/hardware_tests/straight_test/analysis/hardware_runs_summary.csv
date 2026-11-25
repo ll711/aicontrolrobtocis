@@ -1,0 +1,16 @@
+session,time,firmware,power_state,test,cmd_pwm_l,cmd_pwm_r,duration_ms,result,d_l_counts,d_r_counts,first_count_l_ms,first_count_r_ms,steady_cps_l,steady_cps_r,stop_to_zero_ms_l,stop_to_zero_ms_r,coast_l_counts,coast_r_counts,note
+20261123_020532_air,02:05,v1,motor_power_off(USB only),FWD,30,30,500,ABORT no_encoder_motion,0,0,,,0,0,,,,,"motors unpowered (later proven)"
+20261123_020810_air,02:08,v1,motor_power_off(USB only),FWD,30,30,500,ABORT no_encoder_motion,0,0,,,0,0,,,,,
+20261123_021030_air,02:10,v2 team name,motor_power_off(USB only),FWD,30,30,500,ABORT no_encoder_motion,0,0,,,0,0,,,,,
+20261123_021649_air,02:16,v3 100ms refresh,motor_power_off(USB only),FWD,30,30,500,ABORT no/wrong motion,0,0,,,0,0,,,,,
+20261123_022356_chain,02:23,v4,motor_power_off(USB only),HELPER +30mm,mw,mw,2000,no motion,0,0,,,0,0,,,,,"32U4 internal PWM"
+20261123_022356_chain,02:23,v4,motor_power_off(USB only),SELFTEST,mw,mw,2000,FAIL motor_mask=0 enc_mask=0,0,0,,,0,0,,,,,"32U4 own test"
+20261123_023538_chain,02:35,v5,power_on,HELPER +30mm,mw,mw,2000,right only,0,108,,20,,,,,,,"left wheel did not move"
+20261123_023538_chain,02:35,v5,power_on,SELFTEST,mw,mw,2000,PASS motor_mask=3 enc_mask=3,-983,895,20,10,,,,,,,"in-place spin"
+20261123_023603_air,02:36,v5,power_on,FWD,30,30,500,ABORT no motion,1,0,205,,0,0,,,,,
+20261123_023709_air,02:37,v5,power_on,FWD,40,40,500,ABORT right no motion,84,0,362,,~400(accelerating),0,,,36,0,"left only; still accelerating at stop"
+20261123_023856_air,02:39,v5,power_on,FWD,40,40,1500,DURATION_DONE,619,472,96,126,431.9,396.8,220,180,38,28,"sustained motion L 106 ms R 366 ms; t90 L 326 R 466 ms"
+20261123_023856_air,02:39,v5,power_on,REV,-40,-40,1500,ABORT no_encoder_motion_left (stall),-2,-1,71,101,0,0,,,0,0,"twitch then stall"
+20261123_024029_air,02:40,v5,power_on (repeat),FWD,40,40,1500,ABORT no_encoder_motion_left (stall),1,2,126,56,0,0,,,0,0,"same command ran cleanly at 02:39; 32U4 counters had reset (619/472 -> 8/11)"
+20261123_024226_chain,02:42,v5,power_on (batteries draining),SELFTEST,mw,mw,2000,PASS but weak motor_mask=3,-346,386,26,46,,,,,,,"same test at 02:35 gave -981/+893"
+20261123_024226_chain,02:42,v5,power_on (batteries draining),HELPER +30mm,mw,mw,2000,no motion,0,0,,,0,0,,,,,"at 02:35 right moved 108"

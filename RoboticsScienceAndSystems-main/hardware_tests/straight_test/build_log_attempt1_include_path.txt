@@ -1,0 +1,95 @@
+==== 2026/11/23 ÖÜÒ»  1:37:58.42 
+PIO=pio 
+PlatformIO Core, version 6.2.0
+==== pio run (compile only) 
+Processing straight_test (platform: espressif32@6.8.1; framework: arduino; board: esp32-c3-devkitm-1)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (6.8.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 1.40501.0 (4.5.1) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ deep+, Compatibility ~ soft
+Found 33 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- Wire @ 2.0.0
+|-- WiFi @ 2.0.0
+Building in release mode
+Compiling .pio\build\straight_test\src\StraightTestCore.cpp.o
+Compiling .pio\build\straight_test\src\main.cpp.o
+Compiling .pio\build\straight_test\src\reuse_robot.cpp.o
+Compiling .pio\build\straight_test\src\reuse_wifi.cpp.o
+Building .pio\build\straight_test\bootloader.bin
+Generating partitions .pio\build\straight_test\partitions.bin
+Compiling .pio\build\straight_test\lib6e2\Wire\Wire.cpp.o
+esptool.py v4.5.1
+Creating esp32c3 image...
+Merged 1 ELF section
+Successfully created esp32c3 image.
+Compiling .pio\build\straight_test\lib964\WiFi\WiFi.cpp.o
+Compiling .pio\build\straight_test\lib964\WiFi\WiFiAP.cpp.o
+Compiling .pio\build\straight_test\lib964\WiFi\WiFiClient.cpp.o
+Compiling .pio\build\straight_test\lib964\WiFi\WiFiGeneric.cpp.o
+Compiling .pio\build\straight_test\lib964\WiFi\WiFiMulti.cpp.o
+Compiling .pio\build\straight_test\lib964\WiFi\WiFiSTA.cpp.o
+Compiling .pio\build\straight_test\lib964\WiFi\WiFiScan.cpp.o
+Compiling .pio\build\straight_test\lib964\WiFi\WiFiServer.cpp.o
+Compiling .pio\build\straight_test\lib964\WiFi\WiFiUdp.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\Esp.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\FirmwareMSC.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\FunctionalInterrupt.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\HWCDC.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\HardwareSerial.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\IPAddress.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\IPv6Address.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\MD5Builder.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\Print.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\Stream.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\StreamString.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\Tone.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\USB.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\USBCDC.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\USBMSC.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\WMath.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\WString.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\base64.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\cbuf.cpp.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-adc.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-bt.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-cpu.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-dac.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-gpio.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-i2c-slave.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-i2c.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-ledc.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-matrix.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-misc.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-psram.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-rgb-led.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-rmt.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-sigmadelta.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-spi.c.o
+Compiling .pio\build\straight_test\FrameworkArduino\esp32-hal-time.c.o
+src/main.cpp:20:10: fatal error: Robot.h: No such file or directory
+
+***************************************************************
+* Looking for Robot.h dependency? Check our library registry!
+*
+* CLI  > platformio lib search "header:Robot.h"
+* Web  > https://registry.platformio.org/search?q=header:Robot.h
+*
+***************************************************************
+
+ #include "Robot.h"
+          ^~~~~~~~~
+compilation terminated.
+*** [.pio\build\straight_test\src\main.cpp.o] Error 1
+========================= [FAILED] Took 13.92 seconds =========================
+EXITCODE=1 
+DONE 

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "operation": "PlatformIO compile and link only. No upload, serial connection or robot operation.",
+  "platform": "espressif32 6.8.1",
+  "board": "esp32-c3-devkitm-1 (the repo stampc3 environment)",
+  "framework": "Arduino-ESP32 2.0.17 / PIO framework 3.20017.241212+sha.dcc1105b",
+  "platformio_core": "6.1.18",
+  "base_git": "127c76f04f33401df6a4bd74cba8027fb2a9211b",
+  "separate_arduino_ide_check": "The original and changed full sketches both fail on locally installed M5Stack Arduino-ESP32 3.3.9 owing to preexisting RMT 2.x API in Robot.h and Robot.cpp. No change applied to robot drivers.",
+  "images": {
+    "baseline": {
+      "RAM_used": 142780,
+      "RAM_available": 327680,
+      "Flash_used": 807612,
+      "Flash_available": 1310720,
+      "firmware_file_bytes": 831104,
+      "firmware_sha256": "ff18c510f12e73fbd5a78d749f1257553f7f54f7a3818dd6fdaeaa54dbbd84b1",
+      "tree1_source_sha256": "5d38f4f88c1a9e16643130d5a311213d3a98bfe888569c5fb044b40327670e77",
+      "tree1_header_sha256": "f2726e5d3ffceaaab450fedb74a889655f57c7d6bfd87b16b90dc164ca4352af"
+    },
+    "candidate": {
+      "RAM_used": 142780,
+      "RAM_available": 327680,
+      "Flash_used": 808658,
+      "Flash_available": 1310720,
+      "firmware_file_bytes": 832160,
+      "firmware_sha256": "28633d322c080e1786f8e90cc39ac98396a1361f768db0f97ee8d80cc799ac4f",
+      "tree1_source_sha256": "33fa5ec1cb612c9184f8a7cbd376ccc5dd3b779abe5717d4a51de6e84a7fda21",
+      "tree1_header_sha256": "1d3576956467fe69aa0d0c6ddc5183d879a93880a1f7425c2069c9de70007bc7"
+    }
+  }
+}

@@ -46,6 +46,7 @@ public final class TreeModels {
   public static final double SPACING=''' + constants["sample_spacing"] + ''';
   public static final double LOOKAHEAD=''' + constants["lookahead_distance"] + ''';
   public static final double GOAL_TOLERANCE=''' + constants["goal_tolerance"] + ''';
+  public static final double ROTATE_THRESHOLD_DEG=''' + constants["rotate_threshold_deg"] + ''';
   public static final int SEARCH_WINDOW=''' + constants["search_window"] + ''';
   private static final double[][] NODES = {
 ''' + rows + '''

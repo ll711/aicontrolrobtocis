@@ -9,6 +9,7 @@ public final class TreeModels {
   public static final double SPACING=0.001;
   public static final double LOOKAHEAD=0.02;
   public static final double GOAL_TOLERANCE=0.005;
+  public static final double ROTATE_THRESHOLD_DEG=75.0;
   public static final int SEARCH_WINDOW=3000;
   private static final double[][] NODES = {
     {10,2.243878038872928,1,18,-1,0,0,0,0},

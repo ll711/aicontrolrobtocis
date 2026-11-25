@@ -23,6 +23,11 @@ BUILD = ROOT / "build-host/tree2-postfix-validation/sketch"
 CONFIGS = {"A_45_35": (45, 35), "B_60_45": (60, 45), "C_80_45": (80, 45), "D_80_60": (80, 60)}
 CONTROLLERS = {"original": "1:1:0", "feasibility": "1:1:1"}
 V2_CONTROLLERS = {"original": "1:1:0", "fix_v1": "1:1:1", "fix_v2": "1:1:2"}
+# Route-direction patch (Tree1): same v2 motor layer, Tree1 keep-route-direction off vs on.
+PATHFIX_CONTROLLERS = {"fix_v2": "1:1:2", "fix_v2_path": "1:1:2"}
+# JVM properties per controller. Earlier validations predate the patch, so they pin it off.
+CONTROLLER_PROPS = {}
+DEFAULT_CONTROLLER_PROPS = {"tree1.keepRouteDirection": "false"}
 DYNAMICS = {
     "ideal": ("ideal", {}),
     "calibrated": ("calibrated", {}),
@@ -81,7 +86,8 @@ def jobs(cfg_filter=None, dyn_filter=None):
             if dyn_filter and dyn != dyn_filter: continue
             for ctl, mask in CONTROLLERS.items():
                 yield dict(config=cfg, forward_pwm=P, rotate_limit=Q, dynamics=dyn, controller=ctl,
-                           spec=f"ablation:{mask}:{P}:{Q}", mode=mode, props=props,
+                           spec=f"ablation:{mask}:{P}:{Q}", mode=mode,
+                           props={**props, **CONTROLLER_PROPS.get(ctl, DEFAULT_CONTROLLER_PROPS)},
                            folder=OUT / "rollouts" / cfg / dyn / ctl)
 
 
@@ -152,12 +158,19 @@ def main():
     ap.add_argument("phase", choices=["build", "equivalence", "rollouts", "metrics", "aggregate"])
     ap.add_argument("--config"); ap.add_argument("--dynamics")
     ap.add_argument("--v2", action="store_true", help="original / fix_v1 / fix_v2 into simulation-results/tree2-v2-reverse-spin-validation")
+    ap.add_argument("--pathfix", action="store_true", help="fix_v2 vs fix_v2 + Tree1 route-direction patch into simulation-results/tree1-route-direction-validation")
     a = ap.parse_args()
-    global OUT, BUILD, CONTROLLERS
+    global OUT, BUILD, CONTROLLERS, CONTROLLER_PROPS
     if a.v2:
         OUT = ROOT / "simulation-results/tree2-v2-reverse-spin-validation"
         BUILD = ROOT / "build-host/tree2-v2-validation/sketch"
         CONTROLLERS = V2_CONTROLLERS
+    if a.pathfix:
+        OUT = ROOT / "simulation-results/tree1-route-direction-validation"
+        BUILD = ROOT / "build-host/tree1-route-direction-validation/sketch"
+        CONTROLLERS = PATHFIX_CONTROLLERS
+        CONTROLLER_PROPS = {"fix_v2": {"tree1.keepRouteDirection": "false"},
+                            "fix_v2_path": {"tree1.keepRouteDirection": "true"}}
     OUT.mkdir(parents=True, exist_ok=True)
     {"build": lambda: build(), "equivalence": equivalence, "rollouts": lambda: rollouts(a),
      "metrics": lambda: metrics(a), "aggregate": lambda: aggregate(a)}[a.phase]()

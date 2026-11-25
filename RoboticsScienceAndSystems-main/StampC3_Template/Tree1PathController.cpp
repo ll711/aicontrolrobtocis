@@ -1,5 +1,6 @@
 #include "Tree1PathController.h"
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 
@@ -7,11 +8,15 @@ namespace tree1_embedded {
 namespace {
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kDuplicateTolerance = 1e-12;
+constexpr double kAngleTolerance = 1e-12;  // Radians, for perpendicular and antipodal ties.
+constexpr unsigned kMaxFinishDecisions = 10;  // 0.5 s at the deployed control rate.
 
-double wrap(double angle) {
+double wrap(double angle, bool canonical) {
     angle = std::fmod(angle + kPi, 2 * kPi);
     if (angle < 0) angle += 2 * kPi;
-    return angle - kPi;
+    angle -= kPi;
+    if (canonical && angle >= kPi - kAngleTolerance) return -kPi;
+    return angle;
 }
 
 double distance(Point a, Point b) {
@@ -25,6 +30,7 @@ bool finitePoint(Point point) {
 
 void Tree1PathController::reset() {
     progress_ = 0;
+    finish_decisions_ = 0;
     previous_position_ = {};
     progress_credit_ = 0;
     have_previous_position_ = false;
@@ -72,6 +78,9 @@ bool Tree1PathController::loadPath(const Point* points, std::size_t count,
     }
     if (progressMode != ProgressMode::Continuous && progressMode != ProgressMode::SourceCompatible)
         return failLoad("invalid Tree 1 progress mode");
+    if (TREE1_KEEP_ROUTE_DIRECTION && progressMode == ProgressMode::Continuous &&
+        !(config.rotate_threshold_deg > 0 && config.rotate_threshold_deg <= 90))
+        return failLoad("invalid route direction threshold");
     for (std::size_t i = 0; i < count; ++i) {
         if (!finitePoint(points[i])) return failLoad("nonfinite path point");
     }
@@ -177,6 +186,16 @@ bool Tree1PathController::step(Pose pose, Output& output) {
             break;
         }
     }
+    const bool keep_direction = TREE1_KEEP_ROUTE_DIRECTION && continuous;
+    // A sharp bend can fold the normal arc-length preview back onto the
+    // robot. A near-zero target vector resembles an endpoint to the tree.
+    // Extend the preview locally, without advancing the route progress index.
+    const double lookahead = config_.lookahead_distance;
+    if (keep_direction && arc_[count_ - 1] - arc_[progress] > 2 * lookahead) {
+        while (target + 1 < count_ && arc_[target + 1] - arc_[progress] <= 2 * lookahead &&
+               distance({pose.x, pose.y}, path_[target]) < lookahead / 2)
+            ++target;
+    }
     const Point point = path_[target];
     const double vx = point.x - pose.x;
     const double vy = point.y - pose.y;
@@ -194,10 +213,11 @@ bool Tree1PathController::step(Pose pose, Output& output) {
     }
     const double heading = -pose.yaw_ros;
     const double tangent = -std::atan2(ty, tx);
-    const double tangent_error = wrap(tangent - heading);
-    const bool geometric_reverse = std::abs(tangent_error) > kPi / 2;
+    const double angular_tie = keep_direction ? kAngleTolerance : 0;
+    const double tangent_error = wrap(tangent - heading, keep_direction);
+    const bool geometric_reverse = std::abs(tangent_error) > kPi / 2 + angular_tie;
     const double travel = d > kDuplicateTolerance ? -std::atan2(vy, vx) : tangent;
-    const double heading_error = wrap(travel + (geometric_reverse ? kPi : 0) - heading);
+    const double heading_error = wrap(travel + (geometric_reverse ? kPi : 0) - heading, keep_direction);
     const double goal = distance({pose.x, pose.y}, path_[count_ - 1]);
     const double remaining = arc_[count_ - 1] - arc_[progress];
     Geometry geometry{};
@@ -219,13 +239,37 @@ bool Tree1PathController::step(Pose pose, Output& output) {
     auto mode = tree1_model::predict(geometry.features);
     const bool terminal = goal <= config_.goal_tolerance && remaining <= config_.goal_tolerance;
     if (terminal) mode = tree1_model::Action::STOP;
-    const bool reverse = mode == tree1_model::Action::REVERSE ||
+    const bool proposed_reverse = mode == tree1_model::Action::REVERSE ||
         (mode == tree1_model::Action::ROTATE && geometric_reverse);
-    double target_heading = wrap(travel + (reverse ? kPi : 0));
-    double delta = wrap(target_heading - heading);
+    const double rotate_threshold = config_.rotate_threshold_deg * kPi / 180.0;
+    // XY waypoints carry no gear. A route starting clearly behind the robot
+    // is a reverse run. A sideways start turns towards the forward path.
+    if (keep_direction && !have_previous_position_)
+        route_reverse_ = std::abs(tangent_error) > kPi - rotate_threshold + angular_tie;
+    const bool reverse = keep_direction ? route_reverse_ : proposed_reverse;
+    double target_heading = wrap(travel + (reverse ? kPi : 0), keep_direction);
+    double delta = wrap(target_heading - heading, keep_direction);
+    // The learned STOP boundary can lie just outside geometric tolerance.
+    // Only an approach already moving towards the target can enter this band.
+    // Allow a bounded wait for a quantized encoder or motor dead zone.
+    const double finish_band = config_.goal_tolerance +
+        std::min(config_.sample_spacing, config_.goal_tolerance);
+    if (keep_direction && mode == tree1_model::Action::STOP && !terminal &&
+        have_previous_position_ && target == count_ - 1 && finish_decisions_ < kMaxFinishDecisions &&
+        goal <= finish_band && remaining <= finish_band && std::abs(delta) <= rotate_threshold) {
+        const double previous_goal = distance(previous_position_, path_[count_ - 1]);
+        if (goal < previous_goal - kDuplicateTolerance ||
+            (finish_decisions_ > 0 && goal <= previous_goal)) {
+            ++finish_decisions_;
+            mode = reverse ? tree1_model::Action::REVERSE : tree1_model::Action::FORWARD;
+        }
+    }
     if (mode == tree1_model::Action::STOP) {
         delta = 0;
         target_heading = heading;
+    } else if (reverse != proposed_reverse) {
+        if (std::abs(delta) > rotate_threshold) mode = tree1_model::Action::ROTATE;
+        else mode = reverse ? tree1_model::Action::REVERSE : tree1_model::Action::FORWARD;
     }
     output.mode = mode;
     output.signal = tree1_model::signal(mode);

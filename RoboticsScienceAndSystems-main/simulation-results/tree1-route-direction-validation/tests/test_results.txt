@@ -1,0 +1,28 @@
+# Offline build/test log 2026-11-25. No upload, no robot connection.
+# Base: HEAD 59f9565 (code identical to 127c76f) + Path_Reproduction_方向修正/path-reproduction-direction.patch
+## Patch integrity
+git apply --check: OK. HEAD + patch == shipped 修正版 files (7/7, CRLF-only differences); other 54 shipped files == HEAD.
+Working-tree diff == patch (index lines excluded).
+## C++ builds (g++ -std=c++17, adapters with -fno-exceptions)
+full   (default, keep direction on): PASS 327 controller cycle | 402 route protocol | 39808 Tree2 feasibility
+keep0  (-DTREE1_KEEP_ROUTE_DIRECTION=0): PASS 263 | 402 | 39808
+v1     (-DTREE2_FEASIBILITY_SPIN=0 -DTREE2_FEASIBILITY_REVERSE=0): PASS 327 | 402 | 48173
+off    (-DTREE2_MOTOR_FEASIBILITY=0): PASS 233 | 402 | skip
+legacy env (-DTREE2_USE_LEGACY=1 -DTREE2_MOTOR_FEASIBILITY=0, = platformio stampc3_legacy): PASS 233 | 402 | skip
+note: -DTREE2_USE_LEGACY=1 with feasibility ON fails one controller-cycle check; identical failure before the patch; no build env uses that combination.
+## Rollback switch
+keep0 processing_parity output == pre-patch build output (16,344 inputs, byte-identical). Default build changes 1,729 of 16,308 rows.
+## Java vs C++ parity (11,070 cases each): full, keep0, v1, off, legacy all passed, 0 discrete mismatches, max geometry error 1.8e-15
+## Seven team routes (UserRouteReplay, 80/60, ideal): original 7/7 and fixed 7/7 traces byte-identical to shipped validation/replay_80_60
+## Benchmark (17 routes x 4 PWM sets x 5 dynamics): fix_v2 (keep off) traces 85/85 identical to tree2-v2-reverse-spin-validation for A_45_35;
+   fix_v2 301/340 -> fix_v2_path 340/340
+## NOT RUN: ESP32-C3 PlatformIO cross-compile (no toolchain here); no flashing.
+
+# PWM set changed to 80/60 (FORWARD_PWM 80, ROTATE_PWM_LIMIT 60, REVERSE_PWM 35 unchanged) in
+#   StampC3_Template/Tree2MotorController.h and DigitalTwin/TwoTreeController.java (now named constants).
+# Tests that hard-coded 45/35 now derive expectations from tree2_motor::FORWARD_PWM / REVERSE_PWM / ROTATE_PWM_LIMIT.
+full: PASS 327 | 402 | 40519      keep0: PASS 263 | 402 | 40519      v1: PASS 327 | 402 | 47268
+off: PASS 233 | 402 | skip        legacy env: PASS 233 | 402 | skip
+FORWARD_PWM=80 reproduces the logged physical stall command (-4,16) of physical-1795627750891 at -66.9 deg.
+Java vs C++ parity at 80/60: full, keep0, v1, off, legacy all passed (11,070 cases each, 0 discrete mismatches).
+Deployed DigitalTwin controller at 80/60: 85/85 traces identical to benchmark D_80_60/fix_v2_path; 17/17 passes in each of 5 dynamics.

@@ -1,0 +1,8 @@
+route,observed_controls,baseline_controls,matching_action_pwm_progress,matching_action_pwm_progress_pose,max_xy_disagreement_mm,max_yaw_disagreement_rad,max_remaining_arc_disagreement_mm,baseline_reverse_s,baseline_first_action_to_stop_s,baseline_terminal,baseline_end_error_mm,baseline_end_yaw_deg,baseline_nearest_path_rmse_mm,baseline_max_nearest_path_mm,fixed_reverse_s,fixed_first_action_to_stop_s,fixed_terminal,fixed_end_error_mm,fixed_end_yaw_deg,fixed_nearest_path_rmse_mm,fixed_max_nearest_path_mm
+square,385,385,385,385,6.78e-07,0.0,0.0,4.8,19.2,true,3.54761,92.82838,8.43238,15.8036,0.0,21.15,true,4.78259,-120.86694,9.05384,15.84996
+left_angle,147,147,147,147,6.72e-07,0.0,0.0004921,0.0,7.3,true,4.75473,100.3075,8.24403,15.33831,0.0,7.3,true,4.75473,100.3075,8.24403,15.33831
+s_curve,293,293,293,293,6.57e-07,0.0,8.77e-05,11.55,14.6,true,4.57839,152.0725,7.50762,14.0949,0.0,21.8,true,4.91953,-95.89108,9.88039,15.54606
+straight,62,62,62,62,6e-07,0.0,0.0,0.0,3.05,true,4.67766,0.47747,0.2124,0.33084,0.0,3.05,true,4.67766,0.47747,0.2124,0.33084
+crossing,370,370,370,370,6.78e-07,0.0,4e-07,14.05,18.45,true,4.53354,174.03526,5.65742,14.24091,0.0,25.8,true,4.43718,57.54632,8.26425,15.43555
+reverse,138,138,138,138,4.82e-07,0.0,0.0,6.85,6.85,true,4.68747,0.0,0.0,0.0,6.85,6.85,true,4.68747,0.0,0.0,0.0
+rotate_start,150,150,150,150,6.61e-07,0.0,0.0,0.0,7.45,true,4.67757,45.63799,9.10587,15.7033,0.0,7.45,true,4.67757,45.63799,9.10587,15.7033

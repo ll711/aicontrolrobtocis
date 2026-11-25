@@ -144,7 +144,10 @@ void adapterBranches() {
     require(tree2_motor::predict(o, 40, 40, nullptr, &state, c, &d) && c.left == 0 && c.right == 0, "STOP outputs zero");
     require(d.branch == tree2_motor::Branch::Stop && state.boost[0] == 0, "STOP clears the stall state");
     o.mode = tree1_model::Action::ROTATE; o.delta_theta = -1.4;
-    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, c, &d) && c.left == -35 && c.right == 35, "ROTATE +/-35 already clears both minimums");
+    // 45 * 1.4 rad = 63 PWM, clipped to ROTATE_PWM_LIMIT (35 before, 60 with the 80/60 set).
+    const int rotateCmd = static_cast<int>(std::lround(std::fmin(45.0 * 1.4, tree2_motor::ROTATE_PWM_LIMIT)));
+    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, c, &d) && c.left == -rotateCmd && c.right == rotateCmd,
+            "large ROTATE request clears both minimums");
 #if TREE2_FEASIBILITY_SPIN
     require(d.feasibility.status == Status::Unchanged, "ROTATE checked by the rotation floor");
     o.delta_theta = -0.3;  // small ROTATE request: 45*0.3 = 13.5 PWM, inside the dead zone
@@ -156,7 +159,16 @@ void adapterBranches() {
     require(tree2_motor::predict(o, -45, 45, nullptr, nullptr, c, &d), "forward accepted");
     require(d.branch == tree2_motor::Branch::ForwardMeasured && d.leafId == 2, "stall angle uses measured leaf 2");
     require(std::abs(d.leafValue - 20.470953f) < 1e-4f && std::abs(d.difference - 19.5452f) < 1e-3f, "leaf and prediction logged");
-    require(d.preLeft == -6 && d.preRight == 13, "pre-compensation command logged (FORWARD_PWM=45)");
+    {
+        const float a = static_cast<float>(-66.901 * kPi / 180);
+        const double base = tree2_motor::FORWARD_PWM * std::cos(-66.901 * kPi / 180) *
+                            tree2_measured::forwardSpeedScale(a, d.difference);
+        require(d.preLeft == std::lround(base - d.difference / 2) && d.preRight == std::lround(base + d.difference / 2),
+                "pre-compensation command logged (measured-forward-v1 with FORWARD_PWM)");
+        // FORWARD_PWM=45 gives (-6,13); 80 reproduces the logged physical stall command (-4,16).
+        if (tree2_motor::FORWARD_PWM == 80.0)
+            require(d.preLeft == -4 && d.preRight == 16, "FORWARD_PWM=80 matches physical-1795627750891 (-4,16)");
+    }
     require(c.left == d.finalLeft && c.right == d.finalRight, "final command logged");
 #if TREE2_FEASIBILITY_SPIN
     // Counter-rotation request -> in-place spin: left backwards, right forwards, both out of the dead zone.
@@ -233,7 +245,7 @@ void sweep() {
                 require(tree2_motor::predict(forward(angle, distance), prev, prev, nullptr, nullptr, c, &d), "grid accepted");
                 const float a = static_cast<float>(angle);
                 const float diff = tree2_measured::predict(a, 1, prev, prev);
-                double base = 45.0 * std::fmax(0.0, std::fmin(1.0, std::cos(angle))) *
+                double base = tree2_motor::FORWARD_PWM * std::fmax(0.0, std::fmin(1.0, std::cos(angle))) *
                               std::fmin(1.0, distance / 0.02) * tree2_measured::forwardSpeedScale(a, diff);
                 require(d.preLeft == std::lround(base - diff / 2) && d.preRight == std::lround(base + diff / 2),
                         "pre-compensation equals measured-forward-v1");
@@ -245,7 +257,7 @@ void sweep() {
                 }
                 const int req = d.preRight - d.preLeft, out = c.right - c.left;
                 require(req == 0 || req * out > 0, "turn direction never inverted");
-                require((c.left + c.right) / 2.0 <= std::fmax(45 * std::fmin(1.0, distance / 0.02), 27.0) + 0.5,
+                require((c.left + c.right) / 2.0 <= std::fmax(tree2_motor::FORWARD_PWM * std::fmin(1.0, distance / 0.02), 27.0) + 0.5,
                         "average PWM never above the straight request or the creep minimum");
                 ++cases;
             }

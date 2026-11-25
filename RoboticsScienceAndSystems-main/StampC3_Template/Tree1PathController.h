@@ -11,6 +11,16 @@
 #define TREE1_MAX_RESAMPLED_POINTS 4096
 #endif
 
+// Set to 0 to retain the historical per-step choice on continuous routes.
+#ifndef TREE1_KEEP_ROUTE_DIRECTION
+#if (defined(TREE2_USE_LEGACY) && TREE2_USE_LEGACY) || \
+    (defined(TREE2_MOTOR_FEASIBILITY) && !TREE2_MOTOR_FEASIBILITY)
+#define TREE1_KEEP_ROUTE_DIRECTION 0
+#else
+#define TREE1_KEEP_ROUTE_DIRECTION 1
+#endif
+#endif
+
 namespace tree1_embedded {
 
 struct Point {
@@ -40,8 +50,8 @@ struct Output {
     double delta_theta = 0;        // Clockwise positive radians, for Tree 2.
     double target_heading_cw = 0;  // Clockwise positive radians.
     Geometry geometry{};
-    // Exact geometric terminal condition. A learned STOP can also occur before
-    // this condition. Both STOP cases must stop the motors; ROTATE must not.
+    // Exact geometric terminal condition. A STOP output always stops the
+    // motors, including when a learned STOP occurs before this condition.
     bool terminal = false;
 };
 
@@ -85,6 +95,8 @@ private:
     Point previous_position_{};
     double progress_credit_ = 0;
     bool have_previous_position_ = false;
+    bool route_reverse_ = false;
+    unsigned finish_decisions_ = 0;
     const char* error_ = "no path loaded";
 
     bool append(Point point);

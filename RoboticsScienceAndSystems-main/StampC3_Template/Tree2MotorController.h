@@ -34,9 +34,11 @@ struct Command {
 
 // Signed integer PWM units in the robot middleware protocol.
 constexpr int PWM_LIMIT = 100;
-constexpr double FORWARD_PWM = 45.0;
+// 80/60: PWM set used by the team route reproduction (Path_Reproduction_方向修正).
+// Previous defaults were FORWARD 45 / ROTATE limit 35.
+constexpr double FORWARD_PWM = 80.0;
 constexpr double REVERSE_PWM = 35.0;
-constexpr double ROTATE_PWM_LIMIT = 35.0;
+constexpr double ROTATE_PWM_LIMIT = 60.0;
 
 enum class Branch : std::uint8_t {
     Invalid = 0, Stop = 1, Rotate = 2, ForwardMeasured = 3, ForwardLegacy = 4, Reverse = 5

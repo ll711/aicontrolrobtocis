@@ -1,0 +1,427 @@
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/README_SIMULATION.md b/RoboticsScienceAndSystems-main/DigitalTwin/README_SIMULATION.md
+index 52b9f6d4ae261e1577eb2741989e0d4602c1432f..7969fd06258dc894217f43ba3f97114d3641b5ff 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/README_SIMULATION.md
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/README_SIMULATION.md
+@@ -13,7 +13,17 @@
+ 
+ 左键添加点、拖动点，右键删除点，Undo 撤销，中键平移，滚轮缩放。每条路线最多 256 个控制点、总长 4 米。车端和仿真均按 1 mm 重采样。STOP 重置进度，属于停止后重启，不是保持进度的暂停。运行中的路线不能编辑；**Load into sim** 可以停止当前仿真并重新加载草稿。
+ 
+-## 实车 TCP
++## 路线的前进与倒车方向
++
++默认的连续路径控制器在每次开始时，用第一个有效位姿选择整趟行进方向。车头与所在路段的行进方向相差超过 105° 时倒车，其余情况以前进方式跟踪。垂直起步可以先原地转向。后续弯角的前视点仍可触发转向或单轮反转，整趟的前进或倒车选择保持一致。STOP 与重新加载会让下次起步重新判断。协议里的路线点仅含 x、y。
++
++若需要在同一条路径中由控制器自行切换前进和倒车，仿真使用 JVM 参数 `-Dtree1.keepRouteDirection=false`，固件编译时使用 `-DTREE1_KEEP_ROUTE_DIRECTION=0`。历史回滚配置默认采用原来的逐步选择。
++
++中途的锐角可能把沿路径 20 mm 的前视点折回车身附近。若剩余路线超过 40 mm 且前视点离车不足 10 mm，控制器可沿同一条路线再向前查找，总前视弧长最多 40 mm，路线进度仍由原算法决定。
++
++在最后一个前视点，若车辆正接近终点且已进入容差外的最后一个采样间隔，控制器可继续接近最多 10 个决策周期。几何终点仍需同时满足目标距离和剩余路程均不超过 5 mm。手动 STOP、断连停车与电机限幅由原有控制流程处理。
++
++## 实车连接与操作
+ 
+ 点击 **Physical TCP** 才会尝试连接机器人。默认仿真模式不会连接实车；切换目标前必须停车。实车使用 **Upload route → START**，重新选择目标后需要重新加载或上传。原有 WiFi/TCP 遥测、橙色实车轨迹、G 键遥测图保留。模拟小车不会因收到实车启动信号而自行启动。
+ 
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/TreeModels.java b/RoboticsScienceAndSystems-main/DigitalTwin/TreeModels.java
+index 6d713cfeee1b3b8ffae2d63fc0d10c37b963e3ac..688cf698628bc9ffeefc25420cb2d5f2e1dba569 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/TreeModels.java
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/TreeModels.java
+@@ -9,6 +9,7 @@ public final class TreeModels {
+   public static final double SPACING=0.001;
+   public static final double LOOKAHEAD=0.02;
+   public static final double GOAL_TOLERANCE=0.005;
++  public static final double ROTATE_THRESHOLD_DEG=75.0;
+   public static final int SEARCH_WINDOW=3000;
+   private static final double[][] NODES = {
+     {10,2.243878038872928,1,18,-1,0,0,0,0},
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java b/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
+index a23511fd983207bc0cc211a9cf6eada3d2cf8fda..774b34b3360d0c47bf0f14d436898a637deab80a 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
+@@ -15,6 +15,8 @@ public final class TwoTreeController {
+   /** Mirror TREE2_FEASIBILITY_SPIN / TREE2_FEASIBILITY_REVERSE (default on with the layer). */
+   public static final boolean SPIN=FEASIBILITY && Boolean.parseBoolean(System.getProperty("tree2.feasibility.spin","true"));
+   public static final boolean REVERSE_FEASIBILITY=FEASIBILITY && Boolean.parseBoolean(System.getProperty("tree2.feasibility.reverse","true"));
++  private static final boolean KEEP_ROUTE_DIRECTION=Boolean.parseBoolean(System.getProperty("tree1.keepRouteDirection",
++    FEASIBILITY && !Boolean.getBoolean("tree2.legacy")?"true":"false"));
+   public final MotorFeasibility.State motionState=new MotorFeasibility.State();
+   private final MotorPolicy experimentalMotorPolicy;
+   public TwoTreeController() { this(null); }
+@@ -24,6 +26,10 @@ public final class TwoTreeController {
+   private int count=0, progress=0;
+   private double previousX, previousY, credit;
+   private boolean havePrevious=false;
++  private boolean routeReverse=false;
++  private int finishDecisions=0;
++  private static final int MAX_FINISH_DECISIONS=10;
++  private static final double ANGULAR_TIE=KEEP_ROUTE_DIRECTION?1e-12:0;
+   public String error="no path loaded";
+   public static final class Decision {
+     public int action=TreeModels.STOP, left=0, right=0, progress=0, target=0;
+@@ -37,13 +43,15 @@ public final class TwoTreeController {
+   }
+   private static double clamp(double x,double lo,double hi) { return Math.max(lo,Math.min(hi,x)); }
+   private static double wrap(double a) {
+-    a=(a+Math.PI)%(2*Math.PI); if(a<0) a+=2*Math.PI; return a-Math.PI;
++    a=(a+Math.PI)%(2*Math.PI); if(a<0) a+=2*Math.PI;
++    a-=Math.PI;
++    return KEEP_ROUTE_DIRECTION && a>=Math.PI-ANGULAR_TIE ? -Math.PI : a;
+   }
+   private static int pwm(double x) {
+     x=clamp(x,-100,100);
+     return (int)Math.copySign(Math.floor(Math.abs(x)+0.5),x);
+   }
+-  public void reset() { progress=0; havePrevious=false; credit=0; motionState.reset(); }
++  public void reset() { progress=0; havePrevious=false; credit=0; finishDecisions=0; motionState.reset(); }
+   public boolean ready() { return count>=2; }
+   public int sampleCount() { return count; }
+   private boolean fail(String reason) { count=0; reset(); error=reason; return false; }
+@@ -105,12 +113,18 @@ public final class TwoTreeController {
+       travelled+=Math.hypot(px[i]-px[i-1],py[i]-py[i-1]);
+       if(travelled+1e-12>=TreeModels.LOOKAHEAD) { target=i; break; }
+     }
++    // Keep a sharp bend from folding the preview onto the current position.
++    // Only the target moves; the progress index still follows the original path.
++    if(KEEP_ROUTE_DIRECTION && arc[count-1]-arc[nextProgress]>2*TreeModels.LOOKAHEAD) {
++      while(target+1<count && arc[target+1]-arc[nextProgress]<=2*TreeModels.LOOKAHEAD &&
++            Math.hypot(px[target]-x,py[target]-y)<TreeModels.LOOKAHEAD/2) target++;
++    }
+     double vx=px[target]-x,vy=py[target]-y,d=Math.hypot(vx,vy);
+     int ti=Math.min(nextProgress,count-2);
+     double tx=px[ti+1]-px[ti],ty=py[ti+1]-py[ti],len=Math.hypot(tx,ty);
+     if(len<=1e-12) { tx=1;ty=0; } else { tx/=len;ty/=len; }
+     double heading=-yaw,tangent=-Math.atan2(ty,tx),tangentError=wrap(tangent-heading);
+-    boolean reverse=Math.abs(tangentError)>Math.PI/2;
++    boolean reverse=Math.abs(tangentError)>Math.PI/2+ANGULAR_TIE;
+     double travel=d>1e-12?-Math.atan2(vy,vx):tangent;
+     double angle=wrap(travel+(reverse?Math.PI:0)-heading);
+     double goal=Math.hypot(x-px[count-1],y-py[count-1]),remaining=arc[count-1]-arc[nextProgress];
+@@ -119,8 +133,27 @@ public final class TwoTreeController {
+     out.action=TreeModels.action(out.features);
+     out.terminal=goal<=TreeModels.GOAL_TOLERANCE && remaining<=TreeModels.GOAL_TOLERANCE;
+     if(out.terminal) out.action=TreeModels.STOP;
+-    reverse=out.action==TreeModels.REVERSE || (out.action==TreeModels.ROTATE && reverse);
+-    out.angle=out.action==TreeModels.STOP?0:wrap(wrap(travel+(reverse?Math.PI:0))-heading);
++    boolean proposedReverse=out.action==TreeModels.REVERSE || (out.action==TreeModels.ROTATE && reverse);
++    // Mirror the embedded controller's start-pose choice for XY-only routes.
++    double rotateThreshold=Math.toRadians(TreeModels.ROTATE_THRESHOLD_DEG);
++    if(KEEP_ROUTE_DIRECTION && !havePrevious) routeReverse=Math.abs(tangentError)>Math.PI-rotateThreshold+ANGULAR_TIE;
++    reverse=KEEP_ROUTE_DIRECTION ? routeReverse : proposedReverse;
++    double directedAngle=wrap(wrap(travel+(reverse?Math.PI:0))-heading);
++    double finishBand=TreeModels.GOAL_TOLERANCE+Math.min(TreeModels.SPACING,TreeModels.GOAL_TOLERANCE);
++    if(KEEP_ROUTE_DIRECTION && out.action==TreeModels.STOP && !out.terminal && havePrevious &&
++       target==count-1 && finishDecisions<MAX_FINISH_DECISIONS &&
++       goal<=finishBand && remaining<=finishBand && Math.abs(directedAngle)<=rotateThreshold) {
++      double previousGoal=Math.hypot(previousX-px[count-1],previousY-py[count-1]);
++      if(goal<previousGoal-1e-12 || (finishDecisions>0 && goal<=previousGoal)) {
++        ++finishDecisions;
++        out.action=reverse?TreeModels.REVERSE:TreeModels.FORWARD;
++      }
++    }
++    out.angle=out.action==TreeModels.STOP?0:directedAngle;
++    if(out.action!=TreeModels.STOP && reverse!=proposedReverse) {
++      if(Math.abs(out.angle)>rotateThreshold) out.action=TreeModels.ROTATE;
++      else out.action=reverse?TreeModels.REVERSE:TreeModels.FORWARD;
++    }
+     out.progress=nextProgress;out.target=target;out.targetX=px[target];out.targetY=py[target];
+     if(!havePrevious) credit=limit;
+     else credit=clamp(allowance-(arc[nextProgress]-arc[progress]),0,limit);
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp
+index 839d0db869b71dee649b1b9904ffed7d71d636db..6e54b0b1b8a9dffab827c0f9343014e53fe00e71 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp
+@@ -1,5 +1,6 @@
+ #include "Tree1PathController.h"
+ 
++#include <algorithm>
+ #include <cmath>
+ #include <limits>
+ 
+@@ -7,11 +8,15 @@ namespace tree1_embedded {
+ namespace {
+ constexpr double kPi = 3.14159265358979323846;
+ constexpr double kDuplicateTolerance = 1e-12;
++constexpr double kAngleTolerance = 1e-12;  // Radians, for perpendicular and antipodal ties.
++constexpr unsigned kMaxFinishDecisions = 10;  // 0.5 s at the deployed control rate.
+ 
+-double wrap(double angle) {
++double wrap(double angle, bool canonical) {
+     angle = std::fmod(angle + kPi, 2 * kPi);
+     if (angle < 0) angle += 2 * kPi;
+-    return angle - kPi;
++    angle -= kPi;
++    if (canonical && angle >= kPi - kAngleTolerance) return -kPi;
++    return angle;
+ }
+ 
+ double distance(Point a, Point b) {
+@@ -25,6 +30,7 @@ bool finitePoint(Point point) {
+ 
+ void Tree1PathController::reset() {
+     progress_ = 0;
++    finish_decisions_ = 0;
+     previous_position_ = {};
+     progress_credit_ = 0;
+     have_previous_position_ = false;
+@@ -72,6 +78,9 @@ bool Tree1PathController::loadPath(const Point* points, std::size_t count,
+     }
+     if (progressMode != ProgressMode::Continuous && progressMode != ProgressMode::SourceCompatible)
+         return failLoad("invalid Tree 1 progress mode");
++    if (TREE1_KEEP_ROUTE_DIRECTION && progressMode == ProgressMode::Continuous &&
++        !(config.rotate_threshold_deg > 0 && config.rotate_threshold_deg <= 90))
++        return failLoad("invalid route direction threshold");
+     for (std::size_t i = 0; i < count; ++i) {
+         if (!finitePoint(points[i])) return failLoad("nonfinite path point");
+     }
+@@ -177,6 +186,16 @@ bool Tree1PathController::step(Pose pose, Output& output) {
+             break;
+         }
+     }
++    const bool keep_direction = TREE1_KEEP_ROUTE_DIRECTION && continuous;
++    // A sharp bend can fold the normal arc-length preview back onto the
++    // robot. A near-zero target vector resembles an endpoint to the tree.
++    // Extend the preview locally, without advancing the route progress index.
++    const double lookahead = config_.lookahead_distance;
++    if (keep_direction && arc_[count_ - 1] - arc_[progress] > 2 * lookahead) {
++        while (target + 1 < count_ && arc_[target + 1] - arc_[progress] <= 2 * lookahead &&
++               distance({pose.x, pose.y}, path_[target]) < lookahead / 2)
++            ++target;
++    }
+     const Point point = path_[target];
+     const double vx = point.x - pose.x;
+     const double vy = point.y - pose.y;
+@@ -194,10 +213,11 @@ bool Tree1PathController::step(Pose pose, Output& output) {
+     }
+     const double heading = -pose.yaw_ros;
+     const double tangent = -std::atan2(ty, tx);
+-    const double tangent_error = wrap(tangent - heading);
+-    const bool geometric_reverse = std::abs(tangent_error) > kPi / 2;
++    const double angular_tie = keep_direction ? kAngleTolerance : 0;
++    const double tangent_error = wrap(tangent - heading, keep_direction);
++    const bool geometric_reverse = std::abs(tangent_error) > kPi / 2 + angular_tie;
+     const double travel = d > kDuplicateTolerance ? -std::atan2(vy, vx) : tangent;
+-    const double heading_error = wrap(travel + (geometric_reverse ? kPi : 0) - heading);
++    const double heading_error = wrap(travel + (geometric_reverse ? kPi : 0) - heading, keep_direction);
+     const double goal = distance({pose.x, pose.y}, path_[count_ - 1]);
+     const double remaining = arc_[count_ - 1] - arc_[progress];
+     Geometry geometry{};
+@@ -219,13 +239,37 @@ bool Tree1PathController::step(Pose pose, Output& output) {
+     auto mode = tree1_model::predict(geometry.features);
+     const bool terminal = goal <= config_.goal_tolerance && remaining <= config_.goal_tolerance;
+     if (terminal) mode = tree1_model::Action::STOP;
+-    const bool reverse = mode == tree1_model::Action::REVERSE ||
++    const bool proposed_reverse = mode == tree1_model::Action::REVERSE ||
+         (mode == tree1_model::Action::ROTATE && geometric_reverse);
+-    double target_heading = wrap(travel + (reverse ? kPi : 0));
+-    double delta = wrap(target_heading - heading);
++    const double rotate_threshold = config_.rotate_threshold_deg * kPi / 180.0;
++    // XY waypoints carry no gear. A route starting clearly behind the robot
++    // is a reverse run. A sideways start turns towards the forward path.
++    if (keep_direction && !have_previous_position_)
++        route_reverse_ = std::abs(tangent_error) > kPi - rotate_threshold + angular_tie;
++    const bool reverse = keep_direction ? route_reverse_ : proposed_reverse;
++    double target_heading = wrap(travel + (reverse ? kPi : 0), keep_direction);
++    double delta = wrap(target_heading - heading, keep_direction);
++    // The learned STOP boundary can lie just outside geometric tolerance.
++    // Only an approach already moving towards the target can enter this band.
++    // Allow a bounded wait for a quantized encoder or motor dead zone.
++    const double finish_band = config_.goal_tolerance +
++        std::min(config_.sample_spacing, config_.goal_tolerance);
++    if (keep_direction && mode == tree1_model::Action::STOP && !terminal &&
++        have_previous_position_ && target == count_ - 1 && finish_decisions_ < kMaxFinishDecisions &&
++        goal <= finish_band && remaining <= finish_band && std::abs(delta) <= rotate_threshold) {
++        const double previous_goal = distance(previous_position_, path_[count_ - 1]);
++        if (goal < previous_goal - kDuplicateTolerance ||
++            (finish_decisions_ > 0 && goal <= previous_goal)) {
++            ++finish_decisions_;
++            mode = reverse ? tree1_model::Action::REVERSE : tree1_model::Action::FORWARD;
++        }
++    }
+     if (mode == tree1_model::Action::STOP) {
+         delta = 0;
+         target_heading = heading;
++    } else if (reverse != proposed_reverse) {
++        if (std::abs(delta) > rotate_threshold) mode = tree1_model::Action::ROTATE;
++        else mode = reverse ? tree1_model::Action::REVERSE : tree1_model::Action::FORWARD;
+     }
+     output.mode = mode;
+     output.signal = tree1_model::signal(mode);
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h
+index 3ba43af9e68ccc485baf5a72ed4349e34202e537..402f300537ec4a65ac2736c6ddb613b794ee0a16 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h
+@@ -11,6 +11,16 @@
+ #define TREE1_MAX_RESAMPLED_POINTS 4096
+ #endif
+ 
++// Set to 0 to retain the historical per-step choice on continuous routes.
++#ifndef TREE1_KEEP_ROUTE_DIRECTION
++#if (defined(TREE2_USE_LEGACY) && TREE2_USE_LEGACY) || \
++    (defined(TREE2_MOTOR_FEASIBILITY) && !TREE2_MOTOR_FEASIBILITY)
++#define TREE1_KEEP_ROUTE_DIRECTION 0
++#else
++#define TREE1_KEEP_ROUTE_DIRECTION 1
++#endif
++#endif
++
+ namespace tree1_embedded {
+ 
+ struct Point {
+@@ -40,8 +50,8 @@ struct Output {
+     double delta_theta = 0;        // Clockwise positive radians, for Tree 2.
+     double target_heading_cw = 0;  // Clockwise positive radians.
+     Geometry geometry{};
+-    // Exact geometric terminal condition. A learned STOP can also occur before
+-    // this condition. Both STOP cases must stop the motors; ROTATE must not.
++    // Exact geometric terminal condition. A STOP output always stops the
++    // motors, including when a learned STOP occurs before this condition.
+     bool terminal = false;
+ };
+ 
+@@ -85,6 +95,8 @@ private:
+     Point previous_position_{};
+     double progress_credit_ = 0;
+     bool have_previous_position_ = false;
++    bool route_reverse_ = false;
++    unsigned finish_decisions_ = 0;
+     const char* error_ = "no path loaded";
+ 
+     bool append(Point point);
+diff --git a/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp b/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
+index 57c1301cad238c861317f9b95da255ad1720533e..f0ac99f6277a09f86d7ce955a69d1a023918026f 100644
+--- a/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
++++ b/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
+@@ -591,6 +591,110 @@ void tree2ZeroErrorAndMirrorRegressions() {
+                 "straight path starts with equal commanded wheel PWM");
+     }
+ }
++
++#if !defined(TREE1_KEEP_ROUTE_DIRECTION) || TREE1_KEEP_ROUTE_DIRECTION
++void routeTravelDirectionRegression() {
++    using tree1_model::Action;
++    using tree1_embedded::Point;
++    using tree1_embedded::Pose;
++    constexpr double pi = 3.14159265358979323846;
++    const Point square[]{{0, 0}, {0.200, 0}, {0.200, 0.160}, {0, 0.160}, {0, 0}};
++    tree1_embedded::Tree1PathController path;
++    tree1_embedded::Output out;
++    require(path.loadPath(square, 5), "forward square loads");
++    const Pose approach[]{{0, 0, 0}, {0.190, 0, 0}, {0.200, 0.010, pi / 2},
++                          {0.200, 0.150, pi / 2}, {0.190, 0.160, pi},
++                          {0.014, 0.153, pi}, {0.0069, 0.1532, pi}};
++    for (const Pose p : approach) {
++        require(path.step(p, out), "square approach accepts ordered poses");
++    }
++    // Recorded third-corner state, immediately before the original false REVERSE.
++    for (double offset_deg : {0.0, -1.5, 1.5}) {
++        const Pose corner{0.006131464, 0.153227997, (180.085191 + offset_deg) * pi / 180.0};
++        require(path.step(corner, out), "third-corner pose accepted");
++        require(out.geometry.progress_index > 560 && !out.terminal, "third corner reached the return leg");
++        require(out.mode == Action::FORWARD || out.mode == Action::ROTATE,
++                "forward route keeps forward travel at the third corner");
++        const double forward_bearing_cw = -std::atan2(out.geometry.target.y - corner.y,
++                                                      out.geometry.target.x - corner.x);
++        close(std::cos(out.target_heading_cw - forward_bearing_cw), 1.0,
++              "square target heading faces the lookahead point, including while rotating");
++    }
++    require(path.step({0, 0, -pi / 2}, out) && out.terminal && out.mode == Action::STOP,
++            "end of the forward square still stops");
++
++    const Point reverse[]{{0, 0}, {-0.300, 0}};
++    require(path.loadPath(reverse, 2), "new reverse route replaces the forward square");
++    require(path.step({0, 0, 0}, out) && out.mode == Action::REVERSE,
++            "route starting straight behind the chassis can back up");
++    close(std::cos(out.target_heading_cw), 1.0, "backing toward minus x keeps the nose facing plus x");
++    path.reset();
++    require(path.step({0, 0, pi}, out) && out.mode == Action::FORWARD,
++            "reset re-evaluates direction from the new start heading");
++
++    const Point north[]{{0, 0}, {0, 0.180}};
++    require(path.loadPath(north, 2), "perpendicular start route loads");
++    require(path.step({0, 0, 0}, out) && out.mode == Action::ROTATE,
++            "a perpendicular start turns to face the route");
++    close(out.delta_theta, -pi / 2, "initial rotation points the nose toward plus y");
++    require(path.step({0, 0, pi / 2}, out) && out.mode == Action::FORWARD,
++            "after turning, the perpendicular-start route moves forward");
++}
++
++void approachingEndpointRegression() {
++    using tree1_model::Action;
++    const tree1_embedded::Point straight[]{{0, 0}, {0.200, 0}};
++    tree1_embedded::Tree1PathController path;
++    tree1_embedded::Output out;
++    require(path.loadPath(straight, 2) && path.step({0.19498, 0, 0}, out) &&
++            !out.terminal && out.mode == Action::STOP,
++            "a first observation 5.02 mm outside the target cannot start a finish maneuver");
++    path.reset();
++    require(path.step({0.192, 0, 0}, out), "set up the final approach");
++    // The classifier emits STOP slightly outside the 5 mm endpoint tolerance.
++    require(path.step({0.19498, 0, 0}, out) && !out.terminal && out.mode == Action::FORWARD,
++            "closing on the last target 5.02 mm out gets one more forward step");
++    require(path.step({0.19496, 0, 0}, out) && !out.terminal && out.mode == Action::STOP,
++            "motion away from the final target retains learned STOP");
++    path.reset();
++    require(path.step({0.192, 0, 0}, out), "repeat approaching the last target");
++    int moving_decisions = 0;
++    for (int i = 0; i <= 10; ++i) {
++        require(path.step({0.19498, 0, 0}, out), "stalled endpoint sample accepted");
++        if (out.mode == Action::STOP) break;
++        require(!out.terminal && out.mode == Action::FORWARD, "bounded approach stays forward");
++        ++moving_decisions;
++    }
++    require(moving_decisions >= 1 && moving_decisions <= 10 && out.mode == Action::STOP,
++            "a stalled finish maneuver stops within its ten-decision motion budget");
++    require(path.step({0.19498, 0, 0}, out) && out.mode == Action::STOP,
++            "stationary readings cannot rearm the finished motion budget");
++    require(path.step({0.1951, 0, 0}, out) && out.terminal && out.mode == Action::STOP,
++            "entering geometric endpoint tolerance stops immediately");
++}
++
++void foldedLookaheadRegression() {
++    using tree1_model::Action;
++    const tree1_embedded::Point hairpin[]{{0, 0}, {0.100, 0}, {0.100, 0.002}, {0, 0.002}};
++    tree1_embedded::Tree1PathController path;
++    tree1_embedded::Output out;
++    require(path.loadPath(hairpin, 4) && path.step({0, 0, 0}, out),
++            "forward hairpin starts on its first leg");
++    // The ordinary 20 mm preview from x=91 mm comes back to the same x,
++    // only 2 mm across the hairpin. The actual endpoint is over 90 mm away.
++    const tree1_embedded::Pose approach{0.091, 0, 0};
++    require(path.step(approach, out), "hairpin approach accepted");
++    const auto progress = out.geometry.progress_index;
++    require(progress >= 90 && progress <= 92, "progress stays on the incoming leg");
++    require(out.geometry.target_index > progress + 20 && out.geometry.target_index <= progress + 40,
++            "folded preview extends locally along the route");
++    require(out.geometry.features[2] >= 0.010 - 1e-9 && out.geometry.features[7] > 0.09 &&
++            !out.terminal && out.mode != Action::STOP,
++            "nearby returning segment does not look like the route endpoint");
++    require(path.step(approach, out) && out.geometry.progress_index == progress,
++            "reusing a local preview does not advance stationary route progress");
++}
++#endif
+ }  // namespace
+ 
+ int main() {
+@@ -607,6 +711,11 @@ int main() {
+     motorAngleAndSaturationRegressions();
+     remoteSendFailures();
+     tree2ZeroErrorAndMirrorRegressions();
++#if !defined(TREE1_KEEP_ROUTE_DIRECTION) || TREE1_KEEP_ROUTE_DIRECTION
++    routeTravelDirectionRegression();
++    approachingEndpointRegression();
++    foldedLookaheadRegression();
++#endif
+     std::cout << "PASS: " << checks << " controller cycle checks using actual Controller.cpp and odometry\n";
+     return 0;
+ }
+diff --git a/RoboticsScienceAndSystems-main/tools/export_processing_models.py b/RoboticsScienceAndSystems-main/tools/export_processing_models.py
+index 274dea8478bcec0d43ba4c45a78210c6772dfaa2..a4cc4d19329080c93b8aad40ce73c67ebf545892 100644
+--- a/RoboticsScienceAndSystems-main/tools/export_processing_models.py
++++ b/RoboticsScienceAndSystems-main/tools/export_processing_models.py
+@@ -46,6 +46,7 @@ public final class TreeModels {
+   public static final double SPACING=''' + constants["sample_spacing"] + ''';
+   public static final double LOOKAHEAD=''' + constants["lookahead_distance"] + ''';
+   public static final double GOAL_TOLERANCE=''' + constants["goal_tolerance"] + ''';
++  public static final double ROTATE_THRESHOLD_DEG=''' + constants["rotate_threshold_deg"] + ''';
+   public static final int SEARCH_WINDOW=''' + constants["search_window"] + ''';
+   private static final double[][] NODES = {
+ ''' + rows + '''

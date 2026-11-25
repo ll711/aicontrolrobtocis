@@ -494,7 +494,8 @@ void motorAngleAndSaturationRegressions() {
         output.mode = mode;
         for (const double angle : {-0.5, -0.2, 0.0, 0.2, 0.5}) {
             output.delta_theta = angle;
-            double base = (mode == tree1_model::Action::FORWARD ? 45 : -35) * std::cos(angle);
+            double base = (mode == tree1_model::Action::FORWARD ? tree2_motor::FORWARD_PWM : -tree2_motor::REVERSE_PWM) *
+                          std::cos(angle);
             if (!TREE2_USE_LEGACY && mode == tree1_model::Action::FORWARD) {
                 const auto a = static_cast<float>(angle);
                 base *= tree2_measured::forwardSpeedScale(a, tree2_measured::predict(a, 1, 0, 0));
@@ -587,10 +588,114 @@ void tree2ZeroErrorAndMirrorRegressions() {
         decision.geometry.features[7] = decision.geometry.features[8] = 1;
         tree2_motor::Command command;
         require(tree2_motor::predict(decision, 0, 0, command), "zero-error translation accepted");
-        require(command.left == command.right && command.left == (direction > 0 ? 45 : -35),
+        require(command.left == command.right && command.left == static_cast<int>(direction > 0 ? tree2_motor::FORWARD_PWM : -tree2_motor::REVERSE_PWM),
                 "straight path starts with equal commanded wheel PWM");
     }
 }
+
+#if !defined(TREE1_KEEP_ROUTE_DIRECTION) || TREE1_KEEP_ROUTE_DIRECTION
+void routeTravelDirectionRegression() {
+    using tree1_model::Action;
+    using tree1_embedded::Point;
+    using tree1_embedded::Pose;
+    constexpr double pi = 3.14159265358979323846;
+    const Point square[]{{0, 0}, {0.200, 0}, {0.200, 0.160}, {0, 0.160}, {0, 0}};
+    tree1_embedded::Tree1PathController path;
+    tree1_embedded::Output out;
+    require(path.loadPath(square, 5), "forward square loads");
+    const Pose approach[]{{0, 0, 0}, {0.190, 0, 0}, {0.200, 0.010, pi / 2},
+                          {0.200, 0.150, pi / 2}, {0.190, 0.160, pi},
+                          {0.014, 0.153, pi}, {0.0069, 0.1532, pi}};
+    for (const Pose p : approach) {
+        require(path.step(p, out), "square approach accepts ordered poses");
+    }
+    // Recorded third-corner state, immediately before the original false REVERSE.
+    for (double offset_deg : {0.0, -1.5, 1.5}) {
+        const Pose corner{0.006131464, 0.153227997, (180.085191 + offset_deg) * pi / 180.0};
+        require(path.step(corner, out), "third-corner pose accepted");
+        require(out.geometry.progress_index > 560 && !out.terminal, "third corner reached the return leg");
+        require(out.mode == Action::FORWARD || out.mode == Action::ROTATE,
+                "forward route keeps forward travel at the third corner");
+        const double forward_bearing_cw = -std::atan2(out.geometry.target.y - corner.y,
+                                                      out.geometry.target.x - corner.x);
+        close(std::cos(out.target_heading_cw - forward_bearing_cw), 1.0,
+              "square target heading faces the lookahead point, including while rotating");
+    }
+    require(path.step({0, 0, -pi / 2}, out) && out.terminal && out.mode == Action::STOP,
+            "end of the forward square still stops");
+
+    const Point reverse[]{{0, 0}, {-0.300, 0}};
+    require(path.loadPath(reverse, 2), "new reverse route replaces the forward square");
+    require(path.step({0, 0, 0}, out) && out.mode == Action::REVERSE,
+            "route starting straight behind the chassis can back up");
+    close(std::cos(out.target_heading_cw), 1.0, "backing toward minus x keeps the nose facing plus x");
+    path.reset();
+    require(path.step({0, 0, pi}, out) && out.mode == Action::FORWARD,
+            "reset re-evaluates direction from the new start heading");
+
+    const Point north[]{{0, 0}, {0, 0.180}};
+    require(path.loadPath(north, 2), "perpendicular start route loads");
+    require(path.step({0, 0, 0}, out) && out.mode == Action::ROTATE,
+            "a perpendicular start turns to face the route");
+    close(out.delta_theta, -pi / 2, "initial rotation points the nose toward plus y");
+    require(path.step({0, 0, pi / 2}, out) && out.mode == Action::FORWARD,
+            "after turning, the perpendicular-start route moves forward");
+}
+
+void approachingEndpointRegression() {
+    using tree1_model::Action;
+    const tree1_embedded::Point straight[]{{0, 0}, {0.200, 0}};
+    tree1_embedded::Tree1PathController path;
+    tree1_embedded::Output out;
+    require(path.loadPath(straight, 2) && path.step({0.19498, 0, 0}, out) &&
+            !out.terminal && out.mode == Action::STOP,
+            "a first observation 5.02 mm outside the target cannot start a finish maneuver");
+    path.reset();
+    require(path.step({0.192, 0, 0}, out), "set up the final approach");
+    // The classifier emits STOP slightly outside the 5 mm endpoint tolerance.
+    require(path.step({0.19498, 0, 0}, out) && !out.terminal && out.mode == Action::FORWARD,
+            "closing on the last target 5.02 mm out gets one more forward step");
+    require(path.step({0.19496, 0, 0}, out) && !out.terminal && out.mode == Action::STOP,
+            "motion away from the final target retains learned STOP");
+    path.reset();
+    require(path.step({0.192, 0, 0}, out), "repeat approaching the last target");
+    int moving_decisions = 0;
+    for (int i = 0; i <= 10; ++i) {
+        require(path.step({0.19498, 0, 0}, out), "stalled endpoint sample accepted");
+        if (out.mode == Action::STOP) break;
+        require(!out.terminal && out.mode == Action::FORWARD, "bounded approach stays forward");
+        ++moving_decisions;
+    }
+    require(moving_decisions >= 1 && moving_decisions <= 10 && out.mode == Action::STOP,
+            "a stalled finish maneuver stops within its ten-decision motion budget");
+    require(path.step({0.19498, 0, 0}, out) && out.mode == Action::STOP,
+            "stationary readings cannot rearm the finished motion budget");
+    require(path.step({0.1951, 0, 0}, out) && out.terminal && out.mode == Action::STOP,
+            "entering geometric endpoint tolerance stops immediately");
+}
+
+void foldedLookaheadRegression() {
+    using tree1_model::Action;
+    const tree1_embedded::Point hairpin[]{{0, 0}, {0.100, 0}, {0.100, 0.002}, {0, 0.002}};
+    tree1_embedded::Tree1PathController path;
+    tree1_embedded::Output out;
+    require(path.loadPath(hairpin, 4) && path.step({0, 0, 0}, out),
+            "forward hairpin starts on its first leg");
+    // The ordinary 20 mm preview from x=91 mm comes back to the same x,
+    // only 2 mm across the hairpin. The actual endpoint is over 90 mm away.
+    const tree1_embedded::Pose approach{0.091, 0, 0};
+    require(path.step(approach, out), "hairpin approach accepted");
+    const auto progress = out.geometry.progress_index;
+    require(progress >= 90 && progress <= 92, "progress stays on the incoming leg");
+    require(out.geometry.target_index > progress + 20 && out.geometry.target_index <= progress + 40,
+            "folded preview extends locally along the route");
+    require(out.geometry.features[2] >= 0.010 - 1e-9 && out.geometry.features[7] > 0.09 &&
+            !out.terminal && out.mode != Action::STOP,
+            "nearby returning segment does not look like the route endpoint");
+    require(path.step(approach, out) && out.geometry.progress_index == progress,
+            "reusing a local preview does not advance stationary route progress");
+}
+#endif
 }  // namespace
 
 int main() {
@@ -607,6 +712,11 @@ int main() {
     motorAngleAndSaturationRegressions();
     remoteSendFailures();
     tree2ZeroErrorAndMirrorRegressions();
+#if !defined(TREE1_KEEP_ROUTE_DIRECTION) || TREE1_KEEP_ROUTE_DIRECTION
+    routeTravelDirectionRegression();
+    approachingEndpointRegression();
+    foldedLookaheadRegression();
+#endif
     std::cout << "PASS: " << checks << " controller cycle checks using actual Controller.cpp and odometry\n";
     return 0;
 }

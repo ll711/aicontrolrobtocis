@@ -1,0 +1,10 @@
+dynamics,controller,files,byte_identical
+ideal,fix_v2,19,True
+ideal,fix_v1,19,True
+ideal,original,19,True
+calibrated,fix_v2,19,True
+calibrated,fix_v1,19,True
+calibrated,original,19,True
+deadzone_20_23,fix_v2,19,True
+deadzone_20_23,fix_v1,19,True
+deadzone_20_23,original,19,True

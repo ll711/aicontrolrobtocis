@@ -63,14 +63,23 @@ bool predict(const tree1_embedded::Output& decision,
 
     if (decision.mode == Action::ROTATE) {
         // Positive clockwise error requires left wheel faster than right.
-        // Unchanged: no reverse-wheel calibration exists (see failure report).
-        if (state) state->reset();
         const double turn = clamp(45.0 * angle,
                                   -ROTATE_PWM_LIMIT, ROTATE_PWM_LIMIT);
         command = {pwm(turn), pwm(-turn)};
         diag.branch = Branch::Rotate;
-        diag.preLeft = diag.finalLeft = command.left;
-        diag.preRight = diag.finalRight = command.right;
+        diag.preLeft = command.left;
+        diag.preRight = command.right;
+#if TREE2_MOTOR_FEASIBILITY && TREE2_FEASIBILITY_SPIN
+        // In-place rotation: each wheel at least its dead-zone minimum for its
+        // own direction (reverse limits unverified), with stall recovery.
+        diag.feasibility = tree2_feasibility::allocateRotation(
+            command.left, command.right, previousLeft, previousRight, feedback, state, PWM_LIMIT);
+        command = {diag.feasibility.left, diag.feasibility.right};
+#else
+        if (state) state->reset();
+#endif
+        diag.finalLeft = command.left;
+        diag.finalRight = command.right;
         return true;
     }
     if (decision.mode != Action::FORWARD && decision.mode != Action::REVERSE)
@@ -121,13 +130,22 @@ bool predict(const tree1_embedded::Output& decision,
     diag.preLeft = command.left;
     diag.preRight = command.right;
 #if TREE2_MOTOR_FEASIBILITY
+    constexpr bool allowSpin = TREE2_FEASIBILITY_SPIN != 0;
     if (direction > 0) {
         diag.feasibility = tree2_feasibility::allocateForward(
             base, differential, previousLeft, previousRight,
-            FORWARD_PWM * diag.distanceScale, feedback, state, PWM_LIMIT);
+            FORWARD_PWM * diag.distanceScale, feedback, state, PWM_LIMIT, allowSpin);
         command = {diag.feasibility.left, diag.feasibility.right};
-    } else if (state) {
-        state->reset();  // REVERSE unchanged: no reverse dead-zone data
+    } else {
+#if TREE2_FEASIBILITY_REVERSE
+        // Mirrored rules: reverse creep near the goal, lift, pivot, spin, stall recovery.
+        diag.feasibility = tree2_feasibility::allocateReverse(
+            base, differential, previousLeft, previousRight,
+            REVERSE_PWM * diag.distanceScale, feedback, state, PWM_LIMIT, allowSpin);
+        command = {diag.feasibility.left, diag.feasibility.right};
+#else
+        if (state) state->reset();  // REVERSE unconstrained in this build
+#endif
     }
 #else
     (void)feedback; (void)state;

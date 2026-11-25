@@ -29,6 +29,17 @@
 //      and cleared as soon as it moves. This is the active recovery that was missing.
 // The difference is preserved exactly (up to integer rounding / the minimums), so
 // the turning direction is never inverted; STOP never reaches this code.
+//
+// Extensions (version 2):
+//   SPIN    If the policy asks for counter-rotation (c_req > 1: the inner wheel
+//           would have to turn backwards), turn in place: inner wheel backwards
+//           and outer wheel forwards, each at max(|request|, its minimum for that
+//           direction). The robot rotates about its centre instead of pivoting on
+//           a wheel, so no lateral offset builds up at the corner. ROTATE commands
+//           pass through the same floor, so both rotating wheels clear the dead zone.
+//   REVERSE The REVERSE branch is allocated by mirroring: negate the command,
+//           run the same rules with REVERSE_LIMITS as the "along" direction, and
+//           negate back (creep, lift, pivot, spin and stall recovery included).
 #include <cstdint>
 #include <cmath>
 
@@ -58,12 +69,18 @@ struct Limits {
 // No value below 22/25 has ever been observed to move the robot on the ground.
 inline constexpr Limits FORWARD_LIMITS{{26, 22}, {27, 25}, 2, 10, 3};
 
+// REVERSE direction: UNVERIFIED. No reverse ground data exists; the forward
+// values are mirrored as a placeholder. Replace with the bench ladder results
+// (TREE2_PHYSICAL_FAILURE_ANALYSIS.md section 10, stage 1) before trusting them.
+inline constexpr Limits REVERSE_LIMITS{{26, 22}, {27, 25}, 2, 10, 3};
+
 enum class Status : std::uint8_t {
-    NotApplied = 0,  // STOP / ROTATE / REVERSE, or the layer is disabled
+    NotApplied = 0,  // STOP, or the layer is disabled for this branch
     Unchanged = 1,   // request already physically feasible
     Lifted = 2,      // base raised to base_min, difference kept
-    Pivot = 3,       // required curvature infeasible within the speed cap
-    Idle = 4         // the policy asked for (0,0): never create motion
+    Pivot = 3,       // curvature unreachable with both wheels moving along: inner wheel stopped
+    Idle = 4,        // the policy asked for (0,0): never create motion
+    Spin = 5         // in-place rotation, both wheels opposite and above their minimum
 };
 
 inline const char* statusName(Status s) {
@@ -72,6 +89,7 @@ inline const char* statusName(Status s) {
         case Status::Lifted: return "LIFT_DEADZONE";
         case Status::Pivot: return "PIVOT_INFEASIBLE_CURVATURE";
         case Status::Idle: return "IDLE_ZERO_REQUEST";
+        case Status::Spin: return "SPIN_IN_PLACE";
         default: return "NOT_APPLIED";
     }
 }
@@ -106,55 +124,105 @@ inline std::int16_t roundPwm(double value, int limit) {
     return static_cast<std::int16_t>(std::lround(value));
 }
 
-// base, difference: the unconstrained Tree 2 request (difference already within
-// the PWM headroom). previous*: last written commands. straightCap: FORWARD_PWM *
-// distance scale. state may be null (stateless use, e.g. Java/C++ parity tests).
-inline Result allocateForward(double base, double difference,
-                              std::int16_t previousLeft, std::int16_t previousRight,
-                              double straightCap, const Feedback* feedback,
-                              MotionState* state, int pwmLimit,
-                              const Limits& limits = FORWARD_LIMITS) {
+// Minimum |PWM| for wheel i to turn in direction `sign` (+1 along, -1 against),
+// judged from encoder motion in that direction (or, without encoders, from the
+// previous command). Updates the stall counter / boost of that wheel once.
+inline std::int16_t wheelMinimum(int i, int sign, std::int16_t previous, const Feedback* feedback,
+                                 MotionState* state, const Limits& along, const Limits& against,
+                                 bool& moving) {
+    const Limits& lim = sign > 0 ? along : against;
+    const WheelLimit wheel = i == 0 ? lim.left : lim.right;
+    const std::int16_t start = wheel.start > wheel.sustain ? wheel.start : wheel.sustain;
+    const int commanded = sign * previous;  // previous command in this direction
+    if (feedback && feedback->valid) {
+        const std::int32_t delta = sign * (i == 0 ? feedback->left : feedback->right);
+        moving = delta >= 1;  // motion in this direction only; coasting the other way must restart
+        if (state) {
+            if (moving) {
+                state->stalled[i] = 0;
+                state->boost[i] = 0;
+            } else if (commanded >= wheel.sustain) {
+                // Commanded at/above a motion threshold, yet no encoder motion.
+                if (state->stalled[i] < 255) ++state->stalled[i];
+                if (state->stalled[i] >= lim.stallCycles) {
+                    const int boosted = state->boost[i] + lim.stallStep;
+                    state->boost[i] = static_cast<std::int16_t>(
+                        boosted > lim.stallBoostMax ? lim.stallBoostMax : boosted);
+                }
+            } else {
+                state->stalled[i] = 0;  // not commanded to move this way: nothing to diagnose
+            }
+        }
+    } else {
+        // Without encoders: the allocator only outputs 0 or a value >= its minimum,
+        // so a previous command >= sustain implies the wheel was being driven.
+        moving = commanded >= wheel.sustain;
+    }
+    return static_cast<std::int16_t>((moving ? wheel.sustain : start) + (state ? state->boost[i] : 0));
+}
+
+// Opposite-sign wheel commands (in-place rotation): each wheel keeps its sign and
+// is raised to max(|request|, its minimum for that direction).
+inline Result allocateRotation(std::int16_t left0, std::int16_t right0,
+                               std::int16_t previousLeft, std::int16_t previousRight,
+                               const Feedback* feedback, MotionState* state, int pwmLimit,
+                               const Limits& along = FORWARD_LIMITS, const Limits& against = REVERSE_LIMITS) {
     Result r;
-    const WheelLimit wheel[2] = {limits.left, limits.right};
-    const std::int16_t previous[2] = {previousLeft, previousRight};
+    r.left = left0; r.right = right0;
+    if (left0 == 0 && right0 == 0) { r.status = Status::Idle; return r; }
+    const int sl = left0 > 0 ? 1 : -1, sr = right0 > 0 ? 1 : -1;
+    bool ml = false, mr = false;
+    r.minLeft = wheelMinimum(0, sl, previousLeft, feedback, state, along, against, ml);
+    r.minRight = wheelMinimum(1, sr, previousRight, feedback, state, along, against, mr);
+    r.movingLeft = ml; r.movingRight = mr;
+    r.boostLeft = state ? state->boost[0] : 0; r.boostRight = state ? state->boost[1] : 0;
+    if (sl * left0 >= r.minLeft && sr * right0 >= r.minRight) { r.status = Status::Unchanged; return r; }
+    const int al = sl * left0 > r.minLeft ? sl * left0 : r.minLeft;
+    const int ar = sr * right0 > r.minRight ? sr * right0 : r.minRight;
+    r.left = roundPwm(sl * al, pwmLimit); r.right = roundPwm(sr * ar, pwmLimit);
+    r.status = Status::Spin;
+    return r;
+}
+
+// Core rule in the frame where `base` >= 0 is the travel direction ("along").
+// base, difference: the unconstrained Tree 2 request (difference already within
+// the PWM headroom). previous*: last written commands. straightCap: the straight
+// request magnitude for this distance (FORWARD_PWM * distance scale). state may
+// be null (stateless use, e.g. Java/C++ parity tests). allowSpin=false keeps the
+// version-1 behaviour (pivot instead of spin).
+inline Result allocateAlong(double base, double difference,
+                            std::int16_t previousLeft, std::int16_t previousRight,
+                            double straightCap, const Feedback* feedback,
+                            MotionState* state, int pwmLimit, bool allowSpin,
+                            const Limits& along, const Limits& against) {
+    const std::int16_t left0 = roundPwm(base - difference / 2.0, pwmLimit);
+    const std::int16_t right0 = roundPwm(base + difference / 2.0, pwmLimit);
+    const double magnitude = std::fabs(difference);
+    const double requested = base > 1e-9 ? magnitude / (2.0 * base) : (magnitude > 0 ? 1e9 : 0.0);
+    if (allowSpin && requested > 1.0 && !(left0 == 0 && right0 == 0)) {
+        // Counter-rotation requested: rotate in place (inner backwards, outer along).
+        const int turn = difference > 0 ? 1 : -1;  // +1: right wheel is the outer wheel
+        const std::int16_t innerAbs = static_cast<std::int16_t>(std::abs(turn > 0 ? left0 : right0));
+        const std::int16_t outerAbs = static_cast<std::int16_t>(std::abs(turn > 0 ? right0 : left0));
+        const std::int16_t l = turn > 0 ? static_cast<std::int16_t>(-innerAbs) : outerAbs;
+        const std::int16_t rr = turn > 0 ? outerAbs : static_cast<std::int16_t>(-innerAbs);
+        Result r = allocateRotation(l == 0 ? static_cast<std::int16_t>(turn > 0 ? -1 : 1) : l,
+                                    rr == 0 ? static_cast<std::int16_t>(turn > 0 ? 1 : -1) : rr,
+                                    previousLeft, previousRight, feedback, state, pwmLimit, along, against);
+        r.curvatureRequested = requested;
+        if (r.status == Status::Unchanged && (r.left != left0 || r.right != right0)) r.status = Status::Spin;
+        if (r.status == Status::Unchanged) { r.left = left0; r.right = right0; }
+        return r;
+    }
+    Result r;
     bool moving[2];
     std::int16_t minimum[2];
-    for (int i = 0; i < 2; ++i) {
-        const std::int16_t start = wheel[i].start > wheel[i].sustain ? wheel[i].start : wheel[i].sustain;
-        if (feedback && feedback->valid) {
-            const std::int32_t delta = i == 0 ? feedback->left : feedback->right;
-            moving[i] = delta >= 1;  // forward motion only; backward coasting must restart
-            if (state) {
-                if (moving[i]) {
-                    state->stalled[i] = 0;
-                    state->boost[i] = 0;
-                } else if (previous[i] >= wheel[i].sustain) {
-                    // Commanded at/above a motion threshold, yet no encoder motion.
-                    if (state->stalled[i] < 255) ++state->stalled[i];
-                    if (state->stalled[i] >= limits.stallCycles) {
-                        const int boosted = state->boost[i] + limits.stallStep;
-                        state->boost[i] = static_cast<std::int16_t>(
-                            boosted > limits.stallBoostMax ? limits.stallBoostMax : boosted);
-                    }
-                } else {
-                    state->stalled[i] = 0;  // not commanded to move: nothing to diagnose
-                }
-            }
-        } else {
-            // No encoder information: the allocator only ever outputs 0 or a
-            // value >= its minimum, so a previous command >= sustain implies the
-            // wheel was being driven above a motion threshold.
-            moving[i] = previous[i] >= wheel[i].sustain;
-        }
-        const std::int16_t boost = state ? state->boost[i] : 0;
-        minimum[i] = static_cast<std::int16_t>((moving[i] ? wheel[i].sustain : start) + boost);
-    }
+    const std::int16_t previous[2] = {previousLeft, previousRight};
+    for (int i = 0; i < 2; ++i)
+        minimum[i] = wheelMinimum(i, 1, previous[i], feedback, state, along, against, moving[i]);
     r.movingLeft = moving[0]; r.movingRight = moving[1];
     r.minLeft = minimum[0]; r.minRight = minimum[1];
     r.boostLeft = state ? state->boost[0] : 0; r.boostRight = state ? state->boost[1] : 0;
-
-    const std::int16_t left0 = roundPwm(base - difference / 2.0, pwmLimit);
-    const std::int16_t right0 = roundPwm(base + difference / 2.0, pwmLimit);
     r.left = left0; r.right = right0;
     if (left0 == 0 && right0 == 0) { r.status = Status::Idle; return r; }
     if (left0 >= minimum[0] && right0 >= minimum[1]) { r.status = Status::Unchanged; return r; }
@@ -162,8 +230,7 @@ inline Result allocateForward(double base, double difference,
     const double creep = minimum[0] > minimum[1] ? minimum[0] : minimum[1];
     r.baseMin = std::fmax(minimum[0] + difference / 2.0, minimum[1] - difference / 2.0);
     r.baseCap = std::fmax(straightCap, creep);
-    const double magnitude = std::fabs(difference);
-    r.curvatureRequested = base > 1e-9 ? magnitude / (2.0 * base) : (magnitude > 0 ? 1e9 : 0.0);
+    r.curvatureRequested = requested;
     r.curvatureLift = r.baseMin > 1e-9 ? magnitude / (2.0 * r.baseMin) : 0.0;
     const bool liftWithinCap = r.baseMin <= r.baseCap + 1e-9;
     const bool liftCloser = r.curvatureRequested <= 1.0 &&
@@ -176,7 +243,7 @@ inline Result allocateForward(double base, double difference,
         r.left = left; r.right = right; r.status = Status::Lifted;
         return r;
     }
-    // Curvature not reachable with both wheels forward inside the speed cap.
+    // Curvature not reachable with both wheels moving along inside the speed cap.
     if (difference > 0) {
         const std::int16_t outer = roundPwm(difference, pwmLimit);
         r.left = 0; r.right = outer > minimum[1] ? outer : minimum[1];
@@ -185,6 +252,30 @@ inline Result allocateForward(double base, double difference,
         r.right = 0; r.left = outer > minimum[0] ? outer : minimum[0];
     }
     r.status = Status::Pivot;
+    return r;
+}
+
+// FORWARD request (base >= 0).
+inline Result allocateForward(double base, double difference,
+                              std::int16_t previousLeft, std::int16_t previousRight,
+                              double straightCap, const Feedback* feedback,
+                              MotionState* state, int pwmLimit, bool allowSpin = false) {
+    return allocateAlong(base, difference, previousLeft, previousRight, straightCap, feedback, state,
+                         pwmLimit, allowSpin, FORWARD_LIMITS, REVERSE_LIMITS);
+}
+
+// REVERSE request (base <= 0): mirror into the travel frame, allocate, mirror back.
+inline Result allocateReverse(double base, double difference,
+                              std::int16_t previousLeft, std::int16_t previousRight,
+                              double straightCap, const Feedback* feedback,
+                              MotionState* state, int pwmLimit, bool allowSpin = false) {
+    Feedback mirrored;
+    if (feedback) { mirrored = *feedback; mirrored.left = -feedback->left; mirrored.right = -feedback->right; }
+    Result r = allocateAlong(-base, -difference, static_cast<std::int16_t>(-previousLeft),
+                             static_cast<std::int16_t>(-previousRight), straightCap,
+                             feedback ? &mirrored : nullptr, state, pwmLimit, allowSpin,
+                             REVERSE_LIMITS, FORWARD_LIMITS);
+    r.left = static_cast<std::int16_t>(-r.left); r.right = static_cast<std::int16_t>(-r.right);
     return r;
 }
 

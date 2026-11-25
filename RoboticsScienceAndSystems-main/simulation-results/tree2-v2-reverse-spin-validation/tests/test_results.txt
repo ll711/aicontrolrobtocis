@@ -1,0 +1,28 @@
+# Offline build/test log 2026-11-25T18:58:50Z. No upload, no robot connection. Base commit e666378.
+## C++ build full
+PASS: 263 controller cycle checks using actual Controller.cpp and odometry
+PASS: 402 route protocol checks
+PASS: 39808 Tree2 feasibility checks
+## C++ build v1
+PASS: 263 controller cycle checks using actual Controller.cpp and odometry
+PASS: 402 route protocol checks
+PASS: 48173 Tree2 feasibility checks
+## C++ build off
+PASS: 233 controller cycle checks using actual Controller.cpp and odometry
+PASS: 402 route protocol checks
+SKIP: feasibility layer disabled in this build
+## C++ build legacy
+PASS: 233 controller cycle checks using actual Controller.cpp and odometry
+PASS: 402 route protocol checks
+SKIP: feasibility layer disabled in this build
+## v1 build (-DTREE2_FEASIBILITY_SPIN=0 -DTREE2_FEASIBILITY_REVERSE=0) vs committed e666378 firmware, 11070 parity inputs
+byte-identical
+## off build vs original HEAD~1 firmware
+byte-identical
+## Java vs C++ parity (11070 cases each)
+v2_full: {  "passed": true,  "cases": 11070,  "max_geometry_error": 1.7763568394002505e-15,  "discrete_mismatches": 0,  "coverage": "continuous progress, crossings, closed paths, forward/reverse/rotation, random previous PWM, endpoints"}
+v2_v1: {  "passed": true,  "cases": 11070,  "max_geometry_error": 1.7763568394002505e-15,  "discrete_mismatches": 0,  "coverage": "continuous progress, crossings, closed paths, forward/reverse/rotation, random previous PWM, endpoints"}
+v2_off: {  "passed": true,  "cases": 11070,  "max_geometry_error": 1.7763568394002505e-15,  "discrete_mismatches": 0,  "coverage": "continuous progress, crossings, closed paths, forward/reverse/rotation, random previous PWM, endpoints"}
+## Simulator policy vs deployed DigitalTwin controller: see ../equivalence/equivalence.csv (9/9 byte-identical)
+## fix_v1 traces vs previous validation (tree2-postfix-path-validation/feasibility): 340/340 identical
+## NOT RUN: ESP32-C3 PlatformIO cross-compile (no toolchain here).

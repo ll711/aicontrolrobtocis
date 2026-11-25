@@ -13,6 +13,17 @@
 #ifndef TREE2_MOTOR_FEASIBILITY
 #define TREE2_MOTOR_FEASIBILITY 1
 #endif
+// Only with TREE2_MOTOR_FEASIBILITY=1:
+// SPIN: counter-rotation requests turn in place (both wheels above their dead
+// zone), and ROTATE commands get the same per-wheel floor and stall recovery.
+#ifndef TREE2_FEASIBILITY_SPIN
+#define TREE2_FEASIBILITY_SPIN 1
+#endif
+// REVERSE: the REVERSE branch is allocated with the mirrored rules
+// (REVERSE_LIMITS are unverified placeholders, see Tree2MotorFeasibility.h).
+#ifndef TREE2_FEASIBILITY_REVERSE
+#define TREE2_FEASIBILITY_REVERSE 1
+#endif
 
 namespace tree2_motor {
 

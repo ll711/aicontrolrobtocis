@@ -12,6 +12,9 @@ public final class TwoTreeController {
   /** Mirrors TREE2_MOTOR_FEASIBILITY (default on; rollback builds use tree2.legacy or -Dtree2.feasibility=false). */
   public static final boolean FEASIBILITY=Boolean.parseBoolean(System.getProperty("tree2.feasibility",
     Boolean.getBoolean("tree2.legacy")?"false":"true"));
+  /** Mirror TREE2_FEASIBILITY_SPIN / TREE2_FEASIBILITY_REVERSE (default on with the layer). */
+  public static final boolean SPIN=FEASIBILITY && Boolean.parseBoolean(System.getProperty("tree2.feasibility.spin","true"));
+  public static final boolean REVERSE_FEASIBILITY=FEASIBILITY && Boolean.parseBoolean(System.getProperty("tree2.feasibility.reverse","true"));
   public final MotorFeasibility.State motionState=new MotorFeasibility.State();
   private final MotorPolicy experimentalMotorPolicy;
   public TwoTreeController() { this(null); }
@@ -131,8 +134,14 @@ public final class TwoTreeController {
     double a=out.angle%(2*Math.PI);
     if(a<=-Math.PI) a+=2*Math.PI; if(a>Math.PI) a-=2*Math.PI;
     if(out.action==TreeModels.ROTATE) {
-      motionState.reset();
-      double turn=clamp(45*a,-35,35);out.left=pwm(turn);out.right=pwm(-turn);return true;
+      double turn=clamp(45*a,-35,35);out.left=pwm(turn);out.right=pwm(-turn);
+      out.preLeft=out.left;out.preRight=out.right;
+      if(SPIN) {
+        MotorFeasibility.Result r=MotorFeasibility.allocateRotation(out.left,out.right,prevL,prevR,feedback,motionState,100);
+        out.left=r.left;out.right=r.right;out.feasibility=r.status;
+        out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
+      } else motionState.reset();
+      return true;
     }
     if(Math.abs(prevL)>100 || Math.abs(prevR)>100) return false;
     int signal=out.action==TreeModels.FORWARD?1:-1;
@@ -145,11 +154,14 @@ public final class TwoTreeController {
     out.left=pwm(base-diff/2);out.right=pwm(base+diff/2);
     out.preLeft=out.left;out.preRight=out.right;out.base=base;out.difference=difference;
     if(FEASIBILITY) {
-      if(signal>0) {
-        MotorFeasibility.Result r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,45*distance,feedback,motionState,100);
+      MotorFeasibility.Result r=null;
+      if(signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,45*distance,feedback,motionState,100,SPIN);
+      else if(REVERSE_FEASIBILITY) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,35*distance,feedback,motionState,100,SPIN);
+      else motionState.reset();
+      if(r!=null) {
         out.left=r.left;out.right=r.right;out.feasibility=r.status;
         out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
-      } else motionState.reset();
+      }
     }
     return true;
   }

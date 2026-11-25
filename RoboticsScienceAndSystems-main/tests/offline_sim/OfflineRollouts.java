@@ -6,7 +6,7 @@ import java.util.*;
  * scoring as tests/ProcessingDynamicsExperiments.java. Never talks to hardware.
  *
  * args: policy dynamics outputFolder
- *   policy   = deployed | ablation:<cos 0/1>:<speedScale 0/1>:<feasibility 0/1>[:<forwardPwm>:<rotateLimit>]
+ *   policy   = deployed | ablation:<cos 0/1>:<speedScale 0/1>:<feasibility 0/1/2>[:<forwardPwm>:<rotateLimit>]
  *   dynamics = ideal | calibrated | deadzone (deadzone parameters via -Dstiction.*)
  */
 public class OfflineRollouts {
@@ -40,7 +40,7 @@ public class OfflineRollouts {
     String[] p=spec.split(":");
     if((p.length!=4 && p.length!=6) || !p[0].equals("ablation")) throw new IllegalArgumentException(spec);
     double fp=p.length==6?Double.parseDouble(p[4]):45, rl=p.length==6?Double.parseDouble(p[5]):35;
-    return new AblationPolicy(p[1].equals("1"),p[2].equals("1"),p[3].equals("1"),fp,rl);
+    return new AblationPolicy(p[1].equals("1"),p[2].equals("1"),Integer.parseInt(p[3]),fp,rl);
   }
   static void sample(PrintWriter t,DigitalTwin.RobotSimulation_c r,DigitalTwin.Controller_c c){
     t.printf(Locale.US,"%d,%.9f,%.9f,%.9f,%.0f,%.0f,%s,%d,%d,%.9f,%.9f,%.9f,%.9f,%.9f,%.9f,%.9f,%.6f,%.6f,%d,%d,%d,%d,%d,%d,%d,%d%n",

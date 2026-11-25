@@ -245,9 +245,19 @@ void deployedTree2At75Degrees() {
             expectedLeft = r.left; expectedRight = r.right;
             // 75 degrees asks for counter-rotation: an inner-wheel pivot is the
             // closest executable forward motion.
+#if TREE2_FEASIBILITY_SPIN
+            // Counter-rotation request: rotate in place, both wheels out of the dead zone.
+            const auto spin = tree2_feasibility::allocateForward(base, diff, -50 * side, 50 * side,
+                tree2_motor::FORWARD_PWM, nullptr, nullptr, tree2_motor::PWM_LIMIT, true);
+            require(spin.status == tree2_feasibility::Status::Spin, "75 degree request spins in place");
+            require(std::abs(spin.left) >= 22 && std::abs(spin.right) >= 25 && spin.left * spin.right < 0,
+                    "spinning wheels opposite and above their motion thresholds");
+            expectedLeft = spin.left; expectedRight = spin.right;
+#else
             require(r.status == tree2_feasibility::Status::Pivot, "75 degree request pivots on the inner wheel");
             require((r.left == 0 && r.right >= 25) || (r.right == 0 && r.left >= 22),
                     "inner wheel stopped, outer wheel above its motion threshold");
+#endif
             require((r.right - r.left) * (diff > 0 ? 1 : -1) > 0, "turn direction preserved");
             require(std::abs(r.right - r.left) >= std::abs(diff) - 0.5, "Tree2 difference kept or enlarged to the minimum");
         }
@@ -501,7 +511,9 @@ void motorAngleAndSaturationRegressions() {
                 if (mode == tree1_model::Action::FORWARD && !TREE2_USE_LEGACY) {
                     const bool idle = actual.left == 0 && actual.right == 0;
                     require(idle || (actual.left >= diag.feasibility.minLeft && actual.right >= diag.feasibility.minRight) ||
-                            diag.feasibility.status == tree2_feasibility::Status::Pivot,
+                            diag.feasibility.status == tree2_feasibility::Status::Pivot ||
+                            (diag.feasibility.status == tree2_feasibility::Status::Spin &&
+                             std::abs(actual.left) >= diag.feasibility.minLeft && std::abs(actual.right) >= diag.feasibility.minRight),
                             "forward command never leaves a wheel inside its dead zone");
                     const int requested = diag.preRight - diag.preLeft, delivered = actual.right - actual.left;
                     require(requested == 0 || requested * delivered > 0, "dead-zone compensation keeps turn direction");

@@ -1,0 +1,7 @@
+dynamics,controller,files,byte_identical
+ideal,feasibility,19,True
+ideal,original,19,True
+calibrated,feasibility,19,True
+calibrated,original,19,True
+deadzone_20_23,feasibility,19,True
+deadzone_20_23,original,19,True

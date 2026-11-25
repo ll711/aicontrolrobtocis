@@ -144,20 +144,80 @@ void adapterBranches() {
     require(tree2_motor::predict(o, 40, 40, nullptr, &state, c, &d) && c.left == 0 && c.right == 0, "STOP outputs zero");
     require(d.branch == tree2_motor::Branch::Stop && state.boost[0] == 0, "STOP clears the stall state");
     o.mode = tree1_model::Action::ROTATE; o.delta_theta = -1.4;
-    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, c, &d) && c.left == -35 && c.right == 35, "ROTATE unchanged");
-    require(d.feasibility.status == Status::NotApplied, "ROTATE not passed through the forward layer");
+    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, c, &d) && c.left == -35 && c.right == 35, "ROTATE +/-35 already clears both minimums");
+#if TREE2_FEASIBILITY_SPIN
+    require(d.feasibility.status == Status::Unchanged, "ROTATE checked by the rotation floor");
+    o.delta_theta = -0.3;  // small ROTATE request: 45*0.3 = 13.5 PWM, inside the dead zone
+    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, c, &d), "small ROTATE accepted");
+    require(d.preLeft == -14 && d.preRight == 14, "small ROTATE pre-compensation");
+    require(c.left <= -26 && c.right >= 27 && d.feasibility.status == Status::Spin, "small ROTATE raised out of the dead zone, direction kept");
+#endif
     o = forward(-66.901 * kPi / 180, 0.2);
     require(tree2_motor::predict(o, -45, 45, nullptr, nullptr, c, &d), "forward accepted");
     require(d.branch == tree2_motor::Branch::ForwardMeasured && d.leafId == 2, "stall angle uses measured leaf 2");
     require(std::abs(d.leafValue - 20.470953f) < 1e-4f && std::abs(d.difference - 19.5452f) < 1e-3f, "leaf and prediction logged");
     require(d.preLeft == -6 && d.preRight == 13, "pre-compensation command logged (FORWARD_PWM=45)");
-    require(c.left == d.finalLeft && c.right == d.finalRight && c.left == 0 && c.right >= 25, "final command logged and feasible (pivot)");
-    require(d.feasibility.status == Status::Pivot, "pivot status logged");
+    require(c.left == d.finalLeft && c.right == d.finalRight, "final command logged");
+#if TREE2_FEASIBILITY_SPIN
+    // Counter-rotation request -> in-place spin: left backwards, right forwards, both out of the dead zone.
+    require(d.feasibility.status == Status::Spin && c.left <= -22 && c.right >= 25, "counter-rotation request spins in place");
+#else
+    require(d.feasibility.status == Status::Pivot && c.left == 0 && c.right >= 25, "version 1 pivots");
+#endif
     o.mode = tree1_model::Action::REVERSE; o.delta_theta = 0.3;
     tree2_motor::Command plain;
-    require(tree2_motor::predict(o, -30, -30, nullptr, nullptr, c, &d) && tree2_motor::predict(o, -30, -30, plain),
-            "reverse accepted");
-    require(c.left == d.preLeft && c.right == d.preRight && c.left == plain.left, "REVERSE unchanged (no reverse calibration)");
+    require(tree2_motor::predict(o, -30, -30, nullptr, nullptr, c, &d) && tree2_motor::predict(o, -30, -30, plain), "reverse accepted");
+#if TREE2_FEASIBILITY_REVERSE
+    require(c.left == plain.left && c.right == plain.right, "plain and diagnostic overloads agree");
+    for (int w = 0; w < 2; ++w) {
+        const int v = w ? c.right : c.left;
+        require(v <= 0 && (v == 0 || -v >= (w ? REVERSE_LIMITS.right.sustain : REVERSE_LIMITS.left.sustain)) ,
+                "REVERSE wheels never inside the (unverified) reverse dead zone");
+    }
+#else
+    require(c.left == d.preLeft && c.right == d.preRight, "REVERSE unchanged in this build");
+#endif
+}
+
+void reverseAndSpin() {
+#if TREE2_FEASIBILITY_REVERSE
+    // Logged simulator dead lock: REVERSE creep -19/-19 near the goal (both wheels stopped).
+    Feedback stopped; stopped.valid = true;
+    Result r = allocateReverse(-19, 0, -19, -19, 35 * 0.55, &stopped, nullptr, 100);
+    require(r.status == Status::Lifted && r.left == -27 && r.right == -27, "reverse creep lifted to the start threshold");
+    // Mirrors forward exactly: same numbers, opposite signs.
+    const Result f = allocateForward(19, 0, 19, 19, 35 * 0.55, &stopped, nullptr, 100);
+    require(f.left == -r.left && f.right == -r.right, "reverse is the mirror of forward");
+    // Reverse turn keeps the sign of the right-minus-left difference.
+    r = allocateReverse(-20, -12, -26, -14, 35, nullptr, nullptr, 100);
+    require(r.right - r.left < 0 && r.left <= -22 && r.right <= -25, "reverse lift keeps turn direction");
+    // Reverse stall recovery: boost grows while the encoders do not move backwards.
+    MotionState st; std::int16_t l = -27, rr = -27;
+    for (int k = 0; k < 6; ++k) { const Result q = allocateReverse(-19, 0, l, rr, 19, &stopped, &st, 100); l = q.left; rr = q.right; }
+    require(l <= -(26 + 6) && st.boost[0] == 8, "reverse stall boost");
+    Feedback back; back.valid = true; back.left = -5; back.right = -5;
+    const Result m = allocateReverse(-19, 0, l, rr, 19, &back, &st, 100);
+    require(st.boost[0] == 0 && m.left == -25 && m.right == -25, "backward motion clears the boost (sustain 22/25)");
+#endif
+    // Spin: (-4,16) style request, stopped wheels -> (-26, 27); both directions out of the dead zone.
+    Feedback stopped2; stopped2.valid = true;
+    Result s = allocateForward(5.87, 19.55, -4, 16, 45, &stopped2, nullptr, 100, true);
+    require(s.status == Status::Spin && s.left == -26 && s.right == 27, "spin from rest: reverse start left, forward start right");
+    s = allocateForward(5.87, -19.55, 16, -4, 45, &stopped2, nullptr, 100, true);
+    require(s.status == Status::Spin && s.left == 26 && s.right == -27, "spin mirrors for right turns");
+    // A large counter-rotation request that is already feasible stays unchanged.
+    s = allocateForward(2, 70, -33, 37, 45, nullptr, nullptr, 100, true);
+    require(s.status == Status::Unchanged && s.left == -33 && s.right == 37, "feasible counter-rotation unchanged");
+    // c_req <= 1 is never spun.
+    s = allocateForward(12, 20, 0, 0, 45, nullptr, nullptr, 100, true);
+    require(s.status != Status::Spin && s.left >= 0 && s.right > 0, "c_req <= 1 keeps a forward arc or pivot");
+    // Spin stall recovery on both wheels.
+    MotionState st2; std::int16_t a = -26, b = 27;
+    for (int k = 0; k < 5; ++k) { const Result q = allocateForward(5.87, 19.55, a, b, 45, &stopped2, &st2, 100, true); a = q.left; b = q.right; }
+    require(a == -(26 + 6) && b == 27 + 6, "spinning wheels boosted symmetrically when stuck");
+    // Rotation floor directly.
+    const Result rot = allocateRotation(10, -10, 0, 0, nullptr, nullptr, 100);
+    require(rot.status == Status::Spin && rot.left == 26 && rot.right == -27, "rotation floor");
 }
 
 void sweep() {
@@ -179,7 +239,9 @@ void sweep() {
                         "pre-compensation equals measured-forward-v1");
                 for (int w = 0; w < 2; ++w) {
                     const int v = w ? c.right : c.left, m = w ? d.feasibility.minRight : d.feasibility.minLeft;
-                    require(v == 0 || v >= m, "no forward wheel inside its dead zone");
+                    require(v == 0 || std::abs(v) >= m, "no wheel inside its dead zone");
+                    if (d.feasibility.status != Status::Spin && d.feasibility.status != Status::Unchanged)
+                        require(v >= 0, "only SPIN or a feasible request drives a wheel backwards in FORWARD");
                 }
                 const int req = d.preRight - d.preLeft, out = c.right - c.left;
                 require(req == 0 || req * out > 0, "turn direction never inverted");
@@ -200,7 +262,7 @@ int main() {
     return 0;
 #else
     physicalStallInputs(); anomalyTable(); feasibleRequestsUntouched(); startVersusSustain();
-    stallRecovery(); nearGoal(); adapterBranches(); sweep();
+    stallRecovery(); nearGoal(); adapterBranches(); reverseAndSpin(); sweep();
     std::printf("PASS: %d Tree2 feasibility checks\n", checks);
     return 0;
 #endif

@@ -27,7 +27,10 @@ V2_CONTROLLERS = {"original": "1:1:0", "fix_v1": "1:1:1", "fix_v2": "1:1:2"}
 PATHFIX_CONTROLLERS = {"fix_v2": "1:1:2", "fix_v2_path": "1:1:2"}
 # JVM properties per controller. Earlier validations predate the patch, so they pin it off.
 CONTROLLER_PROPS = {}
-DEFAULT_CONTROLLER_PROPS = {"tree1.keepRouteDirection": "false"}
+DEFAULT_CONTROLLER_PROPS = {"tree1.keepRouteDirection": "false", "tree1.feedback": "false"}
+# Tree 1 heading-feedback supervisor (experiments/tree1_odometry_heading_feedback): same v2
+# motor layer and direction lock, supervisor off vs on.
+FEEDBACK_CONTROLLERS = {"fix_v2_path": "1:1:2", "fix_v2_path_fb": "1:1:2"}
 DYNAMICS = {
     "ideal": ("ideal", {}),
     "calibrated": ("calibrated", {}),
@@ -159,6 +162,8 @@ def main():
     ap.add_argument("--config"); ap.add_argument("--dynamics")
     ap.add_argument("--v2", action="store_true", help="original / fix_v1 / fix_v2 into simulation-results/tree2-v2-reverse-spin-validation")
     ap.add_argument("--pathfix", action="store_true", help="fix_v2 vs fix_v2 + Tree1 route-direction patch into simulation-results/tree1-route-direction-validation")
+    ap.add_argument("--out", type=Path, help="write to this folder instead (use to re-run a historical mode without touching its results)")
+    ap.add_argument("--feedback", action="store_true", help="direction lock without vs with the Tree1 heading-feedback supervisor into simulation-results/tree1-heading-feedback-validation")
     a = ap.parse_args()
     global OUT, BUILD, CONTROLLERS, CONTROLLER_PROPS
     if a.v2:
@@ -169,8 +174,16 @@ def main():
         OUT = ROOT / "simulation-results/tree1-route-direction-validation"
         BUILD = ROOT / "build-host/tree1-route-direction-validation/sketch"
         CONTROLLERS = PATHFIX_CONTROLLERS
-        CONTROLLER_PROPS = {"fix_v2": {"tree1.keepRouteDirection": "false"},
-                            "fix_v2_path": {"tree1.keepRouteDirection": "true"}}
+        CONTROLLER_PROPS = {"fix_v2": {"tree1.keepRouteDirection": "false", "tree1.feedback": "false"},
+                            "fix_v2_path": {"tree1.keepRouteDirection": "true", "tree1.feedback": "false"}}
+    if a.feedback:
+        OUT = ROOT / "simulation-results/tree1-heading-feedback-validation"
+        BUILD = ROOT / "build-host/tree1-heading-feedback-validation/sketch"
+        CONTROLLERS = FEEDBACK_CONTROLLERS
+        CONTROLLER_PROPS = {"fix_v2_path": {"tree1.keepRouteDirection": "true", "tree1.feedback": "false"},
+                            "fix_v2_path_fb": {"tree1.keepRouteDirection": "true", "tree1.feedback": "true"}}
+    if a.out:
+        OUT = a.out
     OUT.mkdir(parents=True, exist_ok=True)
     {"build": lambda: build(), "equivalence": equivalence, "rollouts": lambda: rollouts(a),
      "metrics": lambda: metrics(a), "aggregate": lambda: aggregate(a)}[a.phase]()

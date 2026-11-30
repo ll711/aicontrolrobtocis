@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-11-19T14:50:21.5287345Z",
+  "physical_outcome": {
+    "status": "confirmed",
+    "independent_alignment_confirmed": true,
+    "actual_angle_deg": 90,
+    "reference_start_deg": 0,
+    "reference_end_deg": 90,
+    "reference_precision": "approximate printed cardinal alignment; unquantified",
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No reset reported under no-button instructions; continuity separately checked, not an explicit separate per-trial reset confirmation",
+    "exact": "约90°，仍只是整体偏到一侧，其余正常",
+    "centre_translation_reported": true,
+    "interpretation": "Approximate heading parallel to90-degree line with lateral translation; rolling/paper/cable conditions reported normal; no quantitative zero-slip guarantee"
+  }
+}

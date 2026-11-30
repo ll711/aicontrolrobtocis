@@ -1,0 +1,10 @@
+# Additional regression evidence (2026-11-30, offline only)
+FeedbackRollouts (no perturbation) == OfflineRollouts deployed: summaries identical (ideal, deadzone 20/23; 17 routes)
+127c76f build (group A) == working tree with TREE1_KEEP_ROUTE_DIRECTION=0 and supervisor off: 17/17 summaries and traces identical (ideal, deadzone)
+Historical 340-run benchmark (simulation-results/tree1-route-direction-validation) re-run with supervisor off into a scratch folder: 40/40 summaries, 680/680 traces identical
+Seven team routes (Path_Reproduction_方向修正/validation/replay_80_60): supervisor off reproduces fixed/*.csv byte for byte (7/7)
+127c76f on the 28 team combinations (7 routes x 45/35, 80/60 x ideal, calibrated): 24/28 (changelog: 24/28)
+Supervisor off, current tree: 28/28; supervisor on: 27/28 (80/60 calibrated rotate_start: end-point orbit, timeout)
+Route progress: 0 backward steps; per-decision advance always within 2 x motion + 20 mm credit (A, B, G; 720 runs)
+Controller runtime (desktop x86-64, -O2, Tree1+Tree2 per decision): 0.19 us with or without supervisor. ESP32-C3 (no FPU) NOT measured.
+pio run -e stampc3: NOT RUN (PlatformIO not installed here, no package network). Teammate record firmware_build.json: PASS on 127c76f+direction patch with espressif32 6.8.1.

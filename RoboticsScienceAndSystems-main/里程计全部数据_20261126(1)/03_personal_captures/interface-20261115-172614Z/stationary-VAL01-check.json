@@ -1,0 +1,172 @@
+{
+  "rows": 2501,
+  "sample_classes": {
+    "VALID": 2441,
+    "CLEAN_NOT_READY": 60,
+    "INVALID_HEALTH_OR_CONFIG": 0,
+    "INVALID_FLAGS": 0
+  },
+  "axes": {
+    "x": {
+      "raw_LSB": {
+        "n": 2441,
+        "mean": 607.396968455551,
+        "sd_sample": 7.9147180175780765,
+        "min": 580,
+        "max": 638,
+        "median": 607
+      },
+      "uncorrected_dps": {
+        "n": 2441,
+        "mean": 5.314723473986072,
+        "sd_sample": 0.06925378265380816,
+        "min": 5.075,
+        "max": 5.5825000000000005,
+        "median": 5.31125
+      }
+    },
+    "y": {
+      "raw_LSB": {
+        "n": 2441,
+        "mean": -697.1470708725932,
+        "sd_sample": 129.58357990488562,
+        "min": -1446,
+        "max": -68,
+        "median": -696
+      },
+      "uncorrected_dps": {
+        "n": 2441,
+        "mean": -6.100036870135191,
+        "sd_sample": 1.1338563241677493,
+        "min": -12.652500000000002,
+        "max": -0.5950000000000001,
+        "median": -6.090000000000001
+      }
+    },
+    "z": {
+      "raw_LSB": {
+        "n": 2441,
+        "mean": -355.1437935272429,
+        "sd_sample": 13.456312560816976,
+        "min": -447,
+        "max": -285,
+        "median": -355
+      },
+      "uncorrected_dps": {
+        "n": 2441,
+        "mean": -3.107508193363376,
+        "sd_sample": 0.11774273490714854,
+        "min": -3.9112500000000003,
+        "max": -2.4937500000000004,
+        "median": -3.10625
+      }
+    }
+  },
+  "constant_encoder_counts": true,
+  "encoder_counts": {
+    "left_raw_signed": [
+      372
+    ],
+    "right_raw_signed": [
+      462
+    ]
+  },
+  "telemetry_eligible": true,
+  "minimum_continuous_valid_span_us": 20000000,
+  "longest_continuous_valid_span_us": 25013016,
+  "segments": [
+    {
+      "index": 0,
+      "epoch": 0,
+      "start_us": 525431842,
+      "end_us": 550444858,
+      "duration_us": 25013016,
+      "raw_integral_deg": -77.71595789125004,
+      "corrected_integral_deg": 0.12528959549846747
+    }
+  ],
+  "integration_breaks": [],
+  "covered_not_ready_gaps": 60,
+  "integrated_duration_us": 25013016,
+  "z_integrals_sum_of_segments_deg": {
+    "uncorrected": -77.71595789125004,
+    "corrected": 0.12528959549846747
+  },
+  "z_mean_residual_dps": 0.004521458988362426,
+  "integration_method": "Previous VALID Z rate times actual gyro-poll-end dt; bias held constant. Only clean fully accounted NOT_READY gaps <=30ms are bridged. No bridging across health/sequence/raw-line/epoch issues or a >15ms adjacent host-poll gap.",
+  "integration_interpretation": "Estimated drift relative to user-reported stationarity, not independently measured true motion. Multiple segments are kept separate; their sum does not repair missing time.",
+  "label": "VAL01",
+  "mode": "validate",
+  "status": "INDEPENDENT_VALIDATION_ANALYSED",
+  "recorded_utc": "2026-11-15T17:30:03.160389+00:00",
+  "capture_path": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261115-172614Z",
+  "raw_sha256": "E96A52332F438DD84AEE76FBCF5DF62BE56445F4610D42277EE4039FC31E31B3",
+  "source_sha256": {
+    "analysis": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+    "decoder": "7C0D1F42748B8CA4888CEB6574995A40D5AD79310021B533FB38E16E8C451401",
+    "LoggerTransport.h": "8A19F23053401348A7AB488D6963B25EF4E400F03CD66F401F00C8C8D4238D68",
+    "Odometry_Encoder_Gyro_Logger_V1.ino": "7D1CFAF7D392BE62B065B1848366DC0E8B7A436A7579A5DC04D71209F4B36B7B"
+  },
+  "decoding": {
+    "rows": 2501,
+    "epochs": 1,
+    "metadata": [],
+    "events": [],
+    "rejected_fragments": [
+      {
+        "line": 1,
+        "reason": "unanchored_first_line",
+        "raw_hex": "828282628282828262828282825230303030636432322c31663531336631612c303163382c303163392c306332332c30303030303137342c30303030303163652c303235372c666434392c666539632c33662c30362c303030302c303030302c303030302c303030300a"
+      },
+      {
+        "line": 2503,
+        "reason": "partial_last_line",
+        "raw_hex": "30303030643665382c32306366333834322c303163342c303163352c306332342c30303030303137342c30303030303163652c303235382c666435652c666561"
+      }
+    ],
+    "sensor_updates_missed": "UNKNOWN: no FIFO, hardware sample sequence, or source timestamp",
+    "time_limitation": "Unwrapped only within continuous capture epochs; gaps >=2^31 us ambiguous; first wrap count unknown",
+    "physical_validation": false,
+    "invalid_raw_values_are_placeholders": true
+  },
+  "boundary_fragments_acceptable": true,
+  "single_epoch": true,
+  "user_observation": {
+    "exact": "两段都未碰动、未复位或断电，电池保持关闭",
+    "confirmed_stationary": true,
+    "separate_from_telemetry": true
+  },
+  "source_bias": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261115-172533Z\\stationary-CAL01-bias.json",
+  "bias_manifest_sha256": "E2FE0773ACD27C4857B62A7977EF42AD260068699C36826415503391B1064CC5",
+  "bias_z_dps": -3.1120296523517386,
+  "calibration_candidate_mean_z_dps": null,
+  "validation_checks": {
+    "same_source_hashes": true,
+    "distinct_raw_capture": true,
+    "same_declared_boot_context": true,
+    "later_sequence_and_uptime": true,
+    "capture_start_after_CAL_seconds": 40.27331,
+    "preassigned_delay_met": true
+  },
+  "boot_context": "RSS_ENCODER_GYRO_LOGGER_V1-upload-before-171750Z",
+  "age_context": {
+    "whole_board_powered_before_upload": true,
+    "cold_start_claim": false,
+    "mcu_first_t0_u32_us": 525428276,
+    "mcu_last_t0_u32_us": 550441276,
+    "micros_first_wrap_count_not_in_log": true,
+    "gyro_init_timestamp_recorded": false,
+    "gyro_init_exact_age_seconds": null,
+    "meaning": "Recorded MCU timestamps plus operator boot context; exact gyro-init age/thermal power age not available. Upload is not a cold start."
+  },
+  "nominal_factor_dps_per_LSB": 0.00875,
+  "gyro_Z_is_confirmed_robot_yaw_axis": false,
+  "limitations": [
+    "XYZ means and SD use clean valid raw records only; invalid placeholders are excluded.",
+    "Z bias is a stationary sensor-axis offset; robot yaw axis/sign is unverified until a manual direction check.",
+    "X/Y means are descriptive only, not applied calibration parameters.",
+    "No fitting from commissioning, VAL01 or VAL02. CAL01 corrected residual is in-sample, not evidence of validation.",
+    "Unobserved hardware updates remain unknown; host polling/BDU do not guarantee synchronous conversion.",
+    "No firmware, geometry, hardware or report changes performed by this helper."
+  ]
+}

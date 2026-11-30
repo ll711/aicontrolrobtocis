@@ -1,0 +1,410 @@
+{
+  "status": "DESCRIPTIVE_GYRO_TRANSIENT_REVIEW_NO_RESULT_MODIFICATION",
+  "created_utc": "2026-11-19T14:47:05.220945+00:00",
+  "capture": "interface-20261119-144115Z",
+  "raw_sha256": "B6574F484EA3E933BB11D34A6585514E0AE93A262A8C7841CFD2B8BC7406FFD2",
+  "formal_analysis_sha256": "2988D33686E8CC0C6EF37BF4CDCB0966E2403043F708DB5EE7A272284459040E",
+  "frozen_bias_manifest_sha256": "F28279B1847A0E0B06434352F4F27420E020F591ECE4493EB58D417E980B5DF9",
+  "decoder_sha256": "7C0D1F42748B8CA4888CEB6574995A40D5AD79310021B533FB38E16E8C451401",
+  "integration_engine_sha256": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+  "rows": 5994,
+  "epochs": 1,
+  "sample_classes": {
+    "VALID": 5874,
+    "CLEAN_NOT_READY": 120,
+    "INVALID_HEALTH_OR_CONFIG": 0,
+    "INVALID_FLAGS": 0
+  },
+  "integration_breaks": [],
+  "all_rows_healthy": true,
+  "counter_maxima": {
+    "zero_fail": 0,
+    "encoder_fail": 0,
+    "gyro_fail": 0,
+    "dropped_rows": 0
+  },
+  "full_integrated_span_seconds": 59.960022,
+  "full_Z_fixed_bias_integral_deg": 91.39650041545212,
+  "full_encoder_yaw_deg_r16_85_B90": 87.28328216578286,
+  "first_2s": {
+    "requested_window_seconds": 2,
+    "rows": 200,
+    "gyro_valid_rows": 197,
+    "actual_host_span_us": 1991010,
+    "all_rows_healthy": true,
+    "encoder": {
+      "available": true,
+      "first_sequence": 56796,
+      "last_sequence": 56995,
+      "first_t0_us": 568259266,
+      "last_t0_us": 570250276,
+      "left": {
+        "first": -23,
+        "last": -23,
+        "endpoint_net_counts": 0,
+        "sum_modular_adjacent_deltas": 0,
+        "positive_counts": 0,
+        "negative_counts": 0,
+        "absolute_counts": 0,
+        "largest_abs_adjacent_step": 0
+      },
+      "right": {
+        "first": -13,
+        "last": -13,
+        "endpoint_net_counts": 0,
+        "sum_modular_adjacent_deltas": 0,
+        "positive_counts": 0,
+        "negative_counts": 0,
+        "absolute_counts": 0,
+        "largest_abs_adjacent_step": 0
+      },
+      "caution": "Cumulative endpoints assume no hidden bottom counter reset; endpoints can be descriptive despite missing intermediate rows. No source timestamp proves bottom freshness."
+    },
+    "encoder_counts_constant": true,
+    "raw_Z_LSB": {
+      "n": 197,
+      "mean": -350.61928934010155,
+      "sd_sample": 500.20109449315026,
+      "min": -1943,
+      "max": 1392,
+      "median": -431
+    },
+    "raw_Z_dps": {
+      "n": 197,
+      "mean": -3.0679187817258886,
+      "sd_sample": 4.376759576815065,
+      "min": -17.001250000000002,
+      "max": 12.180000000000001,
+      "median": -3.77125
+    },
+    "fixed_bias_corrected_Z_dps": {
+      "n": 197,
+      "mean": 0.8352744654005484,
+      "sd_sample": 4.376759576815066,
+      "min": -13.098056752873566,
+      "max": 16.083193247126438,
+      "median": 0.1319432471264368
+    },
+    "meaning": "Observed encoder stability and gyro statistics; not independent proof of zero physical angular velocity."
+  },
+  "last_2s": {
+    "requested_window_seconds": 2,
+    "rows": 200,
+    "gyro_valid_rows": 197,
+    "actual_host_span_us": 1991007,
+    "all_rows_healthy": true,
+    "encoder": {
+      "available": true,
+      "first_sequence": 62590,
+      "last_sequence": 62789,
+      "first_t0_us": 626228269,
+      "last_t0_us": 628219276,
+      "left": {
+        "first": -266,
+        "last": -266,
+        "endpoint_net_counts": 0,
+        "sum_modular_adjacent_deltas": 0,
+        "positive_counts": 0,
+        "negative_counts": 0,
+        "absolute_counts": 0,
+        "largest_abs_adjacent_step": 0
+      },
+      "right": {
+        "first": 208,
+        "last": 208,
+        "endpoint_net_counts": 0,
+        "sum_modular_adjacent_deltas": 0,
+        "positive_counts": 0,
+        "negative_counts": 0,
+        "absolute_counts": 0,
+        "largest_abs_adjacent_step": 0
+      },
+      "caution": "Cumulative endpoints assume no hidden bottom counter reset; endpoints can be descriptive despite missing intermediate rows. No source timestamp proves bottom freshness."
+    },
+    "encoder_counts_constant": true,
+    "raw_Z_LSB": {
+      "n": 197,
+      "mean": -445.9441624365482,
+      "sd_sample": 6.340824073625085,
+      "min": -464,
+      "max": -426,
+      "median": -446
+    },
+    "raw_Z_dps": {
+      "n": 197,
+      "mean": -3.902011421319797,
+      "sd_sample": 0.05548221064421951,
+      "min": -4.0600000000000005,
+      "max": -3.7275000000000005,
+      "median": -3.9025000000000003
+    },
+    "fixed_bias_corrected_Z_dps": {
+      "n": 197,
+      "mean": 0.0011818258066396802,
+      "sd_sample": 0.05548221064421951,
+      "min": -0.1568067528735635,
+      "max": 0.17569324712643652,
+      "median": 0.0006932471264367024
+    },
+    "meaning": "Observed encoder stability and gyro statistics; not independent proof of zero physical angular velocity."
+  },
+  "five_second_descriptive_bins": [
+    {
+      "start_s": 0,
+      "end_s": 5,
+      "Z_fixed_bias_rate": {
+        "n": 491,
+        "mean_dps": -0.3686066510405696,
+        "sd_sample_dps": 5.296933048708951,
+        "min_dps": -17.674306752873562,
+        "max_dps": 16.083193247126438
+      }
+    },
+    {
+      "start_s": 5,
+      "end_s": 10,
+      "Z_fixed_bias_rate": {
+        "n": 488,
+        "mean_dps": 0.1177782881100432,
+        "sd_sample_dps": 7.717136157806392,
+        "min_dps": -27.124306752873565,
+        "max_dps": 34.48444324712644
+      }
+    },
+    {
+      "start_s": 10,
+      "end_s": 15,
+      "Z_fixed_bias_rate": {
+        "n": 490,
+        "mean_dps": 0.20951467569786522,
+        "sd_sample_dps": 2.7767467859791988,
+        "min_dps": -17.394306752873565,
+        "max_dps": 9.100693247126438
+      }
+    },
+    {
+      "start_s": 15,
+      "end_s": 20,
+      "Z_fixed_bias_rate": {
+        "n": 491,
+        "mean_dps": 0.06830526341971566,
+        "sd_sample_dps": 1.7394725956151569,
+        "min_dps": -7.489306752873565,
+        "max_dps": 11.743193247126438
+      }
+    },
+    {
+      "start_s": 20,
+      "end_s": 25,
+      "Z_fixed_bias_rate": {
+        "n": 488,
+        "mean_dps": 0.04363638237233827,
+        "sd_sample_dps": 0.053108628353126006,
+        "min_dps": -0.07805675287356317,
+        "max_dps": 0.21069324712643667
+      }
+    },
+    {
+      "start_s": 25,
+      "end_s": 30,
+      "Z_fixed_bias_rate": {
+        "n": 491,
+        "mean_dps": 18.315851088266967,
+        "sd_sample_dps": 23.199876886423095,
+        "min_dps": -16.904306752873563,
+        "max_dps": 138.73194324712645
+      }
+    },
+    {
+      "start_s": 30,
+      "end_s": 35,
+      "Z_fixed_bias_rate": {
+        "n": 490,
+        "mean_dps": 0.005014675697865166,
+        "sd_sample_dps": 3.709846433799139,
+        "min_dps": -16.913056752873565,
+        "max_dps": 19.19819324712644
+      }
+    },
+    {
+      "start_s": 35,
+      "end_s": 40,
+      "Z_fixed_bias_rate": {
+        "n": 488,
+        "mean_dps": 0.46577009138873177,
+        "sd_sample_dps": 1.8955289040164185,
+        "min_dps": -9.519306752873565,
+        "max_dps": 15.068193247126437
+      }
+    },
+    {
+      "start_s": 40,
+      "end_s": 45,
+      "Z_fixed_bias_rate": {
+        "n": 491,
+        "mean_dps": -0.3688026795538078,
+        "sd_sample_dps": 3.612808344369604,
+        "min_dps": -56.02555675287357,
+        "max_dps": 6.239443247126437
+      }
+    },
+    {
+      "start_s": 45,
+      "end_s": 50,
+      "Z_fixed_bias_rate": {
+        "n": 491,
+        "mean_dps": 0.004774204356579204,
+        "sd_sample_dps": 0.0751646063642867,
+        "min_dps": -0.20055675287356367,
+        "max_dps": 0.5256932471264366
+      }
+    },
+    {
+      "start_s": 50,
+      "end_s": 55,
+      "Z_fixed_bias_rate": {
+        "n": 487,
+        "mean_dps": 0.004035136243479761,
+        "sd_sample_dps": 0.061001245104037226,
+        "min_dps": -0.26180675287356303,
+        "max_dps": 0.22819324712643674
+      }
+    },
+    {
+      "start_s": 55,
+      "end_s": 60,
+      "Z_fixed_bias_rate": {
+        "n": 488,
+        "mean_dps": 0.0031317717166005695,
+        "sd_sample_dps": 0.07268630958512146,
+        "min_dps": -0.253056752873563,
+        "max_dps": 0.3069432471264366
+      }
+    }
+  ],
+  "first5s_largest_abs_Z_rate_samples": [
+    {
+      "t_s": 2.985582,
+      "z_corrected_dps": -17.674306752873562,
+      "sequence": 57094
+    },
+    {
+      "t_s": 2.975578,
+      "z_corrected_dps": -17.035556752873564,
+      "sequence": 57093
+    },
+    {
+      "t_s": 2.995577,
+      "z_corrected_dps": -16.108056752873562,
+      "sequence": 57095
+    },
+    {
+      "t_s": 0.894579,
+      "z_corrected_dps": 16.083193247126438,
+      "sequence": 56885
+    },
+    {
+      "t_s": 3.025581,
+      "z_corrected_dps": -15.705556752873564,
+      "sequence": 57098
+    },
+    {
+      "t_s": 4.086582,
+      "z_corrected_dps": -15.460556752873567,
+      "sequence": 57204
+    }
+  ],
+  "encoder_change_clusters": [
+    {
+      "start_s": 4.643002,
+      "end_s": 5.263001,
+      "changed_rows": 3,
+      "delta_L": 0,
+      "delta_R": -3
+    },
+    {
+      "start_s": 7.724009,
+      "end_s": 7.724009,
+      "changed_rows": 1,
+      "delta_L": 0,
+      "delta_R": 1
+    },
+    {
+      "start_s": 9.725,
+      "end_s": 9.725,
+      "changed_rows": 1,
+      "delta_L": 0,
+      "delta_R": -1
+    },
+    {
+      "start_s": 13.767004,
+      "end_s": 13.767004,
+      "changed_rows": 1,
+      "delta_L": -1,
+      "delta_R": 0
+    },
+    {
+      "start_s": 26.724013,
+      "end_s": 31.716003,
+      "changed_rows": 249,
+      "delta_L": -242,
+      "delta_R": 224
+    },
+    {
+      "start_s": 37.38901,
+      "end_s": 37.56901,
+      "changed_rows": 2,
+      "delta_L": -1,
+      "delta_R": 1
+    },
+    {
+      "start_s": 40.271012,
+      "end_s": 40.281,
+      "changed_rows": 2,
+      "delta_L": 1,
+      "delta_R": -1
+    }
+  ],
+  "cluster_rule": "A new descriptive encoder-change cluster begins after >1s with no recorded count change; no rows removed, no revised angle result.",
+  "main_encoder_cluster": {
+    "start_s": 26.724013,
+    "end_s": 31.716003,
+    "changed_rows": 249,
+    "delta_L": -242,
+    "delta_R": 224
+  },
+  "Z_rate_during_main_encoder_cluster": {
+    "n": 490,
+    "mean_dps": 18.63688967569787,
+    "sd_sample_dps": 23.12367036317964,
+    "min_dps": -16.913056752873565,
+    "max_dps": 138.73194324712645
+  },
+  "positive_Z_fraction_during_main_encoder_cluster": 0.8653061224489796,
+  "time_definition": "Seconds from first complete row encoder_begin; gyro bins use gyro transaction END times, encoder clusters use encoder transaction BEGIN times, so not identical sensor conversion instants.",
+  "physical_observations": {
+    "status": "confirmed",
+    "independent_alignment_confirmed": true,
+    "actual_angle_deg": 90,
+    "reference_start_deg": 0,
+    "reference_end_deg": 90,
+    "reference_precision": "approximate printed cardinal alignment; angle uncertainty not quantified",
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No reset reported under no-button instructions, and continuous stream/forward sequence in this session; not a separate explicit per-trial confirmation",
+    "exact": "到90度了，但是有偏离中轴线",
+    "alignment_clarification_exact": "与90°竖线基本平行，只是整体偏到一侧",
+    "rolling_clarification_exact": "两轮都滚动，无明显拖滑，纸没动、USB未拉紧",
+    "centre_translation_reported": true,
+    "interpretation": "Coarse physical angular reference accepted. Centre translation does not by itself invalidate wheel-difference yaw; qualitative observations do not prove zero slip or zero pitch/roll."
+  },
+  "physical_interpretation": "Reported chassis centre translation does not alone invalidate signed wheel-difference yaw when wheels roll; reference remains approximately90deg and unquantified. Qualitative report does not prove zero slip.",
+  "transient_interpretation": "Elevated early nativeZ fluctuation exists while first2s encoder counts are constant; cause unknown. Clean host health does not prove the physical body was motionless or the sensor error was absent. All early/late rows and full gyro integral remain retained.",
+  "not_claimed": [
+    "Not a gyro absolute-accuracy validation",
+    "Not an inferred wheel slip event solely from centre offset",
+    "Not a cause attribution to startup, serial opening, touching, vibration, or temperature",
+    "Not a data-driven cropping or re-fitting instruction"
+  ],
+  "changes_made": "Only this independent note; formal results, bias, geometry, capture roles, sharedstate and figures untouched."
+}

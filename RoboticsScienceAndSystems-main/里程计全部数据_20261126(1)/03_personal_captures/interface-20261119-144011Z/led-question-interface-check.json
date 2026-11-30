@@ -1,0 +1,25 @@
+{
+  "rows": 800,
+  "all_rows_healthy": true,
+  "sequence_and_epoch_continuous": true,
+  "boundary_only_fragments": true,
+  "epochs": 1,
+  "sample_classes": {
+    "VALID": 785,
+    "CLEAN_NOT_READY": 15,
+    "INVALID_HEALTH_OR_CONFIG": 0,
+    "INVALID_FLAGS": 0
+  },
+  "encoder_counts_constant": true,
+  "first_sequence": 50348,
+  "last_sequence": 51147,
+  "first_t0_us": 503747266,
+  "last_t0_us": 511741276,
+  "new_boot_banner_seen": false,
+  "status": "INTERFACE_RESPONSIVE_NO_HEALTH_ERRORS",
+  "user_observation": "已基本对准，木桌，另我小车上面那个方片的灯光不亮了",
+  "current_source_contains_LED_control": false,
+  "interpretation": "Live telemetry demonstrates controller/logger responsiveness despite reported dark top light. LED operation itself was not electrically tested; do not treat LED darkness as proof of power state. No reset, upload, parameter change or nonzero command issued by host.",
+  "raw_sha256": "F063C1C257A496366214AC7E4E44475CD9EC3D8F53B98A9BA4E5EE9F97263BC2",
+  "firmware_source_sha256": "7D1CFAF7D392BE62B065B1848366DC0E8B7A436A7579A5DC04D71209F4B36B7B"
+}

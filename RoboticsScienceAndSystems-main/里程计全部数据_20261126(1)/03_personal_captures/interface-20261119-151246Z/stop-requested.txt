@@ -1,0 +1,5 @@
+{
+  "requested_utc": "2026-11-19T15:13:33.5439629Z",
+  "reason": "user_reported_motion_complete_and_hands_off",
+  "user_exact": "已到约0°并完全松手，其余正常"
+}

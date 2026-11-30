@@ -1,0 +1,112 @@
+{
+  "status": "PASS_TELEMETRY",
+  "scope": "Battery-off physical-button countdown cancellation; not running motor braking",
+  "complete_rows": 7495,
+  "fresh_encoder_rows": 7495,
+  "cached_button_stop_rows": 0,
+  "state_trace": [
+    {
+      "state": 1,
+      "name": "READY",
+      "first_command_ms": 973672,
+      "first_sample_ms": 973672,
+      "reason": 0
+    },
+    {
+      "state": 2,
+      "name": "PRESS_HELD",
+      "first_command_ms": 1000035,
+      "first_sample_ms": 1000035,
+      "reason": 0
+    },
+    {
+      "state": 3,
+      "name": "DELAY",
+      "first_command_ms": 1000776,
+      "first_sample_ms": 1000776,
+      "reason": 0
+    },
+    {
+      "state": 5,
+      "name": "STOPPED",
+      "first_command_ms": 1002507,
+      "first_sample_ms": 1002507,
+      "reason": 1
+    }
+  ],
+  "delay_to_stop_ms_observed": 1731,
+  "post_stop_latched_duration_ms_observed": 46143,
+  "no_running_state_observed": true,
+  "no_nonzero_attempts_reported": true,
+  "wheel_count_variation": {
+    "left_count": {
+      "first": 3,
+      "last": 3,
+      "min": 3,
+      "max": 3
+    },
+    "right_count": {
+      "first": 3,
+      "last": 3,
+      "min": 3,
+      "max": 3
+    }
+  },
+  "sample_interval_ms": {
+    "min": 10,
+    "max": 11,
+    "mean": 10.005070723245263
+  },
+  "first_row": {
+    "sample_ms": 973672,
+    "command_ms": 973672,
+    "left_count": 3,
+    "right_count": 3,
+    "state": 1,
+    "reason": 0,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 973672
+  },
+  "last_row": {
+    "sample_ms": 1048650,
+    "command_ms": 1048650,
+    "left_count": 3,
+    "right_count": 3,
+    "state": 5,
+    "reason": 1,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 1048650
+  },
+  "boundary_lines_preserved_and_excluded": [
+    {
+      "line": 1,
+      "text": ",3,1,0,0,0,1,1,0,0,0,0,0,3,973662",
+      "reason": "unanchored first line"
+    }
+  ],
+  "errors": [],
+  "program_banner_observed": false,
+  "raw_sha256": "798cdbf7d3416dd81e680dd6a58ca7a64172b751e4445cf937773e75db06c6b8",
+  "capture_application_bytes_written": 0,
+  "serial_closed_by_capture_finally": true,
+  "physical_wheel_observation_and_button_release_confirmation": "Requires separate user report; not inferable from telemetry",
+  "physical_motor_braking_validated": false
+}

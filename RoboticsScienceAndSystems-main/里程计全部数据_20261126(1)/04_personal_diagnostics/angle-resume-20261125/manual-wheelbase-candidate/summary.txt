@@ -1,0 +1,48 @@
+MANUAL WHEELBASE CANDIDATE - IN-SAMPLE TRAINING ONLY
+
+B candidate (full stored Python float): 86.88825006977393 mm
+Fit: B = sum(theta_ref * (S_R-S_L)) / sum(theta_ref^2).
+S_R-S_L = (2*pi*16.85/358.3)*(delta_R-delta_L), signed radians.
+Exactly 5 CCW +90 and 5 CW -90 qualified logical trials; all included.
+No gyro truth, abs/sign changes, held-out data, weighting or outlier removal.
+
+Trial | session | dL | dR | nominal deg | B_i mm | baseline error deg | candidate error deg
+turn-fit-ccw01 | initial-session-20261115Z | -239 | 224 | +90 | 87.095172 | -2.904828 | +0.214332
+turn-fit-cw01 | initial-session-20261115Z | 235 | -236 | -90 | 88.600056 | +1.399944 | -1.773111
+turn-fit-ccw02 | angle-resume-20261119 | -243 | 221 | +90 | 87.283282 | -2.716718 | +0.409179
+turn-fit-cw02 | angle-resume-20261119 | 224 | -243 | -90 | 87.847614 | +2.152386 | -0.993722
+turn-fit-ccw03 | angle-resume-20261119 | -216 | 244 | +90 | 86.530840 | -3.469160 | -0.370210
+turn-fit-cw03 | angle-resume-20261119 | 237 | -198 | -90 | 81.828077 | +8.171923 | +5.241394
+turn-fit-ccw04 | angle-resume-20261125 | -239 | 220 | +90 | 86.342730 | -3.657270 | -0.565057
+turn-fit-cw04 | angle-resume-20261125 | 235 | -227 | -90 | 86.907061 | +3.092939 | -0.019485
+turn-fit-ccw05 | angle-resume-20261125 | -225 | 252 | +90 | 89.728719 | -0.271281 | +2.942195
+turn-fit-cw05 | angle-resume-20261125 | 224 | -237 | -90 | 86.718951 | +3.281049 | +0.175363
+
+Descriptive training summaries (SD uses n-1):
+all_training: n=10; B_i mean=86.888250 mm, SD=2.059598 mm; angle RMSE baseline=3.674335 deg, candidate=2.023882 deg (IN-SAMPLE).
+CCW_plus90_training: n=5; B_i mean=87.396148 mm, SD=1.360392 mm; angle RMSE baseline=2.874122 deg, candidate=1.365740 deg (IN-SAMPLE).
+CW_minus90_training: n=5; B_i mean=86.380352 mm, SD=2.654959 mm; angle RMSE baseline=4.329076 deg, candidate=2.515343 deg (IN-SAMPLE).
+
+Previously nonqualified attempts (status retained, not numerical outlier filtering):
+turn-fit-ccw02 | interface-20261115-174729Z | PAUSED_UNCONFIRMED
+turn-fit-cw03 | interface-20261119-145132Z | MOTION_NOT_COVERED_BY_CAPTURE
+turn-fit-cw03 | interface-20261119-145656Z | CHECK_REQUIRED_START_BOUNDARY
+turn-fit-cw03 | interface-20261119-150333Z | EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE
+turn-fit-ccw04 | interface-20261119-151635Z | EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE
+turn-fit-ccw04 | interface-20261119-153557Z | EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE
+turn-fit-cw04 | interface-20261119-154043Z | CHECK_REQUIRED_END_BOUNDARY
+turn-fit-ccw05 | interface-20261124-174226Z | POWER_BUTTON_REPORTED_AND_PREASSIGNED_WINDOW_INCOMPLETE
+
+Limitations:
+- Printed cardinal directions and chassis alignment are approximate; degree accuracy is not calibrated or quantified.
+- Radius 16.85 mm is a frozen empirical distance scale, not a verified physical wheel radius. B is conditional on it and CPR 358.3.
+- This is an effective manual-turn wheel separation, not a direct mechanical axle-width measurement.
+- Sessions, firmware versions and reported surfaces are identified separately. Identical surface or placement across sessions is not assumed.
+- Individual B_i scatter and direction summaries are descriptive; five trials do not quantify printed-reference systematic uncertainty.
+- Baseline and candidate RMSE use the same training observations and are in-sample, not independent validation or accuracy proof.
+- Gyro values are audited only as part of the original record; no gyro angle, unsigned angle, or held-out observation enters the fit.
+- All qualified records are included regardless of error magnitude. Excluded attempts retain their previously assigned reasons.
+- Qualitative reports and clean telemetry do not establish zero slip or rule out a hidden bottom-board counter reset.
+- Candidate generation does not change firmware, parameters, held-out roles, shared state, or the report.
+
+Plot requires visual review before report use. Candidate is not uploaded or applied.

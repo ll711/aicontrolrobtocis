@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-11-19T15:30:50.100068+00:00",
+  "trial_id": "turn-fit-ccw04",
+  "attempt": 1,
+  "capture": "interface-20261119-151635Z",
+  "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+  "qualified_fit_input": false,
+  "whole_capture_complete_rows": 5995,
+  "left_unique_counts": [
+    710
+  ],
+  "right_unique_counts": [
+    -565
+  ],
+  "encoder_net_change_counts": {
+    "left": 0,
+    "right": 0
+  },
+  "encoder_absolute_change_counts": {
+    "left": 0,
+    "right": 0
+  },
+  "quick_check_native_Z_integrals_deg": {
+    "uncorrected": -225.93405700249969,
+    "corrected": 8.140453737252155
+  },
+  "quick_check_integration_breaks": [],
+  "completion_user_exact": "约90°，已松手，仅整体位置偏移",
+  "interpretation": "The fixed 60-second record contains no encoder count changes despite a user-reported approximate +90-degree turn. Retain this attempt but exclude it from fit and held-out evaluation. Exact action timing is not established; do not diagnose encoder/hardware failure or assign a precise before/after-capture action time. Do not fit B=0 or join unrecorded intervals.",
+  "exclusion_basis": "Expected turning motion is not observed in the recorded encoder stream; not error-magnitude filtering and not an automatic rejection of overall chassis translation.",
+  "raw_preserved": true,
+  "firmware_or_geometry_changed": false,
+  "input_sha256": {
+    "serial-raw.bin": "911AA87B5B1CC34A5D5C55D0F66A40D2E4E7D305793C36CDCF19FE929A6581F3",
+    "capture-metadata.json": "A5F257AE30D1220AC6D60A560C3DF924631CA5071065BA719153610C4ACE2045",
+    "trial-context-preassigned.json": "C2F7CFF37943DD7056FD8681C22F93C93DAF3B590086FCFA00BCBE709DFBAD99",
+    "coverage-quick-check.json": "1680023990888EDAC16CE427D80053D83FEB8A97C620FE385DC9FFB67C8F2751",
+    "user-observation-coverage.json": "412AF093042BF34651CF08D336CA14C93620D3CB1D5A04233579677FD87774C3"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "series_id": "translation-postcalibration-400mm-1mm-ruler-20261112",
+  "date_local": "2026-11-12",
+  "timezone": "Asia/Shanghai",
+  "exercise": "02 translation",
+  "purpose": "Five new post-calibration forward records at a previously calibrated nominal distance with frozen geometry; not unseen-distance validation",
+  "planned_trials": 5,
+  "completed_trials": 1,
+  "status": "paused by user aftertrial1; serial closed; discussing physicalradius16mm hypothesis before more experiments",
+  "pause_reason": "User said stop and asked how the model should change if the physical wheel radius really is16mm; prior trial2 readiness question is superseded",
+  "nominal_signed_distance_mm": 400,
+  "parameters_frozen_before_recording": {"radius_mm": 16.85, "wheel_separation_mm": 90, "counts_per_wheel_revolution": 358.3},
+  "allocation": "evaluation; do not refit to these records",
+  "method": "manual forward push, wheels on fixed paper, battery off, top USB connected",
+  "reference": {
+    "start_mark_mm": 0,
+    "target_mark_mm": 400,
+    "marker": "same front-body point, confirmed by readiness reply",
+    "ruler_smallest_division_mm": 1,
+    "actual_endpoints": "Retain each user reading rather than substitute target",
+    "uncertainty": "Unquantified; 1mm graduation is not an accuracy bound"
+  },
+  "historical_data_policy": "Separate dated group from20261105 200mm validation and earlier10mm ruler data; nominal400mm was included in historical calibration",
+  "comparison_plan": "Replay complete signed counts with r16 and16.85, B90,N358.3. Compare local forward displacement with each external reading. No refit or residual-based data exclusion; old radius is a software counterfactual, not another physical experiment.",
+  "trials": [{"trial_num": 1, "capture": "interface-20261112-152243Z", "status": "completed; data checks passed", "reference_mm": 400, "reference_qualifier": "approximately; close to400mm", "logged_local_forward_mm": 399.22528316388497}]
+}

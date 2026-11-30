@@ -1,0 +1,68 @@
+{
+  "physics_step_ms": 10,
+  "control_step_ms": 50,
+  "timeout_s": 300,
+  "goal_tolerance_mm": 5.0,
+  "success": "controller stopped AND Tree1 terminal AND endpoint distance <= 5.0 mm (unchanged)",
+  "configs": {
+    "A_45_35": [
+      45,
+      35
+    ],
+    "B_60_45": [
+      60,
+      45
+    ],
+    "C_80_45": [
+      80,
+      45
+    ],
+    "D_80_60": [
+      80,
+      60
+    ]
+  },
+  "controllers": {
+    "fix_v2_path": "1:1:2",
+    "fix_v2_path_fb": "1:1:2"
+  },
+  "dynamics": {
+    "ideal": {
+      "mode": "ideal",
+      "parameters": {}
+    },
+    "calibrated": {
+      "mode": "calibrated",
+      "parameters": {}
+    },
+    "deadzone_20_23": {
+      "mode": "deadzone",
+      "parameters": {
+        "stiction.left.sustain": 20,
+        "stiction.left.start": 20,
+        "stiction.right.sustain": 23,
+        "stiction.right.start": 23
+      }
+    },
+    "deadzone_evidence": {
+      "mode": "deadzone",
+      "parameters": {
+        "stiction.left.sustain": 22,
+        "stiction.left.start": 24,
+        "stiction.right.sustain": 25,
+        "stiction.right.start": 26
+      }
+    },
+    "deadzone_harsh": {
+      "mode": "deadzone",
+      "parameters": {
+        "stiction.left.sustain": 25,
+        "stiction.left.start": 30,
+        "stiction.right.sustain": 27,
+        "stiction.right.start": 32
+      }
+    }
+  },
+  "turn_completed": "new segment, FORWARD, |travel heading error| <= 5 deg after >= min(50 mm, half segment) progress",
+  "weights": "Tree1/Tree2 unchanged; no training or tuning"
+}

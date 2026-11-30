@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-11-19T14:59:30.2887000Z",
+  "physical_outcome": {
+    "status": "confirmed",
+    "independent_alignment_confirmed": true,
+    "actual_angle_deg": -90,
+    "reference_start_deg": 90,
+    "reference_end_deg": 0,
+    "reference_precision": "approximate printed cardinal alignment; unquantified",
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No reset reported under no-button instructions; continuity separately checked, not a distinct explicit reset confirmation",
+    "exact": "约0°，只是整体偏到一侧，其余正常",
+    "centre_translation_reported": true,
+    "interpretation": "Approximate heading parallel to0-degree line, lateral translation reported, other conditions normal; no quantitative slip or body-wobble guarantee"
+  }
+}

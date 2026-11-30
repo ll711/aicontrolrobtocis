@@ -1,0 +1,361 @@
+{
+  "status": "OFFLINE PREVIEW ONLY; no firmware/geometry change, no independent validation",
+  "reference_date_local": "2026-10-30",
+  "timezone": "Asia/Shanghai",
+  "method": {
+    "objective": "Unweighted sum of squared (count-replayed forward X minus provisional ruler reference) residuals in mm^2 across all six trials.",
+    "replay": "Start each trial at local pose (0,0,0). Precompute ds and old theta at r=16; X(alpha)=alpha*sum(ds*cos(alpha*theta_old)). Both wheel distances and angular increments scale because B remains fixed. Original old-heading Euler order is preserved.",
+    "fitted_parameters": [
+      "one shared effective wheel radius"
+    ],
+    "fixed_counts_per_revolution": 358.3,
+    "fixed_wheel_separation_mm": 90.0,
+    "original_shared_radius_mm": 16.0,
+    "weighting": "Equal weights per absolute forward-displacement residual; no justified measurement-variance weights available. Longer distances consequently have greater parameter leverage.",
+    "search": {
+      "search_bounds_mm": [
+        14.0,
+        19.0
+      ],
+      "grid_interval_mm": 0.05,
+      "grid_best_radius_mm": 16.85,
+      "golden_section_initial_bracket_mm": [
+        16.8,
+        16.9
+      ],
+      "golden_section_iterations": 44,
+      "numerical_bracket_width_mm": 6.375699967975379e-11,
+      "bounds_checked": true,
+      "note": "Bounded coarse-grid search followed by local golden-section refinement; numerical precision is not measurement certainty."
+    }
+  },
+  "candidate_shared_radius_mm": 16.848718068084914,
+  "candidate_scale_alpha": 1.053044879255307,
+  "rounded_preview_shared_radius_mm": 16.849,
+  "signed_center_distance_diagnostic_only": {
+    "formula": "alpha_S = sum(S_i*D_i) / sum(S_i^2); r_S = 16*alpha_S",
+    "alpha": 1.0524441271778169,
+    "radius_mm": 16.83910603484507,
+    "reason_not_primary": "Signed center travel differs from endpoint forward displacement on curved or reversing paths; the second long trial contains appreciable modeled curvature/reversals."
+  },
+  "training_fit": {
+    "n": 6,
+    "before_sse_mm2": 1542.7747217728643,
+    "after_sse_mm2": 10.292579262771799,
+    "before_rmse_mm": 16.03524618755438,
+    "after_rmse_mm": 1.3097442029375939,
+    "rounded_candidate_rmse_mm": 1.309754960259939,
+    "interpretation": "Fit to the same six training references, not validation accuracy or an uncertainty interval.",
+    "rounded_report_candidate_rmse_mm": 1.3099665944776868
+  },
+  "trials": [
+    {
+      "capture": "interface-20261029-155919Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-155919Z\\readings.csv",
+      "source_csv_sha256": "0a3b573a1160d0a5797ae4eb8f5932d7e559bf4220395baf95b38f86129150d1",
+      "reference_mm": 203.0,
+      "reference_status": "approximate: 200 mm lines plus about 3 mm overshoot",
+      "reference_is_exact": false,
+      "sample_count": 5997,
+      "logged_relative_x_mm": 191.32462616710697,
+      "logged_relative_y_mm": 0.7218981550844212,
+      "logged_heading_delta_deg": -2.143492407363922,
+      "signed_center_travel_mm": 191.3539438234542,
+      "absolute_integrated_center_distance_mm": 193.87914249561123,
+      "nominal_radius_replay": {
+        "x_mm": 191.32486816129628,
+        "y_mm": 0.7219272913853261,
+        "heading_delta_deg": -2.1434552051353593
+      },
+      "candidate_radius_replay": {
+        "x_mm": 201.47033857624558,
+        "y_mm": 0.8005302085084091,
+        "heading_delta_deg": -2.2571545276809237
+      },
+      "rounded_candidate_radius_replay": {
+        "x_mm": 201.473708670931,
+        "y_mm": 0.8005569935313831,
+        "heading_delta_deg": -2.2571922969578546
+      },
+      "before_x_minus_reference_mm": -11.67513183870372,
+      "after_x_minus_reference_mm": -1.529661423754419,
+      "rounded_after_x_minus_reference_mm": -1.5262913290690108,
+      "nominal_replay_minus_logged_x_mm": 0.00024199418930948013,
+      "naively_scaled_logged_x_mm_for_comparison_only": 201.47341786070794,
+      "rounded_report_candidate_radius_replay": {
+        "x_mm": 201.4856622468669,
+        "y_mm": 0.8006520024310197,
+        "heading_delta_deg": -2.257326262908175
+      },
+      "rounded_report_after_x_minus_reference_mm": -1.5143377531331055
+    },
+    {
+      "capture": "interface-20261029-160225Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-160225Z\\readings.csv",
+      "source_csv_sha256": "460c78cdbb4e8985ac495631ae0c51bcd0284c3c479b60cdac63556fe0cdfe5d",
+      "reference_mm": 200.0,
+      "reference_status": "nominal line spacing; visually aligned endpoint",
+      "reference_is_exact": false,
+      "sample_count": 5997,
+      "logged_relative_x_mm": 190.70201754506965,
+      "logged_relative_y_mm": -5.644502596571748,
+      "logged_heading_delta_deg": -1.4289567410562742,
+      "signed_center_travel_mm": 190.79278856297486,
+      "absolute_integrated_center_distance_mm": 190.79278856297486,
+      "nominal_radius_replay": {
+        "x_mm": 190.7030129025238,
+        "y_mm": -5.644378605891358,
+        "heading_delta_deg": -1.4289701367569079
+      },
+      "candidate_radius_replay": {
+        "x_mm": 200.80853678192113,
+        "y_mm": -6.258951377103123,
+        "heading_delta_deg": -1.5047696851206178
+      },
+      "rounded_candidate_radius_replay": {
+        "x_mm": 200.81189343070392,
+        "y_mm": -6.259160801778386,
+        "heading_delta_deg": -1.5047948646385714
+      },
+      "before_x_minus_reference_mm": -9.296987097476205,
+      "after_x_minus_reference_mm": 0.8085367819211342,
+      "rounded_after_x_minus_reference_mm": 0.8118934307039183,
+      "nominal_replay_minus_logged_x_mm": 0.0009953574541441412,
+      "naively_scaled_logged_x_mm_for_comparison_only": 200.81778303949133,
+      "rounded_report_candidate_radius_replay": {
+        "x_mm": 200.82379931365966,
+        "y_mm": -6.25990365005059,
+        "heading_delta_deg": -1.504884175272119
+      },
+      "rounded_report_after_x_minus_reference_mm": 0.8237993136596629
+    },
+    {
+      "capture": "interface-20261029-160435Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-160435Z\\readings.csv",
+      "source_csv_sha256": "ff75c0072dfce2ab5e12191923c6fb97611838f0d00028690c666e5251825b8f",
+      "reference_mm": 200.0,
+      "reference_status": "nominal line spacing; visually aligned endpoint",
+      "reference_is_exact": false,
+      "sample_count": 5999,
+      "logged_relative_x_mm": 189.21505621793213,
+      "logged_relative_y_mm": 3.422414047742244,
+      "logged_heading_delta_deg": 0.8930693152704152,
+      "signed_center_travel_mm": 189.24961159665668,
+      "absolute_integrated_center_distance_mm": 189.81076685713603,
+      "nominal_radius_replay": {
+        "x_mm": 189.21348553548933,
+        "y_mm": 3.42246075555531,
+        "heading_delta_deg": 0.8931063354730674
+      },
+      "candidate_radius_replay": {
+        "x_mm": 199.24614929571828,
+        "y_mm": 3.795145512404254,
+        "heading_delta_deg": 0.940481053200386
+      },
+      "rounded_candidate_radius_replay": {
+        "x_mm": 199.2494818971778,
+        "y_mm": 3.795272511515848,
+        "heading_delta_deg": 0.9404967903991072
+      },
+      "before_x_minus_reference_mm": -10.786514464510674,
+      "after_x_minus_reference_mm": -0.7538507042817173,
+      "rounded_after_x_minus_reference_mm": -0.7505181028222125,
+      "nominal_replay_minus_logged_x_mm": -0.0015706824428036725,
+      "naively_scaled_logged_x_mm_for_comparison_only": 199.25194602829848,
+      "rounded_report_candidate_radius_replay": {
+        "x_mm": 199.26130248619262,
+        "y_mm": 3.7957229888629893,
+        "heading_delta_deg": 0.9405526095450741
+      },
+      "rounded_report_after_x_minus_reference_mm": -0.7386975138073808
+    },
+    {
+      "capture": "interface-20261029-161433Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-161433Z\\readings.csv",
+      "source_csv_sha256": "6e026b6600196a0a4de874a51d38ef1ed145a7b205e9b6bc12987cd363d2b8dc",
+      "reference_mm": 400.0,
+      "reference_status": "nominal line spacing; visually aligned endpoint",
+      "reference_is_exact": false,
+      "sample_count": 7497,
+      "logged_relative_x_mm": 381.5421493136325,
+      "logged_relative_y_mm": -5.272174251410874,
+      "logged_heading_delta_deg": -1.0717748515717163,
+      "signed_center_travel_mm": 381.5855771259497,
+      "absolute_integrated_center_distance_mm": 381.8661547561894,
+      "nominal_radius_replay": {
+        "x_mm": 381.5383981671488,
+        "y_mm": -5.273744130159556,
+        "heading_delta_deg": -1.071727602567681
+      },
+      "candidate_radius_replay": {
+        "x_mm": 401.7716461505675,
+        "y_mm": -5.848035552363181,
+        "heading_delta_deg": -1.1285772638404634
+      },
+      "rounded_candidate_radius_replay": {
+        "x_mm": 401.7783672070507,
+        "y_mm": -5.848231253062148,
+        "heading_delta_deg": -1.1285961484789284
+      },
+      "before_x_minus_reference_mm": -18.461601832851215,
+      "after_x_minus_reference_mm": 1.7716461505675056,
+      "rounded_after_x_minus_reference_mm": 1.7783672070506782,
+      "nominal_replay_minus_logged_x_mm": -0.0037511464836939012,
+      "naively_scaled_logged_x_mm_for_comparison_only": 401.7810065547845,
+      "rounded_report_candidate_radius_replay": {
+        "x_mm": 401.8022064955919,
+        "y_mm": -5.8489254211623045,
+        "heading_delta_deg": -1.1286631314540891
+      },
+      "rounded_report_after_x_minus_reference_mm": 1.8022064955919177
+    },
+    {
+      "capture": "interface-20261029-162150Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-162150Z\\readings.csv",
+      "source_csv_sha256": "909392fb28f81f06e95a40e669151de001376fea100c3186807285c7fffc521a",
+      "reference_mm": 400.0,
+      "reference_status": "nominal line spacing; visually aligned endpoint",
+      "reference_is_exact": false,
+      "sample_count": 7496,
+      "logged_relative_x_mm": 380.60782046261426,
+      "logged_relative_y_mm": 18.28262115586537,
+      "logged_heading_delta_deg": 0.1785909447422781,
+      "signed_center_travel_mm": 381.1647106805902,
+      "absolute_integrated_center_distance_mm": 387.05684091562324,
+      "nominal_radius_replay": {
+        "x_mm": 380.60191967307543,
+        "y_mm": 18.281691839800033,
+        "heading_delta_deg": 0.17862126709461523
+      },
+      "candidate_radius_replay": {
+        "x_mm": 400.72638653166194,
+        "y_mm": 20.27123986569568,
+        "heading_delta_deg": 0.18809621064007906
+      },
+      "rounded_candidate_radius_replay": {
+        "x_mm": 400.73306995663387,
+        "y_mm": 20.27191779972082,
+        "heading_delta_deg": 0.18809935807982325
+      },
+      "before_x_minus_reference_mm": -19.39808032692457,
+      "after_x_minus_reference_mm": 0.7263865316619444,
+      "rounded_after_x_minus_reference_mm": 0.7330699566338694,
+      "nominal_replay_minus_logged_x_mm": -0.0059007895388276665,
+      "naively_scaled_logged_x_mm_for_comparison_only": 400.79711634267926,
+      "rounded_report_candidate_radius_replay": {
+        "x_mm": 400.756775759725,
+        "y_mm": 20.27432249286374,
+        "heading_delta_deg": 0.18811052190901667
+      },
+      "rounded_report_after_x_minus_reference_mm": 0.7567757597249738
+    },
+    {
+      "capture": "interface-20261029-162413Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-162413Z\\readings.csv",
+      "source_csv_sha256": "0c02229382046d87b025332592314ed0427661a2aa82d07b3bc9233aca1bbf5a",
+      "reference_mm": 405.0,
+      "reference_status": "approximate: 400 mm lines plus about 5 mm overshoot",
+      "reference_is_exact": false,
+      "sample_count": 7495,
+      "logged_relative_x_mm": 382.94658525217545,
+      "logged_relative_y_mm": 4.266395709404165,
+      "logged_heading_delta_deg": -0.35723918526406934,
+      "signed_center_travel_mm": 382.98846527714807,
+      "absolute_integrated_center_distance_mm": 382.98846527714807,
+      "nominal_radius_replay": {
+        "x_mm": 382.9417386829002,
+        "y_mm": 4.263876117419814,
+        "heading_delta_deg": -0.3572425341892263
+      },
+      "candidate_radius_replay": {
+        "x_mm": 403.24947861961545,
+        "y_mm": 4.728187366437458,
+        "heading_delta_deg": -0.37619242128015373
+      },
+      "rounded_candidate_radius_replay": {
+        "x_mm": 403.25622442256883,
+        "y_mm": 4.728345588996098,
+        "heading_delta_deg": -0.3761987161596421
+      },
+      "before_x_minus_reference_mm": -22.058261317099777,
+      "after_x_minus_reference_mm": -1.750521380384555,
+      "rounded_after_x_minus_reference_mm": -1.7437755774311654,
+      "nominal_replay_minus_logged_x_mm": -0.004846569275230195,
+      "naively_scaled_logged_x_mm_for_comparison_only": 403.2599406281093,
+      "rounded_report_candidate_radius_replay": {
+        "x_mm": 403.2801514857499,
+        "y_mm": 4.728906818737125,
+        "heading_delta_deg": -0.37622104381802896
+      },
+      "rounded_report_after_x_minus_reference_mm": -1.7198485142500886
+    }
+  ],
+  "fast_replay_validation_against_explicit_euler": [
+    {
+      "capture": "interface-20261029-155919Z",
+      "tested_radius_mm": 16.848718068084914,
+      "absolute_fast_vs_explicit_residuals": {
+        "x_mm": 3.694822225952521e-13,
+        "y_mm": 4.440892098500626e-15,
+        "heading_delta_deg": 2.220446049250313e-15
+      }
+    },
+    {
+      "capture": "interface-20261029-160225Z",
+      "tested_radius_mm": 16.848718068084914,
+      "absolute_fast_vs_explicit_residuals": {
+        "x_mm": 4.831690603168681e-13,
+        "y_mm": 7.993605777301127e-15,
+        "heading_delta_deg": 6.661338147750939e-16
+      }
+    },
+    {
+      "capture": "interface-20261029-160435Z",
+      "tested_radius_mm": 16.848718068084914,
+      "absolute_fast_vs_explicit_residuals": {
+        "x_mm": 1.7053025658242404e-13,
+        "y_mm": 6.217248937900877e-15,
+        "heading_delta_deg": 7.771561172376096e-16
+      }
+    },
+    {
+      "capture": "interface-20261029-161433Z",
+      "tested_radius_mm": 16.848718068084914,
+      "absolute_fast_vs_explicit_residuals": {
+        "x_mm": 1.0231815394945443e-12,
+        "y_mm": 6.217248937900877e-15,
+        "heading_delta_deg": 4.440892098500626e-16
+      }
+    },
+    {
+      "capture": "interface-20261029-162150Z",
+      "tested_radius_mm": 16.848718068084914,
+      "absolute_fast_vs_explicit_residuals": {
+        "x_mm": 6.252776074688882e-13,
+        "y_mm": 3.552713678800501e-15,
+        "heading_delta_deg": 1.6375789613221059e-15
+      }
+    },
+    {
+      "capture": "interface-20261029-162413Z",
+      "tested_radius_mm": 16.848718068084914,
+      "absolute_fast_vs_explicit_residuals": {
+        "x_mm": 6.252776074688882e-13,
+        "y_mm": 2.398081733190338e-14,
+        "heading_delta_deg": 1.6653345369377348e-16
+      }
+    }
+  ],
+  "limitations": [
+    "All six trials are fitting/training data; subsequent held-out trials are required before any validation claim.",
+    "References 203 and 405 mm include approximate overshoots. The other distances are nominal line spacings with visual alignment and unquantified placement/targeting uncertainty.",
+    "A fitted effective rolling radius is not independently measured tire geometry; slip, deformation, encoder/gear assumptions and reference bias may affect it.",
+    "The front body marker and axle-center model can have different displacement when the robot rotates; external heading and marker offset were not measured.",
+    "Modeled lateral motion and small reversals are retained, not excluded post hoc. No slip-free straight-motion assumption is established by the user observing no obvious yaw.",
+    "A single common radius cannot identify all error causes or calibrate wheel separation, individual radius mismatch, mapping or direction signs.",
+    "Changing the common radius changes heading increments as well as distance; scaling logged X directly is not a correct curved-path preview.",
+    "Double-precision replay can differ slightly from logged float32 accumulated poses; before/after fit comparisons use the same replay method.",
+    "Unrounded/three-decimal candidate values record numerical results, not physical precision or a recommendation to upload."
+  ],
+  "rounded_report_shared_radius_mm": 16.85
+}

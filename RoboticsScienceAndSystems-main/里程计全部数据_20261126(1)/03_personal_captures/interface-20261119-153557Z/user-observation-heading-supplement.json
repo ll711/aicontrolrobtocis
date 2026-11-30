@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-19T15:40:48.669786+00:00",
+  "timestamp_meaning": "Archival supplement time, not physical action time",
+  "capture": "interface-20261119-153557Z",
+  "trial_id": "turn-fit-ccw04",
+  "attempt": 2,
+  "original_completion_user_exact": "转完了，有轻微偏移",
+  "heading_clarification_user_exact": "朝上，基本平行，只是车身偏到旁边",
+  "reported_heading_deg_approximate": 90,
+  "reported_body_axis_basically_parallel_to_printed90_line": true,
+  "reported_offset_type": "Overall sideways position offset, with approximately parallel body heading",
+  "reference_precision": "Approximate printed-cardinal/body-axis observation; no calibrated degree accuracy",
+  "supersedes_only_unknown_observation_fields": [
+    "independent_endpoint_angle_deg",
+    "body_axis_parallel_to_90_line_confirmed",
+    "offset_type_confirmed"
+  ],
+  "physical_action_timing_still_unknown": true,
+  "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+  "qualified_fit_input": false,
+  "interpretation": "The second report clarifies approximate90-degree heading and sideways position offset. It does not establish when the reported motion occurred relative to the capture. The closed record still has zero count changes in both wheels, so the prior exclusion is unchanged; sideways translation itself is not the exclusion reason.",
+  "original_files_unchanged": true,
+  "input_sha256": {
+    "user-observation-coverage.json": "85777A9C8FB95717F8DC65352CE9B8BB1B73DF75495E40748853A2ACD60FF5ED",
+    "motion-coverage-exclusion.json": "9FA5DC0A2ADC4ABFB3F59972D532EF2F4E6DEB8E8BD33A4841259FD16BC4F480",
+    "serial-raw.bin": "6CE53F62E9910E4A8A5B3AE066A8DC1D98FC03053203A1F5EFE5F8EF3C52B287"
+  },
+  "current_capture_or_CW04_plan_modified": false
+}

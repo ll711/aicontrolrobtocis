@@ -1,0 +1,76 @@
+{
+  "status": "STARTUP_PREFIX_PRESENT_LOGGER_TELEMETRY_OK_NOT_USED_FOR_BIAS",
+  "reviewed_utc": "2026-11-19T14:33:43.236202+00:00",
+  "capture_closed_reported_by_parent": true,
+  "bias_eligible": false,
+  "frozen_bias_written": false,
+  "reason_not_used_for_bias": "Existing stationary helper accepts only first/last partial boundary fragments; ROM startup lines2-9 are non_schema_line. Preserve unchanged parser and original record; subsequent clean capture must be preassigned separately.",
+  "raw_sha256": "65D94046D0524EEFA7C71B53E5D14D337643BDFDB17FA8EDB0832E2F94FCC5DE",
+  "metadata_sha256": "B9573920BD4FF40B131DE454C5D0D76EF7A4B1208A2BC811BD1DA0716012B3E3",
+  "decoder_sha256": "7C0D1F42748B8CA4888CEB6574995A40D5AD79310021B533FB38E16E8C451401",
+  "integration_engine_sha256": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+  "rows": 2491,
+  "epochs": 1,
+  "first_sequence": 1,
+  "last_sequence": 2491,
+  "first_t0_u32_us": 23391,
+  "last_t0_u32_us": 24938280,
+  "first_data_line": 18,
+  "last_data_line": 2508,
+  "data_rows_contiguous": true,
+  "constant_encoder_counts": true,
+  "encoder_counts": {
+    "left_raw_signed": [
+      -21
+    ],
+    "right_raw_signed": [
+      -16
+    ]
+  },
+  "sample_classes": {
+    "VALID": 2435,
+    "CLEAN_NOT_READY": 56,
+    "INVALID_HEALTH_OR_CONFIG": 0,
+    "INVALID_FLAGS": 0
+  },
+  "integration_breaks": [],
+  "valid_integration_span_seconds": 24.914829,
+  "all_data_rows_healthy": true,
+  "counter_maxima": {
+    "zero_fail": 0,
+    "encoder_fail": 0,
+    "gyro_fail": 0,
+    "dropped_rows": 0
+  },
+  "uncorrected_Z_mean_dps_descriptive_only": -3.927991786447639,
+  "uncorrected_Z_sd_dps_descriptive_only": 0.05496020292351534,
+  "boot_prefix": {
+    "ESP_ROM_seen": true,
+    "reported_reset_reason": "rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)",
+    "boot_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "expected_logger_banner_line": 10,
+    "init_report_line16": "addr=6b,config_ok=1,error=0"
+  },
+  "boot_cause": "Unknown. Startup captured during this window; neither serial opening nor any physical action is established as its cause.",
+  "thermal_age": "Unknown; no cold-start/temperature-change inference.",
+  "application_bytes_written": 0,
+  "dtr_asserted": false,
+  "rts_asserted": false,
+  "physical_stillness_verified": false,
+  "limitations": [
+    "Encoder constancy does not independently prove physical zero angular rate.",
+    "Expected firmware banner/schema is observed; this is not an independent flash-binary hash readback.",
+    "The mean is descriptive, not a frozen calibration estimate and not reused as bias.",
+    "One decoded data epoch refers only to contiguous telemetry after the recorded startup prefix."
+  ]
+}

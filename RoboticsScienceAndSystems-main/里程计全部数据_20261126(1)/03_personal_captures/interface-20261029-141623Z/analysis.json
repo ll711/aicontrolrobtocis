@@ -1,0 +1,736 @@
+{
+  "source": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-141623Z\\serial-raw.txt",
+  "source_sha256": "2ba679adbe73e6cc4b203e2c91b7f33ed10783ade872dd895022a93fb855f19e",
+  "bytes": 354866,
+  "total_lines": 7573,
+  "valid_rows": 7498,
+  "code_id_observations": [],
+  "header_line_numbers": [],
+  "metadata_absence_is_not_failure": "Capture may begin after the boot banner/header.",
+  "metadata": [],
+  "other_lines": [],
+  "other_line_counts": {
+    "leading": 0,
+    "interspersed": 0,
+    "trailing": 0,
+    "no_valid_rows": 0
+  },
+  "timestamps": {
+    "comparison_pairs": 7497,
+    "raw_strictly_increasing": true,
+    "forward_after_recognized_wraps": true,
+    "wrap_lines": [],
+    "regression_lines": [],
+    "duplicate_lines": [],
+    "positive_delta_ms": {
+      "n": 7497,
+      "min": 10,
+      "max": 11,
+      "mean": 10.005068694144324,
+      "median": 10,
+      "p95": 10.0
+    }
+  },
+  "encoder_counts": {
+    "left": {
+      "unique_count": 1503,
+      "min": 491,
+      "max": 3000,
+      "unique_values": null
+    },
+    "right": {
+      "unique_count": 1640,
+      "min": 567,
+      "max": 3352,
+      "unique_values": null
+    }
+  },
+  "pose_ranges": {
+    "x_mm": {
+      "min": -0.979813,
+      "max": 512.783081
+    },
+    "y_mm": {
+      "min": -0.081312,
+      "max": 445.305908
+    },
+    "theta_rad": {
+      "min": -0.02494,
+      "max": 1.200248
+    }
+  },
+  "health": {
+    "line_count": 75,
+    "records": [
+      {
+        "line": 67,
+        "health_ms": 362174,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 168,
+        "health_ms": 363175,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 269,
+        "health_ms": 364175,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 370,
+        "health_ms": 365176,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 471,
+        "health_ms": 366176,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 572,
+        "health_ms": 367177,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 673,
+        "health_ms": 368177,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 774,
+        "health_ms": 369178,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 875,
+        "health_ms": 370178,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 976,
+        "health_ms": 371179,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1077,
+        "health_ms": 372179,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1178,
+        "health_ms": 373180,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1279,
+        "health_ms": 374180,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1380,
+        "health_ms": 375181,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1481,
+        "health_ms": 376181,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1582,
+        "health_ms": 377182,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1683,
+        "health_ms": 378182,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1784,
+        "health_ms": 379183,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1885,
+        "health_ms": 380183,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1986,
+        "health_ms": 381184,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2087,
+        "health_ms": 382184,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2188,
+        "health_ms": 383185,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2289,
+        "health_ms": 384185,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2390,
+        "health_ms": 385186,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2491,
+        "health_ms": 386186,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2592,
+        "health_ms": 387187,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2693,
+        "health_ms": 388187,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2794,
+        "health_ms": 389188,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2895,
+        "health_ms": 390188,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2996,
+        "health_ms": 391189,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3097,
+        "health_ms": 392189,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3198,
+        "health_ms": 393190,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3299,
+        "health_ms": 394190,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3400,
+        "health_ms": 395191,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3501,
+        "health_ms": 396191,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3602,
+        "health_ms": 397192,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3703,
+        "health_ms": 398192,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3804,
+        "health_ms": 399193,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3905,
+        "health_ms": 400193,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4006,
+        "health_ms": 401194,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4107,
+        "health_ms": 402194,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4208,
+        "health_ms": 403195,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4309,
+        "health_ms": 404195,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4410,
+        "health_ms": 405196,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4511,
+        "health_ms": 406196,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4612,
+        "health_ms": 407197,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4713,
+        "health_ms": 408197,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4814,
+        "health_ms": 409198,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4915,
+        "health_ms": 410198,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5016,
+        "health_ms": 411199,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5117,
+        "health_ms": 412199,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5218,
+        "health_ms": 413200,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5319,
+        "health_ms": 414200,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5420,
+        "health_ms": 415201,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5521,
+        "health_ms": 416201,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5622,
+        "health_ms": 417202,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5723,
+        "health_ms": 418202,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5824,
+        "health_ms": 419203,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 5925,
+        "health_ms": 420203,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6026,
+        "health_ms": 421204,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6127,
+        "health_ms": 422204,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6228,
+        "health_ms": 423205,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6329,
+        "health_ms": 424205,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6430,
+        "health_ms": 425206,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6531,
+        "health_ms": 426206,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6632,
+        "health_ms": 427207,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6733,
+        "health_ms": 428207,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6834,
+        "health_ms": 429208,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 6935,
+        "health_ms": 430208,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 7036,
+        "health_ms": 431209,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 7137,
+        "health_ms": 432209,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 7238,
+        "health_ms": 433210,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 7339,
+        "health_ms": 434210,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 7440,
+        "health_ms": 435211,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 7541,
+        "health_ms": 436211,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      }
+    ],
+    "counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    }
+  },
+  "euler_check": {
+    "method": "Independent Python formula recomputation; original C++ was not executed.",
+    "parameters": {
+      "left_radius_mm": 16,
+      "right_radius_mm": 16,
+      "wheel_separation_mm": 90,
+      "counts_per_revolution": 358.3
+    },
+    "pairs_checked": 7497,
+    "skipped_pairs": [],
+    "mismatch_count": 0,
+    "mismatches": [],
+    "max_absolute_residual_x_y_theta": [
+      2.972720460547862e-05,
+      1.532752253297076e-05,
+      9.415502296161726e-07
+    ],
+    "max_tolerance_x_y_theta": [
+      0.0004922064118161796,
+      0.00042787460011502773,
+      4.101293114876638e-06
+    ],
+    "tolerance_rule": "2e-6 + 8*2^-23*(abs(old_pose)+abs(increment)+1); x/y also add abs(distance)*0.5e-6.",
+    "limitation": "Adjacent captured rows may span unobserved updates. Dropped rows and curved motion can cause a mismatch even when firmware updates are correct."
+  },
+  "stationary_counts_observed": false,
+  "limitations": [
+    "This analyzes a saved text file only; it does not contact the robot.",
+    "Stationary counts cannot validate wheel identity, signs, motion accuracy, or geometry calibration.",
+    "A zero stop_fail counter reports acknowledgements, not independent proof that motors physically stopped.",
+    "An unterminated final line is excluded conservatively, even if it could parse as six fields.",
+    "The first captured line may start mid-transmission; structural parsing cannot prove its initial alignment.",
+    "Missing health reports leave failure/drop counters unknown; no observed error is not proof of a complete capture."
+  ],
+  "anomalies": []
+}

@@ -1,0 +1,25 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop
+straight,true,true,true,3.80,3.812500,3.990600,4.000000,Reached endpoint,76,true,52.143,1403.848,false
+right_angle,true,true,true,7.35,4.564967,4.609564,5.000000,Reached endpoint,147,true,23.418,684.937,false
+closed_square,true,true,true,15.70,4.977703,4.896990,5.000000,Reached endpoint,314,true,5.540,211.911,false
+s_curve,true,true,true,14.85,3.649541,3.753211,3.420185,Reached endpoint,297,true,15.022,2123.320,false
+crossing,false,false,false,15.80,117.022879,117.232329,117.116882,encoder failure: safe stop,315,true,2.462,19.938,true
+reverse,true,true,true,6.90,4.749878,4.551755,5.000000,Reached endpoint,138,true,33.948,4138.627,false
+rotate_start,true,true,true,5.55,4.621512,4.655653,5.000000,Reached endpoint,111,true,2.263,12.553,false
+duplicates,true,true,true,6.50,3.875124,3.814310,4.000000,Reached endpoint,130,true,2.452,16.541,false
+cw_90,true,true,true,8.00,3.815302,3.766037,4.000000,Reached endpoint,160,true,2.640,13.616,false
+cw_75,true,true,true,7.25,3.666990,3.793399,4.000000,Reached endpoint,145,true,3.602,13.375,false
+ccw_75,true,true,true,7.75,3.559828,3.577275,4.000000,Reached endpoint,155,true,3.916,32.601,false
+small_plus_5,false,false,false,4.95,33.054475,33.267759,35.000001,encoder failure: safe stop,98,true,3.840,21.441,true
+small_minus_5,true,true,true,5.85,3.524627,3.668106,4.000001,Reached endpoint,117,true,3.745,22.382,false
+zigzag_turns,true,true,true,16.25,4.471557,4.601086,4.999997,Reached endpoint,325,true,5.157,214.676,false
+turn_then_straight,false,false,false,9.10,207.839279,207.938653,210.000000,encoder failure: safe stop,181,true,4.703,156.897,true
+near_goal_offset,true,true,true,5.00,3.995846,4.131947,4.066648,Reached endpoint,100,true,3.261,30.238,false
+rotate_start_90,true,true,true,5.20,4.456802,4.443272,4.000000,Reached endpoint,104,true,5.982,224.054,false
+team_square,false,false,false,2.90,190.672978,190.448279,530.000000,encoder failure: safe stop,57,true,20.102,1001.206,true
+team_s_curve,true,true,true,16.75,3.384513,3.378522,3.144493,Reached endpoint,335,true,6.491,163.029,false
+team_crossing,true,true,true,17.70,3.737546,3.855084,4.112887,Reached endpoint,354,true,6.338,425.336,false
+team_straight,true,true,true,3.80,3.888141,4.082559,3.698281,Reached endpoint,76,true,4.327,25.719,false
+team_reverse,true,true,true,6.90,4.687469,4.551755,4.210315,Reached endpoint,138,true,2.925,34.796,false
+team_rotate_start,true,true,true,4.45,3.596398,3.635316,4.000000,Reached endpoint,89,true,3.343,49.464,false
+team_left_angle,true,true,true,6.60,4.609140,4.510786,4.835095,Reached endpoint,132,true,37.377,4024.210,false

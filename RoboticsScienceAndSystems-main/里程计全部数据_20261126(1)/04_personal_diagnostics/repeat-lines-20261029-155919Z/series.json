@@ -1,0 +1,72 @@
+{
+  "series_id": "repeat-lines-20261029-155919Z",
+  "status": "completed_three_captures_and_analysis",
+  "planned_independent_trials": 3,
+  "nominal_line_spacing_mm": 200,
+  "ruler_smallest_division_mm": 10,
+  "reference_point_user_description": "car front (车头); same point requested for all trials",
+  "protocol": "Paper fixed, start/end lines placed using ruler, direction guide line, battery supply off, top USB-C connected, no firmware/geometry changes. Separate captures with serial closed before repositioning. Preserve endpoint misses; do not assign exact 200 mm automatically.",
+  "completed_capture_directories": [
+    "interface-20261029-155919Z",
+    "interface-20261029-160225Z",
+    "interface-20261029-160435Z"
+  ],
+  "current_capture_directory": null,
+  "trials": [
+    {
+      "series_trial_number": 1,
+      "capture_directory": "interface-20261029-155919Z",
+      "estimated_reference_displacement_mm": 203,
+      "reference_is_exact": false,
+      "endpoint_note": "user reports overshooting end line approximately 3 mm",
+      "context_file": "../interface-20261029-155919Z/trial-context.json",
+      "metrics_file": "../interface-20261029-155919Z/trial-metrics.json"
+    },
+    {
+      "endpoint_note": "user reports looks aligned end line",
+      "context_file": "../interface-20261029-160225Z/trial-context.json",
+      "series_trial_number": 2,
+      "reference_is_exact": false,
+      "metrics_file": "../interface-20261029-160225Z/trial-metrics.json",
+      "capture_directory": "interface-20261029-160225Z",
+      "nominal_reference_displacement_mm": 200
+    },
+    {
+      "series_trial_number": 3,
+      "endpoint_note": "user reports looks aligned end line",
+      "capture_directory": "interface-20261029-160435Z",
+      "reference_is_exact": false,
+      "metrics_file": "../interface-20261029-160435Z/trial-metrics.json",
+      "nominal_reference_displacement_mm": 200,
+      "context_file": "../interface-20261029-160435Z/trial-context.json"
+    }
+  ],
+  "interpretation_limit": "Repeated attempts assess variation of the whole manual procedure; different endpoint misses and shared line-placement errors prevent treating scatter as isolated sensor precision or absolute accuracy.",
+  "aggregate_model_output_statistics": {
+    "n": 3,
+    "model_forward_x_mean_mm": 190.4138999767029,
+    "model_forward_x_sample_sd_mm": 1.0838958171874982,
+    "sample_sd_denominator": 2,
+    "model_forward_x_min_mm": 189.21505621793213,
+    "model_forward_x_max_mm": 191.32462616710697,
+    "model_forward_x_range_mm": 2.1095699491748405
+  },
+  "independent_check_file": "independent-crosscheck.json",
+  "limitations": [
+    "Model quantities are not external ground truth.",
+    "Trial 1 overshot the nominal endpoint by approximately 3 mm; trials 2 and 3 were reported visually aligned. Distances are not three identical known 200 mm displacements.",
+    "Mean and sample SD describe observed model-output scatter for this manual procedure, including unequal displacement, targeting, alignment and surface effects. They do not isolate intrinsic odometry repeatability.",
+    "Common line-placement error can bias every reference without increasing observed scatter. Reference uncertainties were not quantified.",
+    "The front body marker differs from the axle-center model reference when heading changes. No external heading measurement is available.",
+    "Indicative per-trial discrepancies use approximate/nominal references; they are not precise physical error bounds.",
+    "A mean compared directly against 200 mm is additionally confounded by the first overshoot.",
+    "Three trials do not establish calibrated accuracy, robust population repeatability or independent validation of adjusted parameters."
+  ],
+  "serial_closed": true,
+  "firmware_or_parameters_changed": false,
+  "completed_utc": "2026-10-29T16:08:07.8957149Z",
+  "completed_local": "2026-10-30T00:08:07.8979581+08:00",
+  "later_offline_common_radius_preview": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\common-radius-preview-20261030\\common-radius-preview.json",
+  "used_for_candidate_fitting": true,
+  "independent_validation_of_candidate": false
+}

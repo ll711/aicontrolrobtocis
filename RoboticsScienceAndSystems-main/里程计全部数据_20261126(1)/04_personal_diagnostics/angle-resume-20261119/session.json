@@ -1,0 +1,570 @@
+{
+  "date_local": "2026-11-19",
+  "timezone": "Asia/Shanghai",
+  "created_utc": "2026-11-19T22:31:33.451597+08:00",
+  "user_resume_request": "继续",
+  "physical_ready_user_exact": "USB已连接、电池关闭、小车放稳，角度图已固定",
+  "port": "COM14",
+  "usb_identity": {
+    "vid": "1A86",
+    "pid": "55D4",
+    "serial": "5A6D017293"
+  },
+  "program_last_deployed": "RSS_ENCODER_GYRO_LOGGER_V1",
+  "source_sha256": {
+    "Odometry_Encoder_Gyro_Logger_V1.ino": "7D1CFAF7D392BE62B065B1848366DC0E8B7A436A7579A5DC04D71209F4B36B7B",
+    "LoggerTransport.h": "8A19F23053401348A7AB488D6963B25EF4E400F03CD66F401F00C8C8D4238D68"
+  },
+  "boot_context": "RSS_ENCODER_GYRO_LOGGER_V1-session-20261119",
+  "boot_context_meaning": "New observation session; continuity from Nov16 is not assumed. Actual power-on time and any intervening firmware changes are not independently observed. First expected hex capture also checks interface consistency.",
+  "battery_off_user_confirmed": true,
+  "report_changed": false,
+  "firmware_uploaded_this_session": false,
+  "geometry_changed": false,
+  "geometry": {
+    "radius_mm": 16.85,
+    "cpr": 358.3,
+    "baseline_B_mm": 90
+  },
+  "preassigned_records": [
+    {
+      "label": "CAL01",
+      "seconds": 25,
+      "role": "new_session_nativeZ_bias_estimation_and_interface_check"
+    },
+    {
+      "label": "VAL01",
+      "seconds": 25,
+      "role": "new_session_independent_stationary_QC_no_refit"
+    }
+  ],
+  "freeze_rule": "CAL01 only; inspect/confirm static condition and freeze its arithmetic mean before evaluating VAL01. No validation samples fitted. Existing old CAL/VAL records unchanged.",
+  "QC_rule": {
+    "telemetry": "Expected source/schema; one clean continuous >=20s span; encoder counts constant; no health/drop/reset/config error; independent physical stillness report",
+    "validation_comparison": "Report actual integrated span and corrected integral; flag abs residual >1degree during the planned25s window before using new bias for angular comparison",
+    "threshold_status": "Local operational QC flag preassigned before data, not an official course requirement or proof of absolute angular accuracy"
+  },
+  "old_completed_static_series": "encoder-gyro-logger-20261116/stationary-series.json",
+  "old_angular_series": "individual-completion-20261116/angular-series.json",
+  "accepted_old_fit_trials": 2,
+  "interrupted_attempt_remains_excluded": "interface-20261115-174729Z",
+  "next_angular_trial": "turn-fit-ccw04",
+  "status": "USER_PAUSED",
+  "capture_running": false,
+  "serial_closed": true,
+  "records": [
+    {
+      "label": "CAL01",
+      "attempt": 1,
+      "capture": "interface-20261119-143147Z",
+      "status": "STARTUP_CAPTURE_RETAINED_NOT_BIAS_FIT",
+      "reason": "ROM/POWERON lines before logger stream fail existing strict boundary eligibility; retain all, no parser relaxation",
+      "analysis": "stationary-CAL01-provisional-check.json",
+      "bias_manifest_created": false
+    },
+    {
+      "label": "CAL01",
+      "attempt": 2,
+      "capture": "interface-20261119-143343Z",
+      "status": "CONFIRMED_CAL01_BIAS_FROZEN",
+      "role": "new_session_nativeZ_bias_estimation",
+      "rows": 2496,
+      "valid_gyro_samples": 2436,
+      "clean_not_ready_samples": 60,
+      "integrated_span_seconds": 24.962991,
+      "raw_sha256": "74F564F55833D48DA2C677B5DD41088625C4936264FEF0ACD9373A9C135877F5",
+      "analysis": "stationary-CAL01-check.json",
+      "observation": "user-observation.json",
+      "user_exact": "两段都全程静止，未碰动、未复位或断电，电池关闭",
+      "bias_z_dps": -3.903193247126437,
+      "integrals_deg": {
+        "uncorrected": -97.43389468750023,
+        "corrected": 0.0014832117780137007
+      },
+      "integration_breaks": [],
+      "constant_encoder_counts": true,
+      "telemetry_eligible": true,
+      "source_hashes": {
+        "analysis": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+        "decoder": "7C0D1F42748B8CA4888CEB6574995A40D5AD79310021B533FB38E16E8C451401",
+        "LoggerTransport.h": "8A19F23053401348A7AB488D6963B25EF4E400F03CD66F401F00C8C8D4238D68",
+        "Odometry_Encoder_Gyro_Logger_V1.ino": "7D1CFAF7D392BE62B065B1848366DC0E8B7A436A7579A5DC04D71209F4B36B7B"
+      },
+      "validation_checks": {}
+    },
+    {
+      "label": "VAL01",
+      "attempt": 1,
+      "capture": "interface-20261119-143437Z",
+      "status": "INDEPENDENT_VALIDATION_COMPLETE_NO_REFIT",
+      "role": "new_session_stationary_QC_no_refit",
+      "rows": 2498,
+      "valid_gyro_samples": 2450,
+      "clean_not_ready_samples": 48,
+      "integrated_span_seconds": 24.982981,
+      "raw_sha256": "B925F85C363385869A1E19A148E1AAFBEA999F63C6B038505C898C47C609AE27",
+      "analysis": "stationary-VAL01-check.json",
+      "observation": "user-observation.json",
+      "user_exact": "两段都全程静止，未碰动、未复位或断电，电池关闭",
+      "bias_z_dps": -3.903193247126437,
+      "integrals_deg": {
+        "uncorrected": -97.10117696125005,
+        "corrected": 0.41222577103807173
+      },
+      "integration_breaks": [],
+      "constant_encoder_counts": true,
+      "telemetry_eligible": true,
+      "source_hashes": {
+        "analysis": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+        "decoder": "7C0D1F42748B8CA4888CEB6574995A40D5AD79310021B533FB38E16E8C451401",
+        "LoggerTransport.h": "8A19F23053401348A7AB488D6963B25EF4E400F03CD66F401F00C8C8D4238D68",
+        "Odometry_Encoder_Gyro_Logger_V1.ino": "7D1CFAF7D392BE62B065B1848366DC0E8B7A436A7579A5DC04D71209F4B36B7B"
+      },
+      "validation_checks": {
+        "same_source_hashes": true,
+        "distinct_raw_capture": true,
+        "same_declared_boot_context": true,
+        "later_sequence_and_uptime": true,
+        "capture_start_after_CAL_seconds": 53.821809,
+        "preassigned_delay_met": true
+      }
+    }
+  ],
+  "retry_assignment": {
+    "assigned_utc": "2026-11-19T14:33:43.3294729Z",
+    "calibration": {
+      "attempt": 2,
+      "seconds": 25,
+      "label": "CAL01"
+    },
+    "validation": {
+      "attempt": 1,
+      "seconds": 25,
+      "label": "VAL01"
+    },
+    "reason": "First capture includes startup framing; use subsequent complete quiet capture under unchanged estimator/quality rules",
+    "existing_first_attempt_retained": true
+  },
+  "last_updated_utc": "2026-11-19T15:45:23.711178+00:00",
+  "active_bias_manifest": "interface-20261119-143343Z/stationary-CAL01-bias.json",
+  "active_bias_z_dps": -3.903193247126437,
+  "bias_frozen": true,
+  "validation_refit": false,
+  "QC_result": {
+    "status": "NEW_SESSION_QC_COMPLETE_FLAG_NOT_TRIGGERED",
+    "comparison_rule": "Preassigned abs(corrected nativeZ integral)>1degree during planned25s VAL01 sets local operational flag",
+    "threshold_deg": 1.0,
+    "flag_triggered": false,
+    "actual_integrated_span_seconds": 24.982981,
+    "corrected_integral_deg": 0.41222577103807173,
+    "uncorrected_integral_deg": -97.10117696125005,
+    "meaning": "Local preassigned operational QC only, not a course requirement or proof of absolute orientation accuracy. Does not bound subsequent60s or moving-trial errors.",
+    "independent_validation": true,
+    "validation_refit": false
+  },
+  "next": "Wait until user explicitly resumes. Check USB/power and physical starting conditions after any move; if rebooted, establish new gyro bias context before new data. Next: 0 to +90 degrees, CCW04 attempt3, after host recorder review.",
+  "next_angular_attempt": 3,
+  "angular_surface_confirmation": "User reported wooden table; fixed paper on wooden table for the resumed accepted records",
+  "new_angular_record_completed": true,
+  "last_closed_capture": "interface-20261119-154043Z",
+  "capture_state_snapshot": {
+    "as_of": "After formal new-session VAL01 analysis; before next angular capture",
+    "all_new_stationary_captures_closed": true,
+    "scope": "Historical closed snapshot; parent manages live capture state"
+  },
+  "old_bias_and_angles_recomputed": false,
+  "startup_capture_note": "interface-20261119-143147Z retained as startup/interface evidence only; no bias. Startup was observed, cause and thermal history remain unknown; no causal attribution to serial opening.",
+  "old_bias_manifest_preserved": "interface-20261115-172533Z/stationary-CAL01-bias.json",
+  "stationary_helper_metadata_context_note": "Generic age_context/yaw-unverified boilerplate is preserved in immutable helper output. No upload occurred on Nov19; actual thermal history is unknown. Prior coarse bidirectional yaw-sign evidence is retained separately.",
+  "bias_manifest_sha256": "F28279B1847A0E0B06434352F4F27420E020F591ECE4493EB58D417E980B5DF9",
+  "active_angular_capture": null,
+  "current_surface": "fixed paper on wooden table, user reported",
+  "angular_records": [
+    {
+      "trial_id": "turn-fit-ccw02",
+      "attempt": 2,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": 90,
+      "capture": "interface-20261119-144115Z",
+      "status": "QUALIFIED_FIT_OBSERVATION",
+      "qualified_fit_input": true,
+      "context": "trial-context-preassigned.json",
+      "analysis": "manual-rotation-confirmed-check.json",
+      "observation": "user-observation-confirmed.json",
+      "bias_manifest": "interface-20261119-143343Z/stationary-CAL01-bias.json",
+      "surface": "fixed paper on wooden table",
+      "encoder_yaw_deg_B90": 87.28328216578286,
+      "nativeZ_corrected_deg": 91.39650041545212
+    },
+    {
+      "trial_id": "turn-fit-cw02",
+      "attempt": 1,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": -90,
+      "capture": "interface-20261119-144542Z",
+      "status": "QUALIFIED_FIT_OBSERVATION",
+      "qualified_fit_input": true,
+      "context": "trial-context-preassigned.json",
+      "analysis": "manual-rotation-confirmed-check.json",
+      "observation": "user-observation-confirmed.json",
+      "bias_manifest": "interface-20261119-143343Z/stationary-CAL01-bias.json",
+      "surface": "fixed paper on wooden table",
+      "encoder_yaw_deg_B90": -87.84761373150992,
+      "nativeZ_corrected_deg": -88.05765292090153
+    },
+    {
+      "trial_id": "turn-fit-ccw03",
+      "attempt": 1,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": 90,
+      "capture": "interface-20261119-144857Z",
+      "status": "QUALIFIED_FIT_OBSERVATION",
+      "qualified_fit_input": true,
+      "context": "trial-context-preassigned.json",
+      "analysis": "manual-rotation-confirmed-check.json",
+      "observation": "user-observation-confirmed.json",
+      "bias_manifest": "interface-20261119-143343Z/stationary-CAL01-bias.json",
+      "surface": "fixed paper on wooden table",
+      "encoder_yaw_deg_B90": 86.53084007814681,
+      "nativeZ_corrected_deg": 94.50967975539149
+    },
+    {
+      "trial_id": "turn-fit-cw03",
+      "attempt": 2,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": -90,
+      "capture": "interface-20261119-145656Z",
+      "status": "CHECK_REQUIRED",
+      "qualified_fit_input": false,
+      "context": "trial-context-preassigned.json",
+      "analysis": "manual-rotation-confirmed-check.json",
+      "observation": "user-observation-confirmed.json",
+      "bias_manifest": "interface-20261119-143343Z/stationary-CAL01-bias.json",
+      "surface": "fixed paper on wooden table",
+      "encoder_yaw_deg_B90": -89.16438738487301,
+      "nativeZ_corrected_deg": -81.82299369968739
+    },
+    {
+      "trial_id": "turn-fit-cw03",
+      "attempt": 4,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": -90,
+      "capture": "interface-20261119-151246Z",
+      "status": "QUALIFIED_FIT_OBSERVATION",
+      "qualified_fit_input": true,
+      "context": "trial-context-preassigned.json",
+      "analysis": "manual-rotation-confirmed-check.json",
+      "observation": "user-observation-confirmed.json",
+      "bias_manifest": "interface-20261119-143343Z/stationary-CAL01-bias.json",
+      "surface": "fixed paper on wooden table",
+      "encoder_yaw_deg_B90": -81.82807703042144,
+      "nativeZ_corrected_deg": -82.87481974385774
+    },
+    {
+      "trial_id": "turn-fit-ccw04",
+      "attempt": 1,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": 90,
+      "capture": "interface-20261119-151635Z",
+      "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+      "qualified_fit_input": false,
+      "context": "trial-context-preassigned.json",
+      "analysis": "coverage-quick-check.json",
+      "observation": "user-observation-coverage.json",
+      "exclusion": "motion-coverage-exclusion.json",
+      "analysis_scope": "Coverage quick check only; no qualified manual-turn result"
+    },
+    {
+      "trial_id": "turn-fit-ccw04",
+      "attempt": 2,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": 90,
+      "capture": "interface-20261119-153557Z",
+      "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+      "qualified_fit_input": false,
+      "context": "trial-context-preassigned.json",
+      "preassigned_context": "angle-resume-20261119/turn-fit-ccw04-attempt2-chat-context.json",
+      "capture_protocol": "FIXED_60_SECONDS_DIRECT_GO",
+      "state_basis": "Root reports capture started; completion/qualification must be updated only after root supplies closed data and observation.",
+      "analysis": "manual-rotation-provisional-check.json",
+      "physical_report_status": "completion_reported_endpoint_offset_type_and_timing_unconfirmed",
+      "current_body_heading": "unknown_pending90_line_parallel_confirmation",
+      "capture_running": false,
+      "serial_closed": true,
+      "encoder_counts_constant": {
+        "left": 485,
+        "right": -328
+      },
+      "rows": 5997,
+      "fixed_bias_native_Z_integral_deg": 9.307186693864967,
+      "interpretation": "User reports completing the turn, but the closed capture has no wheel-count changes. Preserve and exclude from fit/held-out. No conclusion about exact action timing, outside-window action, or hardware fault. Do not fit B=0 or merge unrecorded intervals. The slight offset is not the exclusion reason.",
+      "observation": "user-observation-coverage.json",
+      "exclusion": "motion-coverage-exclusion.json",
+      "completion_user_exact": "转完了，有轻微偏移"
+    },
+    {
+      "trial_id": "turn-fit-cw04",
+      "attempt": 1,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": -90,
+      "capture": "interface-20261119-154043Z",
+      "status": "CHECK_REQUIRED_END_BOUNDARY",
+      "analysis_status": "CHECK_REQUIRED",
+      "qualified_fit_input": false,
+      "context": "trial-context-preassigned.json",
+      "analysis": "manual-rotation-confirmed-check.json",
+      "observation": "user-observation-confirmed.json",
+      "boundary_review": "end-boundary-review.json",
+      "surface": "fixed paper on wooden table",
+      "encoder_yaw_deg_B90": -91.04549260396317,
+      "nativeZ_corrected_deg": -83.85284510085481,
+      "last2s_net_counts": {
+        "left": 161,
+        "right": -141
+      },
+      "last_encoder_change_relative_seconds": 59.35,
+      "physical_endpoint": "User reports approximately0degree and basically parallel; both wheels rolling, paper/USB normal"
+    }
+  ],
+  "top_LED_question": {
+    "user_exact": "已基本对准，木桌，另我小车上面那个方片的灯光不亮了",
+    "diagnostic": "interface-20261119-144011Z/led-question-interface-check.json",
+    "result": "800 continuous healthyrows, sourcehasnoLEDcontrol, no newbootbanner; LED darkness alone not power-state evidence"
+  },
+  "excluded_attempts": [
+    {
+      "recorded_utc": "2026-11-19T22:56:56.65607+08:00",
+      "status": "MOTION_NOT_COVERED_BY_CAPTURE",
+      "trial_id": "turn-fit-cw03",
+      "attempt": 1,
+      "qualified_fit_input": false,
+      "completion_user_exact": "约0°，两轮都滚动，其余正常",
+      "timing_user_exact": "隔了一会儿才转，可能超过一分钟",
+      "capture_counts_constant": [
+        -254,
+        212
+      ],
+      "later_read_counts": [
+        -19,
+        -8
+      ],
+      "later_read_capture": "interface-20261119-145414Z",
+      "interpretation": "Zero encoder increments during requested window, later changed counts and delayed user action support motion outside recorded window. Retain all; do not splice gap counts/gyro or fit B=0."
+    },
+    {
+      "capture": "interface-20261119-145656Z",
+      "recorded_utc": "2026-11-19T23:02:41.295906+08:00",
+      "exact": "手仍扶着小车、调整位置，或轮子还没完全停稳",
+      "question_scope": "After replying ready but before instruction to turn",
+      "interpretation": "Combined option selected; consistent with start not being fully settled, but do not assume every subcase occurred. Existing first2s stable-encoder criterion not met; do not trim data or relax threshold.",
+      "qualified_fit_input": false,
+      "exclusion_reason": "PREASSIGNED_START_QUIET_GATE_FAILED",
+      "capture_and_physical_reports_preserved": true
+    },
+    {
+      "recorded_utc": "2026-11-19T23:08:43.078124+08:00",
+      "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+      "trial_id": "turn-fit-cw03",
+      "attempt": 3,
+      "qualified_fit_input": false,
+      "completion_user_exact": "约0°，已完全松手，其余正常",
+      "encoder_net_and_absolute_changes_both_wheels": 0,
+      "gyro_fixed_bias_integral_deg": 6.812887156734944,
+      "interpretation": "User reports completing the turn, but recording contains no encoder movement or expected-90 gyro turn. Exact action timing not independently known. Preserve; do not fit a zero-wheelbase or assert an encoder fault. Host acquisition timing protocol is being improved before another attempt."
+    },
+    {
+      "trial_id": "turn-fit-ccw04",
+      "attempt": 1,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": 90,
+      "capture": "interface-20261119-151635Z",
+      "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+      "qualified_fit_input": false,
+      "context": "trial-context-preassigned.json",
+      "analysis": "coverage-quick-check.json",
+      "observation": "user-observation-coverage.json",
+      "exclusion": "motion-coverage-exclusion.json",
+      "analysis_scope": "Coverage quick check only; no qualified manual-turn result",
+      "completion_user_exact": "约90°，已松手，仅整体位置偏移",
+      "interpretation": "The fixed 60-second record contains no encoder count changes despite a user-reported approximate +90-degree turn. Retain this attempt but exclude it from fit and held-out evaluation. Exact action timing is not established; do not diagnose encoder/hardware failure or assign a precise before/after-capture action time. Do not fit B=0 or join unrecorded intervals."
+    },
+    {
+      "capture": "interface-20261119-153557Z",
+      "trial_id": "turn-fit-ccw04",
+      "attempt": 2,
+      "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+      "qualified_fit_input": false,
+      "physical_report_status": "completion_reported_endpoint_offset_type_and_timing_unconfirmed",
+      "current_body_heading": "unknown_pending90_line_parallel_confirmation",
+      "observation": "user-observation-coverage.json",
+      "exclusion": "motion-coverage-exclusion.json",
+      "completion_user_exact": "转完了，有轻微偏移",
+      "interpretation": "User reports completing the turn, but the closed capture has no wheel-count changes. Preserve and exclude from fit/held-out. No conclusion about exact action timing, outside-window action, or hardware fault. Do not fit B=0 or merge unrecorded intervals. The slight offset is not the exclusion reason."
+    },
+    {
+      "trial_id": "turn-fit-cw04",
+      "attempt": 1,
+      "session_id": "angle-resume-20261119",
+      "role": "fit",
+      "reference_angle_deg": -90,
+      "capture": "interface-20261119-154043Z",
+      "status": "CHECK_REQUIRED_END_BOUNDARY",
+      "analysis_status": "CHECK_REQUIRED",
+      "qualified_fit_input": false,
+      "context": "trial-context-preassigned.json",
+      "analysis": "manual-rotation-confirmed-check.json",
+      "observation": "user-observation-confirmed.json",
+      "boundary_review": "end-boundary-review.json",
+      "surface": "fixed paper on wooden table",
+      "encoder_yaw_deg_B90": -91.04549260396317,
+      "nativeZ_corrected_deg": -83.85284510085481,
+      "last2s_net_counts": {
+        "left": 161,
+        "right": -141
+      },
+      "last_encoder_change_relative_seconds": 59.35,
+      "physical_endpoint": "User reports approximately0degree and basically parallel; both wheels rolling, paper/USB normal"
+    }
+  ],
+  "current_capture_cli_session_id": null,
+  "stop_signal_path": null,
+  "active_capture_protocol": null,
+  "capture_timing_user_preference": {
+    "date_local": "2026-11-19",
+    "exact": "调回一分钟吧，我频繁一点盯着，这个时间周期太长了",
+    "policy": "Restore original fixed60s host capture; GO instruction in asyncquestion title; hands off before/after; no changes to fit roles, geometry or bias."
+  },
+  "last_updated_local": "2026-11-19",
+  "latest_closed_capture": "interface-20261119-154043Z",
+  "latest_closed_angular_capture": "interface-20261119-154043Z",
+  "latest_qualified_angular_capture": "interface-20261119-151246Z",
+  "current_series_completed_trials": 6,
+  "current_series_count_definition": "6/10 qualified fit (CCW3/5 and CW3/5) plus0/10 held-out;20 preassigned observations in total. Excluded attempts do not count.",
+  "current_stage": "FIT6_OF10;CW04attempt1=154043Z formalCHECK_REQUIRED due last2s encoder changes. Reported endpoint approximately0degrees. No capture active; nextCCW04attempt3 pending motion-triggered acquisition review.",
+  "local_GUI_capture_agreement": {
+    "status": "CANCELLED_BEFORE_RECORDING",
+    "user_exact": "好",
+    "recorded_utc": "2026-11-19T15:30:50.100068+00:00",
+    "planned_method": "Local visible GUI; user clicks Start; fixed 60-second read-only serial capture",
+    "gui_run": false,
+    "capture_started": false,
+    "serial_application_bytes_to_send": 0,
+    "firmware_or_geometry_change": false,
+    "next_context_prepared_by_this_archive": false,
+    "launch_attempts_reported_by_root": 2,
+    "launch_failures_before_serial_open": [
+      "policy",
+      "Get-FileHash compatibility"
+    ],
+    "serial_opened_by_GUI": false,
+    "cancel_user_exact": "不用那么复杂，就在这就行",
+    "runtime_state": "CANCELLED",
+    "runtime_file": "angle-resume-20261119\\turn-fit-ccw04-attempt2-gui-launch3-state.json",
+    "raw_record_created": false,
+    "gui_closed_normally": true
+  },
+  "planned_capture_protocol": "MOTION_TRIGGERED_60_SECONDS_UNDER_REVIEW_NOT_ADOPTED",
+  "last_capture_protocol": "FIXED_60_SECONDS_DIRECT_GO",
+  "state_snapshot_scope": "Closed154043Z formal analysis and user endpoint archived; no active capture. Root reviews motion-triggered acquisition; this archive does not adopt or run it.",
+  "paused": true,
+  "next_angular_attempt_status": "PROPOSED_PENDING_PROTOCOL_REVIEW",
+  "qualified_fit_trials_total_including_old_session": 6,
+  "qualified_fit_trials_this_session": 4,
+  "qualified_fit_by_direction_total": {
+    "positive90_ccw": 3,
+    "negative90_cw": 3
+  },
+  "GUI_state": "CANCELLED",
+  "next_context": null,
+  "next_context_sha256": null,
+  "gui_runtime": {
+    "recorded_utc": "2026-11-19T15:32:56.136471+00:00",
+    "trial_id": "turn-fit-ccw04",
+    "attempt": 2,
+    "status": "GUI_READY_WAITING_USER_VISIBILITY_CONFIRMATION",
+    "pid": 34616,
+    "process_responding": true,
+    "runtime_state_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\angle-resume-20261119\\turn-fit-ccw04-attempt2-gui-launch3-state.json",
+    "runtime_state": "READY",
+    "serial_opened": false,
+    "readiness_user_exact": "已摆回0度",
+    "user_requested_fixed_seconds": 60,
+    "script_sha256": "7F80FF8AFB003D42681D4DEED567F439F8C6FBD8E343AD9B7BF38A9037330128",
+    "review": "Root independently read full original and changes; static syntax and .NET hash calculation verified. Running native form responds. CUA list_windows/list_apps did not expose this custom PowerShell-hosted form, so visual validation requires user confirmation. No user Start click observed.",
+    "failed_launches_preserved": [
+      {
+        "launch": 1,
+        "failure": "Windows PowerShell execution policy refused script before running"
+      },
+      {
+        "launch": 2,
+        "failure": "Get-FileHash unavailable; script stopped before UI/serial; empty state reservation preserved"
+      }
+    ],
+    "launch3": "Process-only ExecutionPolicy Bypass; no persistent machine-policy change; SHA256 via .NET; no app bytes written, no motor commands, no upload"
+  },
+  "capture_protocol_history": [
+    {
+      "archived_utc": "2026-11-19T15:37:33.079778+00:00",
+      "scope": "GUI proposal/startup history; superseded by user chat-only preference",
+      "agreement": {
+        "status": "GUI_PENDING_STARTUP_CHECK",
+        "user_exact": "好",
+        "recorded_utc": "2026-11-19T15:30:50.100068+00:00",
+        "planned_method": "Local visible GUI; user clicks Start; fixed 60-second read-only serial capture",
+        "gui_run": false,
+        "capture_started": false,
+        "serial_application_bytes_to_send": 0,
+        "firmware_or_geometry_change": false,
+        "next_context_prepared_by_this_archive": false,
+        "launch_attempts_reported_by_root": 2,
+        "launch_failures_before_serial_open": [
+          "policy",
+          "Get-FileHash compatibility"
+        ],
+        "serial_opened_by_GUI": false
+      },
+      "GUI_state": "GUI_PENDING_STARTUP_CHECK",
+      "context": "angle-resume-20261119/turn-fit-ccw04-attempt2-gui-context.json"
+    }
+  ],
+  "chat_capture_preference": {
+    "user_exact": "不用那么复杂，就在这就行",
+    "start_ready_user_exact": "已摆回0度",
+    "scope": "Chat-only direct cue, fixed60s read-only capture; GUI not used to collect data"
+  },
+  "next_attempt_status": "PROPOSED_PENDING_PROTOCOL_REVIEW",
+  "latest_completion_user_reply": "约0°，基本平行，两轮正常滚动，纸和USB线都正常",
+  "latest_attempt_status": "CHECK_REQUIRED_END_BOUNDARY",
+  "next_proposed_trial": "turn-fit-ccw04",
+  "next_trial_condition": "From user-reported approximately0degree heading; root must finish acquisition review and provide next instruction",
+  "last_attempt_context": "interface-20261119-154043Z/trial-context-preassigned.json",
+  "last_attempt_context_sha256": "0669A51F49A3B18E2261E3DD0C7608CF2F4C24531034401A30994224066D58CE",
+  "current_body_heading_report": {
+    "heading_deg_approximate": 0,
+    "exact": "约0°，基本平行，两轮正常滚动，纸和USB线都正常",
+    "source_capture": "interface-20261119-154043Z",
+    "calibrated_accuracy": false
+  },
+  "pause_checkpoint": {
+    "at_utc": "2026-11-19T15:47:02.408141+00:00",
+    "reason": "先暂停吧，我要去打卡了，回来继续",
+    "pre_pause_next": "Prepare next CCW04attempt3 from reported approximate0-degree heading. Root is reviewing same-chat wheel-motion-triggered60-second read-only capture; no new capture/context is created by this archive. Await reviewed acquisition protocol and explicit instruction; retain existing qualification gates, geometry, session bias and roles.",
+    "qualified_ccw": 3,
+    "qualified_cw": 3,
+    "last_capture": "interface-20261119-154043Z",
+    "candidate_trigger_protocol": "under review, never used live",
+    "last_physical_heading_deg_approx": 0,
+    "powered_drive": false,
+    "previous_status": "CW04_END_BOUNDARY_CHECK_REQUIRED_NEXT_CCW04_A3_PROTOCOL_REVIEW"
+  }
+}

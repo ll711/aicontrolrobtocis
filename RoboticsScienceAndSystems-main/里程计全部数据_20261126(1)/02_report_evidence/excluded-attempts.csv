@@ -1,0 +1,12 @@
+trial_id,acquisition_id,role,decision
+turn-fit-ccw02,interface-20261115-174729Z,calibration,PAUSED_UNCONFIRMED
+turn-fit-cw03,interface-20261119-145132Z,calibration,MOTION_NOT_COVERED_BY_CAPTURE
+turn-fit-cw03,interface-20261119-145656Z,calibration,CHECK_REQUIRED_START_BOUNDARY
+turn-fit-cw03,interface-20261119-150333Z,calibration,EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE
+turn-fit-ccw04,interface-20261119-151635Z,calibration,EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE
+turn-fit-ccw04,interface-20261119-153557Z,calibration,EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE
+turn-fit-cw04,interface-20261119-154043Z,calibration,CHECK_REQUIRED_END_BOUNDARY
+turn-fit-ccw05,interface-20261124-174226Z,calibration,POWER_BUTTON_REPORTED_AND_PREASSIGNED_WINDOW_INCOMPLETE
+turn-held_out-ccw01,interface-20261124-180216Z-motion60,validation,Initial two-second static check failed by a single count.
+turn-held_out-ccw01,interface-20261124-180600Z,validation,Pre-start acquisition only; no turn requested.
+turn-held_out-ccw02,interface-20261124-181154Z,validation,Early trigger; the window missed the physical half-turn.

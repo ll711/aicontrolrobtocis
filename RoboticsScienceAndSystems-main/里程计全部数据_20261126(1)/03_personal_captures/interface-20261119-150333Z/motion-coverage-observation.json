@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-11-19T15:08:43.078124+00:00",
+  "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+  "trial_id": "turn-fit-cw03",
+  "attempt": 3,
+  "qualified_fit_input": false,
+  "completion_user_exact": "约0°，已完全松手，其余正常",
+  "encoder_net_and_absolute_changes_both_wheels": 0,
+  "gyro_fixed_bias_integral_deg": 6.812887156734944,
+  "interpretation": "User reports completing the turn, but recording contains no encoder movement or expected-90 gyro turn. Exact action timing not independently known. Preserve; do not fit a zero-wheelbase or assert an encoder fault. Host acquisition timing protocol is being improved before another attempt."
+}

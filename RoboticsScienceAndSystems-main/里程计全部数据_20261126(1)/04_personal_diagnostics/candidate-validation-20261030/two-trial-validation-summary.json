@@ -1,0 +1,53 @@
+{
+  "status": "Two held-out physical records; no refitting or firmware updates during comparison",
+  "actual_shared_radius_mm": 16.85,
+  "counterfactual_shared_radius_mm": 16,
+  "fixed_cpr": 358.3,
+  "fixed_separation_mm": 90,
+  "comparisons": [
+    {
+      "trial": 1,
+      "crosscheck_file": "validation-1-crosscheck.json",
+      "approximate_reference_mm": 400,
+      "reference_status": "300 mm target plus confirmed approximately100 mm overshoot",
+      "new_distance_condition": false,
+      "candidate_replayed_x_mm": 404.59873088067286,
+      "counterfactual_replayed_x_mm": 384.2362166321218,
+      "indicative_candidate_residual_mm": 4.598730880672861,
+      "indicative_counterfactual_residual_mm": -15.763783367878204
+    },
+    {
+      "trial": 2,
+      "crosscheck_file": "validation-2-crosscheck.json",
+      "tentative_approximate_reference_mm": 302,
+      "reference_status": "300 mm target plus possibly about2 mm overshoot; nominal300 sensitivity also retained",
+      "new_distance_condition": true,
+      "candidate_replayed_x_mm": 304.8848477215452,
+      "counterfactual_replayed_x_mm": 289.5375237905507,
+      "reference_sensitivity_comparisons": [
+        {
+          "reference_mm": 302,
+          "interpretation": "tentative approximately302 mm from possible about2 mm overshoot",
+          "actual_replay_x_minus_reference_mm": 2.8848477215452135,
+          "counterfactual_old_x_minus_reference_mm": -12.462476209449278,
+          "logged_x_minus_reference_mm": 2.8840054221107607
+        },
+        {
+          "reference_mm": 300,
+          "interpretation": "nominal300 mm sensitivity case, not an asserted actual distance",
+          "actual_replay_x_minus_reference_mm": 4.8848477215452135,
+          "counterfactual_old_x_minus_reference_mm": -10.462476209449278,
+          "logged_x_minus_reference_mm": 4.884005422110761
+        }
+      ]
+    }
+  ],
+  "interpretation": "Candidate-radius replay is closer to the reported approximate reference for both held-out observations, including either300 or302 mm sensitivity case for the second. This is preliminary validation evidence without a precise accuracy claim.",
+  "limitations": [
+    "No pooled mean or RMSE is used here because distances differ and reference uncertainty is unquantified.",
+    "The first observation is a new held-out record at a previously seen distance; the second is one new-distance observation near300 mm.",
+    "Counterfactual16 mm results use software replay of the same counts, not separate physical runs.",
+    "No held-out record was used to refit16.85 mm. Further independently measured repeats and additional conditions remain necessary.",
+    "Front-marker versus axle-center geometry and unmeasured heading/slip remain limitations."
+  ]
+}

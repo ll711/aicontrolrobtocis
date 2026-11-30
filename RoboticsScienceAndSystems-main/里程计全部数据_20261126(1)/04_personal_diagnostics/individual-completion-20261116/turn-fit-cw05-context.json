@@ -1,0 +1,27 @@
+{
+  "trial_id": "turn-fit-cw05",
+  "role": "fit",
+  "reference_angle_deg": -90,
+  "reference_start_heading_deg": 90,
+  "reference_end_heading_deg": 0,
+  "direction": "clockwise viewed from above",
+  "role_assigned_before_capture": true,
+  "assigned_utc": "2026-11-15T17:47:20.355467+00:00",
+  "boot_context": "RSS_ENCODER_GYRO_LOGGER_V1-upload-before-171750Z",
+  "bias_manifest": "../interface-20261115-172533Z/stationary-CAL01-bias.json",
+  "battery_off": true,
+  "physical_outcome": {
+    "status": "pending"
+  },
+  "geometry": {
+    "radius_mm": 16.85,
+    "cpr": 358.3,
+    "wheel_separation_mm": 90
+  },
+  "purpose": [
+    "wheelbase calibration",
+    "fixed-bias gyro comparison; no per-trial sign fitting"
+  ],
+  "independent_angle_reference": "Printed cardinal axes, two-point longitudinal chassis alignment; uncalibrated precision",
+  "gyro_yaw_relation": "First CCW turn supports native positive Z with positive CCW yaw; opposite turn consistent. This is not a quantified scale/absolute-accuracy verification."
+}

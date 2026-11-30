@@ -1,0 +1,192 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+% Layout follows the SEMTM0043 Assessment 2 group scientific-report template
+% (A4, two columns, Latin Modern Sans 10 pt, 17 mm side margins, numbered sections).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=17mm,right=17mm,top=16mm,bottom=20mm,columnsep=7mm,footskip=9mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=3pt,justification=justified,singlelinecheck=false]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{31,95,139}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=linkblue]{hyperref}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt}{1.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\emergencystretch}{1.5em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize SEMTM0043/42 \,|\, Assessment 2, Group Basis: Scientific Report}
+\fancyfoot[R]{\footnotesize\thepage}
+
+\newcommand{\gh}{https://github.com/ll711/aicontrolrobtocis/}
+\newcommand{\snap}{baf0d50f17332a4200a2575bff2cf8f562a54368}
+\newcommand{\rb}[2]{\href{\gh blob/\snap/RoboticsScienceAndSystems-main/#1}{#2}}
+\newcommand{\rt}[2]{\href{\gh tree/\snap/RoboticsScienceAndSystems-main/#1}{#2}}
+\newcommand{\dpsi}{\ensuremath{\Delta\psi}}
+
+\begin{document}
+\twocolumn[{%
+\centering
+{\LARGE\bfseries What our digital twin does and does not predict\\[2pt] about a decision-tree path follower\par}
+\vspace{4pt}
+{\normalsize 2967577\qquad 2867575\qquad 2837150\par}
+\vspace{8pt}
+}]
+
+\section{Introduction}
+Our task is path reproduction: an operator draws a route and a Pololu 3pi+ follows it using wheel odometry. The digital twin (DT) runs the same controller in the course's Processing simulator, so routes and controller changes can be tried before driving the robot. The task is a demanding test of a twin because the controller makes discrete choices -- drive forward, rotate in place, reverse or stop -- from the estimated pose every 50\,ms, so a small difference in speed or heading at a corner can change the action sequence, not just the tracking error.
+
+Figure~\ref{fig:routes} shows the seven routes the group ran on both platforms on 26 November. Both reached the goal on every route, yet paths and final headings differ. Because each platform steers by its own pose estimate, odometry geometry is an obvious suspect. We ask: \textbf{which aspects of the robot's behaviour does the DT predict, which does it not, and which modelling assumption -- wheel-speed response, low-speed dead band or odometry geometry -- accounts for the differences?}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\columnwidth]{fig1_seven_routes.png}
+\caption{Seven routes, one paired run each (26 Nov). Blue: DT pose; dashed black: the robot's on-board odometry (no external tracking). Arrows give final heading; \dpsi{} = robot $-$ DT final heading. Log coordinates, equal axes; panel scales differ.}
+\label{fig:routes}
+\end{figure}
+
+\section{Implementation}
+On the robot (Fig.~\ref{fig:impl}) a StampC3 (ESP32-C3) runs the controller and sends wheel commands to the 32U4 board, which drives the motors and returns encoder counts~[2]. Odometry integrates the counts every 10\,ms with nominal wheel radius $r=16$\,mm and wheel spacing $b=90$\,mm; the route is resampled every 1\,mm. \textbf{Tree1}, a frozen Hoeffding adaptive tree~[1] with 11 pose features, chooses an action every 50\,ms from a target 20\,mm ahead and selects ROTATE when the heading error $\delta$ exceeds about 77$^\circ$. In FORWARD, \textbf{Tree2}, a 12-leaf regression tree~[3], sets the wheel difference $\Delta\mathrm{PWM}=R-L$ from $\delta$; the common command is the forward setting scaled by $\cos\delta$ and a second Tree2-based factor. We retrained Tree2 on 720 robot turning trials (440 training, 120 validation, 160 test), cutting held-out command error from 15.2 to 2.8\,PWM~[4]. A later minimum-drive layer raises commands below a start threshold or pivots on one wheel.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\columnwidth]{fig2_implementation.png}
+\caption{Robot and DT share the decision trees and odometry equations but not the motor plant. Curved arrows: each platform steers from its own pose estimate. Orange: in open-loop replay, logged robot commands drive the DT motor model.}
+\label{fig:impl}
+\end{figure}
+
+The DT is the supplied simulator with a Java port of both trees (identical weights and thresholds), integrating wheel speed every 10\,ms. Our changes are three selectable motor models: the supplied \textbf{ideal} model, 1.25\,mm/s per PWM unit; a \textbf{fitted} static model from the 720 trials, $v=3.84p-29.6$ (left, 22--41\,PWM) and $3.60p-23.6$ (right, 25--41\,PWM), extended proportionally outside that range (held-out RMSE 4.3 and 3.5\,mm/s); and the fit plus a \textbf{dead band} blocking a wheel below 20 (left) or 23 (right) PWM. No model has inertia, slip or battery state; reverse always uses the ideal gain.
+
+\section{Experimental method}
+\subsection{Variables and conditions}
+\begin{table}[h]
+\caption{Variables in the three experiments (E1--E3).}
+\label{tab:vars}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{15mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Type} & \textbf{Description}\\
+\midrule
+Independent & Platform: robot or DT. Route: seven shapes, 186--712\,mm (E1). DT motor model: ideal, fitted, fitted + dead band (E2, E3). Controller: original or with the minimum-drive change (E3).\\
+Dependent & Pose $x$, $y$ (mm) and heading $\psi$ ($^\circ$) from each platform's odometry; left/right commands (PWM); encoder counts; DT Tree1 action. Robot telemetry every 50\,ms, DT log every 10\,ms.\\
+Controlled & Route file, start pose, tree weights, odometry equations and the 5\,mm goal rule are identical on both platforms; the same analysis windows are applied to both.\\
+Recorded, not controlled & Forward command: robot 45\,PWM on 26 Nov and 80\,PWM on 25 Nov; DT 80\,PWM with ideal motors in E1. Firmware commit, battery voltage and floor surface were not logged.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{E1} compares one robot and one DT run per route, selected in the group's comparison report before this analysis. \textbf{E2} tests the drive model on data not used for fitting: steady per-wheel speeds from the 26 Nov straight ($+45$\,PWM) and reverse ($-35$\,PWM) runs and from the straight approach of two 25 Nov runs (about 80\,PWM). Those two runs are the ones in which the robot stopped after a left turn (200\,mm, then 180\,mm); \textbf{E3} replays their logged commands through each DT motor model (open loop), then lets the DT controller drive a reconstruction of that route (closed loop) with and without the minimum-drive change.
+
+\subsection{Metrics}
+Completion time runs from the first non-zero command to the first sample with both commands zero. The end gap is the planar distance between the two final poses (last sample within 0.75\,s of stopping); \dpsi{} is robot minus DT final heading, wrapped to $\pm180^\circ$. Both positions are odometry estimates and both platforms stop once their own estimate is within 5\,mm of the goal, so the end gap mainly tests the stopping rule; time, \dpsi{} and reversing are the informative behavioural metrics. Reversing time sums intervals of $\ge 0.2$\,s with both commands negative. Speed error is (model $-$ measured)/measured, using the median speed from samples $\ge 0.5$\,s (0.2\,s on the short 25 Nov approach) after a command change. In E3 a run passes if the controller stops in its terminal state within 5\,mm of the goal; failures are kept, with a 300\,s timeout.
+
+\subsection{Procedure and analysis}
+Each trial loads the route, starts from rest and ends when the controller stops. The robot streams time, pose, commands and counts over Wi-Fi to the DT logger; the DT writes the same fields plus its Tree1 action. Our scripts recompute every reported number from the raw CSVs (Evidence).
+
+\section{Results}
+\subsection{E1: same end point, different behaviour}
+All 14 runs ended at the goal by their own odometry, 0.56--5.62\,mm apart (Table~\ref{tab:routes}). Behaviour differed more. The robot finished 28--59\% sooner on every route. Final headings agreed within 3$^\circ$ on the straight, reverse and crossing routes, but differed by $-51^\circ$ and $+39^\circ$ on the left-angle and rotate-start routes and by $+160^\circ$ and $+170^\circ$ on the square and S-curve, where the platforms reached nearly the same point facing almost opposite ways (Fig.~\ref{fig:routes}). The DT drove both wheels backwards on four routes, the robot on two. On the square the DT log shows FORWARD until 14.10\,s, a switch to REVERSE at the third corner, 0.30\,s of rotation, then 4.75\,s of REVERSE to the goal; the robot showed no sustained double reversal.
+
+\begin{table}[h]
+\caption{E1, one paired run per route. R = robot, DT = digital twin. Reverse: time with both commands negative for $\ge 0.2$\,s.}
+\label{tab:routes}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Route} & \textbf{Time R/DT (s)} & \textbf{Gap (mm)} & \textbf{\dpsi{} ($^\circ$)} & \textbf{Rev. R/DT (s)}\\
+\midrule
+1 Straight & 2.12 / 3.05 & 0.56 & $-2.8$ & 0 / 0\\
+2 Reverse & 3.03 / 6.85 & 3.33 & $-1.3$ & 3.0 / 6.9\\
+3 Left angle & 4.84 / 7.30 & 4.11 & $-51.0$ & 0 / 0\\
+4 Rotate start & 3.02 / 7.45 & 5.62 & $+39.0$ & 0 / 0\\
+5 Square & 10.99 / 19.20 & 2.38 & $+159.7$ & 0 / 2.8\\
+6 S-curve & 10.48 / 14.60 & 1.90 & $+169.5$ & 0 / 4.3\\
+7 Crossing & 10.60 / 18.45 & 4.26 & $-2.0$ & 2.4 / 8.8\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{E2: drive model checked on independent runs}
+Near its data the fitted model predicted the independent runs well (Fig.~\ref{fig:speed}): at $+45$\,PWM both robot wheels ran at 145\,mm/s against 140 and 136\,mm/s predicted ($-3\%$, $-6\%$). At 78--82\,PWM its proportional extension under-predicted by 7--13\% (236--256 vs 269--278\,mm/s); extending the affine fit instead would have given $-5\%$ to $+4\%$. The ideal model was 61--64\% slow at every forward command, and in reverse ($-35$\,PWM) both models gave $-44$\,mm/s against $-100$\,mm/s measured. In E1 the DT thus drove the straight at 100\,mm/s (80\,PWM, ideal) and the robot at 145\,mm/s (45\,PWM).
+
+\begin{figure}[h]
+\centering\includegraphics[width=\columnwidth]{fig3_motor_speed.png}
+\caption{Steady wheel speed against command. Grey: calibration bin medians (720 trials, 17--19 Nov; bins with $\ge 30$ samples). Open markers: independent 25--26 Nov runs, one per wheel. Lines: DT motor models; shading: fitted range.}
+\label{fig:speed}
+\end{figure}
+
+Recomputing the robot's heading from its encoder counts with $r=16$\,mm and $b=90$\,mm reproduced the on-board value exactly on four routes. Substituting the individually calibrated $r=16.85$\,mm and $b=86.89$\,mm~[5] changed final robot headings by 3.5--23.2$^\circ$, leaving $|\dpsi|$ at 177$^\circ$ (square), 166$^\circ$ (S-curve), 46$^\circ$ (left angle) and 47$^\circ$ (rotate start).
+
+\subsection{E3: the post-turn stall}
+In both 25 Nov runs the robot rotated for four samples (0.20\,s); Tree1 then returned to FORWARD with the target still about 72$^\circ$ to the left, and Tree2 issued $(-4,16)$ in A and $(-3,18)$ in B (left, right). The counts stopped changing at 1.15\,s and 1.16\,s and stayed fixed for 13.81\,s and 9.11\,s while these commands were held. Driven by the logged commands (Fig.~\ref{fig:stall}), the ideal and fitted models kept turning (final headings 176--446$^\circ$ against 38$^\circ$ and 51$^\circ$). The dead-band model stopped, but at 23.2$^\circ$ and 29.0$^\circ$, 15.1$^\circ$ and 22.2$^\circ$ short of the robot; it already lagged by 5.7$^\circ$ and 6.4$^\circ$ before the strong turn command.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\columnwidth]{fig4_stall_replay.png}
+\caption{Open-loop replay of the two 25 Nov runs: robot odometry heading and DT heading under the logged commands for each motor model (first 3\,s of 15.0\,s and 10.3\,s records).}
+\label{fig:stall}
+\end{figure}
+
+In closed loop with the 20/23 dead band the original controller stalled 7\,mm before the corner at 2$^\circ$ heading, whereas the robot had turned 38--51$^\circ$ before stopping (Table~\ref{tab:closed}). The minimum-drive change passed at 45/35 under all three dead-band settings but at 80/45 under only one; with ideal motors it raised maximum lateral deviation from 13.7 to 24.2\,mm and stopped 5.06\,mm from the goal, just outside the rule.
+
+\begin{table}[h]
+\caption{E3 closed loop on the reconstructed route; one deterministic run per cell. Setting = forward command / rotation limit (PWM); DB = dead band; Stop = stopped outside the 5\,mm rule; distances are final goal errors.}
+\label{tab:closed}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Setting, model} & \textbf{Original} & \textbf{With change}\\
+\midrule
+45/35, DB 20/23 & Timeout, 180.5\,mm & Pass, 5.50\,s, 4.56\,mm\\
+80/45, DB 20/23 & Timeout, 180.8\,mm & Timeout, 178.9\,mm\\
+45/35, ideal & Pass, 12.90\,s, 4.71\,mm & Stop, 12.55\,s, 5.06\,mm\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Discussion and conclusion}
+\subsection{Interpretation}
+The DT reproduces where each controller believes the robot is, not how it got there. End gaps below 6\,mm follow from the shared goal rule and odometry, so they say little about fidelity. The informative discrepancies are behavioural, and the evidence points to the drive model rather than odometry geometry. First, measured speed per PWM unit is 2.6--2.7 times the ideal gain, and E1 compared a robot at 45\,PWM with a DT at 80\,PWM, so the platforms entered corners at different speeds and commands. Because Tree1 switches action on pose thresholds, such differences can flip a corner decision: on the square, the DT's own switch to REVERSE at the third corner produced the 160$^\circ$ heading difference. Second, recalibrated geometry moved robot headings by at most 23$^\circ$, far less than the largest \dpsi. Third, the low-speed threshold changes behaviour qualitatively: without a dead band the DT cannot stall; with one it stalls, but too early in closed loop and 15--22$^\circ$ short in open loop.
+
+E1 confounds the forward setting with the motor model, so we cannot apportion the corner flips between them. E3 rests on a reconstruction: re-running the trees on the logged poses matched 296/300 and 203/206 logged commands, but only 20/24 and 21/24 before the last count change, so the deployed firmware remains uncertain. The dead band is assumed -- the calibration data contain no command below 22/25\,PWM -- and reverse speed was never identified. The remaining stall-heading error could come from reverse-speed error, forward extrapolation, motor lag or slip; encoders alone cannot separate these. The controller change shows the resulting trade-off: tuned in a DT whose low-speed model is unverified, it removed the stall at one setting but not the other and worsened tracking with ideal motors.
+
+\subsection{Limitations and next experiment}
+The limitation that most affects confidence is the lack of an independent pose reference: before calibration, odometry heading error on half-turns was 15.7$^\circ$ RMS in the individual study~[5], comparable to the smaller discrepancies here. Each route also has one run per platform, so systematic differences cannot be separated from trial-to-trial variation, and the two stall runs used different rotation limits. Next, we would run the square five times per platform with matched settings (forward 45\,PWM), the DT in fitted + dead-band mode, an overhead camera tracking a body marker, and Tree1's action logged on the robot. If the matched DT still reverses at the third corner while the camera shows the robot turning forward, unmodelled transients or slip are implicated; if the reversal disappears, setting and drive gain suffice. A 0--30\,PWM ramp in both directions would measure the dead band and reverse gain directly.
+
+\subsection{Conclusion}
+Across seven routes the DT matched the robot's odometry end point within 5.6\,mm but not its behaviour: completion time differed by 28--59\%, final heading by up to 170$^\circ$, and the DT reversed on two routes where the robot did not. The independent checks identify the drive response -- gain, reverse speed and low-speed threshold -- as what most needs modelling: the fitted model is within 6\% near its data where the ideal model is 61--64\% slow, and only a dead band reproduces the stall, still 15--22$^\circ$ short. Odometry geometry moved heading by at most 23$^\circ$ and does not explain the large differences. With one run per route and no external reference, camera-referenced, matched-setting repeats are needed before the DT is used to tune corner behaviour.
+
+% ---------------------------------------------------------------- evidence and references
+{\footnotesize
+\subsection*{Evidence and sources}
+Paths refer to archived snapshot \href{\gh tree/\snap}{baf0d50} of the group repository; firmware commits of the 25--26 Nov hardware runs were not logged. The accompanying scripts seven\_routes.py, speed\_and\_odometry.py and make\_figures\_v5.py regenerate every number and figure from the raw files below.\par
+\textbf{E1 (Fig.~1, Table~2):} 14 logs in the \href{\gh tree/\snap/\%E8\%B7\%AF\%E5\%BE\%84\%E5\%A4\%8D\%E7\%8E\%B0/logs}{path-reproduction log folder}, physical-\textless route\textgreater.csv (robot) and run-\textless route\textgreater.csv (DT); pairs and windows from the group's \href{\gh blob/\snap/\%E8\%B7\%AF\%E5\%BE\%84\%E5\%A4\%8D\%E7\%8E\%B0/\%E8\%B7\%AF\%E5\%BE\%84\%E5\%A4\%8D\%E7\%8E\%B0\%E4\%B8\%83\%E7\%BB\%84\%E5\%AE\%9E\%E9\%AA\%8C_\%E4\%BB\%BF\%E7\%9C\%9F\%E4\%B8\%8E\%E5\%AE\%9E\%E8\%BD\%A6\%E5\%AF\%B9\%E6\%AF\%94\%E6\%8A\%A5\%E5\%91\%8A.pdf}{seven-route comparison report}; capture \rb{DigitalTwin/TCPTelemetry.pde}{TCPTelemetry.pde}.\par
+\textbf{E2 (Fig.~3):} calibration data \rt{controldata}{controldata} (720 trials) fitted by \rb{tools/analyze_motor_dynamics.py}{analyze\_motor\_dynamics.py}, results in \rt{simulation-results/dynamics-calibration/identification}{identification}, model \rb{DigitalTwin/MotorCalibration.java}{MotorCalibration.java}; evaluation on physical-straight.csv, physical- reverse.csv and the 25 Nov logs.\par
+\textbf{E3 (Fig.~4, Table~3):} \rt{hardware_tests/tree2_physical_runs}{physical-1795627750891.csv (A), physical-1795627938649.csv (B)}; replay \rb{tests/offline_sim/PhysicalCommandReplay.java}{PhysicalCommandReplay.java}\,$\rightarrow$\,\rt{simulation-results/tree2-stall-fix/physical/open_loop_replay}{open\_loop\_replay}; dead band \rb{DigitalTwin/MotorStiction.java}{MotorStiction.java}; closed loop \rb{simulation-results/tree2-stall-fix/ablation/all_runs_metrics.csv}{all\_runs\_metrics.csv} (scenario right\_angle, A\_original vs B\_original\_plus\_constraint; dead-band variants 20/23, 24/26 \& 22/25, 30/32 \& 25/27 start/sustain).\par
+\textbf{Code:} \rb{StampC3_Template/Tree1PathController.cpp}{Tree1PathController.cpp}, \rb{StampC3_Template/Tree2MotorController.cpp}{Tree2MotorController.cpp}, \rb{StampC3_Template/OdometryModel.cpp}{OdometryModel.cpp}; DT \rb{DigitalTwin/TwoTreeController.java}{TwoTreeController.java}, \rb{DigitalTwin/OdometryModel.pde}{OdometryModel.pde}.
+
+\subsection*{References}
+[1] A.~Bifet, R.~Gavaldà, ``Adaptive learning from evolving data streams,'' \emph{Advances in Intelligent Data Analysis VIII}, LNCS 5772, Springer, 2009, pp.\ 249--260.\par
+[2] Pololu Corp., \emph{Pololu 3pi+ 32U4 Robot User's Guide}, \href{https://www.pololu.com/docs/0J83}{pololu.com/docs/0J83}.\par
+[3] L.~Breiman, J.~Friedman, R.~Olshen, C.~Stone, \emph{Classification and Regression Trees}, Wadsworth, 1984.\par
+[4] Group 42, Tree2 retraining report (train/validation/test split and held-out errors), \rb{docs/TREE2_RETRAINING_REPORT.md}{TREE2\_RETRAINING\_REPORT.md}.\par
+[5] Group 42 individual subsystem study (Assessment 1), wheel-odometry calibration, SEMTM0043\_42\_Individual\_Odometry.pdf.
+\par}
+
+\end{document}

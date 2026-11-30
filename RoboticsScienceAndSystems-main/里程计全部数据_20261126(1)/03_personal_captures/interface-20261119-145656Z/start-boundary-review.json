@@ -1,0 +1,270 @@
+{
+  "status": "CHECK_REQUIRED_START_ENCODER_STABILITY_GATE",
+  "reviewed_utc": "2026-11-19T15:02:40.939572+00:00",
+  "capture": "interface-20261119-145656Z",
+  "raw_sha256": "A3F30B53283C317304E3CB1D5B0D5EDAABABE54550048517D3D3CCE7B41AB655",
+  "formal_analysis_sha256": "826E13170AE0E106B5749D282CC4A94EC9A29C1406E87F86F3F749BF2486E207",
+  "context_sha256": "9C904F8E91E47D841199D759B3743ED4207B3843FFE3505854FABF04FC833596",
+  "observation_sha256": "509D0FEFC42E00197F5DF6C3B199B61B3262192ACF9F2C0EC1F197D3972D2829",
+  "manual_analyzer_sha256": "A0E600F7747796E54BAC6DCD122A5300C518F8E15C7FC4CE250941F3F47CDAD8",
+  "rows": 5996,
+  "epochs": 1,
+  "all_data_rows_healthy": true,
+  "sample_classes": {
+    "VALID": 5868,
+    "CLEAN_NOT_READY": 128,
+    "INVALID_HEALTH_OR_CONFIG": 0,
+    "INVALID_FLAGS": 0
+  },
+  "integration_breaks": [],
+  "counters_max": {
+    "zero_fail": 0,
+    "encoder_fail": 0,
+    "gyro_fail": 0,
+    "dropped_rows": 0
+  },
+  "formal_gates": {
+    "telemetry_accepted": true,
+    "preassigned_timestamp_verified": true,
+    "physical_gate_as_saved": true,
+    "first2s_encoder_counts_constant": false,
+    "last2s_encoder_counts_constant": true
+  },
+  "failing_requirement": "Existing analyzer requires encoder counts constant throughout both first2s and last2s of full accepted recording; first2s gate is false. It is not rejection for centre translation, angular residual magnitude, packet health or a newly invented threshold.",
+  "first2s_count_changes": [
+    {
+      "t_s": 1.409998,
+      "raw_line": 143,
+      "sequence": 150974,
+      "L_before": -20,
+      "L_after": -20,
+      "R_before": 61,
+      "R_after": 60,
+      "delta_L": 0,
+      "delta_R": -1
+    },
+    {
+      "t_s": 1.44,
+      "raw_line": 146,
+      "sequence": 150977,
+      "L_before": -20,
+      "L_after": -20,
+      "R_before": 60,
+      "R_after": 59,
+      "delta_L": 0,
+      "delta_R": -1
+    },
+    {
+      "t_s": 1.44999,
+      "raw_line": 147,
+      "sequence": 150978,
+      "L_before": -20,
+      "L_after": -20,
+      "R_before": 59,
+      "R_after": 58,
+      "delta_L": 0,
+      "delta_R": -1
+    },
+    {
+      "t_s": 1.460004,
+      "raw_line": 148,
+      "sequence": 150979,
+      "L_before": -20,
+      "L_after": -20,
+      "R_before": 58,
+      "R_after": 57,
+      "delta_L": 0,
+      "delta_R": -1
+    },
+    {
+      "t_s": 1.46999,
+      "raw_line": 149,
+      "sequence": 150980,
+      "L_before": -20,
+      "L_after": -20,
+      "R_before": 57,
+      "R_after": 56,
+      "delta_L": 0,
+      "delta_R": -1
+    },
+    {
+      "t_s": 1.480003,
+      "raw_line": 150,
+      "sequence": 150981,
+      "L_before": -20,
+      "L_after": -20,
+      "R_before": 56,
+      "R_after": 55,
+      "delta_L": 0,
+      "delta_R": -1
+    },
+    {
+      "t_s": 1.48999,
+      "raw_line": 151,
+      "sequence": 150982,
+      "L_before": -20,
+      "L_after": -20,
+      "R_before": 55,
+      "R_after": 54,
+      "delta_L": 0,
+      "delta_R": -1
+    },
+    {
+      "t_s": 1.500004,
+      "raw_line": 152,
+      "sequence": 150983,
+      "L_before": -20,
+      "L_after": -20,
+      "R_before": 54,
+      "R_after": 52,
+      "delta_L": 0,
+      "delta_R": -2
+    }
+  ],
+  "first2s_counts": {
+    "net_L": 0,
+    "absolute_L": 0,
+    "net_R": -9,
+    "absolute_R": 9
+  },
+  "first_observed_constant_count_run": {
+    "start_s": 0.0,
+    "end_s": 1.400006,
+    "duration_s": 1.400006,
+    "L": -20,
+    "R": 61
+  },
+  "earliest_count_plateau_at_least2s": {
+    "start_s": 1.500004,
+    "end_s": 27.814002,
+    "duration_s": 26.313998,
+    "L": -20,
+    "R": 52
+  },
+  "all_count_plateaus_at_least2s": [
+    {
+      "start_s": 1.500004,
+      "end_s": 27.814002,
+      "duration_s": 26.313998,
+      "L": -20,
+      "R": 52
+    },
+    {
+      "start_s": 28.00399,
+      "end_s": 34.606999,
+      "duration_s": 6.603009,
+      "L": -22,
+      "R": 53
+    },
+    {
+      "start_s": 38.20899,
+      "end_s": 54.496998,
+      "duration_s": 16.288008,
+      "L": 230,
+      "R": -164
+    },
+    {
+      "start_s": 54.507,
+      "end_s": 59.97999,
+      "duration_s": 5.47299,
+      "L": 229,
+      "R": -164
+    }
+  ],
+  "count_change_clusters_gap_over1s": [
+    {
+      "start_s": 1.409998,
+      "end_s": 1.500004,
+      "changed_rows": 8,
+      "net_L": 0,
+      "net_R": -9,
+      "absolute_L": 0,
+      "absolute_R": 9
+    },
+    {
+      "start_s": 27.82399,
+      "end_s": 28.00399,
+      "changed_rows": 3,
+      "net_L": -2,
+      "net_R": 1,
+      "absolute_L": 2,
+      "absolute_R": 1
+    },
+    {
+      "start_s": 34.617,
+      "end_s": 38.20899,
+      "changed_rows": 238,
+      "net_L": 252,
+      "net_R": -217,
+      "absolute_L": 252,
+      "absolute_R": 233
+    },
+    {
+      "start_s": 54.507,
+      "end_s": 54.507,
+      "changed_rows": 1,
+      "net_L": -1,
+      "net_R": 0,
+      "absolute_L": 1,
+      "absolute_R": 0
+    }
+  ],
+  "dominant_count_change_cluster": {
+    "start_s": 34.617,
+    "end_s": 38.20899,
+    "changed_rows": 238,
+    "net_L": 252,
+    "net_R": -217,
+    "absolute_L": 252,
+    "absolute_R": 233
+  },
+  "first2s_gyro_fixed_bias_rate_stats": {
+    "n": 194,
+    "mean": 1.0400489172295297,
+    "sd_sample": 26.92209370431671,
+    "min": -64.70555675287356,
+    "max": 57.199443247126446,
+    "median": 1.4050682471264366
+  },
+  "last2s_gyro_fixed_bias_rate_stats": {
+    "n": 197,
+    "mean": 0.4871843638777057,
+    "sd_sample": 2.216172915308209,
+    "min": -9.370556752873565,
+    "max": 8.208193247126438,
+    "median": 0.2806932471264365
+  },
+  "full_encoder_angle_r16_85_B90_deg": -89.16438738487301,
+  "full_fixed_bias_Z_integral_deg": -81.82299369968739,
+  "physical_outcome_preserved": {
+    "status": "confirmed",
+    "independent_alignment_confirmed": true,
+    "actual_angle_deg": -90,
+    "reference_start_deg": 90,
+    "reference_end_deg": 0,
+    "reference_precision": "approximate printed cardinal alignment; unquantified",
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No reset reported under no-button instructions; continuity separately checked, not a distinct explicit reset confirmation",
+    "exact": "约0°，只是整体偏到一侧，其余正常",
+    "centre_translation_reported": true,
+    "interpretation": "Approximate heading parallel to0-degree line, lateral translation reported, other conditions normal; no quantitative slip or body-wobble guarantee"
+  },
+  "interpretation": [
+    "The first count change is about1.410s into the observed complete-row stream; motion before the first row is not known.",
+    "A later26.314s constant-count plateau exists before the main recorded movement. This does not override the original first2s gate and is not used to crop or relocate the baseline.",
+    "Constant encoder counts are not proof of zero true chassis angular velocity.",
+    "No hardware diagnosis or invented specific user action. Broad followup is compatible with incomplete start stillness; exact handling subcase remains unspecified.",
+    "Prior145132Z and145414Z handling/timing evidence is separate; this note does not reclassify those captures."
+  ],
+  "changes_made": "Only this independent note. No thresholds, raw rows, baseline, formal analysis, geometry, bias, roles, sharedstate or experiment plan changed.",
+  "time_definition": "Seconds relative to first complete row encoder transaction BEGIN; reported constant runs end at last equal-count sample before the next observed change.",
+  "question_asked": "Whether hands were off, still supporting/adjusting, or uncertain between ready confirmation and start instruction; no reply assumed here.",
+  "user_followup_supplement": {
+    "recorded_utc": "2026-11-19T15:03:01.408395+00:00",
+    "exact": "手仍扶着小车、调整位置，或轮子还没完全停稳",
+    "answer_type": "Combined option selected by user",
+    "interpretation": "The broad report is consistent with observed pre-start count changes. It does not establish which one of the listed alternatives happened, nor that all alternatives occurred.",
+    "scope": "Independent physical report added after initial numeric review; no data cropping or change to failed first2s gate."
+  }
+}

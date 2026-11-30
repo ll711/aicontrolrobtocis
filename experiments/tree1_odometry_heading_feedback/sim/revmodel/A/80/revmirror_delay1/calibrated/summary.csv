@@ -1,0 +1,25 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step
+straight,false,false,false,300.00,600.987205,600.987205,0.000000,timeout,6000,false
+right_angle,false,false,false,300.00,506.175369,506.175369,0.000000,timeout,6000,false
+closed_square,true,true,true,13.70,2.307798,2.307798,4.000000,Reached endpoint,274,false
+s_curve,false,false,true,7.60,8.972740,8.972740,0.000000,Reached endpoint,152,false
+crossing,false,false,true,13.60,9.059112,9.059112,0.000000,Reached endpoint,272,false
+reverse,true,true,true,6.95,2.562408,2.562408,4.000000,Reached endpoint,139,false
+rotate_start,false,false,true,3.50,6.873706,6.873706,0.000000,Reached endpoint,70,false
+duplicates,true,true,true,4.40,4.636095,4.636095,0.000000,Reached endpoint,88,false
+cw_90,false,false,true,3.70,6.173495,6.173495,5.000000,Reached endpoint,74,false
+cw_75,false,false,true,3.55,8.285733,8.285733,0.000000,Reached endpoint,71,false
+ccw_75,false,false,true,3.55,7.321588,7.321588,1.000000,Reached endpoint,71,false
+small_plus_5,false,false,true,2.15,7.336227,7.336227,1.000001,Reached endpoint,43,false
+small_minus_5,false,false,true,2.15,7.475971,7.475971,1.000001,Reached endpoint,43,false
+zigzag_turns,false,false,false,300.00,496.625403,496.625403,0.000000,timeout,6000,false
+turn_then_straight,false,false,false,300.00,508.131449,508.131449,0.000000,timeout,6000,false
+near_goal_offset,false,false,true,1.80,6.406364,6.406364,3.066648,Reached endpoint,36,false
+rotate_start_90,true,true,true,7.05,2.325805,2.325805,4.000000,Reached endpoint,141,false
+team_square,true,true,true,13.70,2.307798,2.307798,4.000000,Reached endpoint,274,false
+team_s_curve,false,false,true,9.35,6.489326,6.489326,2.144493,Reached endpoint,187,false
+team_crossing,true,true,true,16.15,3.743022,3.743022,4.112887,Reached endpoint,323,false
+team_straight,false,false,false,300.00,600.279216,600.279216,0.000000,timeout,6000,false
+team_reverse,true,true,true,6.95,2.562561,2.562561,4.210315,Reached endpoint,139,false
+team_rotate_start,false,false,false,300.00,500.839460,500.839460,0.000000,timeout,6000,false
+team_left_angle,false,false,false,4.20,4.646799,4.646799,0.000000,Tree1 STOP before geometric endpoint,84,false

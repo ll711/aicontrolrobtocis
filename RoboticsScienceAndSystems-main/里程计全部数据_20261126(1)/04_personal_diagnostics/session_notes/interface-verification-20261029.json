@@ -1,0 +1,366 @@
+{
+  "checked_date": "2026-10-29",
+  "port": "COM14",
+  "usb_device_name": "USB-Enhanced-SERIAL CH9102",
+  "baud": 115200,
+  "user_confirmed": "Top StampC3 USB-C connected; robot battery supply OFF",
+  "serial_check": "PASS: received ESP32-C3 boot log",
+  "observed_application_name": "led_strip",
+  "observed_application_compile_time": "Sep 3 2021 03:03:34",
+  "odometry_interface_check": "PASS: static and manual-motion acquisition plus formula consistency. Physical channel mapping, geometry calibration and accuracy validation remain pending.",
+  "capture_directories": [
+    "interface-20261029-134058Z",
+    "interface-20261029-135352Z",
+    "interface-20261029-141058Z",
+    "interface-20261029-141623Z",
+    "interface-20261029-154010Z",
+    "interface-20261029-154052Z",
+    "interface-20261029-154950Z",
+    "interface-20261029-155919Z",
+    "interface-20261029-160225Z",
+    "interface-20261029-160435Z",
+    "interface-20261029-161433Z",
+    "interface-20261029-162150Z",
+    "interface-20261029-162413Z",
+    "interface-20261029-164511Z",
+    "interface-20261029-164626Z",
+    "interface-20261029-164931Z",
+    "interface-20261029-165816Z",
+    "interface-20261029-165956Z",
+    "interface-20261029-170335Z"
+  ],
+  "application_bytes_sent_to_serial": 0,
+  "firmware_uploaded": true,
+  "diagnostic_sketch": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\Odometry_Radius_Candidate_V2\\Odometry_Radius_Candidate_V2.ino",
+  "diagnostic_sketch_sha256": "28958FC97B01922EEAB83BAD2A24A966AAA88C5DBDB67495F604F462636C900E",
+  "diagnostic_build": {
+    "flash_bytes": 332900,
+    "target": "m5stack:esp32:m5stack_stamp_c3",
+    "global_ram_bytes": 15408,
+    "status": "PASS",
+    "usb_cdc_on_boot": "Disabled"
+  },
+  "diagnostic_review": "Only zero PWM requests; successful reads only; dropped-row and communication-failure counters; originals preserved",
+  "gui_check": "Computer Use app approval timed out; UI state not verified",
+  "static_check": {
+    "failure_counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    },
+    "theta_rad": 0,
+    "timestamp_delta_ms": {
+      "n": 1196,
+      "min": 10,
+      "max": 11,
+      "mean": 10.00418060200669,
+      "median": 10.0,
+      "p95": 10.0
+    },
+    "x_mm": 0,
+    "excluded_capture_boundary_fragments": 1,
+    "y_mm": 0,
+    "valid_rows": 1197,
+    "right_count": 567,
+    "duration_seconds": 12,
+    "left_count": 498
+  },
+  "uploaded_firmware_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "latest_analysis": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-170335Z\\analysis.json",
+  "latest_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-170335Z\\readings.csv",
+  "uploaded_app_sha256": "781A49C7C8373AA145B6F40DC0B14CCF74BF61C0EA8D5E143F44BFE9F95BD38B",
+  "last_updated_utc": "2026-10-29T17:07:26.2307717Z",
+  "upload_log": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\candidate-v2-upload-20261030.log",
+  "original_flash_backup": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\firmware-backup\\stampc3-original-20261029.bin",
+  "upload_verified": true,
+  "manual_push_check": {
+    "valid_rows": 7498,
+    "last_24_693_seconds_counts_unchanged": true,
+    "capture_directory": "E:/课程存储/Robotics Science & Systems (TB-1)/_checks/interface-20261029-141623Z",
+    "user_confirmed_multiple_pushes": true,
+    "status": "PASS for dynamic data acquisition and formula consistency; physical accuracy not established",
+    "external_distance_not_measured": true,
+    "error_counters_zero": true
+  },
+  "latest_trial_metrics": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-170335Z\\trial-metrics.json",
+  "latest_trial_context": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-170335Z\\trial-context.json",
+  "previous_session_end": {
+    "capture_completed": true,
+    "serial_closed_by_capture_finally": true,
+    "progress_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\里程计进度与下次接续.md",
+    "reason": "User requested save progress and end to relocate",
+    "next_step": "Reconnect USB with battery supply OFF, re-identify port, prepare ruler and start/end marks for one measured short forward push",
+    "automatic_resume_scheduled": false
+  },
+  "current_capture_state": {
+    "background_capture_scheduled": false,
+    "forward_held_out_records": 2,
+    "backward_held_out_records": 1,
+    "candidate_parameters_active": true,
+    "serial_closed_by_capture_finally": true,
+    "radius_mm": 16.85,
+    "airborne_mapping_records": 2,
+    "firmware_uploaded_this_stage": false,
+    "capture_completed": true
+  },
+  "measured_push_check": {
+    "ruler_approximate_end_mm": 205,
+    "reference_method": "User-reported ruler start and approximate endpoint",
+    "surface": "paper",
+    "valid_rows": 7495,
+    "model_forward_displacement_mm": 191.30146163041613,
+    "ruler_smallest_division_mm": 10,
+    "capture_directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-154950Z",
+    "euler_mismatches": 0,
+    "independent_trial_count": 1,
+    "interpretation": "Second approximate distance comparison, not precise accuracy or repeatability validation",
+    "model_lateral_displacement_mm": 3.809812872192463,
+    "calibration_applied": false,
+    "error_counters_zero": true,
+    "euler_pairs_checked": 7494,
+    "ruler_start_mm": 0,
+    "user_confirmed_two_forward_pushes_in_one_trial": true,
+    "paper_movement_user_report": "probably none",
+    "reference_is_exact": false,
+    "model_heading_change_deg": -0.35723918526406934
+  },
+  "measured_push_checks": [
+    {
+      "valid_rows": 7495,
+      "user_confirmed_single_push": true,
+      "interpretation": "Preliminary comparison only; repeated precise measurements and independent validation pending",
+      "euler_pairs_checked": 7494,
+      "model_lateral_displacement_mm": -4.501152,
+      "capture_directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-154052Z",
+      "reference_method": "User ruler reading with later correction",
+      "calibration_applied": false,
+      "model_heading_change_deg": -2.1434351116,
+      "euler_mismatches": 0,
+      "error_counters_zero": true,
+      "reference_is_exact": false,
+      "surface": "paper",
+      "approximate_reference_distance_mm": [
+        200,
+        210
+      ],
+      "model_forward_displacement_mm": 189.032746
+    },
+    {
+      "ruler_approximate_end_mm": 205,
+      "reference_method": "User-reported ruler start and approximate endpoint",
+      "surface": "paper",
+      "valid_rows": 7495,
+      "model_forward_displacement_mm": 191.30146163041613,
+      "ruler_smallest_division_mm": 10,
+      "capture_directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-154950Z",
+      "euler_mismatches": 0,
+      "independent_trial_count": 1,
+      "interpretation": "Second approximate distance comparison, not precise accuracy or repeatability validation",
+      "model_lateral_displacement_mm": 3.809812872192463,
+      "calibration_applied": false,
+      "error_counters_zero": true,
+      "euler_pairs_checked": 7494,
+      "ruler_start_mm": 0,
+      "user_confirmed_two_forward_pushes_in_one_trial": true,
+      "paper_movement_user_report": "probably none",
+      "reference_is_exact": false,
+      "model_heading_change_deg": -0.35723918526406934
+    }
+  ],
+  "latest_repeat_series": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\distance-scaling-check-20261030\\repeat-400mm-series.json",
+  "marked_line_repeat_check": {
+    "geometry_changed": false,
+    "error_counters_zero": true,
+    "model_output_statistics": {
+      "n": 3,
+      "model_forward_x_mean_mm": 190.4138999767029,
+      "model_forward_x_sample_sd_mm": 1.0838958171874982,
+      "sample_sd_denominator": 2,
+      "model_forward_x_min_mm": 189.21505621793213,
+      "model_forward_x_max_mm": 191.32462616710697,
+      "model_forward_x_range_mm": 2.1095699491748405
+    },
+    "status": "Data and formula checks passed; approximate/nominal external distance comparisons, calibration pending",
+    "series_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\repeat-lines-20261029-155919Z\\series.json",
+    "completed_trials": 3
+  },
+  "last_updated_local": "2026-10-30T01:07:26.2340318+08:00",
+  "latest_distance_scaling_comparison": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\distance-scaling-check-20261030\\comparison.json",
+  "longer_distance_check": {
+    "reference_is_exact": false,
+    "model_output_statistics": {
+      "n": 3,
+      "model_forward_x_mean_mm": 381.69885167614075,
+      "model_forward_x_sample_sd_mm": 1.1772306095385718,
+      "sample_sd_denominator": 2,
+      "model_forward_x_min_mm": 380.60782046261426,
+      "model_forward_x_max_mm": 382.94658525217545,
+      "interpretation": "Scatter of the whole manual procedure at approximately400mm, including a5mm final-trial overshoot; not isolated sensor repeatability or physical accuracy."
+    },
+    "status": "Three captures checked; offline candidate calculated from six marked-line trials, not applied or validated",
+    "series_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\distance-scaling-check-20261030\\repeat-400mm-series.json",
+    "nominal_distance_mm": 400,
+    "geometry_changed": false,
+    "completed_trials_at_this_distance": 3,
+    "third_trial_estimated_reference_mm": 405
+  },
+  "latest_radius_preview": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\common-radius-preview-20261030\\common-radius-preview.json",
+  "offline_common_radius_candidate": {
+    "actual_firmware_radius_mm": 16.85,
+    "practical_preview_radius_mm": 16.85,
+    "training_rmse_after_16_85_mm": 1.3099665944776868,
+    "fixed_counts_per_revolution": 358.3,
+    "applied_to_firmware": true,
+    "fitted_reference_values_mm": [
+      203,
+      200,
+      200,
+      400,
+      400,
+      405
+    ],
+    "training_rmse_before_mm": 16.03524618755438,
+    "independently_validated": false,
+    "fixed_wheel_separation_mm": 90,
+    "unrounded_radius_mm": 16.848718068084914,
+    "fitting_trial_count": 6,
+    "references_exact": false,
+    "independent_validation_records": 3,
+    "independent_validation_status": "Two forward and one reverse held-out records; isolated-wheel mapping supports channels/signs; broader precision and physical rotation validation pending",
+    "has_preliminary_independent_evidence": true
+  },
+  "baseline_v1_deployment": {
+    "sketch_sha256": "53781AC8BD7FD4803B6387932DA782692F1C19E1225F2FE5DA8BDEFAABD0C02F",
+    "sketch": "E:/课程存储/Robotics Science & Systems (TB-1)/Odometry_Interface_Check/Odometry_Interface_Check.ino",
+    "program_id": "RSS_ODOMETRY_INTERFACE_CHECK_V1",
+    "diagnostic_build": {
+      "status": "PASS",
+      "target": "m5stack:esp32:m5stack_stamp_c3",
+      "usb_cdc_on_boot": "Disabled",
+      "flash_bytes": 332322,
+      "global_ram_bytes": 15408
+    },
+    "upload_log": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\stampc3-upload-20261029.log",
+    "app_sha256": "8E2FE090832A93A1F6F8B3B6DA6741E9411D88171B3CDC14837C192AE7D63B83"
+  },
+  "current_geometry": {
+    "right_radius_mm": 16.85,
+    "left_radius_mm": 16.85,
+    "counts_per_revolution": 358.3,
+    "wheel_separation_mm": 90
+  },
+  "candidate_deployment": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\candidate-v2-deployment-20261030.json",
+  "latest_candidate_validation_directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\candidate-validation-20261030",
+  "candidate_validation_summary": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\candidate-validation-20261030\\two-trial-validation-summary.json",
+  "physical_wheel_mapping_check": {
+    "left_test_net_left_right": [
+      505,
+      0
+    ],
+    "forward_count_sign": "positive",
+    "left_to_count_index": 0,
+    "status": "supported by user-confirmed isolated physical wheel actions",
+    "right_to_count_index": 1,
+    "right_test_net_left_right": [
+      0,
+      432
+    ],
+    "airborne_pose_is_physical_truth": false,
+    "evidence": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\wheel-mapping-and-reverse-20261030\\airborne-crosscheck.json",
+    "opposite_channel_unchanged_throughout": true
+  },
+  "backward_check": {
+    "new_held_out_record": true,
+    "no_refit": true,
+    "reference_is_exact": false,
+    "status": "both channels negative and relativeX negative during user-confirmed backward ground motion",
+    "physical_rotation_calibration_complete": false,
+    "nominal_signed_reference_mm": -200,
+    "right_net_count": -695,
+    "model_relative_x_mm": -202.918538349549,
+    "left_net_count": -679,
+    "evidence": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\wheel-mapping-and-reverse-20261030\\reverse-crosscheck.json"
+  },
+  "latest_mapping_reverse_summary": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\wheel-mapping-and-reverse-20261030\\stage-summary.json",
+  "current_work_priority": {
+    "state": "paused_by_user",
+    "reason": "relocation",
+    "automatic_hardware_continuation": false,
+    "next_action": "Read progress section19; finish candidate checks without hardware, then reconfirm connection/power before upload.",
+    "active_firmware": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+    "candidate_uploaded": false
+  },
+  "a1_report_draft_20261030": {
+    "directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\个人里程计报告_20261030",
+    "english_pdf": "A1_Odometry_Report_Draft.pdf",
+    "english_pages": 1,
+    "chinese_pdf": "里程计报告_中文逐步讲解.pdf",
+    "chinese_pages": 3,
+    "figure": "figures/endpoint_residuals.png",
+    "manifest": "evidence_manifest.json",
+    "scope": "Existing data only; 6 fit plus 3 held-out records; no hardware activity; draft not submitted and formal rubric pending.",
+    "next": "Explain and revise report against actual brief/rubric; no automatic hardware testing."
+  },
+  "line_follow_pause_20261030": {
+    "date_local": "2026-10-30",
+    "timezone": "Asia/Shanghai",
+    "status": "paused at user request to relocate",
+    "upload_performed": false,
+    "serial_opened_this_stage": false,
+    "nonzero_motor_request_sent_by_session": false,
+    "active_firmware": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+    "candidate_directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\LineFollow_Stop_Demo_V1",
+    "build_pass": true,
+    "candidate_flash_bytes": 335672,
+    "candidate_ram_bytes": 15344,
+    "native_core_tests_pass": true,
+    "native_assertions": 550934,
+    "integration_tests_status": "source being prepared; not confirmed complete; agent interrupted at pause",
+    "final_source_review": "NOT APPROVED until final surface-age recheck and immediate receipt timestamp fix",
+    "pending": [
+      "Fix surface expiry after LED/I2C before final motor write and update telemetry freshness",
+      "Complete native wrapper tests including delayed-I/O expiry case",
+      "Recompile and review final exact source, archive firmware",
+      "Reconfirm USB and battery state after relocation before authorized upload",
+      "Upload only after checks pass, then read-only static verification; no automatic movement"
+    ],
+    "source_sha256": {
+      "i2c_datatypes.h": "49f7637709ce30442944165a2ff13c64476e57d454fdd9b53165acccf549e9ec",
+      "LineFollow_Stop_Demo_V1.ino": "8da560ba6118edf4105e8733fd62d7e23fee2429bb207a72d50e3b8b70d8d051",
+      "OdometryModel.cpp": "db8d78f7c44f59232f3adba846196d1600e5c5afbd2e7af174df7936622a0e00",
+      "OdometryModel.h": "04a06fc2f1e881730e04a1ab3ec8904f58a8a6810414c3721a2655329392c327",
+      "Robot.cpp": "4929ce56961e98af06516d4dc5dfde1f24ad7885227c8821d4af62ade4ca0137",
+      "Robot.h": "7fd2a4d0b5289842d2631d28fa56976bb55876ef87467babe815610691e7be65",
+      "SafeLineControl.h": "5cb84af79ab4045aa3222791742cce70597b49bd36a0b155ad9b03174057d37d"
+    }
+  }
+}

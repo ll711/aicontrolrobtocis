@@ -1,0 +1,24 @@
+﻿LOCAL MANUAL-TURN CAPTURE UI — STATIC REVIEW ONLY
+Date: 2026-11-19
+Script: capture_manual_turn_ui.ps1
+SHA256: 7F80FF8AFB003D42681D4DEED567F439F8C6FBD8E343AD9B7BF38A9037330128
+
+Validation:
+- Parsed with Windows PowerShell 5.1.26100.9818: 0 syntax errors; UTF-8 BOM confirmed.
+- No UI launch, SerialPort.Open execution, hardware operation, firmware upload, or live capture performed during this review.
+- SerialPort instance calls are exactly Open, Read, Close, Dispose. No SerialPort.Write, WriteLine, motor command, reset, DTR/RTS assertion or handshake.
+- Settings: 115200, 8N1, DTR=false, RTS=false, Handshake=None.
+- Only Start click handler enters capture; no default AcceptButton; Start has TabStop=false, disables immediately, and has a permanent hasRun guard.
+- User click creates a new interface-UTCtimestampZ directory under _checks. Existing state path is refused; each launch must use a new StatePath.
+- Context is copied unchanged to trial-context-preassigned.json. Positive reference angle displays counterclockwise; negative displays clockwise, viewed from above.
+- Five seconds hands-off countdown precedes Open. The fixed 60-second stopwatch follows successful Open. Recording stays yellow with an explicit hands-off instruction for the first 3 seconds, then turns green and instructs exactly one manual turn followed by hands-off waiting. Actual duration is recorded; there is no 180-second mode.
+- Reads are polled with DoEvents and 20 ms sleeps. Every received block is written to serial-raw.bin and flushed to disk immediately.
+- Close during countdown/recording cancels the close event and requests cancellation; it does not dispose the form or serial object. The capture's finally closes/disposes serial and closes the raw file before final output/UI close.
+- Cancelled captures preserve raw data, raw text and metadata with cancelled=true and capture_completed=false. Error captures retain exception text. Completion does not imply physical-trial qualification.
+- Legacy metadata keys are retained; new keys include closed, cancelled, exception, actual_duration_seconds, source_sha256 and capture_completed.
+- State stages: READY, COUNTDOWN, RECORDING, COMPLETED, CANCELLED, ERROR. It includes rawdir, timing, byte count, closed/cancelled flags and script hash. State JSON is rewritten briefly each second; readers should retry if they encounter an in-progress write.
+- UI reminds user to leave battery OFF, move only by hand, observe the 5-second preliminary countdown plus 3-second recorded initial quiet, then turn once and remain hands-off after completing the turn. Trial heading uses left/right and its numeric suffix; full trial_id remains in the title and metadata. Static recheck confirms the sole LightGreen assignment is behind the elapsed >= 3 seconds branch; PowerShell 5.1 parsing still has 0 errors.
+
+Launch only after parent review, using powershell.exe -NoProfile -STA -File <script> -PortName COM14 -ContextPath <preassigned JSON> -StatePath <new unique JSON>.
+A preassigned context describing an older variable-duration protocol should be updated by the parent before launch; this UI copies its input and never edits shared session/context state.
+Runtime compatibility follow-up: Parent reported startup was first blocked by execution policy, then Get-FileHash was unavailable under Windows PowerShell 5.1 (possibly inherited module path); neither attempt opened serial or displayed the UI. Replaced only the script hash calculation with .NET SHA256.Create, File.OpenRead, ComputeHash and Dispose. The same .NET hash calculation was executed separately without launching the UI, and Windows PowerShell 5.1 static parsing remains at 0 errors. Get-FileHash is absent from the capture script. Runtime UI verification is still incomplete. Parent will use a new launch3 state path to preserve the earlier empty state file. Script released to parent; no further edits planned.

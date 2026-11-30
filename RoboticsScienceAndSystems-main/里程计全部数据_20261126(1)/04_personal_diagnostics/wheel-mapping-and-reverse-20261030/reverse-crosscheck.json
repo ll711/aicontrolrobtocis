@@ -1,0 +1,149 @@
+{
+  "purpose": "Held-out ground reverse sign and indicative distance check; no refitting",
+  "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-170335Z\\readings.csv",
+  "source_csv_sha256": "791ce01abfc78efb6897b8eb36285a5079394e290f98eacd656c32eb62a3095e",
+  "method": "Independent modular signed-count differences and old-heading Euler replay from local(0,0,0). Same counts replayed at16.85 and16 mm, with B90 and CPR358.3 fixed. Logged endpoint pose rotated by minus its own starting heading for comparison.",
+  "physical_reference": {
+    "nominal_signed_displacement_mm": -200,
+    "exact_signed_displacement_mm": null,
+    "user_reports": "Robot front still toward400 direction; same front marker starts200 line and moves backward to visually aligned0 line; heading reported unchanged; paper unmoved; USB not taut.",
+    "uncertainty": "Nominal line positions and visual alignment; placement/targeting and front-marker geometry uncertainty unquantified.",
+    "reference_is_exact": false
+  },
+  "sample_count": 7496,
+  "sample_span_seconds": 74.988,
+  "first_sample": [
+    1137783,
+    10571,
+    10399,
+    773.283997,
+    -162.041855,
+    -0.374278
+  ],
+  "last_sample": [
+    1212771,
+    9892,
+    9704,
+    586.049316,
+    -83.689217,
+    -0.426809
+  ],
+  "channel_statistics": {
+    "left": {
+      "signed_net": -679,
+      "absolute_total": 701,
+      "positive_total": 11,
+      "negative_total": -690,
+      "positive_intervals": 11,
+      "negative_intervals": 431
+    },
+    "right": {
+      "signed_net": -695,
+      "absolute_total": 699,
+      "positive_total": 2,
+      "negative_total": -697,
+      "positive_intervals": 2,
+      "negative_intervals": 418
+    }
+  },
+  "stationary_initial_final_seconds": [
+    0.71,
+    44.403
+  ],
+  "timestamps_strictly_increasing": true,
+  "logged_pose_in_initial_frame": {
+    "x_mm": -202.918538349549,
+    "y_mm": 4.475315051861841,
+    "heading_delta_deg": -3.0098045936017273,
+    "indicative_signed_x_minus_reference_mm": -2.91853834954901,
+    "indicative_magnitude_difference_mm": 2.91853834954901
+  },
+  "actual16_85_replay": {
+    "radius_mm": 16.85,
+    "x_mm": -202.91818728175593,
+    "y_mm": 4.475513344844194,
+    "heading_delta_deg": -3.009768350544238,
+    "signed_center_travel_mm": -202.99703867330564,
+    "absolute_integrated_center_distance_mm": 206.83832179230578,
+    "indicative_signed_x_minus_reference_mm": -2.918187281755934,
+    "indicative_magnitude_difference_mm": 2.918187281755934
+  },
+  "counterfactual16_replay": {
+    "radius_mm": 16,
+    "x_mm": -192.68932069928204,
+    "y_mm": 4.03546289893772,
+    "heading_delta_deg": -2.8579402735138144,
+    "signed_center_travel_mm": -192.7568319746522,
+    "absolute_integrated_center_distance_mm": 196.40434116776805,
+    "indicative_signed_x_minus_reference_mm": 7.310679300717965,
+    "indicative_magnitude_difference_mm": -7.310679300717965
+  },
+  "actual_replay_minus_logged_xy_mm": [
+    0.000351067793076254,
+    0.0001982929823531876
+  ],
+  "health_line_count": 75,
+  "health_counters": {
+    "stop_fail": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    },
+    "encoder_fail": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    },
+    "model_fail": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    },
+    "dropped_rows": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    }
+  },
+  "analysis_anomalies": [],
+  "euler_pairs_checked": 7495,
+  "euler_mismatch_count": 0,
+  "euler_skipped_pairs": [],
+  "selected_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "code_id_check": {
+    "status": "not_observed",
+    "expected": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+    "unexpected_ids": [],
+    "absence_is_failure": false
+  },
+  "interpretation": "Both encoder channels decrease overall during the confirmed backward ground movement, supporting reverse-negative signs. At this nominal reference, candidate-radius replay has smaller absolute signed displacement discrepancy than old-radius replay. Small positive count intervals are retained.",
+  "limitations": [
+    "This record is held out from the original six-trial candidate fit and does not update the16.85 mm radius.",
+    "Nominal negative200 mm is not an exact physical measurement; all distance residuals are indicative.",
+    "Candidate and counterfactual computations use the same new counts, not separate physical runs.",
+    "Earlier airborne integrated pose is arbitrary for physical heading. Only this trial local baseline and relative count changes are used.",
+    "Small positive intervals may reflect corrections/settling; this observation alone does not diagnose a fault.",
+    "Absolute integrated center travel includes forward/backward changes and is not the same as endpoint displacement magnitude.",
+    "The reported unchanged physical heading is qualitative; model heading/lateral estimates are not external validation of rotation accuracy.",
+    "This test does not calibrate wheel separation, establish heading accuracy or complete repeatability/general accuracy validation.",
+    "Front-marker displacement can differ from axle-center displacement during rotation."
+  ]
+}

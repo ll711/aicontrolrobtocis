@@ -1,0 +1,112 @@
+{
+  "1795627750891_ideal": {
+    "final_model_yaw_deg": 239.9,
+    "final_phys_yaw_deg": 38.22,
+    "final_error_deg": 201.7,
+    "yaw_error_at_stall_onset_deg": -18.9,
+    "rmse_0_to_onset_deg": 8.73,
+    "model_wheel_speed_in_stall_LR_mm_s": [
+      -5.0,
+      20.0
+    ],
+    "model_wheel_speed_in_rotate_LR_mm_s": [
+      -56.2,
+      56.2
+    ],
+    "n_samples": 301,
+    "replay_t_end_s": 15.011
+  },
+  "1795627750891_calibrated": {
+    "final_model_yaw_deg": 446.0,
+    "final_phys_yaw_deg": 38.22,
+    "final_error_deg": 407.7,
+    "yaw_error_at_stall_onset_deg": -11.7,
+    "rmse_0_to_onset_deg": 6.78,
+    "model_wheel_speed_in_stall_LR_mm_s": [
+      -5.0,
+      42.5
+    ],
+    "model_wheel_speed_in_rotate_LR_mm_s": [
+      -56.2,
+      136.2
+    ],
+    "n_samples": 301,
+    "replay_t_end_s": 15.011
+  },
+  "1795627750891_deadzone": {
+    "final_model_yaw_deg": 23.2,
+    "final_phys_yaw_deg": 38.22,
+    "final_error_deg": -15.1,
+    "yaw_error_at_stall_onset_deg": -15.1,
+    "rmse_0_to_onset_deg": 6.97,
+    "model_wheel_speed_in_stall_LR_mm_s": [
+      0.0,
+      0.0
+    ],
+    "model_wheel_speed_in_rotate_LR_mm_s": [
+      -56.2,
+      136.2
+    ],
+    "n_samples": 301,
+    "replay_t_end_s": 15.011
+  },
+  "1795627750891_physical_rotate_LR_mm_s": [
+    -86.0,
+    155.3
+  ],
+  "1795627938649_ideal": {
+    "final_model_yaw_deg": 175.7,
+    "final_phys_yaw_deg": 51.26,
+    "final_error_deg": 124.5,
+    "yaw_error_at_stall_onset_deg": -28.6,
+    "rmse_0_to_onset_deg": 12.98,
+    "model_wheel_speed_in_stall_LR_mm_s": [
+      -3.8,
+      22.5
+    ],
+    "model_wheel_speed_in_rotate_LR_mm_s": [
+      -75.0,
+      75.0
+    ],
+    "n_samples": 207,
+    "replay_t_end_s": 10.312
+  },
+  "1795627938649_calibrated": {
+    "final_model_yaw_deg": 333.8,
+    "final_phys_yaw_deg": 51.26,
+    "final_error_deg": 282.6,
+    "yaw_error_at_stall_onset_deg": -18.3,
+    "rmse_0_to_onset_deg": 9.89,
+    "model_wheel_speed_in_stall_LR_mm_s": [
+      -3.8,
+      47.9
+    ],
+    "model_wheel_speed_in_rotate_LR_mm_s": [
+      -75.0,
+      181.6
+    ],
+    "n_samples": 207,
+    "replay_t_end_s": 10.312
+  },
+  "1795627938649_deadzone": {
+    "final_model_yaw_deg": 29.0,
+    "final_phys_yaw_deg": 51.26,
+    "final_error_deg": -22.2,
+    "yaw_error_at_stall_onset_deg": -22.2,
+    "rmse_0_to_onset_deg": 10.31,
+    "model_wheel_speed_in_stall_LR_mm_s": [
+      0.0,
+      0.0
+    ],
+    "model_wheel_speed_in_rotate_LR_mm_s": [
+      -75.0,
+      181.6
+    ],
+    "n_samples": 207,
+    "replay_t_end_s": 10.312
+  },
+  "1795627938649_physical_rotate_LR_mm_s": [
+    -142.2,
+    211.4
+  ]
+}

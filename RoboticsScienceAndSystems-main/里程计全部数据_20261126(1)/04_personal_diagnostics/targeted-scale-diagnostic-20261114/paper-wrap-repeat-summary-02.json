@@ -1,0 +1,48 @@
+{
+  "date_local": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "method": "Repeated paper-wrap measurements after request for light conforming contact and full rewrapping",
+  "user_reply": "几次都是102.5-103mm左右，两轮皆如此",
+  "wheels_reported": [
+    "left",
+    "right"
+  ],
+  "reported_range_mm": [
+    102.5,
+    103
+  ],
+  "qualifier": "approximately",
+  "exact_repeat_count": null,
+  "individual_readings_mm": null,
+  "light_contact_explicitly_reconfirmed": false,
+  "indentation_report": null,
+  "interpretation": "Response to light-contact repeat instructions. Do not invent per-trial readings, counts, indentation absence or exact equality of wheels.",
+  "conditional_geometry": {
+    "diameter_range_mm": [
+      32.62676333383855,
+      32.78591827693044
+    ],
+    "radius_range_mm": [
+      16.313381666919273,
+      16.39295913846522
+    ],
+    "applies_to": "Paper-wrap length treated as circumference, subject to wrapping/paper/reading uncertainty; not calibrated physical parameters"
+  },
+  "comparison": {
+    "right_rollout_range_mm": [
+      105,
+      106
+    ],
+    "rollout_minus_wrap_extreme_range_mm": [
+      2,
+      3.5
+    ],
+    "cause_assigned": false,
+    "assessment": "Repeated result weakens tight-first-wrap as sole explanation. Persistent difference requires reading-method check, not automatic slip diagnosis."
+  },
+  "stop_repeating_wraps": true,
+  "next": "Read three boundaries on an existing pair of right tyre impressions with ruler zero at first near edge: first far edge, second near edge, second far edge. Infer centre spacing=(second_near+second_far-first_far)/2. No new rolling merely to obtain repeats.",
+  "dynamic_encoder_capture_synchronised": false,
+  "parameters_changed": false,
+  "firmware_uploaded": false
+}

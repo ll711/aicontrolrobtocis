@@ -1,0 +1,235 @@
+{
+  "source": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-164511Z\\serial-raw.txt",
+  "source_sha256": "c13cb9e8472068f752c2243c45db2ddd69cbd8840eb1df07345ca7bf7bd53283",
+  "bytes": 43816,
+  "total_lines": 1012,
+  "valid_rows": 1002,
+  "code_id_observations": [],
+  "header_line_numbers": [],
+  "expected_code_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "selected_model_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "code_id_check": {
+    "status": "not_observed",
+    "expected": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+    "unexpected_ids": [],
+    "absence_is_failure": false
+  },
+  "metadata_absence_is_not_failure": "Capture may begin after the boot banner/header.",
+  "metadata": [],
+  "other_lines": [],
+  "other_line_counts": {
+    "leading": 0,
+    "interspersed": 0,
+    "trailing": 0,
+    "no_valid_rows": 0
+  },
+  "timestamps": {
+    "comparison_pairs": 1001,
+    "raw_strictly_increasing": true,
+    "forward_after_recognized_wraps": true,
+    "wrap_lines": [],
+    "regression_lines": [],
+    "duplicate_lines": [],
+    "positive_delta_ms": {
+      "n": 1001,
+      "min": 10,
+      "max": 11,
+      "mean": 10.004995004995004,
+      "median": 10,
+      "p95": 10.0
+    }
+  },
+  "encoder_counts": {
+    "left": {
+      "unique_count": 1,
+      "min": 7610,
+      "max": 7610,
+      "unique_values": [
+        7610
+      ]
+    },
+    "right": {
+      "unique_count": 1,
+      "min": 7552,
+      "max": 7552,
+      "unique_values": [
+        7552
+      ]
+    }
+  },
+  "pose_ranges": {
+    "x_mm": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "y_mm": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "theta_rad": {
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "health": {
+    "line_count": 10,
+    "records": [
+      {
+        "line": 89,
+        "health_ms": 34011,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 190,
+        "health_ms": 35012,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 291,
+        "health_ms": 36012,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 392,
+        "health_ms": 37013,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 493,
+        "health_ms": 38013,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 594,
+        "health_ms": 39014,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 695,
+        "health_ms": 40014,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 796,
+        "health_ms": 41015,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 897,
+        "health_ms": 42015,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 998,
+        "health_ms": 43016,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      }
+    ],
+    "counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    }
+  },
+  "euler_check": {
+    "method": "Independent Python formula recomputation; original C++ was not executed.",
+    "parameters": {
+      "left_radius_mm": 16.85,
+      "right_radius_mm": 16.85,
+      "wheel_separation_mm": 90.0,
+      "counts_per_revolution": 358.3,
+      "mm_per_count": 0.29548331684615137
+    },
+    "pairs_checked": 1001,
+    "skipped_pairs": [],
+    "mismatch_count": 0,
+    "mismatches": [],
+    "max_absolute_residual_x_y_theta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_tolerance_x_y_theta": [
+      2.95367431640625e-06,
+      2.95367431640625e-06,
+      2.95367431640625e-06
+    ],
+    "tolerance_rule": "2e-6 + 8*2^-23*(abs(old_pose)+abs(increment)+1); x/y also add abs(distance)*0.5e-6.",
+    "limitation": "Adjacent captured rows may span unobserved updates. Dropped rows and curved motion can cause a mismatch even when firmware updates are correct."
+  },
+  "stationary_counts_observed": true,
+  "limitations": [
+    "This analyzes a saved text file only; it does not contact the robot.",
+    "Stationary counts cannot validate wheel identity, signs, motion accuracy, or geometry calibration.",
+    "A zero stop_fail counter reports acknowledgements, not independent proof that motors physically stopped.",
+    "An unterminated final line is excluded conservatively, even if it could parse as six fields.",
+    "The first captured line may start mid-transmission; structural parsing cannot prove its initial alignment.",
+    "Missing health reports leave failure/drop counters unknown; no observed error is not proof of a complete capture."
+  ],
+  "anomalies": []
+}

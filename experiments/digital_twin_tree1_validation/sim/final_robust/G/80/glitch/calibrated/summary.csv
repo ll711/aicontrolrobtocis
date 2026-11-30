@@ -1,0 +1,25 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop
+straight,true,true,true,1.65,3.299888,3.345324,3.000000,Reached endpoint,33,true,178.892,2941.250,false
+right_angle,true,true,true,3.55,3.570326,3.678932,4.000000,Reached endpoint,71,true,52.337,2055.632,false
+closed_square,true,true,true,8.10,4.158735,4.367402,4.000000,Reached endpoint,162,true,15.612,89.780,false
+s_curve,true,true,true,6.85,3.420962,3.468165,3.420185,Reached endpoint,137,true,6.569,24.456,false
+crossing,true,true,true,11.30,3.461645,3.609990,3.116882,Reached endpoint,226,true,4.514,64.332,false
+reverse,true,true,true,6.95,4.091872,3.880661,4.000000,Reached endpoint,139,true,5.579,70.383,false
+rotate_start,true,true,true,4.30,3.433217,3.343582,3.000000,Reached endpoint,86,true,5.071,104.147,false
+duplicates,true,true,true,3.35,4.020041,3.956630,4.000000,Reached endpoint,67,true,3.827,26.771,false
+cw_90,true,true,true,3.60,4.893214,4.973631,5.000000,Reached endpoint,72,true,3.171,16.631,false
+cw_75,true,true,true,3.50,3.082725,3.154296,3.000000,Reached endpoint,70,true,3.277,15.709,false
+ccw_75,true,true,true,3.30,2.559870,2.568360,3.000000,Reached endpoint,66,true,3.005,13.566,false
+small_plus_5,true,true,true,2.45,4.063248,4.182301,4.000001,Reached endpoint,49,true,2.690,13.947,false
+small_minus_5,true,true,true,2.50,2.615396,2.675350,3.000001,Reached endpoint,50,true,2.582,13.405,false
+zigzag_turns,true,true,true,7.45,4.822751,4.940858,4.999997,Reached endpoint,149,true,3.069,86.073,false
+turn_then_straight,true,true,true,6.15,3.777246,3.816986,4.000000,Reached endpoint,123,true,2.382,16.170,false
+near_goal_offset,true,true,true,2.15,2.986858,3.150015,3.066648,Reached endpoint,43,true,4.067,34.185,false
+rotate_start_90,true,true,true,3.15,4.017520,4.090010,4.000000,Reached endpoint,63,true,2.405,12.924,false
+team_square,true,true,true,8.95,4.955188,4.940566,5.000000,Reached endpoint,179,true,2.624,26.611,false
+team_s_curve,true,true,true,7.80,3.741403,3.799660,4.144493,Reached endpoint,156,true,6.409,319.365,false
+team_crossing,true,true,true,9.85,3.859217,3.907911,4.112887,Reached endpoint,197,true,11.367,1780.482,false
+team_straight,true,true,true,1.75,3.698880,3.866998,3.698281,Reached endpoint,35,true,2.419,8.265,false
+team_reverse,true,true,true,7.10,4.037084,3.887965,4.210315,Reached endpoint,142,true,6.027,520.265,false
+team_rotate_start,true,true,true,3.00,2.981791,2.969925,3.000000,Reached endpoint,60,true,2.083,13.075,false
+team_left_angle,true,true,true,3.35,2.240573,2.185973,1.835095,Reached endpoint,67,true,2.288,20.308,false

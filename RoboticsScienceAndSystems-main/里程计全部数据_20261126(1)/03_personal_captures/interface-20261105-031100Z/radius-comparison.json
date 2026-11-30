@@ -1,0 +1,123 @@
+{
+  "schema_version": 3,
+  "capture": "interface-20261105-031100Z",
+  "series_id": "translation-postcalibration-200mm-1mm-ruler-20261105",
+  "allocation": "post-calibration evaluation; not used to refit",
+  "parameters_fixed": {
+    "counts_per_wheel_revolution": 358.3,
+    "wheel_separation_mm": 90.0,
+    "deployed_shared_radius_mm": 16.85
+  },
+  "reference": {
+    "signed_displacement_mm": 200.0,
+    "explicitly_approximate": true,
+    "measurement_status": "User-reported approximate reading",
+    "start_mm": 0,
+    "endpoint_mm": 200,
+    "nominal_target_mm": 200,
+    "ruler_division_mm": 1,
+    "uncertainty": "Unquantified; ruler graduation is not an accuracy bound.",
+    "user_outcome_reply": "同上"
+  },
+  "method": "Independent standard-library Python replay of every signed counter increment from local (0,0,0), previous-heading Euler order. No imported analysis/replay functions, no hardware access, no refit. Both radius results use the same physical record; r=16.00 is a software counterfactual.",
+  "script_sha256": "1a5973083851f78b64bc3bc9e3f59d968bc4feb9e2d51bb46e7fe0eca43ce8cc",
+  "source_sha256": {
+    "readings.csv": "bce2eb6d8485141d7d07fc4f1d113a2a8d36553fa2492320f26cd3c8af561a38",
+    "serial-raw.txt": "95166aa3ccac27b3ff6b390e52819352a7d798486825075b9ffb6e73b2562b82",
+    "analysis.json": "f206928c40ef822157b7aabef3edb04fa6e1cdbfd798d6a5ce5667a9e149ccf4",
+    "trial-metrics.json": "55a65ecb4b71cc19359e182ce2941fe5a957151f2495a888cf8c750c91161e93"
+  },
+  "checks": {
+    "valid_rows": 7494,
+    "raw_numeric_rows_equal_csv": true,
+    "raw_health_rows": 75,
+    "raw_health_counters_max": {
+      "stop_fail": 0,
+      "encoder_fail": 0,
+      "model_fail": 0,
+      "dropped_rows": 0
+    },
+    "raw_unclassified_nonempty_lines": [],
+    "raw_excluded_boundary_fragments": [
+      {
+        "line": 1,
+        "kind": "invalid_or_partial_csv",
+        "reason": "expected six columns",
+        "text": "4.435364,-91.156647,-0.272501",
+        "position": "leading"
+      }
+    ],
+    "boundary_exclusions_exactly_match_analysis": true,
+    "raw_final_line_terminated": true,
+    "timestamp_pairs": 7493,
+    "timestamp_min_step_ms": 10,
+    "timestamp_max_step_ms": 11,
+    "timestamp_strictly_increasing": true,
+    "analysis_anomalies": [],
+    "analysis_euler_pairs": 7493,
+    "analysis_euler_mismatches": 0,
+    "observed_code_id_status": "not_observed",
+    "firmware_identity_note": "Expected ID/selected parameters are not proof of an observed boot banner.",
+    "stationary_count_plateaus": {
+      "initial_seconds": 7.114,
+      "final_seconds": 34.047,
+      "initial_rows": 712,
+      "final_rows": 3404
+    }
+  },
+  "wheel_counts": {
+    "left": {
+      "net_counts": 676,
+      "positive_counts": 677,
+      "negative_counts": -1,
+      "first_count": 1379,
+      "last_count": 2055
+    },
+    "right": {
+      "net_counts": 671,
+      "positive_counts": 672,
+      "negative_counts": -1,
+      "first_count": 1324,
+      "last_count": 1995
+    }
+  },
+  "replays": {
+    "16.00": {
+      "shared_radius_mm": 16.0,
+      "x_mm": 188.94192847160275,
+      "y_mm": -1.4938077081563854,
+      "heading_change_rad": -0.01558764612442604,
+      "heading_change_deg": -0.8931063354730666,
+      "signed_centre_travel_mm": 188.96903396641721,
+      "absolute_integrated_centre_distance_mm": 189.53018922689657,
+      "signed_residual_x_minus_reference_mm": -11.05807152839725,
+      "absolute_residual_mm": 11.05807152839725
+    },
+    "16.85": {
+      "shared_radius_mm": 16.85,
+      "x_mm": 198.97635510088224,
+      "y_mm": -1.656717087424186,
+      "heading_change_rad": -0.016415739824786193,
+      "heading_change_deg": -0.9405526095450744,
+      "signed_centre_travel_mm": 199.00801389588307,
+      "absolute_integrated_centre_distance_mm": 199.59898052957539,
+      "signed_residual_x_minus_reference_mm": -1.0236448991177554,
+      "absolute_residual_mm": 1.0236448991177554
+    }
+  },
+  "logged_local_pose_change": {
+    "x_mm": 198.97675104488874,
+    "y_mm": -1.6566916581605042,
+    "heading_change_rad": -0.016415999999999986
+  },
+  "candidate_replay_minus_logged": {
+    "x_mm": -0.00039594400649889394,
+    "y_mm": -2.542926368187537e-05,
+    "heading_change_rad": 2.6017521379331776e-07
+  },
+  "limitations": [
+    "Small reverse count increments are retained without inferring a physical cause.",
+    "Model y and heading are not externally measured physical pose.",
+    "Single-trial residuals do not establish accuracy or repeatability; keep this measurement-method group separate from historical fitting records."
+  ]
+}

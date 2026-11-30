@@ -1,0 +1,31 @@
+{
+  "series_id": "translation-postcalibration-200mm-1mm-ruler-20261105",
+  "date_local": "2026-11-05",
+  "timezone": "Asia/Shanghai",
+  "exercise": "02 translation",
+  "purpose": "Five new post-calibration forward records at a previously calibrated nominal distance, using the frozen radius; not an unseen-distance validation condition",
+  "planned_trials": 5,
+  "completed_trials": 5,
+  "status": "five captures completed; serial closed; no refit",
+  "nominal_signed_distance_mm": 200,
+  "parameters_frozen_before_recording": {"radius_mm": 16.85, "wheel_separation_mm": 90, "counts_per_wheel_revolution": 358.3},
+  "allocation": "evaluation; do not refit to these records",
+  "method": "manual forward push, wheels on fixed paper, battery off, top USB connected",
+  "reference": {
+    "start_mark_mm": 0,
+    "target_mark_mm": 200,
+    "marker": "same front-body point used previously, as confirmed by readiness reply",
+    "ruler_smallest_division_mm": 1,
+    "actual_endpoints": "User readings retained per trial; do not substitute target",
+    "uncertainty": "not yet quantified; 1 mm graduation is not proof of 1 mm accuracy"
+  },
+  "historical_data_policy": "Keep separate from the historical 10 mm graduation records; date, reference method and conditions changed",
+  "comparison_plan": "Compare signed local forward displacement with each measured signed displacement. Replay both r=16 and r=16.85 on each complete count stream; r=16 is software counterfactual, not another physical trial. Inspect health, curvature and user observations before inclusion. Preserve all raw records and exclusion reasons.",
+  "trials": [
+    {"trial_num": 1, "capture": "interface-20261105-030057Z", "status": "completed; data checks passed", "reference_mm": 199, "logged_local_forward_mm": 199.83014388462016},
+    {"trial_num": 2, "capture": "interface-20261105-030401Z", "status": "completed; data checks passed", "reference_mm": 200, "reference_qualifier": "approximately", "logged_local_forward_mm": 201.3358882013849},
+    {"trial_num": 3, "capture": "interface-20261105-031100Z", "status": "completed; data checks passed", "reference_mm": 200, "reference_qualifier": "approximately, same as previous trial", "logged_local_forward_mm": 198.97675104488874},
+    {"trial_num": 4, "capture": "interface-20261105-031308Z", "status": "completed; data checks and paired replay passed", "reference_mm": 200, "logged_local_forward_mm": 200.29321691907856},
+    {"trial_num": 5, "capture": "interface-20261105-031633Z", "status": "completed; data checks and paired replay passed", "reference_mm": 201, "logged_local_forward_mm": 202.8536489747182}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-11-15T17:44:58.4368779Z",
+  "physical_outcome": {
+    "status": "confirmed",
+    "independent_alignment_confirmed": true,
+    "actual_angle_deg": -90,
+    "reference_start_deg": 90,
+    "reference_end_deg": 0,
+    "reference_precision": "approximately90 degrees clockwise, printed cardinal reference; no calibrated degree uncertainty",
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No reset/power-cycle reported under instruction not to press buttons; telemetry continuity must be checked separately, not a distinct explicit user reset confirmation",
+    "exact": "已回到约0°，两轮均滚动，其余无异常",
+    "interpretation": "Coarse physical endpoint accepted. Qualitative rolling/no anomalies is not proof of zero slip or pitch/roll."
+  }
+}

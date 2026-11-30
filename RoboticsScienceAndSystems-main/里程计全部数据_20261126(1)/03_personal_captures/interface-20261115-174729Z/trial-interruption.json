@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-11-15T17:49:41.797067+00:00",
+  "trial_id": "turn-fit-ccw02",
+  "status": "PAUSED_UNCONFIRMED",
+  "user_exact": "暂停，我要换地方了",
+  "physical_completion_received": false,
+  "qualified_fit_input": false,
+  "pending_question_cancelled_by_user_pause": true,
+  "capture_finished_and_serial_closed": true,
+  "raw_data_retained": true,
+  "raw_sha256": "51ae86d2c3cbe0a30dd61e36db3cdf0fb45cccfd7042857643a1b524c63fc42e",
+  "meaning": "Read-only capture finished during safe pause closeout; no confirmed completed angular trial, no motion analysis or fitting performed."
+}

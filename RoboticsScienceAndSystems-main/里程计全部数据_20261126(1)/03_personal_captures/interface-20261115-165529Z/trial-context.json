@@ -1,0 +1,21 @@
+{
+  "trial_id": "reverse100-01",
+  "capture": "interface-20261115-165529Z",
+  "date_local": "2026-11-16",
+  "start_nominal_mm": 100,
+  "target_endpoint_mm": 0,
+  "actual_endpoint_mm": -2,
+  "actual_endpoint_qualifier": "approximately; clarified as about2 mm beyond zero",
+  "signed_displacement_mm": -102,
+  "signed_displacement_qualifier": "approximately; -2 mm endpoint minus100 mm start",
+  "user_observation": "后退102mm左右",
+  "endpoint_clarification_reply": "对，退过0线约2 mm；其余正常",
+  "condition_confirmation": "Other conditions normal in reply to the paper/yaw/slip/cable question; no independent zero-slip or heading measurement",
+  "readiness_reply": "已在100 mm线，朝向不变，等待开始倒退记录",
+  "reference_point": "same central nose point aligned from above",
+  "surface": "paper on wooden table",
+  "battery_off": true,
+  "trial_role": "validation of historical fixed geometry, not refit",
+  "physical_heading_measured": false,
+  "endpoint_timing_note": "Parser reports initial unchanged counts190 ms. Root inspection found right+1 at elapsed200 ms and another+1 at210 ms, followed by19.399 s of unchanged counts until19609 ms. All increments retained without causal attribution; this does not establish loss of the main movement."
+}

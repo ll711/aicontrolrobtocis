@@ -1,0 +1,845 @@
+{
+  "status": "CHECK_REQUIRED",
+  "scope": "Suspended-wheel powered pilot; telemetry cannot establish physical motion, ground distance or braking performance",
+  "complete_rows": 5914,
+  "fresh_encoder_rows": 5914,
+  "cached_stop_rows": 0,
+  "state_trace": [
+    {
+      "state": 1,
+      "name": "READY",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 0,
+      "first_command_ms": 70331,
+      "first_sample_ms": 70331
+    },
+    {
+      "state": 2,
+      "name": "PRESS_HELD",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 2296,
+      "first_command_ms": 93302,
+      "first_sample_ms": 93302
+    },
+    {
+      "state": 3,
+      "name": "DELAY",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 2370,
+      "first_command_ms": 94042,
+      "first_sample_ms": 94042
+    },
+    {
+      "state": 4,
+      "name": "RUNNING",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 2570,
+      "first_command_ms": 96043,
+      "first_sample_ms": 96043
+    },
+    {
+      "state": 5,
+      "name": "STOPPED",
+      "reason": 8,
+      "reason_name": "STALL_OR_FROZEN",
+      "row_index": 2600,
+      "first_command_ms": 96344,
+      "first_sample_ms": 96344
+    },
+    {
+      "state": 0,
+      "name": "BOOT_RELEASE",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 3292,
+      "first_command_ms": 18,
+      "first_sample_ms": 18
+    },
+    {
+      "state": 1,
+      "name": "READY",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 3295,
+      "first_command_ms": 48,
+      "first_sample_ms": 48
+    },
+    {
+      "state": 2,
+      "name": "PRESS_HELD",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 3828,
+      "first_command_ms": 5378,
+      "first_sample_ms": 5378
+    },
+    {
+      "state": 3,
+      "name": "DELAY",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 3900,
+      "first_command_ms": 6099,
+      "first_sample_ms": 6099
+    },
+    {
+      "state": 4,
+      "name": "RUNNING",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 4100,
+      "first_command_ms": 8100,
+      "first_sample_ms": 8100
+    },
+    {
+      "state": 5,
+      "name": "STOPPED",
+      "reason": 3,
+      "reason_name": "COUNT_LIMIT",
+      "row_index": 4160,
+      "first_command_ms": 8700,
+      "first_sample_ms": 8700
+    }
+  ],
+  "final_stop_reason": "COUNT_LIMIT",
+  "nominal_count_or_time_stop": true,
+  "delay_to_running_ms_observed": 2001,
+  "running_to_stopped_ms_observed": 301,
+  "running_state_rows": 90,
+  "acknowledged_nonzero_snapshot_rows": 90,
+  "nonzero_attempts_final": 60,
+  "nonzero_attempt_events": [
+    {
+      "seq": 1,
+      "attempt_ms": 96043,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 2,
+      "attempt_ms": 96054,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 3,
+      "attempt_ms": 96064,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 4,
+      "attempt_ms": 96074,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 5,
+      "attempt_ms": 96084,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 6,
+      "attempt_ms": 96094,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 7,
+      "attempt_ms": 96104,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 8,
+      "attempt_ms": 96114,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 9,
+      "attempt_ms": 96124,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 10,
+      "attempt_ms": 96134,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 11,
+      "attempt_ms": 96144,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 12,
+      "attempt_ms": 96154,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 13,
+      "attempt_ms": 96164,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 14,
+      "attempt_ms": 96174,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 15,
+      "attempt_ms": 96184,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 16,
+      "attempt_ms": 96194,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 17,
+      "attempt_ms": 96204,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 18,
+      "attempt_ms": 96214,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 19,
+      "attempt_ms": 96224,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 20,
+      "attempt_ms": 96234,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 21,
+      "attempt_ms": 96244,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 22,
+      "attempt_ms": 96254,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 23,
+      "attempt_ms": 96264,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 24,
+      "attempt_ms": 96274,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 25,
+      "attempt_ms": 96284,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 26,
+      "attempt_ms": 96294,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 27,
+      "attempt_ms": 96304,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 28,
+      "attempt_ms": 96314,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 29,
+      "attempt_ms": 96324,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 30,
+      "attempt_ms": 96334,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 0,
+      "attempt_ms": 0,
+      "result": 3,
+      "row_state": 0
+    },
+    {
+      "seq": 1,
+      "attempt_ms": 8100,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 2,
+      "attempt_ms": 8110,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 3,
+      "attempt_ms": 8120,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 4,
+      "attempt_ms": 8130,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 5,
+      "attempt_ms": 8140,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 6,
+      "attempt_ms": 8150,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 7,
+      "attempt_ms": 8160,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 8,
+      "attempt_ms": 8170,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 9,
+      "attempt_ms": 8180,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 10,
+      "attempt_ms": 8190,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 11,
+      "attempt_ms": 8200,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 12,
+      "attempt_ms": 8210,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 13,
+      "attempt_ms": 8220,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 14,
+      "attempt_ms": 8230,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 15,
+      "attempt_ms": 8240,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 16,
+      "attempt_ms": 8250,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 17,
+      "attempt_ms": 8260,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 18,
+      "attempt_ms": 8270,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 19,
+      "attempt_ms": 8280,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 20,
+      "attempt_ms": 8290,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 21,
+      "attempt_ms": 8300,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 22,
+      "attempt_ms": 8310,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 23,
+      "attempt_ms": 8320,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 24,
+      "attempt_ms": 8330,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 25,
+      "attempt_ms": 8340,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 26,
+      "attempt_ms": 8350,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 27,
+      "attempt_ms": 8360,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 28,
+      "attempt_ms": 8370,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 29,
+      "attempt_ms": 8380,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 30,
+      "attempt_ms": 8390,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 31,
+      "attempt_ms": 8400,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 32,
+      "attempt_ms": 8410,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 33,
+      "attempt_ms": 8420,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 34,
+      "attempt_ms": 8430,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 35,
+      "attempt_ms": 8440,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 36,
+      "attempt_ms": 8450,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 37,
+      "attempt_ms": 8460,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 38,
+      "attempt_ms": 8470,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 39,
+      "attempt_ms": 8480,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 40,
+      "attempt_ms": 8490,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 41,
+      "attempt_ms": 8500,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 42,
+      "attempt_ms": 8510,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 43,
+      "attempt_ms": 8520,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 44,
+      "attempt_ms": 8530,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 45,
+      "attempt_ms": 8540,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 46,
+      "attempt_ms": 8550,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 47,
+      "attempt_ms": 8560,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 48,
+      "attempt_ms": 8570,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 49,
+      "attempt_ms": 8580,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 50,
+      "attempt_ms": 8590,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 51,
+      "attempt_ms": 8600,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 52,
+      "attempt_ms": 8610,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 53,
+      "attempt_ms": 8620,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 54,
+      "attempt_ms": 8630,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 55,
+      "attempt_ms": 8640,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 56,
+      "attempt_ms": 8650,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 57,
+      "attempt_ms": 8660,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 58,
+      "attempt_ms": 8670,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 59,
+      "attempt_ms": 8680,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 60,
+      "attempt_ms": 8690,
+      "result": 0,
+      "row_state": 4
+    }
+  ],
+  "post_stop_latched_duration_ms_observed": -70105,
+  "counts_entire_capture": {
+    "left_count": {
+      "first": 131,
+      "last": 255,
+      "min_raw": 131,
+      "max_raw": 255,
+      "net_unwrapped_counts": 124,
+      "cumulative_abs_counts": 124,
+      "positive_counts": 124,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 3,
+      "last_count_change_sample_ms": 8720,
+      "final_unchanged_observation_ms": 17519
+    },
+    "right_count": {
+      "first": 121,
+      "last": 237,
+      "min_raw": 121,
+      "max_raw": 237,
+      "net_unwrapped_counts": 116,
+      "cumulative_abs_counts": 116,
+      "positive_counts": 116,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 3,
+      "last_count_change_sample_ms": 8720,
+      "final_unchanged_observation_ms": 17519
+    }
+  },
+  "counts_within_RUNNING_samples": {
+    "left_count": {
+      "first": 131,
+      "last": 249,
+      "min_raw": 131,
+      "max_raw": 249,
+      "net_unwrapped_counts": 118,
+      "cumulative_abs_counts": 118,
+      "positive_counts": 118,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 3,
+      "last_count_change_sample_ms": 8690,
+      "final_unchanged_observation_ms": 0
+    },
+    "right_count": {
+      "first": 121,
+      "last": 232,
+      "min_raw": 121,
+      "max_raw": 232,
+      "net_unwrapped_counts": 111,
+      "cumulative_abs_counts": 111,
+      "positive_counts": 111,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 3,
+      "last_count_change_sample_ms": 8690,
+      "final_unchanged_observation_ms": 0
+    }
+  },
+  "counts_first_RUNNING_to_first_fresh_STOPPED_sample": {
+    "left_count": {
+      "first": 131,
+      "last": 131,
+      "min_raw": 131,
+      "max_raw": 131,
+      "net_unwrapped_counts": 0,
+      "cumulative_abs_counts": 0,
+      "positive_counts": 0,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 0,
+      "last_count_change_sample_ms": null,
+      "final_unchanged_observation_ms": 301
+    },
+    "right_count": {
+      "first": 121,
+      "last": 121,
+      "min_raw": 121,
+      "max_raw": 121,
+      "net_unwrapped_counts": 0,
+      "cumulative_abs_counts": 0,
+      "positive_counts": 0,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 0,
+      "last_count_change_sample_ms": null,
+      "final_unchanged_observation_ms": 301
+    }
+  },
+  "counts_after_first_fresh_STOPPED_sample": {
+    "left_count": {
+      "first": 131,
+      "last": 131,
+      "min_raw": 131,
+      "max_raw": 131,
+      "net_unwrapped_counts": 0,
+      "cumulative_abs_counts": 0,
+      "positive_counts": 0,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 0,
+      "last_count_change_sample_ms": null,
+      "final_unchanged_observation_ms": 6913
+    },
+    "right_count": {
+      "first": 121,
+      "last": 121,
+      "min_raw": 121,
+      "max_raw": 121,
+      "net_unwrapped_counts": 0,
+      "cumulative_abs_counts": 0,
+      "positive_counts": 0,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 0,
+      "last_count_change_sample_ms": null,
+      "final_unchanged_observation_ms": 6913
+    }
+  },
+  "count_window_note": "The final run-to-stop sample interval can straddle the zero command; later count motion may include coast or handling and is not identified solely from telemetry.",
+  "timing_note": "Observed state/request timestamps are sampled software events, not independently measured actuator response latency.",
+  "sample_interval_ms": {
+    "min": -103239,
+    "max": 11,
+    "mean": -7.45679012345679
+  },
+  "first_row": {
+    "sample_ms": 70331,
+    "command_ms": 70331,
+    "left_count": 131,
+    "right_count": 121,
+    "state": 1,
+    "reason": 0,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 70331
+  },
+  "last_row": {
+    "sample_ms": 26239,
+    "command_ms": 26239,
+    "left_count": 255,
+    "right_count": 237,
+    "state": 5,
+    "reason": 3,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 60,
+    "nz_attempt_ms": 8690,
+    "nz_result": 0,
+    "zero_attempt_ms": 26239
+  },
+  "boundary_lines_preserved_and_excluded": [
+    {
+      "line": 1,
+      "text": "70321,70321,131,121,1,0,0,0,1,1,0,0,0,0,0,3,70321",
+      "reason": "unanchored first line"
+    }
+  ],
+  "errors": [
+    "expected one complete start/run/stop path, observed [1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]",
+    "nonzero sequence reset/gap",
+    "fresh sample timestamp reset or duplication",
+    "command timestamp reset or duplication",
+    "less than2s post-stop observation",
+    "left STOPPED again",
+    "new nonzero attempt after stop row"
+  ],
+  "observations": [],
+  "program_banner_observed": true,
+  "raw_sha256": "9dde58dcc96ed6b2e78927d8d8e73543df90ee0813d5c8c6f13cf077cc57a792",
+  "capture_application_bytes_written": 0,
+  "serial_closed_by_capture_finally": true,
+  "physical_wheel_observation": "Requires separate user report; not inferable from request ACK or counts alone",
+  "physical_running_button_stop_validated": false,
+  "ground_distance_validated": false
+}

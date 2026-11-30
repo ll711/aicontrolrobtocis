@@ -1,0 +1,4 @@
+label,role,acquisition_start_utc,physical_observation,firmware,host_recorder,raw_file,full_stream_sha256
+CAL01,bias estimation,2026-11-24T17:35:56.7611810Z,Operator confirmed stationary; battery off.,Odometry_Encoder_Gyro_Logger_LED,capture_serial_readonly.ps1,raw/stationary/interface-20261124-173556Z.txt,F18BD5AACE44B73FAB309F91E591D7B1BDF212DDEA7B96EA08B0CD892BA64762
+VAL01,fixed-bias check,2026-11-24T17:36:21.8734427Z,Operator confirmed stationary; battery off.,Odometry_Encoder_Gyro_Logger_LED,capture_serial_readonly.ps1,raw/stationary/interface-20261124-173621Z.txt,B21BBA217F7434DAAF2BC086A0C14A6C3C37FE12808A8950E2A061C4F205A2E2
+VAL02,fixed-bias check,2026-11-24T18:28:12.3826787Z,Operator confirmed stationary; battery off.,Odometry_Encoder_Gyro_Logger_LED,capture_serial_readonly.ps1,raw/stationary/interface-20261124-182812Z.txt,241C36D2A5FD754707120CE3AB2239D74E53B44BAB9ED7C903B0C8FC869B7036

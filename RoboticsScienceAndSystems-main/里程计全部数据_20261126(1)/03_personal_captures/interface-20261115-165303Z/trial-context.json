@@ -1,0 +1,17 @@
+{
+  "trial_id": "forward100-05",
+  "capture": "interface-20261115-165303Z",
+  "date_local": "2026-11-16",
+  "start_nominal_mm": 0,
+  "actual_endpoint_mm": 100,
+  "actual_endpoint_qualifier": "approximately; user said 100mm左右",
+  "user_observation": "100mm左右，无其他异常",
+  "condition_confirmation": "No other abnormalities reported in reply to paper movement/yaw/slip/cable question; not an independent measurement of zero slip or heading",
+  "readiness_reply": "第5次已准备好；第4次其余情况也正常",
+  "reference_point": "same central nose point aligned from above",
+  "surface": "paper on wooden table",
+  "battery_off": true,
+  "trial_role": "validation of historical fixed geometry, not refit",
+  "physical_heading_measured": false,
+  "boundary_note": "Garbled unanchored first serial line retained in raw log and excluded whole; no internal corruption detected. Updated parser preserves boot detection and rejects internal garble."
+}

@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-19T15:44:06.732087+00:00",
+  "physical_outcome": {
+    "status": "confirmed",
+    "independent_alignment_confirmed": true,
+    "actual_angle_deg": -90,
+    "reference_start_deg": 90,
+    "reference_end_deg": 0,
+    "reference_precision": "Approximate printed cardinal/body-axis alignment; no calibrated degree accuracy",
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No reset/power cycle reported under no-button instructions; continuous telemetry separately checked. Not an explicit separate user reset/power statement.",
+    "initial_completion_exact": "已完成",
+    "exact": "约0°，基本平行，两轮正常滚动，纸和USB线都正常",
+    "start_heading_report_exact": "朝上，基本平行，只是车身偏到旁边",
+    "interpretation": "Approximate clockwise90-degree turn inferred from reported start near90 and endpoint near0; both wheels rolling and paper/USB conditions reported normal. Nominal angle is not exact truth; no quantitative slip/angle uncertainty or hands-off time is established."
+  }
+}

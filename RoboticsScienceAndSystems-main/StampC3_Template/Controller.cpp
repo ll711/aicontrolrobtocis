@@ -116,7 +116,8 @@ bool Controller_c::publishStatus(RobotWifiAP_c& server) {
 }
 
 Controller_c::Controller_c()
-    : update_timer(UPDATE_INTERVAL_MS), model_timer(MODEL_INTERVAL_MS),
+    : odometry(ODOMETRY_WHEEL_RADIUS_MM, ODOMETRY_WHEEL_SEPARATION_MM, 358.3f),
+      update_timer(UPDATE_INTERVAL_MS), model_timer(MODEL_INTERVAL_MS),
       telemetry_timer(TELEMETRY_INTERVAL_MS) {
     reset();
 }
@@ -214,7 +215,8 @@ void Controller_c::runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsig
     const tree1_embedded::Pose pose = {
         odometry.pose.x * 0.001, odometry.pose.y * 0.001, odometry.pose.theta
     };
-    if (!path_controller.step(pose, decision)) {
+    // The decision timestamp lets Tree 1 measure the heading rate over the real interval.
+    if (!path_controller.stepAt(pose, now, decision)) {
         stopWithError(robot, path_controller.lastError());
         return;
     }
@@ -265,9 +267,11 @@ void Controller_c::publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned 
     // leaf_value,interpolated,envelope,tree2_difference,speed_scale,cos_scale,
     // distance_scale,base,pre_left,pre_right,feasibility,min_left,min_right,
     // boost_left,boost_right,moving_left,moving_right,base_min,final_left,
-    // final_right,enc_delta_left,enc_delta_right,reason
+    // final_right,enc_delta_left,enc_delta_right,reason,heading_rate_cw_deg_s,
+    // rate_valid,predicted_error_cw_deg,tree1_speed_scale,lookahead_mm,supervisor
+    // (the six heading-feedback fields are appended so older parsers keep working)
     const char* format = "DBG,%lu,%s,%s,%.2f,%.2f,%d,%.3f,%.3f,%.3f,%.3f,%.4f,%.4f,%.4f,%.3f,"
-                         "%d,%d,%s,%d,%d,%d,%d,%d,%d,%.2f,%d,%d,%ld,%ld,%s\n";
+                         "%d,%d,%s,%d,%d,%d,%d,%d,%d,%.2f,%d,%d,%ld,%ld,%s,%.2f,%d,%.2f,%.3f,%.1f,%u\n";
 #define TREE2_DEBUG_ARGS now, action, tree2_motor::branchName(d.branch), \
         -d.targetHeadingCwRad * deg, d.headingErrorRad * deg, d.leafId, \
         static_cast<double>(d.leafValue), static_cast<double>(d.interpolated), \
@@ -275,7 +279,9 @@ void Controller_c::publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned 
         static_cast<double>(d.speedScale), d.cosScale, d.distanceScale, d.base, \
         d.preLeft, d.preRight, tree2_feasibility::statusName(f.status), f.minLeft, f.minRight, \
         f.boostLeft, f.boostRight, f.movingLeft ? 1 : 0, f.movingRight ? 1 : 0, f.baseMin, \
-        d.finalLeft, d.finalRight, static_cast<long>(delta_left), static_cast<long>(delta_right), reason
+        d.finalLeft, d.finalRight, static_cast<long>(delta_left), static_cast<long>(delta_right), reason, \
+        decision.heading_rate_cw * deg, decision.heading_rate_valid ? 1 : 0, decision.predicted_delta * deg, \
+        decision.speed_scale, decision.lookahead_m * 1000.0, static_cast<unsigned>(decision.supervisor)
     if (remote_connected && !server.printf(format, TREE2_DEBUG_ARGS)) {
         loseRemoteConnection(robot, server, "remote debug write failed; upload route again");
     }

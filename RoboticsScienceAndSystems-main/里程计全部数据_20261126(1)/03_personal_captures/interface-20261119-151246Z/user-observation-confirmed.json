@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-11-19T15:15:48.2744274Z",
+  "physical_outcome": {
+    "status": "confirmed",
+    "independent_alignment_confirmed": true,
+    "actual_angle_deg": -90,
+    "reference_start_deg": 90,
+    "reference_end_deg": 0,
+    "reference_precision": "approximate printed cardinal alignment; unquantified",
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No reset reported under instructions; continuity separately checked",
+    "exact": "已到约0°并完全松手，其余正常",
+    "hands_off_after_turn_confirmed": true,
+    "interpretation": "Approximate0-degree body heading, hands off and other conditions normal; not a quantitative zero-slip guarantee"
+  }
+}

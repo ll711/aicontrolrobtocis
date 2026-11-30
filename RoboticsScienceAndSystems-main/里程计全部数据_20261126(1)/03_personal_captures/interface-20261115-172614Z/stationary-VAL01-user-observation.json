@@ -1,0 +1,6 @@
+{
+  "label": "VAL01",
+  "exact": "两段都未碰动、未复位或断电，电池保持关闭",
+  "source": "Parent relayed user confirmation after closed capture",
+  "separate_from_telemetry": true
+}

@@ -1,0 +1,233 @@
+{
+  "rows": 2491,
+  "sample_classes": {
+    "VALID": 2435,
+    "CLEAN_NOT_READY": 56,
+    "INVALID_HEALTH_OR_CONFIG": 0,
+    "INVALID_FLAGS": 0
+  },
+  "axes": {
+    "x": {
+      "raw_LSB": {
+        "n": 2435,
+        "mean": 581.9790554414784,
+        "sd_sample": 7.562392677074233,
+        "min": 555,
+        "max": 609,
+        "median": 582
+      },
+      "uncorrected_dps": {
+        "n": 2435,
+        "mean": 5.092316735112937,
+        "sd_sample": 0.06617093592439952,
+        "min": 4.85625,
+        "max": 5.32875,
+        "median": 5.0925
+      }
+    },
+    "y": {
+      "raw_LSB": {
+        "n": 2435,
+        "mean": -680.4952772073922,
+        "sd_sample": 8.270108724228031,
+        "min": -726,
+        "max": -655,
+        "median": -681
+      },
+      "uncorrected_dps": {
+        "n": 2435,
+        "mean": -5.9543336755646825,
+        "sd_sample": 0.0723634513369952,
+        "min": -6.352500000000001,
+        "max": -5.73125,
+        "median": -5.95875
+      }
+    },
+    "z": {
+      "raw_LSB": {
+        "n": 2435,
+        "mean": -448.9133470225873,
+        "sd_sample": 6.281166048401751,
+        "min": -499,
+        "max": -397,
+        "median": -449
+      },
+      "uncorrected_dps": {
+        "n": 2435,
+        "mean": -3.927991786447639,
+        "sd_sample": 0.05496020292351534,
+        "min": -4.366250000000001,
+        "max": -3.4737500000000003,
+        "median": -3.9287500000000004
+      }
+    }
+  },
+  "constant_encoder_counts": true,
+  "encoder_counts": {
+    "left_raw_signed": [
+      -21
+    ],
+    "right_raw_signed": [
+      -16
+    ]
+  },
+  "telemetry_eligible": true,
+  "minimum_continuous_valid_span_us": 20000000,
+  "longest_continuous_valid_span_us": 24914829,
+  "segments": [
+    {
+      "index": 0,
+      "epoch": 0,
+      "start_us": 27019,
+      "end_us": 24941848,
+      "duration_us": 24914829,
+      "raw_integral_deg": -97.8662633725003,
+      "corrected_integral_deg": -0.0010196997525656654
+    }
+  ],
+  "integration_breaks": [],
+  "covered_not_ready_gaps": 56,
+  "integrated_duration_us": 24914829,
+  "z_integrals_sum_of_segments_deg": {
+    "uncorrected": -97.8662633725003,
+    "corrected": -0.0010196997525656654
+  },
+  "z_mean_residual_dps": 0.0,
+  "integration_method": "Previous VALID Z rate times actual gyro-poll-end dt; bias held constant. Only clean fully accounted NOT_READY gaps <=30ms are bridged. No bridging across health/sequence/raw-line/epoch issues or a >15ms adjacent host-poll gap.",
+  "integration_interpretation": "Estimated drift relative to user-reported stationarity, not independently measured true motion. Multiple segments are kept separate; their sum does not repair missing time.",
+  "label": "CAL01",
+  "mode": "calibrate",
+  "status": "PROVISIONAL_OR_CHECK_REQUIRED",
+  "recorded_utc": "2026-11-19T14:33:26.428238+00:00",
+  "capture_path": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261119-143147Z",
+  "raw_sha256": "65D94046D0524EEFA7C71B53E5D14D337643BDFDB17FA8EDB0832E2F94FCC5DE",
+  "source_sha256": {
+    "analysis": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+    "decoder": "7C0D1F42748B8CA4888CEB6574995A40D5AD79310021B533FB38E16E8C451401",
+    "LoggerTransport.h": "8A19F23053401348A7AB488D6963B25EF4E400F03CD66F401F00C8C8D4238D68",
+    "Odometry_Encoder_Gyro_Logger_V1.ino": "7D1CFAF7D392BE62B065B1848366DC0E8B7A436A7579A5DC04D71209F4B36B7B"
+  },
+  "decoding": {
+    "rows": 2491,
+    "epochs": 1,
+    "metadata": [
+      {
+        "line": 10,
+        "text": "# RSS_ENCODER_GYRO_LOGGER_V1; OFFLINE_ONLY; zero_output_only; battery_OFF_manual_test"
+      },
+      {
+        "line": 11,
+        "text": "# all_fields_HEX; 92_bytes_per_row; counts_signed32; gyro_signed16; times_us; seq_includes_drops"
+      },
+      {
+        "line": 12,
+        "text": "# DS33_expected_WHO=69; gyro_CTRL2=40; CTRL3=44; 104Hz; +/-245dps; raw*0.00875=dps; no_bias_correction"
+      },
+      {
+        "line": 13,
+        "text": "# accel_OFF; FIFO_OFF; native_XYZ; BDU; no_geometry_writes; no_mag; host_100Hz; missed_sensor_updates_UNKNOWN"
+      },
+      {
+        "line": 14,
+        "text": "# flags:01=config_ok,02=encoder_ok,04=gyro_ready,08=gyro_ok,10=zero_ACK,20=status_ok,40=time_clipped"
+      },
+      {
+        "line": 15,
+        "text": "# counters_u16_saturate_FFFF; failed_values_zero_INVALID; gyro_fault_latches_until_reboot; t0_wraps_2^32us"
+      },
+      {
+        "line": 16,
+        "text": "# init:addr=6b,config_ok=1,error=0; error:1=identity,2=write,3=readback"
+      },
+      {
+        "line": 17,
+        "text": "# seq,t0,enc_dt,g_off,g_dt,L,R,gx,gy,gz,flags,status,zfail,efail,gfail,drop"
+      }
+    ],
+    "events": [],
+    "rejected_fragments": [
+      {
+        "line": 1,
+        "reason": "unanchored_first_line",
+        "raw_hex": "98c6d81aff4553502d524f4d3a657370333263332d617069312d32303231303230370d0a"
+      },
+      {
+        "line": 2,
+        "reason": "non_schema_line",
+        "raw_hex": "4275696c643a46656220203720323032310d0a"
+      },
+      {
+        "line": 3,
+        "reason": "non_schema_line",
+        "raw_hex": "7273743a3078312028504f5745524f4e292c626f6f743a30786320285350495f464153545f464c4153485f424f4f54290d0a"
+      },
+      {
+        "line": 4,
+        "reason": "non_schema_line",
+        "raw_hex": "53504957503a307865650d0a"
+      },
+      {
+        "line": 5,
+        "reason": "non_schema_line",
+        "raw_hex": "6d6f64653a44494f2c20636c6f636b206469763a310d0a"
+      },
+      {
+        "line": 6,
+        "reason": "non_schema_line",
+        "raw_hex": "6c6f61643a307833666364353832302c6c656e3a3078313130630d0a"
+      },
+      {
+        "line": 7,
+        "reason": "non_schema_line",
+        "raw_hex": "6c6f61643a307834303363626631302c6c656e3a30786235340d0a"
+      },
+      {
+        "line": 8,
+        "reason": "non_schema_line",
+        "raw_hex": "6c6f61643a307834303363653731302c6c656e3a3078326638630d0a"
+      },
+      {
+        "line": 9,
+        "reason": "non_schema_line",
+        "raw_hex": "656e74727920307834303363626631300d0a"
+      }
+    ],
+    "sensor_updates_missed": "UNKNOWN: no FIFO, hardware sample sequence, or source timestamp",
+    "time_limitation": "Unwrapped only within continuous capture epochs; gaps >=2^31 us ambiguous; first wrap count unknown",
+    "physical_validation": false,
+    "invalid_raw_values_are_placeholders": true
+  },
+  "boundary_fragments_acceptable": false,
+  "single_epoch": true,
+  "user_observation": {
+    "exact": "",
+    "confirmed_stationary": false,
+    "separate_from_telemetry": true
+  },
+  "source_bias": "CAL01_ONLY",
+  "bias_manifest_sha256": null,
+  "bias_z_dps": -3.927991786447639,
+  "calibration_candidate_mean_z_dps": -3.927991786447639,
+  "validation_checks": {},
+  "boot_context": "RSS_ENCODER_GYRO_LOGGER_V1-session-20261119",
+  "age_context": {
+    "whole_board_powered_before_upload": true,
+    "cold_start_claim": false,
+    "mcu_first_t0_u32_us": 23391,
+    "mcu_last_t0_u32_us": 24938280,
+    "micros_first_wrap_count_not_in_log": true,
+    "gyro_init_timestamp_recorded": false,
+    "gyro_init_exact_age_seconds": null,
+    "meaning": "Recorded MCU timestamps plus operator boot context; exact gyro-init age/thermal power age not available. Upload is not a cold start."
+  },
+  "nominal_factor_dps_per_LSB": 0.00875,
+  "gyro_Z_is_confirmed_robot_yaw_axis": false,
+  "limitations": [
+    "XYZ means and SD use clean valid raw records only; invalid placeholders are excluded.",
+    "Z bias is a stationary sensor-axis offset; robot yaw axis/sign is unverified until a manual direction check.",
+    "X/Y means are descriptive only, not applied calibration parameters.",
+    "No fitting from commissioning, VAL01 or VAL02. CAL01 corrected residual is in-sample, not evidence of validation.",
+    "Unobserved hardware updates remain unknown; host polling/BDU do not guarantee synchronous conversion.",
+    "No firmware, geometry, hardware or report changes performed by this helper."
+  ]
+}

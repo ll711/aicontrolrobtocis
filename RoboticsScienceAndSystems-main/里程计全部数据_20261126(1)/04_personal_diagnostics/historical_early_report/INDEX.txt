@@ -1,0 +1,101 @@
+A1 odometry evidence index
+Prepared 5 November 2026 from the existing recordings only.
+
+Purpose
+This bundle accompanies the individual subsystem report. It contains the capture
+source code, original serial records, parsed numeric data, recorded test context,
+and offline analysis. No new physical experiment or firmware change was performed
+when preparing this bundle. No student identifier is included in this index.
+
+Start here
+1. This INDEX.txt maps report labels to original capture folders.
+2. analysis/evidence_manifest.json records full-precision plotted results, model
+   assumptions, reference uncertainties and original data hashes.
+3. Run `python analysis/replay_evidence.py` after extracting this ZIP. Python 3 and
+   its standard library are sufficient. The script verifies all packaged hashes,
+   replays all nine captures, and reproduces the historical six-record fit. It
+   prints results without writing files or accessing a robot.
+
+Record mapping
+T1-T6 are calibration records. V1-V3 are subsequent held-out records, not used to
+choose or update the radius. A capture name ending Z is a UTC identifier.
+
+T1  interface-20261029-155919Z  D approx +203 mm  V1 / 16.00 mm
+T2  interface-20261029-160225Z  D approx +200 mm  V1 / 16.00 mm
+T3  interface-20261029-160435Z  D approx +200 mm  V1 / 16.00 mm
+T4  interface-20261029-161433Z  D approx +400 mm  V1 / 16.00 mm
+T5  interface-20261029-162150Z  D approx +400 mm  V1 / 16.00 mm
+T6  interface-20261029-162413Z  D approx +405 mm  V1 / 16.00 mm
+V1  interface-20261029-164626Z  D approx +400 mm  V2 / 16.85 mm
+V2  interface-20261029-164931Z  D approx +302 mm  V2 / 16.85 mm
+V3  interface-20261029-170335Z  D approx -200 mm  V2 / 16.85 mm
+
+Capture code
+V1: code/Odometry_Interface_Check/Odometry_Interface_Check.ino
+    Banner RSS_ODOMETRY_INTERFACE_CHECK_V1; common radius 16.00 mm.
+V2: code/Odometry_Radius_Candidate_V2/Odometry_Radius_Candidate_V2.ino
+    Banner RSS_ODOMETRY_RADIUS_CANDIDATE_V2; common radius 16.85 mm.
+Each sketch folder includes all .ino, .cpp and .h support sources unchanged.
+Both used wheel separation 90 mm and encoder resolution 358.3 counts per wheel
+revolution. These were battery-off manual-motion measurements. The capture
+sketches sent zero motor requests. code/capture_serial_readonly.ps1 is the original
+host-side collection script, supplied for inspection, not needed for reproduction.
+Do not run capture or upload tools to reproduce the report's existing data.
+
+Original records versus processed data
+data/<capture>/serial-raw.bin and serial-raw.txt are retained original serial
+records. readings.csv is the parsed numeric data, not a substitute for the original
+stream. capture-metadata.json and trial-context.json preserve acquisition and
+physical-reference information. analysis.json preserves parsing, formula and
+health checks. All are byte-identical copies of the local source files.
+
+Analysis scripts
+analysis/analyze_odometry_capture.py parses serial-raw.txt and independently checks
+the logged Euler updates. Use radius 16 for T1-T6; use --radius-mm 16.85 and
+--expected-code-id RSS_ODOMETRY_RADIUS_CANDIDATE_V2 for V1-V3, with --output-dir set
+to a NEW directory. It refuses to overwrite existing outputs.
+analysis/summarize_manual_trial.py derives trial metrics from readings.csv; its
+matching radius and expected-code-id flags are also required for V2 recordings.
+analysis/preview_common_radius.py and common-radius-preview.json are the unchanged
+historical fit script/result. The original script's direct entry point assumes the
+old workspace layout. Use replay_evidence.py for this portable bundle layout;
+it imports the unchanged calculation functions and supplies the bundled data path.
+Historical preview status text records its earlier point in the workflow; it does
+not override the subsequent V1-V3 held-out comparisons in evidence_manifest.json.
+
+Interpretation and uncertainty
+Residual e = replayed longitudinal endpoint x minus signed reference D, in mm.
+All captures are replayed at both 16.00 and 16.85 mm from local (0,0,0), preserving
+the old-heading Euler update order. In held-out comparisons, the 16 mm output is
+a software counterfactual from the SAME new counts, not a second physical run.
+The radius is a conditional effective scale, not an independently measured tyre
+radius. No held-out observation was used to update 16.85 mm.
+
+The ruler divisions were 10 mm. Line placement, endpoint alignment and estimated
+overshoots have unquantified uncertainty. T1 and T6 include estimated overshoots of
+about 3 and 5 mm. Other line-aligned distances are nominal, not exact measurements.
+V1 was aimed at 300 mm but overshot by about 100 mm: its reported displacement is
+about 400 mm. V2 was first reported near the 300 mm line, then possibly about 2 mm
+beyond it. D approx 302 mm is tentative; the nominal 300 mm sensitivity case is
+retained in the manifest. 300-302 mm is not a confidence interval. V3 is reverse
+motion with D approx -200 mm; its new signed residual is about -2.9 mm.
+The training RMSE of about 1.3 mm is a fit residual, not demonstrated physical
+positioning accuracy. No independent lateral-position or heading reference was
+measured. Front-marker displacement can differ from axle-centre displacement in
+yaw. These records do not validate powered path reproduction.
+
+Known timestamp notes
+The original trial-context.json files are preserved, including two incorrectly
+converted capture_started_local fields. Their UTC fields and CSV data are correct.
+Correct Asia/Shanghai start times are:
+  interface-20261029-162150Z: 2026-10-30 00:21:50.2884479 +08:00
+  interface-20261029-162413Z: 2026-10-30 00:24:13.7021932 +08:00
+Use the UTC fields or these corrected conversions; the issue does not affect the
+encoder samples or numerical results. Historic metadata may retain original local
+filesystem paths as provenance. The portable replay does not depend on those paths.
+
+Integrity
+HASHES.json lists SHA256 and byte count for every payload file except itself,
+classifying unchanged originals and bundle-authored index/replay files. Original
+capture code and data were never edited while creating this bundle. ZIP CRC and
+payload hashes were checked against source bytes, and the portable replay was run.

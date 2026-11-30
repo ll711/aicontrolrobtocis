@@ -1,0 +1,64 @@
+{
+  "record_type": "Illustrative hypotheses documented before the longer-distance capture",
+  "date_local": "2026-10-30",
+  "timezone": "Asia/Shanghai",
+  "observation_status": "Parent agent reported longer trial still being prepared and capture not started; no longer-trial data used.",
+  "inputs": [
+    {
+      "capture_directory": "interface-20261029-155919Z",
+      "model_initial_frame_forward_x_mm": 191.32462616710697,
+      "reference_distance_mm": 203,
+      "reference_status": "approximately 203 mm: nominal 200 mm line spacing plus user-estimated approximately 3 mm overshoot; not exact"
+    },
+    {
+      "capture_directory": "interface-20261029-160225Z",
+      "model_initial_frame_forward_x_mm": 190.70201754506965,
+      "reference_distance_mm": 200,
+      "reference_status": "nominal 200 mm marked line spacing; user visually aligned front marker with endpoint; targeting and line-placement uncertainty unquantified"
+    },
+    {
+      "capture_directory": "interface-20261029-160435Z",
+      "model_initial_frame_forward_x_mm": 189.21505621793213,
+      "reference_distance_mm": 200,
+      "reference_status": "nominal 200 mm marked line spacing; user visually aligned front marker with endpoint; targeting and line-placement uncertainty unquantified"
+    }
+  ],
+  "response_quantity": "Logged endpoint displacement expressed along the robot initial heading, in mm; not signed center path length or independent physical truth.",
+  "illustrative_models": {
+    "proportional": {
+      "equation": "X = q * D",
+      "method": "Least squares through the origin, treating approximate reference values as provisional numerical inputs; q = sum(D_i * X_i) / sum(D_i^2).",
+      "factor_q": 0.9473084825757417
+    },
+    "constant_offset": {
+      "equation": "X = D + b",
+      "method": "Least squares with slope fixed to one; b = mean(X_i - D_i).",
+      "offset_b_mm": -10.586100023297083
+    }
+  },
+  "predictions": [
+    {
+      "reference_distance_mm": 400,
+      "proportional_x_mm": 378.9233930302967,
+      "constant_offset_x_mm": 389.4138999767029,
+      "difference_between_predictions_mm": 10.490506946406185
+    },
+    {
+      "reference_distance_mm": 300,
+      "proportional_x_mm": 284.1925447727225,
+      "constant_offset_x_mm": 289.4138999767029,
+      "difference_between_predictions_mm": 5.2213552039804085
+    }
+  ],
+  "planned_comparison": "Compare a completed longer trial using its actual reported endpoint displacement, not automatically its nominal target. Retain both pre-observation models regardless of which appears closer.",
+  "limitations": [
+    "These are illustrative extrapolations, not calibrated predictions, confidence intervals or physical error bounds.",
+    "All three inputs are near one distance; the references are approximate/nominal and their measurement uncertainties were not quantified.",
+    "The first input includes approximately 3 mm overshoot and must not be silently relabelled 200 mm.",
+    "Three manual trials cannot establish intrinsic sensor repeatability or identify a unique error cause.",
+    "A single longer trial can provide evidence about these simple patterns but cannot prove wheel-radius error or exclude slip, alignment, marker geometry or measurement error.",
+    "A front body marker can move differently from the model axle center when heading changes.",
+    "The two models are not exhaustive; neither is asserted to be correct.",
+    "No robot geometry or firmware parameters were changed for this hypothesis record."
+  ]
+}

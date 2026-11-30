@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-11-19T15:39:46.027300+00:00",
+  "timestamp_meaning": "Archival entry time, not physical action time",
+  "trial_id": "turn-fit-ccw04",
+  "attempt": 2,
+  "capture": "interface-20261119-153557Z",
+  "completion_user_exact": "转完了，有轻微偏移",
+  "completion_reported": true,
+  "reported_offset": "slight offset; kind not specified",
+  "independent_endpoint_angle_deg": null,
+  "body_axis_parallel_to_90_line_confirmed": null,
+  "action_timing_independently_established": false,
+  "qualified_fit_input": false,
+  "interpretation": "User reports completing the turn with a slight offset. Offset type, physical endpoint angle, and action timing remain unknown. Do not reinterpret offset as confirmed translation or infer precise completion time."
+}

@@ -1,0 +1,280 @@
+{
+  "recorded_utc": "2026-11-15T17:33:58.623735+00:00",
+  "status": "THREE_CONFIRMED_STATIONARY_RECORDS_ANALYSED_NO_REFIT",
+  "bias_manifest": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261115-172533Z\\stationary-CAL01-bias.json",
+  "bias_manifest_sha256": "E2FE0773ACD27C4857B62A7977EF42AD260068699C36826415503391B1064CC5",
+  "source_analysis_sha256": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+  "records": [
+    {
+      "label": "CAL01",
+      "role": "calibration; in-sample",
+      "capture": "interface-20261115-172533Z",
+      "rows": 2501,
+      "valid_gyro_rows": 2445,
+      "clean_not_ready_rows": 56,
+      "integrated_duration_s": 25.012004,
+      "frozen_bias_z_dps": -3.1120296523517386,
+      "mean_z_uncorrected_dps": -3.1120296523517386,
+      "sd_z_uncorrected_dps": 0.05414737109711347,
+      "mean_z_bias_corrected_dps": 0.0,
+      "uncorrected_integral_deg": -77.83775310500006,
+      "corrected_integral_deg": 0.0003450077402873461,
+      "start_after_CAL_seconds": 0,
+      "raw_sha256": "F2E4944BECD29C89E40C9C413584977B8E8240B281EE3BEB7A680C4DF1233C1C",
+      "check_sha256": "A336822A654ED7F058020E50E97659029D14E9F85E56E73FA3090DA0EBEBDA84",
+      "readings_sha256": "E52BCCD42F723F74D93439182F7AC644EDB91D28595C4FA5121A1629AA18A37B",
+      "physical_report": "两段都未碰动、未复位或断电，电池保持关闭",
+      "axes_statistics": {
+        "x": {
+          "raw_LSB": {
+            "n": 2445,
+            "mean": 608.198773006135,
+            "sd_sample": 7.150057406491828,
+            "min": 585,
+            "max": 633,
+            "median": 608
+          },
+          "uncorrected_dps": {
+            "n": 2445,
+            "mean": 5.321739263803681,
+            "sd_sample": 0.0625630023068035,
+            "min": 5.11875,
+            "max": 5.53875,
+            "median": 5.32
+          }
+        },
+        "y": {
+          "raw_LSB": {
+            "n": 2445,
+            "mean": -697.1370143149285,
+            "sd_sample": 27.70780066623143,
+            "min": -830,
+            "max": -558,
+            "median": -697
+          },
+          "uncorrected_dps": {
+            "n": 2445,
+            "mean": -6.099948875255624,
+            "sd_sample": 0.24244325582952506,
+            "min": -7.262500000000001,
+            "max": -4.8825,
+            "median": -6.098750000000001
+          }
+        },
+        "z": {
+          "raw_LSB": {
+            "n": 2445,
+            "mean": -355.6605316973415,
+            "sd_sample": 6.188270982527253,
+            "min": -376,
+            "max": -335,
+            "median": -356
+          },
+          "uncorrected_dps": {
+            "n": 2445,
+            "mean": -3.1120296523517386,
+            "sd_sample": 0.05414737109711347,
+            "min": -3.2900000000000005,
+            "max": -2.9312500000000004,
+            "median": -3.115
+          }
+        }
+      },
+      "age_context": {
+        "whole_board_powered_before_upload": true,
+        "cold_start_claim": false,
+        "mcu_first_t0_u32_us": 485148279,
+        "mcu_last_t0_u32_us": 510160276,
+        "micros_first_wrap_count_not_in_log": true,
+        "gyro_init_timestamp_recorded": false,
+        "gyro_init_exact_age_seconds": null,
+        "meaning": "Recorded MCU timestamps plus operator boot context; exact gyro-init age/thermal power age not available. Upload is not a cold start."
+      }
+    },
+    {
+      "label": "VAL01",
+      "role": "independent validation",
+      "capture": "interface-20261115-172614Z",
+      "rows": 2501,
+      "valid_gyro_rows": 2441,
+      "clean_not_ready_rows": 60,
+      "integrated_duration_s": 25.013016,
+      "frozen_bias_z_dps": -3.1120296523517386,
+      "mean_z_uncorrected_dps": -3.107508193363376,
+      "sd_z_uncorrected_dps": 0.11774273490714854,
+      "mean_z_bias_corrected_dps": 0.004521458988362426,
+      "uncorrected_integral_deg": -77.71595789125004,
+      "corrected_integral_deg": 0.12528959549846747,
+      "start_after_CAL_seconds": 40.27331,
+      "raw_sha256": "E96A52332F438DD84AEE76FBCF5DF62BE56445F4610D42277EE4039FC31E31B3",
+      "check_sha256": "1B68848014E69C1936FA3847357B1E153C957161DD26D851E496496E86A038CD",
+      "readings_sha256": "3B89A393FEB6D358D2685806D66D2E71716C9B40F34D4C467ADC832B4CD12213",
+      "physical_report": "两段都未碰动、未复位或断电，电池保持关闭",
+      "axes_statistics": {
+        "x": {
+          "raw_LSB": {
+            "n": 2441,
+            "mean": 607.396968455551,
+            "sd_sample": 7.9147180175780765,
+            "min": 580,
+            "max": 638,
+            "median": 607
+          },
+          "uncorrected_dps": {
+            "n": 2441,
+            "mean": 5.314723473986072,
+            "sd_sample": 0.06925378265380816,
+            "min": 5.075,
+            "max": 5.5825000000000005,
+            "median": 5.31125
+          }
+        },
+        "y": {
+          "raw_LSB": {
+            "n": 2441,
+            "mean": -697.1470708725932,
+            "sd_sample": 129.58357990488562,
+            "min": -1446,
+            "max": -68,
+            "median": -696
+          },
+          "uncorrected_dps": {
+            "n": 2441,
+            "mean": -6.100036870135191,
+            "sd_sample": 1.1338563241677493,
+            "min": -12.652500000000002,
+            "max": -0.5950000000000001,
+            "median": -6.090000000000001
+          }
+        },
+        "z": {
+          "raw_LSB": {
+            "n": 2441,
+            "mean": -355.1437935272429,
+            "sd_sample": 13.456312560816976,
+            "min": -447,
+            "max": -285,
+            "median": -355
+          },
+          "uncorrected_dps": {
+            "n": 2441,
+            "mean": -3.107508193363376,
+            "sd_sample": 0.11774273490714854,
+            "min": -3.9112500000000003,
+            "max": -2.4937500000000004,
+            "median": -3.10625
+          }
+        }
+      },
+      "age_context": {
+        "whole_board_powered_before_upload": true,
+        "cold_start_claim": false,
+        "mcu_first_t0_u32_us": 525428276,
+        "mcu_last_t0_u32_us": 550441276,
+        "micros_first_wrap_count_not_in_log": true,
+        "gyro_init_timestamp_recorded": false,
+        "gyro_init_exact_age_seconds": null,
+        "meaning": "Recorded MCU timestamps plus operator boot context; exact gyro-init age/thermal power age not available. Upload is not a cold start."
+      }
+    },
+    {
+      "label": "VAL02",
+      "role": "later independent validation",
+      "capture": "interface-20261115-172904Z",
+      "rows": 2502,
+      "valid_gyro_rows": 2454,
+      "clean_not_ready_rows": 48,
+      "integrated_duration_s": 25.023021,
+      "frozen_bias_z_dps": -3.1120296523517386,
+      "mean_z_uncorrected_dps": -3.1035116136919316,
+      "sd_z_uncorrected_dps": 0.0899341294687279,
+      "mean_z_bias_corrected_dps": 0.008518038659806937,
+      "uncorrected_integral_deg": -77.65880650500003,
+      "corrected_integral_deg": 0.2135768384202458,
+      "start_after_CAL_seconds": 210.455847,
+      "raw_sha256": "26274D7B7FD8148F1EAE92855CE0A737DD2A762B65B2F1C6E6BEF5A5945997D6",
+      "check_sha256": "270C96FB07F3EF61BBDCDCD83664FB2521118E050A89DD8B055BE9042100AD09",
+      "readings_sha256": "59667B5734CF185FFFDC178D3009593D464923C78DA89C918B4CFFDB6A748C8A",
+      "physical_report": "第三段也全程未碰动、未复位或断电，电池关闭",
+      "axes_statistics": {
+        "x": {
+          "raw_LSB": {
+            "n": 2454,
+            "mean": 605.5232273838631,
+            "sd_sample": 7.749601887098992,
+            "min": 575,
+            "max": 658,
+            "median": 606.0
+          },
+          "uncorrected_dps": {
+            "n": 2454,
+            "mean": 5.298328239608803,
+            "sd_sample": 0.06780901651211613,
+            "min": 5.031250000000001,
+            "max": 5.7575,
+            "median": 5.3025
+          }
+        },
+        "y": {
+          "raw_LSB": {
+            "n": 2454,
+            "mean": -701.5977995110024,
+            "sd_sample": 178.73138812858676,
+            "min": -3620,
+            "max": 813,
+            "median": -696.0
+          },
+          "uncorrected_dps": {
+            "n": 2454,
+            "mean": -6.138980745721272,
+            "sd_sample": 1.5638996461251344,
+            "min": -31.675000000000004,
+            "max": 7.1137500000000005,
+            "median": -6.090000000000001
+          }
+        },
+        "z": {
+          "raw_LSB": {
+            "n": 2454,
+            "mean": -354.6870415647922,
+            "sd_sample": 10.278186224997475,
+            "min": -469,
+            "max": -249,
+            "median": -354.0
+          },
+          "uncorrected_dps": {
+            "n": 2454,
+            "mean": -3.1035116136919316,
+            "sd_sample": 0.0899341294687279,
+            "min": -4.103750000000001,
+            "max": -2.1787500000000004,
+            "median": -3.0975
+          }
+        }
+      },
+      "age_context": {
+        "whole_board_powered_before_upload": true,
+        "cold_start_claim": false,
+        "mcu_first_t0_u32_us": 695603266,
+        "mcu_last_t0_u32_us": 720626276,
+        "micros_first_wrap_count_not_in_log": true,
+        "gyro_init_timestamp_recorded": false,
+        "gyro_init_exact_age_seconds": null,
+        "meaning": "Recorded MCU timestamps plus operator boot context; exact gyro-init age/thermal power age not available. Upload is not a cold start."
+      }
+    }
+  ],
+  "plot_png": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\encoder-gyro-logger-20261116\\stationary-gyro-timeseries.png",
+  "plot_pdf": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\encoder-gyro-logger-20261116\\stationary-gyro-timeseries.pdf",
+  "plot_sha256": {
+    "stationary-gyro-timeseries.png": "3032CA732FEE8D59F09B4A1BC0C8E548CF2037459CD8A414F27C55D7745FA8A8",
+    "stationary-gyro-timeseries.pdf": "C54F0D9F65368F6BA31B1A88B0C2E999F36BAFAD3D8F652EF1C4E5914B4F8E00"
+  },
+  "limits": [
+    "CAL01 correction is in-sample and is not independent validation.",
+    "VAL01/VAL02 use exactly the unchanged CAL01 Z offset, applied offline only.",
+    "Unknown yaw mapping/scale, independent angular accuracy, physical temperature and cold-start behaviour.",
+    "Native XYZ axes are retained; only sensor Z offset is subtracted.",
+    "No new hardware experiment, firmware or report edit in this summary."
+  ]
+}

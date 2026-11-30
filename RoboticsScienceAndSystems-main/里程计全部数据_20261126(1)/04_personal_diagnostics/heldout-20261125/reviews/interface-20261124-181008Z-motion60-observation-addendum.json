@@ -1,0 +1,21 @@
+{
+  "type": "post-analysis operator observation addendum",
+  "recorded_utc": "2026-11-24T18:12:49.766067+00:00",
+  "trial_id": "turn-held_out-cw02",
+  "capture": "interface-20261124-181008Z-motion60",
+  "original_observation_sha256": "A2F45FAD3922D137262A3F059B362E97AC3634283022E3BF790E42C6E6D4E7FD",
+  "formal_analysis_sha256": "B4B083FA4779AFB6438DB25C0CDEBCFCA4A4EC892ED8B2D903860B12D794E1FE",
+  "original_observation": "约0°，已松手，两轮、纸和线正常",
+  "subsequent_observations_in_order": [
+    "略有偏移（前后）",
+    "向0度方向略有偏移"
+  ],
+  "interpretation": {
+    "final_heading_deg_approx": 0,
+    "centre_translation_observed": true,
+    "translation_direction": "towards the printed 0-degree direction, fore/aft position shift",
+    "translation_magnitude_mm": null,
+    "conditions": "No change to reported paper, wheel or cable conditions. No revised angular measurement."
+  },
+  "primary_reference_or_geometry_changed": false
+}

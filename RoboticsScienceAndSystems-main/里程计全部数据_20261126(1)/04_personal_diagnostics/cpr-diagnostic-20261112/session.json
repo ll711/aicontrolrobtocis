@@ -1,0 +1,19 @@
+{
+  "date_local": "2026-11-12",
+  "timezone": "Asia/Shanghai",
+  "user_intent": "Resume individual odometry practicals; first investigate diameter versus counts-per-revolution hypothesis",
+  "port": "COM14",
+  "usb_identity": {"vid": "1A86", "pid": "55D4", "serial": "5A6D017293"},
+  "static_capture": "interface-20261112-145906Z",
+  "static_result": {"valid_rows": 791, "health_records": 7, "all_health_counters_zero": true, "constant_left_count": -47, "constant_right_count": 9, "observed_code_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2", "euler_pairs_checked": 790, "anomaly_count": 0},
+  "current_capture": "interface-20261112-150221Z",
+  "capture_running": false,
+  "actual_turns_pending": false,
+  "completed_trials": ["interface-20261112-145947Z", "interface-20261112-150221Z"],
+  "conditional_counts_per_revolution": {"left": 361, "right": 357},
+  "conclusion": "Both slow forward suspended-wheel observations are closer to nominal358.3 than hypothetical340.2255. Approximate alignment prevents using361/357 as calibrated parameters; loaded/directional dependence is not excluded. Physical32mm diameter report is not disproven.",
+  "parameters_changed": false,
+  "firmware_uploaded": false,
+  "line_follow_remains_paused": true,
+  "next": "Both forward CPR checks complete. Preserve approximate alignment and small signed changes. Resume exercise02 frozen-parameter distance validation with a separately dated400mm group after preparation confirmation; do not automatically run motors or alter parameters."
+}

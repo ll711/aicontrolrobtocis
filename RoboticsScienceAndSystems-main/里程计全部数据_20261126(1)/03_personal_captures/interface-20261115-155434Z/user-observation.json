@@ -1,0 +1,12 @@
+{
+  "capture": "interface-20261115-155434Z",
+  "direction_reply": "向前移动（车往前走）",
+  "battery_reply": "已关闭电池",
+  "reset_reply": "转动前又按过小圆复位按片",
+  "contact_reply": "轮子接触了桌面或地面，车身实际移动了",
+  "support_reply": "用手拿着",
+  "battery_off_confirmed": true,
+  "left_independent_suspended_direction_confirmed": false,
+  "right_direction_confirmed": false,
+  "status": "Retain as reset/contact scope deviation, not clean suspended trial"
+}

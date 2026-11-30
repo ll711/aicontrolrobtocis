@@ -1,0 +1,32 @@
+{
+  "date_local": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "wheel": "right",
+  "method": "Thin paper strip wrapped around stationary tyre external tread; mark overlap, remove and read strip length with existing ruler",
+  "user_reply": "103mm左右，勒的比较紧，但是应该没什么误差",
+  "reported_length_mm": 103,
+  "qualifier": "approximately",
+  "fit_condition": "tight wrap reported",
+  "user_uncertainty_claim": "应该没什么误差",
+  "uncertainty_assessment": "Unquantified; user confidence is not independent uncertainty evidence. Tight wrap may deform tyre; alignment, overlap and paper effects remain. Net error direction unestablished.",
+  "conditional_geometry_from_reported_length": {
+    "diameter_mm": 32.78591827693044,
+    "radius_mm": 16.39295913846522
+  },
+  "comparison_with_reported_roll_spacing": {
+    "roll_spacing_mm": [
+      105,
+      106
+    ],
+    "roll_spacing_minus_tight_wrap_mm": [
+      2,
+      3
+    ],
+    "difference_attributed_to_slip": false
+  },
+  "repeat_plan": "Two separate rewraps on same right tyre, strip fully removed between observations, light conforming contact with no slack, indentation or skew; retain each raw reading separately.",
+  "raw_encoder_capture_synchronised": false,
+  "parameters_changed": false,
+  "firmware_uploaded": false,
+  "conclusion_status": "Retain as approximate tight-wrap observation, not accurate geometric calibration or identified error cause."
+}

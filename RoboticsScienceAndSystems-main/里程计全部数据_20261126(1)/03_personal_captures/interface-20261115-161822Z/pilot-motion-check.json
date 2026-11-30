@@ -1,0 +1,453 @@
+{
+  "status": "PASS_NOMINAL_TELEMETRY",
+  "scope": "Suspended-wheel powered pilot; telemetry cannot establish physical motion, ground distance or braking performance",
+  "complete_rows": 5998,
+  "fresh_encoder_rows": 5998,
+  "cached_stop_rows": 0,
+  "state_trace": [
+    {
+      "state": 1,
+      "name": "READY",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 0,
+      "first_command_ms": 169910,
+      "first_sample_ms": 169910
+    },
+    {
+      "state": 2,
+      "name": "PRESS_HELD",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 4618,
+      "first_command_ms": 216114,
+      "first_sample_ms": 216114
+    },
+    {
+      "state": 3,
+      "name": "DELAY",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 4677,
+      "first_command_ms": 216704,
+      "first_sample_ms": 216704
+    },
+    {
+      "state": 4,
+      "name": "RUNNING",
+      "reason": 0,
+      "reason_name": "NONE",
+      "row_index": 4877,
+      "first_command_ms": 218705,
+      "first_sample_ms": 218705
+    },
+    {
+      "state": 5,
+      "name": "STOPPED",
+      "reason": 3,
+      "reason_name": "COUNT_LIMIT",
+      "row_index": 4913,
+      "first_command_ms": 219065,
+      "first_sample_ms": 219065
+    }
+  ],
+  "final_stop_reason": "COUNT_LIMIT",
+  "nominal_count_or_time_stop": true,
+  "delay_to_running_ms_observed": 2001,
+  "running_to_stopped_ms_observed": 360,
+  "running_state_rows": 36,
+  "acknowledged_nonzero_snapshot_rows": 36,
+  "nonzero_attempts_final": 36,
+  "nonzero_attempt_events": [
+    {
+      "seq": 1,
+      "attempt_ms": 218705,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 2,
+      "attempt_ms": 218715,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 3,
+      "attempt_ms": 218725,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 4,
+      "attempt_ms": 218735,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 5,
+      "attempt_ms": 218745,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 6,
+      "attempt_ms": 218755,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 7,
+      "attempt_ms": 218765,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 8,
+      "attempt_ms": 218775,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 9,
+      "attempt_ms": 218785,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 10,
+      "attempt_ms": 218795,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 11,
+      "attempt_ms": 218805,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 12,
+      "attempt_ms": 218815,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 13,
+      "attempt_ms": 218825,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 14,
+      "attempt_ms": 218835,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 15,
+      "attempt_ms": 218845,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 16,
+      "attempt_ms": 218855,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 17,
+      "attempt_ms": 218865,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 18,
+      "attempt_ms": 218875,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 19,
+      "attempt_ms": 218885,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 20,
+      "attempt_ms": 218895,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 21,
+      "attempt_ms": 218905,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 22,
+      "attempt_ms": 218915,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 23,
+      "attempt_ms": 218925,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 24,
+      "attempt_ms": 218935,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 25,
+      "attempt_ms": 218945,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 26,
+      "attempt_ms": 218955,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 27,
+      "attempt_ms": 218965,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 28,
+      "attempt_ms": 218975,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 29,
+      "attempt_ms": 218985,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 30,
+      "attempt_ms": 218995,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 31,
+      "attempt_ms": 219005,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 32,
+      "attempt_ms": 219015,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 33,
+      "attempt_ms": 219025,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 34,
+      "attempt_ms": 219035,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 35,
+      "attempt_ms": 219045,
+      "result": 0,
+      "row_state": 4
+    },
+    {
+      "seq": 36,
+      "attempt_ms": 219055,
+      "result": 0,
+      "row_state": 4
+    }
+  ],
+  "post_stop_latched_duration_ms_observed": 10845,
+  "counts_entire_capture": {
+    "left_count": {
+      "first": 3,
+      "last": 132,
+      "min_raw": 3,
+      "max_raw": 132,
+      "net_unwrapped_counts": 129,
+      "cumulative_abs_counts": 129,
+      "positive_counts": 129,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 4,
+      "last_count_change_sample_ms": 219115,
+      "final_unchanged_observation_ms": 10795
+    },
+    "right_count": {
+      "first": 8,
+      "last": 121,
+      "min_raw": 8,
+      "max_raw": 121,
+      "net_unwrapped_counts": 113,
+      "cumulative_abs_counts": 113,
+      "positive_counts": 113,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 4,
+      "last_count_change_sample_ms": 219095,
+      "final_unchanged_observation_ms": 10815
+    }
+  },
+  "counts_within_RUNNING_samples": {
+    "left_count": {
+      "first": 3,
+      "last": 120,
+      "min_raw": 3,
+      "max_raw": 120,
+      "net_unwrapped_counts": 117,
+      "cumulative_abs_counts": 117,
+      "positive_counts": 117,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 4,
+      "last_count_change_sample_ms": 219055,
+      "final_unchanged_observation_ms": 0
+    },
+    "right_count": {
+      "first": 8,
+      "last": 111,
+      "min_raw": 8,
+      "max_raw": 111,
+      "net_unwrapped_counts": 103,
+      "cumulative_abs_counts": 103,
+      "positive_counts": 103,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 4,
+      "last_count_change_sample_ms": 219055,
+      "final_unchanged_observation_ms": 0
+    }
+  },
+  "counts_first_RUNNING_to_first_fresh_STOPPED_sample": {
+    "left_count": {
+      "first": 3,
+      "last": 124,
+      "min_raw": 3,
+      "max_raw": 124,
+      "net_unwrapped_counts": 121,
+      "cumulative_abs_counts": 121,
+      "positive_counts": 121,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 4,
+      "last_count_change_sample_ms": 219065,
+      "final_unchanged_observation_ms": 0
+    },
+    "right_count": {
+      "first": 8,
+      "last": 114,
+      "min_raw": 8,
+      "max_raw": 114,
+      "net_unwrapped_counts": 106,
+      "cumulative_abs_counts": 106,
+      "positive_counts": 106,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 4,
+      "last_count_change_sample_ms": 219065,
+      "final_unchanged_observation_ms": 0
+    }
+  },
+  "counts_after_first_fresh_STOPPED_sample": {
+    "left_count": {
+      "first": 124,
+      "last": 132,
+      "min_raw": 124,
+      "max_raw": 132,
+      "net_unwrapped_counts": 8,
+      "cumulative_abs_counts": 8,
+      "positive_counts": 8,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 4,
+      "last_count_change_sample_ms": 219115,
+      "final_unchanged_observation_ms": 10795
+    },
+    "right_count": {
+      "first": 114,
+      "last": 121,
+      "min_raw": 114,
+      "max_raw": 121,
+      "net_unwrapped_counts": 7,
+      "cumulative_abs_counts": 7,
+      "positive_counts": 7,
+      "negative_counts": 0,
+      "largest_abs_sample_increment": 4,
+      "last_count_change_sample_ms": 219095,
+      "final_unchanged_observation_ms": 10815
+    }
+  },
+  "count_window_note": "The final run-to-stop sample interval can straddle the zero command; later count motion may include coast or handling and is not identified solely from telemetry.",
+  "timing_note": "Observed state/request timestamps are sampled software events, not independently measured actuator response latency.",
+  "sample_interval_ms": {
+    "min": 10,
+    "max": 11,
+    "mean": 10.005002501250626
+  },
+  "first_row": {
+    "sample_ms": 169910,
+    "command_ms": 169910,
+    "left_count": 3,
+    "right_count": 8,
+    "state": 1,
+    "reason": 0,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 169910
+  },
+  "last_row": {
+    "sample_ms": 229910,
+    "command_ms": 229910,
+    "left_count": 132,
+    "right_count": 121,
+    "state": 5,
+    "reason": 3,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 36,
+    "nz_attempt_ms": 219055,
+    "nz_result": 0,
+    "zero_attempt_ms": 229910
+  },
+  "boundary_lines_preserved_and_excluded": [
+    {
+      "line": 1,
+      "text": "169900,169900,3,8,1,0,0,0,1,1,0,0,0,0,0,3,169900",
+      "reason": "unanchored first line"
+    }
+  ],
+  "errors": [],
+  "observations": [],
+  "program_banner_observed": false,
+  "raw_sha256": "c50a1eb5d31f203e81fe463545c5f72f4bc4ad3e9235ee004556c01def92053e",
+  "capture_application_bytes_written": 0,
+  "serial_closed_by_capture_finally": true,
+  "physical_wheel_observation": "Requires separate user report; not inferable from request ACK or counts alone",
+  "physical_running_button_stop_validated": false,
+  "ground_distance_validated": false
+}

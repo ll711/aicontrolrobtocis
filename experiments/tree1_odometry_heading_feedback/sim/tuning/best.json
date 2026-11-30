@@ -1,0 +1,875 @@
+{
+ "best": {
+  "tree1.fb.gateDeg": 40,
+  "tree1.fb.exitDeg": 8,
+  "tree1.fb.exitRateDegS": 30,
+  "tree1.fb.predictS": 0.11,
+  "tree1.fb.cornerPreviewM": 0.03,
+  "tree1.fb.cornerMinScale": 0.6,
+  "tree1.fb.lookaheadTimeS": 0.2,
+  "tree1.fb.lookaheadMaxM": 0.04
+ },
+ "history": [
+  {
+   "stage": 0,
+   "ranking": [
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.599313058378308,
+     "time": 8.351515151515152,
+     "overshoot": 8.862790678314001,
+     "heading_rmse": 16.712072374208525,
+     "switches": 274,
+     "stalls": 690,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.460028349869766
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 50,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 4.516179672740444,
+     "time": 9.13939393939394,
+     "overshoot": 11.491149536105794,
+     "heading_rmse": 18.049431262060093,
+     "switches": 170,
+     "stalls": 831,
+     "releases": 0,
+     "runs": 66,
+     "J": 5.547706846515431
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 60,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 6.140042355989252,
+     "time": 10.374242424242425,
+     "overshoot": 13.46498385494051,
+     "heading_rmse": 19.607476307031284,
+     "switches": 92,
+     "stalls": 983,
+     "releases": 0,
+     "runs": 66,
+     "J": 7.332003669948398
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 30,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.65636225429574,
+     "time": 8.417424242424243,
+     "overshoot": 9.071335672080997,
+     "heading_rmse": 17.415951285734636,
+     "switches": 332,
+     "stalls": 832,
+     "releases": 3,
+     "runs": 66,
+     "J": 34.53080025002101
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 25,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.185134654640354,
+     "time": 8.497727272727271,
+     "overshoot": 8.167119496792584,
+     "heading_rmse": 17.199913738080827,
+     "switches": 410,
+     "stalls": 936,
+     "releases": 5,
+     "runs": 66,
+     "J": 54.01837699311634
+    }
+   ]
+  },
+  {
+   "stage": 1,
+   "ranking": [
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 15,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.599313058378308,
+     "time": 8.351515151515152,
+     "overshoot": 8.862790678314001,
+     "heading_rmse": 16.712072374208525,
+     "switches": 274,
+     "stalls": 690,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.460028349869766
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.599313058378308,
+     "time": 8.351515151515152,
+     "overshoot": 8.862790678314001,
+     "heading_rmse": 16.712072374208525,
+     "switches": 274,
+     "stalls": 690,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.460028349869766
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 4,
+      "tree1.fb.exitRateDegS": 60,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.634498615150598,
+     "time": 8.386363636363637,
+     "overshoot": 9.5652711741473,
+     "heading_rmse": 16.747532164208604,
+     "switches": 270,
+     "stalls": 747,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.532080355676144
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 4,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.6270214114212336,
+     "time": 8.621969696969698,
+     "overshoot": 10.475999818250138,
+     "heading_rmse": 16.863438181632116,
+     "switches": 268,
+     "stalls": 749,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.5819198871822255
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 4,
+      "tree1.fb.exitRateDegS": 15,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.6270214114212336,
+     "time": 8.622727272727273,
+     "overshoot": 10.475999818250138,
+     "heading_rmse": 16.863438181632116,
+     "switches": 268,
+     "stalls": 749,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.581957765970104
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 12,
+      "tree1.fb.exitRateDegS": 15,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.771794267375263,
+     "time": 8.281060606060606,
+     "overshoot": 8.56671172473239,
+     "heading_rmse": 16.732618160359806,
+     "switches": 270,
+     "stalls": 645,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.614182883914913
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 12,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.771794267375263,
+     "time": 8.281060606060606,
+     "overshoot": 8.56671172473239,
+     "heading_rmse": 16.732618160359806,
+     "switches": 270,
+     "stalls": 645,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.614182883914913
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 60,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.7658303177906594,
+     "time": 8.208333333333334,
+     "overshoot": 8.8385019996216,
+     "heading_rmse": 16.816104581968595,
+     "switches": 268,
+     "stalls": 683,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.618172084438406
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 12,
+      "tree1.fb.exitRateDegS": 60,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 4.031259096025033,
+     "time": 8.219696969696969,
+     "overshoot": 8.624508992934665,
+     "heading_rmse": 16.88910061024499,
+     "switches": 274,
+     "stalls": 653,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.873469394156615
+    }
+   ]
+  },
+  {
+   "stage": 2,
+   "ranking": [
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.5619606411857334,
+     "time": 8.50151515151515,
+     "overshoot": 8.632410795824583,
+     "heading_rmse": 17.247475189371446,
+     "switches": 270,
+     "stalls": 747,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.41865693855272
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.08,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.599313058378308,
+     "time": 8.351515151515152,
+     "overshoot": 8.862790678314001,
+     "heading_rmse": 16.712072374208525,
+     "switches": 274,
+     "stalls": 690,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.460028349869766
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.05,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.66467062768669,
+     "time": 8.363636363636363,
+     "overshoot": 8.987329479447308,
+     "heading_rmse": 16.552793634775743,
+     "switches": 270,
+     "stalls": 706,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.532218919840874
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.0,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 2,
+     "rms": 3.659038370587888,
+     "time": 8.136363636363637,
+     "overshoot": 8.841073156408429,
+     "heading_rmse": 16.28508532871694,
+     "switches": 270,
+     "stalls": 670,
+     "releases": 0,
+     "runs": 66,
+     "J": 24.507910210226488
+    }
+   ]
+  },
+  {
+   "stage": 3,
+   "ranking": [
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.5405514226107173,
+     "time": 8.442424242424243,
+     "overshoot": 8.867183513434545,
+     "heading_rmse": 17.3949499060586,
+     "switches": 274,
+     "stalls": 763,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.406031810403657
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.5619606411857334,
+     "time": 8.50151515151515,
+     "overshoot": 8.632410795824583,
+     "heading_rmse": 17.247475189371446,
+     "switches": 270,
+     "stalls": 747,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.41865693855272
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.06,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.5413610992338267,
+     "time": 8.612121212121211,
+     "overshoot": 9.406020140969138,
+     "heading_rmse": 16.92090500980871,
+     "switches": 274,
+     "stalls": 746,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.442268166888344
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.45,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.6452035203246633,
+     "time": 8.781060606060606,
+     "overshoot": 9.411202766608959,
+     "heading_rmse": 17.372411077022008,
+     "switches": 244,
+     "stalls": 861,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.554816688958142
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.06,
+      "tree1.fb.cornerMinScale": 0.45,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.628603742950178,
+     "time": 9.43560606060606,
+     "overshoot": 9.781383915604497,
+     "heading_rmse": 16.86504094468404,
+     "switches": 238,
+     "stalls": 983,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.5894532417607055
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.45,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.7827856061206226,
+     "time": 8.967424242424244,
+     "overshoot": 9.604995409196484,
+     "heading_rmse": 17.113978420967435,
+     "switches": 234,
+     "stalls": 873,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.711406588701659
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 0.8,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.910447543950917,
+     "time": 7.8500000000000005,
+     "overshoot": 9.440071755714621,
+     "heading_rmse": 16.959565171688457,
+     "switches": 298,
+     "stalls": 570,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.774951131736649
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.06,
+      "tree1.fb.cornerMinScale": 0.8,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 4.032967824189588,
+     "time": 7.8568181818181815,
+     "overshoot": 9.885330470341353,
+     "heading_rmse": 16.947991798486356,
+     "switches": 300,
+     "stalls": 579,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.920075256797564
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 1.0,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 4.256472625365658,
+     "time": 7.84621212121212,
+     "overshoot": 10.599324844176664,
+     "heading_rmse": 17.19911027016267,
+     "switches": 316,
+     "stalls": 590,
+     "releases": 0,
+     "runs": 66,
+     "J": 5.178749473635098
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.04,
+      "tree1.fb.cornerMinScale": 1.0,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 4.256472625365658,
+     "time": 7.84621212121212,
+     "overshoot": 10.599324844176664,
+     "heading_rmse": 17.19911027016267,
+     "switches": 316,
+     "stalls": 590,
+     "releases": 0,
+     "runs": 66,
+     "J": 5.178749473635098
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.06,
+      "tree1.fb.cornerMinScale": 1.0,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 4.256472625365658,
+     "time": 7.84621212121212,
+     "overshoot": 10.599324844176664,
+     "heading_rmse": 17.19911027016267,
+     "switches": 316,
+     "stalls": 590,
+     "releases": 0,
+     "runs": 66,
+     "J": 5.178749473635098
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.8,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.5834560389683503,
+     "time": 8.061363636363636,
+     "overshoot": 8.990021365820573,
+     "heading_rmse": 17.594520375718968,
+     "switches": 298,
+     "stalls": 743,
+     "releases": 1,
+     "runs": 66,
+     "J": 14.43602528907756
+    }
+   ]
+  },
+  {
+   "stage": 4,
+   "ranking": [
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.2,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.4995207423847594,
+     "time": 8.467424242424244,
+     "overshoot": 8.634913729947261,
+     "heading_rmse": 17.73590347285225,
+     "switches": 274,
+     "stalls": 803,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.354637641003334
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.03
+     },
+     "fails": 0,
+     "rms": 3.506742893932617,
+     "time": 8.413636363636362,
+     "overshoot": 8.614436717980794,
+     "heading_rmse": 17.159842272545994,
+     "switches": 274,
+     "stalls": 739,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.358146548013475
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.15,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.5405514226107173,
+     "time": 8.442424242424243,
+     "overshoot": 8.867183513434545,
+     "heading_rmse": 17.3949499060586,
+     "switches": 274,
+     "stalls": 763,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.406031810403657
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.1,
+      "tree1.fb.lookaheadMaxM": 0.03
+     },
+     "fails": 0,
+     "rms": 3.5842292836352754,
+     "time": 8.42651515151515,
+     "overshoot": 8.946013495010716,
+     "heading_rmse": 17.1581093957126,
+     "switches": 274,
+     "stalls": 738,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.452855715961569
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.1,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.5842292836352754,
+     "time": 8.42651515151515,
+     "overshoot": 8.946013495010716,
+     "heading_rmse": 17.1581093957126,
+     "switches": 274,
+     "stalls": 738,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.452855715961569
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.0,
+      "tree1.fb.lookaheadMaxM": 0.03
+     },
+     "fails": 0,
+     "rms": 3.58362399231109,
+     "time": 8.434848484848484,
+     "overshoot": 9.055919809586545,
+     "heading_rmse": 17.050376778919336,
+     "switches": 276,
+     "stalls": 732,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.458162407032841
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.0,
+      "tree1.fb.lookaheadMaxM": 0.04
+     },
+     "fails": 0,
+     "rms": 3.58362399231109,
+     "time": 8.434848484848484,
+     "overshoot": 9.055919809586545,
+     "heading_rmse": 17.050376778919336,
+     "switches": 276,
+     "stalls": 732,
+     "releases": 0,
+     "runs": 66,
+     "J": 4.458162407032841
+    },
+    {
+     "config": {
+      "tree1.fb.gateDeg": 40,
+      "tree1.fb.exitDeg": 8,
+      "tree1.fb.exitRateDegS": 30,
+      "tree1.fb.predictS": 0.11,
+      "tree1.fb.cornerPreviewM": 0.03,
+      "tree1.fb.cornerMinScale": 0.6,
+      "tree1.fb.lookaheadTimeS": 0.2,
+      "tree1.fb.lookaheadMaxM": 0.03
+     },
+     "fails": 0,
+     "rms": 3.560312702753447,
+     "time": 8.412121212121214,
+     "overshoot": 8.582905306856484,
+     "heading_rmse": 17.616731293230036,
+     "switches": 274,
+     "stalls": 774,
+     "releases": 1,
+     "runs": 66,
+     "J": 14.41006402870233
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "status": "FROZEN_FROM_CONFIRMED_CAL01",
+  "calibration_id": "CAL01",
+  "calibration_capture": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261124-173556Z",
+  "calibration_raw_sha256": "F18BD5AACE44B73FAB309F91E591D7B1BDF212DDEA7B96EA08B0CD892BA64762",
+  "calibration_started_utc": "2026-11-24T17:35:56.7611810Z",
+  "calibration_last_sequence": 5520,
+  "calibration_last_t0_us": 55242333,
+  "source_sha256": {
+    "analysis": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+    "decoder": "7C0D1F42748B8CA4888CEB6574995A40D5AD79310021B533FB38E16E8C451401",
+    "rotation_core": "A0E600F7747796E54BAC6DCD122A5300C518F8E15C7FC4CE250941F3F47CDAD8",
+    "calibration_entry": "AFF7004E7924B1B1E677E6AD51B28B5274D56D10E8CCEEE67F250415D32C0638",
+    "rotation_entry": "777145C8C0698AECB4258F54CB792574A19EF5CE81E6D52CF24EAC2E61EBB46D",
+    "source_inventory": "C01CA761E2F356BCB114E2E5A505CCE15F596A297152E5B2483EE557BE26C049",
+    "sketch/LoggerTransport.h": "8A19F23053401348A7AB488D6963B25EF4E400F03CD66F401F00C8C8D4238D68",
+    "sketch/Odometry_Encoder_Gyro_Logger_LED.ino": "683B219E19E069E6205F68E546FB382963EF37F807DB9E20D8D76F8FFC597FBE"
+  },
+  "firmware_source": {
+    "sketch_dir": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\Odometry_Encoder_Gyro_Logger_LED",
+    "main_ino": "Odometry_Encoder_Gyro_Logger_LED.ino",
+    "firmware_files": [
+      "LoggerTransport.h",
+      "Odometry_Encoder_Gyro_Logger_LED.ino"
+    ],
+    "scope": "Sketch sources and analysis dependencies on disk. Link deployment evidence and board identity separately."
+  },
+  "boot_context": "RSS_LED_ZERO_20261125_postflash",
+  "bias_z_dps": -4.098368410298325,
+  "bias_z_raw_LSB": -468.3849611769514,
+  "fit_method": "Arithmetic mean of clean valid CAL01 Z only; no validation records used",
+  "nominal_factor_dps_per_LSB": 0.00875,
+  "valid_rows": 2447,
+  "continuous_span_us": 24982027,
+  "physical_report": "两段都静止，现已对准0°、纸固定、USB有余量",
+  "frozen_at_utc": "2026-11-24T17:37:52.120276+00:00",
+  "yaw_mapping_validated": false,
+  "firmware_bias_applied": false
+}

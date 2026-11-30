@@ -1,0 +1,23 @@
+{
+  "date_local": "2026-11-05",
+  "user_report": "Wheel outside diameter including rubber tyre approximately32mm, measured with a1mm-division ruler",
+  "physical_diameter_approx_mm": 32,
+  "ruler_division_mm": 1,
+  "measured_wheel_side": null,
+  "measurement_uncertainty_mm": null,
+  "status": "alternative cause under investigation; no parameter changed",
+  "identified_quantity": "millimetres per count k=2*pi*r/N",
+  "deployed_model": {"radius_mm": 16.85, "counts_per_wheel_revolution": 358.3, "wheel_separation_mm": 90},
+  "equivalent_model_if_radius16": {"radius_mm": 16, "counts_per_wheel_revolution": 340.22551928783383, "wheel_separation_mm": 90},
+  "equivalent_cpr_is_measured": false,
+  "scale_multiplier_vs_original": 1.053125,
+  "upper_layer_review": "No observed count scaling, repeated-accumulation, radius/diameter, average-of-two-wheels or dt factor bug. Independent replay agrees with logged local-frame pose.",
+  "unresolved": ["Actual count-to-wheel-revolution relationship", "Bottom-controller missed or misdecoded encoder transitions", "Ground wheel rolling/sliding and effective contact", "External reference and alignment bias"],
+  "health_scope": "I2C snapshot/model/serial-output checks; not bottom-level quadrature pulse-loss diagnostics",
+  "planned_diagnostic": "Raw accumulated counts for manually observed three complete wheel revolutions, wheels raised, battery off; no physical-pose claim",
+  "diagnostic_started": true,
+  "diagnostic_update_date": "2026-11-12",
+  "diagnostic_session": "../cpr-diagnostic-20261112/session.json",
+  "diagnostic_result": "Left/right three forward revolutions produced+1083/+1071 raw counts, conditional361/357 counts perturn. Closer to358.3 than340.23; approximate alignment and single-trial unloaded conditions limit inference. Do not replace parameters or infer actual physical radius.",
+  "manufacturer_source": "https://www.pololu.com/docs/0J83/5.4"
+}

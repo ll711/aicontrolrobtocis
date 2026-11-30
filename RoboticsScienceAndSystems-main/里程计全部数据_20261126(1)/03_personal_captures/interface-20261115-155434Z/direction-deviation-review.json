@@ -1,0 +1,140 @@
+{
+  "status": "NONCONFORMING_TRIAL_RETAINED_NOT_A_SUSPENDED_DIRECTION_PASS",
+  "capture": "interface-20261115-155434Z",
+  "raw_sha256": "9dde58dcc96ed6b2e78927d8d8e73543df90ee0813d5c8c6f13cf077cc57a792",
+  "original_analyzer": "pilot-motion-check.json retained unchanged; whole-record timestamp checks fail across reboot",
+  "epochs": [
+    {
+      "epoch": 1,
+      "rows": 3292,
+      "state_trace": [
+        {
+          "state": 1,
+          "reason": 0,
+          "command_ms": 70331
+        },
+        {
+          "state": 2,
+          "reason": 0,
+          "command_ms": 93302
+        },
+        {
+          "state": 3,
+          "reason": 0,
+          "command_ms": 94042
+        },
+        {
+          "state": 4,
+          "reason": 0,
+          "command_ms": 96043
+        },
+        {
+          "state": 5,
+          "reason": 8,
+          "command_ms": 96344
+        }
+      ],
+      "first_sample_ms": 70331,
+      "last_sample_ms": 103257,
+      "run_to_stop_ms": 301,
+      "latched_stop_ms_within_epoch": 6913,
+      "first_counts": [
+        131,
+        121
+      ],
+      "stop_counts": [
+        131,
+        121
+      ],
+      "last_counts": [
+        131,
+        121
+      ],
+      "nonzero_attempts": 30,
+      "all_nonzero_attempt_rows_ack": true,
+      "health_max": {
+        "motor_fail": 0,
+        "encoder_fail": 0,
+        "dropped_rows": 0
+      },
+      "final_reason": 8
+    },
+    {
+      "epoch": 2,
+      "rows": 2622,
+      "state_trace": [
+        {
+          "state": 0,
+          "reason": 0,
+          "command_ms": 18
+        },
+        {
+          "state": 1,
+          "reason": 0,
+          "command_ms": 48
+        },
+        {
+          "state": 2,
+          "reason": 0,
+          "command_ms": 5378
+        },
+        {
+          "state": 3,
+          "reason": 0,
+          "command_ms": 6099
+        },
+        {
+          "state": 4,
+          "reason": 0,
+          "command_ms": 8100
+        },
+        {
+          "state": 5,
+          "reason": 3,
+          "command_ms": 8700
+        }
+      ],
+      "first_sample_ms": 18,
+      "last_sample_ms": 26239,
+      "run_to_stop_ms": 600,
+      "latched_stop_ms_within_epoch": 17539,
+      "first_counts": [
+        131,
+        121
+      ],
+      "stop_counts": [
+        251,
+        234
+      ],
+      "last_counts": [
+        255,
+        237
+      ],
+      "nonzero_attempts": 60,
+      "all_nonzero_attempt_rows_ack": true,
+      "health_max": {
+        "motor_fail": 0,
+        "encoder_fail": 0,
+        "dropped_rows": 0
+      },
+      "final_reason": 3
+    }
+  ],
+  "boot_message_observed": "rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)",
+  "reset_label_limitation": "POWERON text alone does not establish cause; user separately confirms pressing reset before actual motion",
+  "user_reports": [
+    "向前移动（车往前走）",
+    "已关闭电池",
+    "转动前又按过小圆复位按片",
+    "轮子接触了桌面或地面，车身实际移动了",
+    "用手拿着"
+  ],
+  "battery_off_reported": true,
+  "serial_closed": true,
+  "actual_contact_timing_not_measured": true,
+  "left_wheel_top_direction_independently_confirmed": false,
+  "right_direction_confirmed": false,
+  "first_stall_reason_not_diagnosed": "No count progress under requested PWM; cannot distinguish power state, blocked wheel or stale count solely from these logs",
+  "scope_deviation": "Intended suspended-only single run; actual manual reset plus two starts and ground/table contact",
+  "next": "No new actuation now. Adjust support/handholding with battery off; verify both wheels stay clear of surface/fingers while operating controls. No parameter change/upload."
+}

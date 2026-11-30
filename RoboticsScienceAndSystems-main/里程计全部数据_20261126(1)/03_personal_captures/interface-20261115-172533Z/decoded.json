@@ -1,0 +1,23 @@
+{
+  "rows": 2501,
+  "epochs": 1,
+  "metadata": [],
+  "events": [],
+  "rejected_fragments": [
+    {
+      "line": 1,
+      "reason": "unanchored_first_line",
+      "raw_hex": "303163342c306332342c30303030303137342c30303030303163652c303236662c666436652c666539392c33662c30362c303030302c303030302c303030302c303030300a"
+    },
+    {
+      "line": 2503,
+      "reason": "partial_last_line",
+      "raw_hex": "30303030633732652c31653638393439612c303163322c303163332c306332342c30303030303137342c30303030303163652c303236612c666432352c666539"
+    }
+  ],
+  "sensor_updates_missed": "UNKNOWN: no FIFO, hardware sample sequence, or source timestamp",
+  "time_limitation": "Unwrapped only within continuous capture epochs; gaps >=2^31 us ambiguous; first wrap count unknown",
+  "physical_validation": false,
+  "invalid_raw_values_are_placeholders": true,
+  "input_path": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261115-172533Z\\serial-raw.bin"
+}

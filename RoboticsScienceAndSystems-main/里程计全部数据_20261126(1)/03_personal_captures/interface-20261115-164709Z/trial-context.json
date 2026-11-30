@@ -1,0 +1,16 @@
+{
+  "trial_id": "forward100-02",
+  "capture": "interface-20261115-164709Z",
+  "date_local": "2026-11-16",
+  "start_nominal_mm": 0,
+  "actual_endpoint_mm": 100,
+  "actual_endpoint_qualifier": "approximately; user said 100mm左右",
+  "user_observation": "100mm左右，无其他问题",
+  "condition_confirmation": "No other problems reported in reply to paper movement/yaw/slip/cable question; not an independent measurement of zero slip or heading",
+  "readiness_reply": "另，已经准备好",
+  "reference_point": "same central nose point aligned from above",
+  "surface": "paper on wooden table",
+  "battery_off": true,
+  "trial_role": "validation of historical fixed geometry, not refit",
+  "physical_heading_measured": false
+}

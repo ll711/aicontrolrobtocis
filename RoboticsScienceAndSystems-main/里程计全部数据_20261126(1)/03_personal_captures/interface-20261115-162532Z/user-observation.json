@@ -1,0 +1,13 @@
+{
+  "capture": "interface-20261115-162532Z",
+  "date_local": "2026-11-16",
+  "timezone": "Asia/Shanghai",
+  "user_reply": "朝车头；全程悬空、未复位，自行停止，电池已关闭",
+  "observed_wheel": "right",
+  "observation_reference": "Initial upper wheel mark moved toward robot nose",
+  "wheel_ground_contact_user_reported": false,
+  "reset_during_capture_user_reported": false,
+  "automatic_stop_user_reported": true,
+  "battery_off_after_trial_user_reported": true,
+  "scope": "Suspended right-wheel direction observation and bounded automatic stop; no ground straightness or physical running-button braking validation"
+}

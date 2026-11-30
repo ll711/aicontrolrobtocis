@@ -1,0 +1,38 @@
+{
+  "purpose": "Manual-push functional check of encoder acquisition and local odometry reporting",
+  "date": "2026-10-29",
+  "power_condition": "Battery supply OFF, USB-C connected; inherited user-confirmed setup",
+  "requested_action": "Gently push forward approximately 100-200 mm once, then stop; this is an instruction, not a measured distance",
+  "user_reported_action": "Moved forward and stopped; later explicitly confirmed multiple pushes",
+  "physical_distance_measured": false,
+  "physical_angle_measured": false,
+  "rotations_or_repositioning_confirmed": null,
+  "code_parameters_changed": false,
+  "uploaded_during_this_capture_task": false,
+  "local_pose_reset_before_capture": false,
+  "record_interpretation": "One continuous acquisition containing multiple uncontrolled movements; not independent calibration repetitions",
+  "valid_readings": 7498,
+  "net_left_count_change": 2489,
+  "net_right_count_change": 2783,
+  "nominal_model_signed_center_travel_mm": 739.602633,
+  "logged_heading_change_deg": 52.5146,
+  "nominal_estimates_are_not_ground_truth": true,
+  "final_no_count_change_seconds": 24.693,
+  "health_counters_observed": {
+    "encoder_fail": 0,
+    "model_fail": 0,
+    "dropped_rows": 0,
+    "stop_fail": 0
+  },
+  "euler_formula_checks": {
+    "method": "Independent recomputation of observed adjacent rows, not physical accuracy validation",
+    "pairs": 7497,
+    "mismatches_within_float_tolerance": 0
+  },
+  "remaining_validation": [
+    "Physical left/right channel mapping",
+    "Isolated forward/reverse and rotation signs",
+    "External measured distance/heading",
+    "Geometry calibration and independent validation"
+  ]
+}

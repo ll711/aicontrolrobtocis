@@ -1,0 +1,3 @@
+﻿source_kind,motor_dynamics,policy,route,gain,seconds,goal_error_mm,cross_track_rms_mm,cross_track_max_mm,source_csv_line,source_url
+headless_route_simulation,ideal,deployed,right_angle,1.0,12.9,4.7139183,6.496500757150683,13.712844848999993,20,https://github.com/ll711/aicontrolrobtocis/blob/57b0a6300dd1714adc9326031f95b8e3159a6d8b/RoboticsScienceAndSystems-main/simulation-results/dynamics-calibration/route_metrics.csv#L20
+headless_route_simulation,calibrated,deployed,right_angle,1.0,6.65,4.556685842,9.191735265456956,17.972061157000013,683,https://github.com/ll711/aicontrolrobtocis/blob/57b0a6300dd1714adc9326031f95b8e3159a6d8b/RoboticsScienceAndSystems-main/simulation-results/dynamics-calibration/route_metrics.csv#L683

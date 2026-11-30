@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-10-29T13:53:52.5585709Z",
+  "port": "COM14",
+  "baud": 115200,
+  "duration_seconds": 3,
+  "dtr_asserted": false,
+  "rts_asserted": false,
+  "application_bytes_written": 0,
+  "bytes_received": 0,
+  "nonempty_lines": 0,
+  "first_lines": [],
+  "last_lines": [],
+  "output_directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-135352Z"
+}

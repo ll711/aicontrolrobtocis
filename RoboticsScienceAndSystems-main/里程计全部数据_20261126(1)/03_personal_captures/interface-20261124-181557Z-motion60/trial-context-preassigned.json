@@ -1,0 +1,60 @@
+{
+  "trial_id": "turn-held_out-ccw02",
+  "role": "held_out",
+  "reference_angle_deg": 180,
+  "reference_start_heading_deg": 0,
+  "reference_end_heading_deg": 180,
+  "direction": "counterclockwise viewed from above",
+  "role_assigned_before_capture": true,
+  "assigned_utc": "2026-11-24T18:14:14.588012+00:00",
+  "boot_context": "RSS_LED_ZERO_20261125_postflash",
+  "bias_manifest": "../interface-20261124-173556Z/stationary-CAL01-bias.json",
+  "battery_off": true,
+  "physical_outcome": {
+    "status": "pending"
+  },
+  "geometry": {
+    "radius_mm": 16.85,
+    "cpr": 358.3,
+    "wheel_separation_mm": 90
+  },
+  "purpose": [
+    "held-out wheelbase validation",
+    "fixed-bias gyro comparison; no per-trial sign fitting"
+  ],
+  "independent_angle_reference": "Printed cardinal axes, two-point longitudinal chassis alignment; uncalibrated precision",
+  "gyro_yaw_relation": "First CCW turn supports native positive Z with positive CCW yaw; opposite turn consistent. This is not a quantified scale/absolute-accuracy verification.",
+  "attempt": 2,
+  "session_id": "heldout-20261125",
+  "bias_manifest_sha256": "6103631040248ABC0B2341FF4D7C016E40BBFEFDE7E537C452AD1AE24231B5A1",
+  "original_preassignment": {
+    "file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\individual-completion-20261116\\turn-held_out-ccw02-context.json",
+    "sha256": "2F1D6AFD740C94B2ADB6032DC8D4A733922CCA5F513E30950DDACC57DEC2FC79",
+    "role_angle_geometry_preserved": true,
+    "assigned_utc": "2026-11-15T17:47:20.355467+00:00"
+  },
+  "candidate_manifest_sha256": "870F18F8E7350FA629510910051E1A36F9656365A56CC6AF24AC381DE37A7BD9",
+  "frozen_candidate_wheelbase_mm": 86.88825006977393,
+  "start_readiness_policy": "Requires prior record endpoint confirmation or separate readiness before capture; this preassigned file is not a readiness report.",
+  "current_surface": "Fixed printed paper; supporting surface for this session not independently recorded",
+  "timing_protocol": {
+    "multiple_turns": "flag for review; never recenter on a later event",
+    "no_event_timeout_s": 120,
+    "reference": "Start at approximate printed 0 degrees, pass upper 90-degree direction, end facing approximate 180 degrees; sign viewed from above.",
+    "name": "chat-first-encoder-motion-60-v1",
+    "earliest_event": "First healthy frame at least 4 counts from initial baseline on either wheel, no direction or angle selection",
+    "fixed_device_time_span_relative_to_event_s": [
+      -5,
+      55
+    ],
+    "parent_raw": "preserve all",
+    "initial_stationary_s": 5
+  },
+  "sequence_in_session": 3,
+  "prior_attempt": {
+    "capture": "interface-20261124-181154Z",
+    "reason": "The preassigned 60-second window triggered before the intended manual turn; captured delta left +5, right 0. User completed a physical turn; this window does not cover it. No sensor fault inferred.",
+    "qualified_held_out_input": false,
+    "context_sha256": "F44AB1259953B65CCE6CB7F380C7EBE67087DA7B216A7DE86BB86C548E0A3351"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "state": "WINDOW_AVAILABLE",
+  "event_sequence": 251213,
+  "event_parent_elapsed_sec": 82.201997,
+  "requested_device_interval_us": [
+    2508401315,
+    2568401315
+  ],
+  "tail_remaining_sec": 0.0,
+  "byte_range_half_open": [
+    709964,
+    1261780
+  ],
+  "framing_line": 7718,
+  "first_sequence": 250714,
+  "last_sequence": 256710,
+  "selected_rows": 5997,
+  "analysed_device_span_seconds": 59.990008,
+  "pre_window_encoder_change_rows": 0,
+  "post_window_encoder_change_rows": 0,
+  "protocol": "chat-first-encoder-motion-60-v1",
+  "parent_capture": "E:\\\u8bfe\u7a0b\u5b58\u50a8\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261124-181557Z",
+  "parent_raw_sha256": "BE461099C4AAD5B0593C880F5BEEB1A54BFC2524FCA9B2A385C1725203BDDE72",
+  "raw_sha256": "6EAF873D1E71C316FC8A5EACC43C1AC1990E3466C63CB8305664028A1A3A5264",
+  "selector_sha256": "F10FAC539717586C5B7782DE24EA73F96493C7B7ABEEB73CA6186537D4AB51B0",
+  "context_sha256": "5AD2D215C3598F40A71928D3BD605093890BB51A3FC304BE0CE577E84AACEAD2",
+  "parent_metadata_sha256": "B89BFF92AB9B08C0E1E2ADB9BE941D1FEFABE611F68E27679DD1725BBD5BE9FA",
+  "started_utc": "2026-11-24T18:15:57.6860401Z",
+  "started_utc_meaning": "Real host UTC for parent recording start (lower bound on selected start); per-row host receipt UTC unavailable.",
+  "duration_seconds": 60,
+  "duration_basis": "Preassigned 60 s device interval; actual sample span recorded separately.",
+  "serial_closed": true,
+  "application_bytes_written": 0,
+  "bytes_received": 551816,
+  "port": "COM14",
+  "baud": 115200,
+  "output_directory": "E:\\\u8bfe\u7a0b\u5b58\u50a8\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261124-181557Z-motion60",
+  "qualification": "Pending existing analyser, boundary checks and independent physical observation"
+}

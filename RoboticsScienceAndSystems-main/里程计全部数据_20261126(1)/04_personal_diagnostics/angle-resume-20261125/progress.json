@@ -1,0 +1,208 @@
+{
+  "date_local": "2026-11-25",
+  "last_updated_utc": "2026-11-24T17:52:43.943466+00:00",
+  "status": "TRAINING_COMPLETE_CANDIDATE_FROZEN_OFFLINE",
+  "paused": false,
+  "capture_running": false,
+  "serial_closed": true,
+  "boot_context": "RSS_LED_ZERO_20261125_postflash",
+  "previous_paused_checkpoint": "../angle-resume-20261119/session.json",
+  "geometry": {
+    "radius_mm": 16.85,
+    "cpr": 358.3,
+    "baseline_track_mm": 90
+  },
+  "deployment": {
+    "file": "../logger-led-20261125/hardware-deployment.json",
+    "sha256": "5B32CD76B72D987EA824540F9FC79DC4A18E847932C4934EBF91A806C5919DE8",
+    "application_sha256": "DE219564B337BE672BA967A0CCCB1BD543A7F53B2536508F1DA874AD4592BF95",
+    "written_region": "application 0x10000",
+    "board": "M5StampC3",
+    "battery_usb_observation": "top USB, battery off confirmed",
+    "user_led_observation_exact": "能看到，方片已常亮"
+  },
+  "stationary_records": [
+    {
+      "capture": "interface-20261124-173147Z",
+      "role": "pre_flash_probe",
+      "status": "OLD_LOGGER_POWERON_ZERO_FAIL1_INTERFACE_ONLY",
+      "started_utc": "2026-11-24T17:31:47.6669781Z",
+      "duration_seconds": 25,
+      "raw_sha256": "0D8F946678393476E923FB3FED7E96F894269F28EAEF991FF72FA1F3C782D2CF",
+      "serial_closed": true
+    },
+    {
+      "capture": "interface-20261124-173535Z",
+      "role": "post_flash_interface",
+      "status": "NEW_LOGGER_INTERFACE_ONLY",
+      "started_utc": "2026-11-24T17:35:35.2314411Z",
+      "duration_seconds": 6,
+      "raw_sha256": "4DB9290A592A344BFF90F935E5C478A26F21E361D27248051B4E32A3C65C39AA",
+      "serial_closed": true
+    },
+    {
+      "capture": "interface-20261124-173556Z",
+      "role": "post_flash_CAL01",
+      "status": "CAL01_ELIGIBLE_TO_FREEZE",
+      "started_utc": "2026-11-24T17:35:56.7611810Z",
+      "duration_seconds": 25,
+      "raw_sha256": "F18BD5AACE44B73FAB309F91E591D7B1BDF212DDEA7B96EA08B0CD892BA64762",
+      "serial_closed": true,
+      "report": "stationary-CAL01-check.json",
+      "physical_observation": {
+        "exact": "两段都静止，现已对准0°、纸固定、USB有余量",
+        "confirmed_stationary": true,
+        "separate_from_telemetry": true
+      },
+      "bias_z_dps": -4.098368410298325,
+      "integrated_span_seconds": 24.982027,
+      "fixed_integrals": {
+        "uncorrected": -102.38643881375005,
+        "corrected": -0.0008885317301815018
+      },
+      "telemetry_eligible": true,
+      "rows": 2498,
+      "gyro_bias_reestimated": true
+    },
+    {
+      "capture": "interface-20261124-173621Z",
+      "role": "post_flash_VAL01",
+      "status": "INDEPENDENT_VALIDATION_ANALYSED",
+      "started_utc": "2026-11-24T17:36:21.8734427Z",
+      "duration_seconds": 25,
+      "raw_sha256": "B21BBA217F7434DAAF2BC086A0C14A6C3C37FE12808A8950E2A061C4F205A2E2",
+      "serial_closed": true,
+      "report": "stationary-VAL01-check.json",
+      "physical_observation": {
+        "exact": "两段都静止，现已对准0°、纸固定、USB有余量",
+        "confirmed_stationary": true,
+        "separate_from_telemetry": true
+      },
+      "bias_z_dps": -4.098368410298325,
+      "integrated_span_seconds": 24.973,
+      "fixed_integrals": {
+        "uncorrected": -102.09138727374983,
+        "corrected": 0.2571670366300557
+      },
+      "telemetry_eligible": true,
+      "rows": 2497,
+      "gyro_bias_reestimated": false
+    }
+  ],
+  "active_bias_manifest": "../interface-20261124-173556Z/stationary-CAL01-bias.json",
+  "fit_qualified_by_direction": {
+    "ccw": 5,
+    "cw": 5
+  },
+  "qualified_fit_trials": 10,
+  "qualified_heldout_trials": 0,
+  "aggregate_B_fitted": true,
+  "historical_angular_ledger": {
+    "path": "../individual-completion-20261116/angular-series.json",
+    "sha256_at_session_resume": "482A7204269FDDB1F5F21EB78883A2B3371BFA553B2792752503E3397DAB8A1D",
+    "scope": "Unchanged as of pretrial static checks; use six verified historical records with their own calibration contexts."
+  },
+  "next": "Independent signed +/-180 degree held-out trials; preserve frozen training inputs and parameter. No geometry uploaded.",
+  "stationary_qc": {
+    "flag_threshold_deg": 1.0,
+    "validation_corrected_integral_deg": 0.2571670366300557,
+    "flag_triggered": false,
+    "val01_refit": false,
+    "bias_manifest_sha256": "6103631040248ABC0B2341FF4D7C016E40BBFEFDE7E537C452AD1AE24231B5A1"
+  },
+  "active_trial": null,
+  "current_series_file": "angular-series.json",
+  "last_qualified_trial": {
+    "trial_id": "turn-fit-cw05",
+    "attempt": 2,
+    "session_id": "angle-resume-20261125",
+    "role": "fit",
+    "reference_angle_deg": -90,
+    "capture": "interface-20261124-174928Z-motion60",
+    "parent_capture": "interface-20261124-174928Z",
+    "status": "QUALIFIED_FIT_OBSERVATION",
+    "qualified_fit_input": true,
+    "context": "trial-context-preassigned.json",
+    "analysis": "manual-rotation-confirmed-check.json",
+    "observation": "user-observation-confirmed.json",
+    "bias_manifest": "interface-20261124-173556Z/stationary-CAL01-bias.json",
+    "surface": "fixed printed paper; verify supporting surface",
+    "physical_observation_exact": "约0°，已松手，无明显滑移，纸和线正常",
+    "encoder_yaw_deg_B90": -86.71895060005582,
+    "encoder_yaw_deg_B90_r16": -82.3444041306168,
+    "nativeZ_corrected_deg": -80.75931523489946,
+    "parent_window_review": {
+      "pre_window_encoder_change_rows": 2,
+      "post_window_encoder_change_rows": 0,
+      "changes": [
+        {
+          "elapsed_s": 17.978985,
+          "delta_l": 1,
+          "delta_r": -1
+        },
+        {
+          "elapsed_s": 22.331002,
+          "delta_l": 0,
+          "delta_r": 1
+        }
+      ],
+      "sum_before_window": {
+        "left": 1,
+        "right": 0
+      },
+      "qualified_note": "Both changes are below the preset four-count movement trigger. The unique preassigned 60 s interval was used. Cause of small changes was not independently measured."
+    },
+    "centre_translation_observed": null
+  },
+  "state_snapshot_scope": "Through completion of the 5+5 signed training set and commit of the offline-only geometry candidate.",
+  "last_excluded_attempt": {
+    "trial_id": "turn-fit-ccw05",
+    "attempt": 1,
+    "session_id": "angle-resume-20261125",
+    "role": "fit",
+    "reference_angle_deg": 90,
+    "capture": "interface-20261124-174226Z",
+    "status": "POWER_BUTTON_REPORTED_AND_PREASSIGNED_WINDOW_INCOMPLETE",
+    "qualified_fit_input": false,
+    "review": "power-event-closed-review.json",
+    "observation": "operator-power-event.json",
+    "context": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\angle-resume-20261125\\ccw05-attempt1-context.json",
+    "child_window_created": false
+  },
+  "offline_candidate": {
+    "path": "manual-wheelbase-candidate/candidate-manifest.json",
+    "sha256": "870F18F8E7350FA629510910051E1A36F9656365A56CC6AF24AC381DE37A7BD9",
+    "training_series_sha256": "B3E1891B0B63824793E110DB0FEE46A84786B17F4CE4149A624388FF47042940",
+    "B_mm": 86.88825006977393,
+    "r_mm": 16.85,
+    "cpr": 358.3,
+    "all_training_metrics": {
+      "individual_B_mm": {
+        "n": 10,
+        "mean": 86.88825006977393,
+        "sample_sd": 2.0595978518960765,
+        "minimum": 81.82807703042144,
+        "maximum": 89.72871895060007
+      },
+      "baseline_angular_RMSE_deg": 3.6743348525472386,
+      "candidate_angular_RMSE_deg": 2.023881794262088,
+      "baseline_signed_angular_error_deg": {
+        "n": 10,
+        "mean": 0.507898409154339,
+        "sample_sd": 3.835908673258503,
+        "minimum": -3.657270443762201,
+        "maximum": 8.17192296957856
+      },
+      "candidate_signed_angular_error_deg": {
+        "n": 10,
+        "mean": 0.5260878978133817,
+        "sample_sd": 2.060024013053091,
+        "minimum": -1.7731110630006555,
+        "maximum": 5.241394241177744
+      }
+    },
+    "geometry_uploaded": false,
+    "heldout_collected": 0,
+    "plot_visual_review": "training-only.png inspected: all 10 markers and both residual sets legible; axes/legend display and in-sample label checked."
+  }
+}

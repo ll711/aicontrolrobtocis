@@ -1,0 +1,341 @@
+pwm_config,dynamics,route,baseline_pass,fixed_pass,baseline_stop,fixed_stop,baseline_goal_error_mm,fixed_goal_error_mm,baseline_reverse_s,fixed_reverse_s,fixed_elapsed_s,fixed_remaining_mm,fixed_final_heading_deg
+A_45_35,ideal,straight,True,true,Reached endpoint,Reached endpoint,3.937347412,3.937347412,0.0,0.0,5.45,4.000000000,0.0
+A_45_35,ideal,right_angle,True,true,Reached endpoint,Reached endpoint,4.168374257,4.168374257,0.0,0.0,10.35,4.000000000,79.29902901807874
+A_45_35,ideal,closed_square,True,true,Reached endpoint,Reached endpoint,4.690659747,4.690659747,0.0,0.0,23.20,4.000000000,255.40623603863617
+A_45_35,ideal,s_curve,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.039171683,3.476634225,0.0,0.0,18.75,3.420185222,-44.3249429364697
+A_45_35,ideal,crossing,True,true,Reached endpoint,Reached endpoint,4.616203245,4.190112116,0.0,0.0,26.65,4.116882454,355.4762937658113
+A_45_35,ideal,reverse,True,true,Reached endpoint,Reached endpoint,4.74987793,4.749877930,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+A_45_35,ideal,rotate_start,True,true,Reached endpoint,Reached endpoint,4.484561459,4.484561459,0.0,0.0,8.45,4.000000000,90.63856370896026
+A_45_35,ideal,duplicates,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.053998642,4.537010716,0.0,0.0,9.20,4.000000000,73.29092826114828
+A_45_35,ideal,cw_90,True,true,Reached endpoint,Reached endpoint,4.022046124,4.022046124,0.0,0.0,10.95,4.000000000,-87.89344923011603
+A_45_35,ideal,cw_75,True,true,Reached endpoint,Reached endpoint,4.234357894,4.234357894,0.0,0.0,10.60,4.000000190,-73.68886870660084
+A_45_35,ideal,ccw_75,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.956973638,3.429843143,0.0,0.0,10.15,3.000000190,71.69940540273863
+A_45_35,ideal,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.319262636,4.319262636,0.0,0.0,9.05,4.000001091,-6.286596175170074
+A_45_35,ideal,small_minus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.509129126,3.042356452,0.0,0.0,9.05,3.000001091,4.973567016126653
+A_45_35,ideal,zigzag_turns,True,true,Reached endpoint,Reached endpoint,4.664839297,4.664839297,0.0,0.0,20.80,3.999996581,-16.03482361166025
+A_45_35,ideal,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.471681683,4.471681683,0.0,0.0,18.00,4.000000000,-8.355562529726845
+A_45_35,ideal,near_goal_offset,True,true,Reached endpoint,Reached endpoint,4.421035437,4.421035437,0.0,0.0,7.60,4.066648158,1.7109097877021668
+A_45_35,ideal,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.647364828,4.532598107,6.800000000000001,0.0,8.20,4.000000000,-8.357827546482556
+A_45_35,calibrated,straight,True,true,Reached endpoint,Reached endpoint,4.674181486,4.674181486,0.0,0.0,2.25,5.000000000,0.6058647666574694
+A_45_35,calibrated,right_angle,True,true,Reached endpoint,Reached endpoint,2.355407865,2.355407865,0.0,0.0,4.45,2.000000000,86.8348040501944
+A_45_35,calibrated,closed_square,True,true,Reached endpoint,Reached endpoint,4.594001232,4.594001232,0.0,0.0,10.25,4.000000000,259.54008504836065
+A_45_35,calibrated,s_curve,True,true,Reached endpoint,Reached endpoint,4.304666999,4.304666999,0.0,0.0,8.65,4.420185222,-32.23412157661057
+A_45_35,calibrated,crossing,True,true,Reached endpoint,Reached endpoint,4.515075962,4.549641433,16.35,0.0,12.50,4.116882454,352.3213474462513
+A_45_35,calibrated,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+A_45_35,calibrated,rotate_start,True,true,Reached endpoint,Reached endpoint,4.759184542,4.759184542,0.0,0.0,4.05,5.000000000,86.0569138048733
+A_45_35,calibrated,duplicates,True,true,Reached endpoint,Reached endpoint,4.452259725,4.452259725,0.0,0.0,3.95,4.000000000,78.4446406565154
+A_45_35,calibrated,cw_90,True,true,Reached endpoint,Reached endpoint,3.111214018,3.111214018,0.0,0.0,5.05,3.000000000,-91.81636153573197
+A_45_35,calibrated,cw_75,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.667113075,1.071093103,0.0,0.0,4.80,1.000000190,-78.7050825757009
+A_45_35,calibrated,ccw_75,True,true,Reached endpoint,Reached endpoint,4.212357974,4.212357974,0.0,0.0,4.45,4.000000190,80.86896849905003
+A_45_35,calibrated,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.422788678,4.422788678,0.0,0.0,3.70,4.000001091,-4.505404519528186
+A_45_35,calibrated,small_minus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.764294942,3.113044474,0.0,0.0,3.75,3.000001091,8.584587282244598
+A_45_35,calibrated,zigzag_turns,True,true,Reached endpoint,Reached endpoint,3.780395204,3.780395204,0.0,0.0,9.35,3.999996581,-15.61855774138401
+A_45_35,calibrated,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.267693998,4.267693998,0.0,0.0,7.95,4.000000000,-9.525885549103268
+A_45_35,calibrated,near_goal_offset,True,true,Reached endpoint,Reached endpoint,2.470363652,2.470363652,0.0,0.0,3.15,2.066648158,3.1070671587057195
+A_45_35,calibrated,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.432550956,2.178506734,6.9,0.0,3.70,2.000000000,-4.4227558159468
+A_45_35,deadzone_20_23,straight,True,true,Reached endpoint,Reached endpoint,4.674181486,4.674181486,0.0,0.0,2.25,5.000000000,0.6058647666574694
+A_45_35,deadzone_20_23,right_angle,True,true,Reached endpoint,Reached endpoint,2.355407865,2.355407865,0.0,0.0,4.45,2.000000000,86.8348040501944
+A_45_35,deadzone_20_23,closed_square,True,true,Reached endpoint,Reached endpoint,4.594001232,4.594001232,0.0,0.0,10.25,4.000000000,259.54008504836065
+A_45_35,deadzone_20_23,s_curve,True,true,Reached endpoint,Reached endpoint,4.304666999,4.304666999,0.0,0.0,8.65,4.420185222,-32.23412157661057
+A_45_35,deadzone_20_23,crossing,True,true,Reached endpoint,Reached endpoint,4.515075962,4.549641433,16.35,0.0,12.50,4.116882454,352.3213474462513
+A_45_35,deadzone_20_23,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+A_45_35,deadzone_20_23,rotate_start,True,true,Reached endpoint,Reached endpoint,4.759184542,4.759184542,0.0,0.0,4.05,5.000000000,86.0569138048733
+A_45_35,deadzone_20_23,duplicates,True,true,Reached endpoint,Reached endpoint,4.452259725,4.452259725,0.0,0.0,3.95,4.000000000,78.4446406565154
+A_45_35,deadzone_20_23,cw_90,True,true,Reached endpoint,Reached endpoint,3.111214018,3.111214018,0.0,0.0,5.05,3.000000000,-91.81636153573197
+A_45_35,deadzone_20_23,cw_75,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.667113075,1.071093103,0.0,0.0,4.80,1.000000190,-78.7050825757009
+A_45_35,deadzone_20_23,ccw_75,True,true,Reached endpoint,Reached endpoint,4.212357974,4.212357974,0.0,0.0,4.45,4.000000190,80.86896849905003
+A_45_35,deadzone_20_23,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.422788678,4.422788678,0.0,0.0,3.70,4.000001091,-4.505404519528186
+A_45_35,deadzone_20_23,small_minus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.764294942,3.113044474,0.0,0.0,3.75,3.000001091,8.584587282244598
+A_45_35,deadzone_20_23,zigzag_turns,True,true,Reached endpoint,Reached endpoint,3.780395204,3.780395204,0.0,0.0,9.35,3.999996581,-15.61855774138401
+A_45_35,deadzone_20_23,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.267693998,4.267693998,0.0,0.0,7.95,4.000000000,-9.525885549103268
+A_45_35,deadzone_20_23,near_goal_offset,True,true,Reached endpoint,Reached endpoint,2.470363652,2.470363652,0.0,0.0,3.15,2.066648158,3.1070671587057195
+A_45_35,deadzone_20_23,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.432550956,2.178506734,6.9,0.0,3.70,2.000000000,-4.4227558159468
+A_45_35,deadzone_evidence,straight,True,true,Reached endpoint,Reached endpoint,4.674181486,4.674181486,0.0,0.0,2.25,5.000000000,0.6058647666574694
+A_45_35,deadzone_evidence,right_angle,True,true,Reached endpoint,Reached endpoint,2.355407865,2.355407865,0.0,0.0,4.45,2.000000000,86.8348040501944
+A_45_35,deadzone_evidence,closed_square,True,true,Reached endpoint,Reached endpoint,4.594001232,4.594001232,0.0,0.0,10.25,4.000000000,259.54008504836065
+A_45_35,deadzone_evidence,s_curve,True,true,Reached endpoint,Reached endpoint,4.304666999,4.304666999,0.0,0.0,8.65,4.420185222,-32.23412157661057
+A_45_35,deadzone_evidence,crossing,True,true,Reached endpoint,Reached endpoint,4.515075962,4.549641433,16.35,0.0,12.50,4.116882454,352.3213474462513
+A_45_35,deadzone_evidence,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+A_45_35,deadzone_evidence,rotate_start,True,true,Reached endpoint,Reached endpoint,4.759184542,4.759184542,0.0,0.0,4.05,5.000000000,86.0569138048733
+A_45_35,deadzone_evidence,duplicates,True,true,Reached endpoint,Reached endpoint,4.452259725,4.452259725,0.0,0.0,3.95,4.000000000,78.4446406565154
+A_45_35,deadzone_evidence,cw_90,True,true,Reached endpoint,Reached endpoint,3.111214018,3.111214018,0.0,0.0,5.05,3.000000000,-91.81636153573197
+A_45_35,deadzone_evidence,cw_75,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.667113075,1.071093103,0.0,0.0,4.80,1.000000190,-78.7050825757009
+A_45_35,deadzone_evidence,ccw_75,True,true,Reached endpoint,Reached endpoint,4.212357974,4.212357974,0.0,0.0,4.45,4.000000190,80.86896849905003
+A_45_35,deadzone_evidence,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.422788678,4.422788678,0.0,0.0,3.70,4.000001091,-4.505404519528186
+A_45_35,deadzone_evidence,small_minus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.764294942,3.113044474,0.0,0.0,3.75,3.000001091,8.584587282244598
+A_45_35,deadzone_evidence,zigzag_turns,True,true,Reached endpoint,Reached endpoint,3.780395204,3.780395204,0.0,0.0,9.35,3.999996581,-15.61855774138401
+A_45_35,deadzone_evidence,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.267693998,4.267693998,0.0,0.0,7.95,4.000000000,-9.525885549103268
+A_45_35,deadzone_evidence,near_goal_offset,True,true,Reached endpoint,Reached endpoint,2.470363652,2.470363652,0.0,0.0,3.15,2.066648158,3.1070671587057195
+A_45_35,deadzone_evidence,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.432550956,2.178506734,6.9,0.0,3.70,2.000000000,-4.4227558159468
+A_45_35,deadzone_harsh,straight,True,true,Reached endpoint,Reached endpoint,4.022988184,4.022988184,0.0,0.0,2.75,4.000000000,3.216865868479835
+A_45_35,deadzone_harsh,right_angle,True,true,Reached endpoint,Reached endpoint,4.215189878,4.215189878,0.0,0.0,10.50,4.000000000,92.86129852851774
+A_45_35,deadzone_harsh,closed_square,True,true,Reached endpoint,Reached endpoint,4.200642903,4.200642903,0.0,0.0,27.65,4.000000000,263.30783597128016
+A_45_35,deadzone_harsh,s_curve,True,true,Reached endpoint,Reached endpoint,4.520464864,4.520464864,0.0,0.0,23.55,4.420185222,-27.148405405946836
+A_45_35,deadzone_harsh,crossing,True,true,Reached endpoint,Reached endpoint,4.171720109,3.712515864,25.1,0.0,23.20,3.116882454,351.52147762317645
+A_45_35,deadzone_harsh,reverse,True,true,Reached endpoint,Reached endpoint,4.952454854,4.952454854,7.75,7.75,7.80,5.000000000,180.915250368488
+A_45_35,deadzone_harsh,rotate_start,True,true,Reached endpoint,Reached endpoint,4.516940093,4.516940093,0.0,0.0,7.65,5.000000000,88.45896837148845
+A_45_35,deadzone_harsh,duplicates,True,true,Reached endpoint,Reached endpoint,1.716115969,1.716115969,0.0,0.0,9.70,2.000000000,78.48338148431208
+A_45_35,deadzone_harsh,cw_90,True,true,Reached endpoint,Reached endpoint,3.500383589,3.500383589,0.0,0.0,10.45,3.000000000,-97.07022500563146
+A_45_35,deadzone_harsh,cw_75,True,true,Reached endpoint,Reached endpoint,1.531051067,1.531051067,0.0,0.0,9.45,2.000000190,-81.62473575528135
+A_45_35,deadzone_harsh,ccw_75,True,true,Reached endpoint,Reached endpoint,4.202228448,4.202228448,0.0,0.0,9.95,4.000000190,80.69699114884118
+A_45_35,deadzone_harsh,small_plus_5,True,true,Reached endpoint,Reached endpoint,1.921792664,1.921792664,0.0,0.0,4.15,2.000001091,-4.489641705739003
+A_45_35,deadzone_harsh,small_minus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.902997138,0.423244248,0.0,0.0,4.25,0.000001091,8.118877675262867
+A_45_35,deadzone_harsh,zigzag_turns,True,true,Reached endpoint,Reached endpoint,4.470889625,4.470889625,0.0,0.0,21.05,3.999996581,-5.255926175257735
+A_45_35,deadzone_harsh,turn_then_straight,True,true,Reached endpoint,Reached endpoint,0.936657601,0.936657601,0.0,0.0,18.70,1.000000000,-3.0218014130992947
+A_45_35,deadzone_harsh,near_goal_offset,True,true,Reached endpoint,Reached endpoint,4.012030461,4.012030461,0.0,0.0,3.35,4.066648158,2.6777267926150494
+A_45_35,deadzone_harsh,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.296002585,2.691471454,11.85,0.0,6.90,3.000000000,0.08570806902426568
+B_60_45,ideal,straight,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.000030518,3.437530518,0.0,0.0,4.15,3.000000000,0.0
+B_60_45,ideal,right_angle,True,true,Reached endpoint,Reached endpoint,4.832797768,4.832797768,0.0,0.0,9.95,3.000000000,65.8108397419865
+B_60_45,ideal,closed_square,True,true,Reached endpoint,Reached endpoint,4.985542375,4.985542375,0.0,0.0,22.30,3.000000000,242.79308962236811
+B_60_45,ideal,s_curve,True,true,Reached endpoint,Reached endpoint,4.716306056,4.716306056,0.0,0.0,19.05,2.420185222,-61.195476027205785
+B_60_45,ideal,crossing,True,true,Reached endpoint,Reached endpoint,4.025902087,4.604761852,10.65,0.0,25.75,4.116882454,361.44383002757894
+B_60_45,ideal,reverse,True,true,Reached endpoint,Reached endpoint,4.74987793,4.749877930,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+B_60_45,ideal,rotate_start,True,true,Reached endpoint,Reached endpoint,4.991721032,4.991721032,0.0,0.0,7.95,5.000000000,96.96555237736304
+B_60_45,ideal,duplicates,True,true,Reached endpoint,Reached endpoint,4.65350939,4.653509390,0.0,0.0,8.85,3.000000000,64.49765393628189
+B_60_45,ideal,cw_90,True,true,Reached endpoint,Reached endpoint,4.559698733,4.559698733,0.0,0.0,9.90,4.000000000,-77.86644465203838
+B_60_45,ideal,cw_75,True,true,Reached endpoint,Reached endpoint,4.655544994,4.655544994,0.0,0.0,9.45,4.000000190,-63.62201686192834
+B_60_45,ideal,ccw_75,True,true,Reached endpoint,Reached endpoint,4.89811711,4.898117110,0.0,0.0,9.30,4.000000190,62.349183786185435
+B_60_45,ideal,small_plus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.818597747,4.131096342,0.0,0.0,6.85,4.000001091,-5.928534623582655
+B_60_45,ideal,small_minus_5,True,true,Reached endpoint,Reached endpoint,4.163185411,4.163185411,0.0,0.0,6.80,4.000001091,4.297195151820195
+B_60_45,ideal,zigzag_turns,True,true,Reached endpoint,Reached endpoint,4.790318826,4.790318826,0.0,0.0,20.85,2.999996581,-30.15976237139869
+B_60_45,ideal,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.956922081,4.956922081,0.0,0.0,16.80,5.000000000,-3.7002127206775204
+B_60_45,ideal,near_goal_offset,True,true,Reached endpoint,Reached endpoint,3.549851241,3.549851241,0.0,0.0,5.75,3.066648158,2.6658400956057067
+B_60_45,ideal,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.637487786,4.685984620,6.8500000000000005,0.0,7.55,4.000000000,-4.737073013904234
+B_60_45,calibrated,straight,True,true,Reached endpoint,Reached endpoint,4.523792074,4.523792074,0.0,0.0,1.70,5.000000000,0.48441942919017034
+B_60_45,calibrated,right_angle,True,true,Reached endpoint,Reached endpoint,4.793496031,4.793496031,0.0,0.0,4.00,4.000000000,80.68745621439773
+B_60_45,calibrated,closed_square,True,true,Reached endpoint,Reached endpoint,4.962522178,4.962522178,0.0,0.0,9.95,3.000000000,252.73281800323207
+B_60_45,calibrated,s_curve,True,true,Reached endpoint,Reached endpoint,4.497791364,4.497791364,0.0,0.0,8.65,4.420185222,-46.02573858669332
+B_60_45,calibrated,crossing,True,true,Reached endpoint,Reached endpoint,4.613162751,4.962489982,16.3,0.0,11.50,4.116882454,355.1953817261834
+B_60_45,calibrated,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+B_60_45,calibrated,rotate_start,True,true,Reached endpoint,Reached endpoint,3.268253155,3.268253155,0.0,0.0,3.45,3.000000000,95.90610121771101
+B_60_45,calibrated,duplicates,True,true,Reached endpoint,Reached endpoint,4.624603252,4.624603252,0.0,0.0,3.95,3.000000000,66.96628235987403
+B_60_45,calibrated,cw_90,True,true,Reached endpoint,Reached endpoint,4.280688305,4.280688305,0.0,0.0,4.50,4.000000000,-80.90363851900808
+B_60_45,calibrated,cw_75,True,true,Reached endpoint,Reached endpoint,4.033890329,4.033890329,0.0,0.0,4.25,4.000000190,-67.85329854792622
+B_60_45,calibrated,ccw_75,True,true,Reached endpoint,Reached endpoint,3.896332939,3.896332939,0.0,0.0,3.95,4.000000190,71.71271057136138
+B_60_45,calibrated,small_plus_5,True,true,Reached endpoint,Reached endpoint,3.594903202,3.594903202,0.0,0.0,2.80,4.000001091,-4.176518093460387
+B_60_45,calibrated,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.547998841,3.547998841,0.0,0.0,2.85,3.000001091,8.630709869090614
+B_60_45,calibrated,zigzag_turns,True,true,Reached endpoint,Reached endpoint,4.90226983,4.902269830,0.0,0.0,9.25,2.999996581,-18.776517876242224
+B_60_45,calibrated,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.970409305,4.970409305,0.0,0.0,7.50,5.000000000,-3.5054846488185016
+B_60_45,calibrated,near_goal_offset,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.924741509,1.725823407,0.0,0.0,2.40,2.066648158,3.9834738872654776
+B_60_45,calibrated,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.605619713,4.315654867,6.9,0.0,3.30,4.000000000,-8.05827936701865
+B_60_45,deadzone_20_23,straight,True,true,Reached endpoint,Reached endpoint,4.523792074,4.523792074,0.0,0.0,1.70,5.000000000,0.48441942919017034
+B_60_45,deadzone_20_23,right_angle,True,true,Reached endpoint,Reached endpoint,4.793496031,4.793496031,0.0,0.0,4.00,4.000000000,80.68745621439773
+B_60_45,deadzone_20_23,closed_square,True,true,Reached endpoint,Reached endpoint,4.962522178,4.962522178,0.0,0.0,9.95,3.000000000,252.73281800323207
+B_60_45,deadzone_20_23,s_curve,True,true,Reached endpoint,Reached endpoint,4.497791364,4.497791364,0.0,0.0,8.65,4.420185222,-46.02573858669332
+B_60_45,deadzone_20_23,crossing,True,true,Reached endpoint,Reached endpoint,4.613162751,4.962489982,16.3,0.0,11.50,4.116882454,355.1953817261834
+B_60_45,deadzone_20_23,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+B_60_45,deadzone_20_23,rotate_start,True,true,Reached endpoint,Reached endpoint,3.268253155,3.268253155,0.0,0.0,3.45,3.000000000,95.90610121771101
+B_60_45,deadzone_20_23,duplicates,True,true,Reached endpoint,Reached endpoint,4.624603252,4.624603252,0.0,0.0,3.95,3.000000000,66.96628235987403
+B_60_45,deadzone_20_23,cw_90,True,true,Reached endpoint,Reached endpoint,4.280688305,4.280688305,0.0,0.0,4.50,4.000000000,-80.90363851900808
+B_60_45,deadzone_20_23,cw_75,True,true,Reached endpoint,Reached endpoint,4.033890329,4.033890329,0.0,0.0,4.25,4.000000190,-67.85329854792622
+B_60_45,deadzone_20_23,ccw_75,True,true,Reached endpoint,Reached endpoint,3.896332939,3.896332939,0.0,0.0,3.95,4.000000190,71.71271057136138
+B_60_45,deadzone_20_23,small_plus_5,True,true,Reached endpoint,Reached endpoint,3.594903202,3.594903202,0.0,0.0,2.80,4.000001091,-4.176518093460387
+B_60_45,deadzone_20_23,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.547998841,3.547998841,0.0,0.0,2.85,3.000001091,8.630709869090614
+B_60_45,deadzone_20_23,zigzag_turns,True,true,Reached endpoint,Reached endpoint,4.90226983,4.902269830,0.0,0.0,9.25,2.999996581,-18.776517876242224
+B_60_45,deadzone_20_23,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.970409305,4.970409305,0.0,0.0,7.50,5.000000000,-3.5054846488185016
+B_60_45,deadzone_20_23,near_goal_offset,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.924741509,1.725823407,0.0,0.0,2.40,2.066648158,3.9834738872654776
+B_60_45,deadzone_20_23,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.605619713,4.315654867,6.9,0.0,3.30,4.000000000,-8.05827936701865
+B_60_45,deadzone_evidence,straight,True,true,Reached endpoint,Reached endpoint,4.523792074,4.523792074,0.0,0.0,1.70,5.000000000,0.48441942919017034
+B_60_45,deadzone_evidence,right_angle,True,true,Reached endpoint,Reached endpoint,4.793496031,4.793496031,0.0,0.0,4.00,4.000000000,80.68745621439773
+B_60_45,deadzone_evidence,closed_square,True,true,Reached endpoint,Reached endpoint,4.962522178,4.962522178,0.0,0.0,9.95,3.000000000,252.73281800323207
+B_60_45,deadzone_evidence,s_curve,True,true,Reached endpoint,Reached endpoint,4.497791364,4.497791364,0.0,0.0,8.65,4.420185222,-46.02573858669332
+B_60_45,deadzone_evidence,crossing,True,true,Reached endpoint,Reached endpoint,4.613162751,4.962489982,16.3,0.0,11.50,4.116882454,355.1953817261834
+B_60_45,deadzone_evidence,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+B_60_45,deadzone_evidence,rotate_start,True,true,Reached endpoint,Reached endpoint,3.268253155,3.268253155,0.0,0.0,3.45,3.000000000,95.90610121771101
+B_60_45,deadzone_evidence,duplicates,True,true,Reached endpoint,Reached endpoint,4.624603252,4.624603252,0.0,0.0,3.95,3.000000000,66.96628235987403
+B_60_45,deadzone_evidence,cw_90,True,true,Reached endpoint,Reached endpoint,4.280688305,4.280688305,0.0,0.0,4.50,4.000000000,-80.90363851900808
+B_60_45,deadzone_evidence,cw_75,True,true,Reached endpoint,Reached endpoint,4.033890329,4.033890329,0.0,0.0,4.25,4.000000190,-67.85329854792622
+B_60_45,deadzone_evidence,ccw_75,True,true,Reached endpoint,Reached endpoint,3.896332939,3.896332939,0.0,0.0,3.95,4.000000190,71.71271057136138
+B_60_45,deadzone_evidence,small_plus_5,True,true,Reached endpoint,Reached endpoint,3.594903202,3.594903202,0.0,0.0,2.80,4.000001091,-4.176518093460387
+B_60_45,deadzone_evidence,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.547998841,3.547998841,0.0,0.0,2.85,3.000001091,8.630709869090614
+B_60_45,deadzone_evidence,zigzag_turns,True,true,Reached endpoint,Reached endpoint,4.90226983,4.902269830,0.0,0.0,9.25,2.999996581,-18.776517876242224
+B_60_45,deadzone_evidence,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.970409305,4.970409305,0.0,0.0,7.50,5.000000000,-3.5054846488185016
+B_60_45,deadzone_evidence,near_goal_offset,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.924741509,1.725823407,0.0,0.0,2.40,2.066648158,3.9834738872654776
+B_60_45,deadzone_evidence,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.605619713,4.315654867,6.9,0.0,3.30,4.000000000,-8.05827936701865
+B_60_45,deadzone_harsh,straight,True,true,Reached endpoint,Reached endpoint,3.122958455,3.122958455,0.0,0.0,2.20,3.000000000,0.3088965015534797
+B_60_45,deadzone_harsh,right_angle,True,true,Reached endpoint,Reached endpoint,4.69499297,4.694992970,0.0,0.0,9.60,5.000000000,82.05867135748052
+B_60_45,deadzone_harsh,closed_square,True,true,Reached endpoint,Reached endpoint,3.918941306,3.918941306,0.0,0.0,27.05,3.000000000,259.6948844936179
+B_60_45,deadzone_harsh,s_curve,True,true,Reached endpoint,Reached endpoint,4.996606078,4.996606078,0.0,0.0,24.05,4.420185222,-37.355814053709466
+B_60_45,deadzone_harsh,crossing,True,true,Reached endpoint,Reached endpoint,3.631301815,4.271669767,25.35,0.0,20.00,3.116882454,350.6181987729546
+B_60_45,deadzone_harsh,reverse,True,true,Reached endpoint,Reached endpoint,4.952454854,4.952454854,7.75,7.75,7.80,5.000000000,180.915250368488
+B_60_45,deadzone_harsh,rotate_start,True,true,Reached endpoint,Reached endpoint,3.865292005,3.865292005,0.0,0.0,6.20,4.000000000,87.48242208484801
+B_60_45,deadzone_harsh,duplicates,True,true,Reached endpoint,Reached endpoint,3.789005909,3.789005909,0.0,0.0,9.90,3.000000000,78.35321859399185
+B_60_45,deadzone_harsh,cw_90,True,true,Reached endpoint,Reached endpoint,4.832072052,4.832072052,0.0,0.0,9.30,5.000000000,-91.95974084351246
+B_60_45,deadzone_harsh,cw_75,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.843458748,2.704363714,0.0,0.0,9.25,3.000000190,-79.738613181997
+B_60_45,deadzone_harsh,ccw_75,True,true,Reached endpoint,Reached endpoint,4.053010979,4.053010979,0.0,0.0,8.85,4.000000190,75.22746447409372
+B_60_45,deadzone_harsh,small_plus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.681615294,0.641990180,0.0,0.0,3.05,1.000001091,-6.228881105142516
+B_60_45,deadzone_harsh,small_minus_5,True,true,Reached endpoint,Reached endpoint,4.124097826,4.124097826,0.0,0.0,3.05,4.000001091,7.891202696718881
+B_60_45,deadzone_harsh,zigzag_turns,True,true,Reached endpoint,Reached endpoint,4.465382802,4.465382802,0.0,0.0,19.90,3.999996581,-14.786046455424815
+B_60_45,deadzone_harsh,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.723218138,4.723218138,0.0,0.0,17.60,4.000000000,-4.014380491241983
+B_60_45,deadzone_harsh,near_goal_offset,True,true,Reached endpoint,Reached endpoint,3.530846524,3.530846524,0.0,0.0,2.60,3.066648158,3.2101513187829176
+B_60_45,deadzone_harsh,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.398405312,4.446482252,11.75,0.0,6.00,4.000000000,-5.3767876687317955
+C_80_45,ideal,straight,True,true,Reached endpoint,Reached endpoint,4.750091553,4.750091553,0.0,0.0,3.10,5.000000000,0.0
+C_80_45,ideal,right_angle,True,true,Reached endpoint,Reached endpoint,4.596373646,4.596373646,0.0,0.0,10.00,2.000000000,45.31963021281957
+C_80_45,ideal,closed_square,True,true,Reached endpoint,Reached endpoint,4.355262054,4.782590157,4.800000000000001,0.0,21.20,3.000000000,239.13306444792
+C_80_45,ideal,s_curve,True,true,Reached endpoint,Reached endpoint,4.71150598,4.711505980,0.0,0.0,20.10,0.000000000,-95.57298607663624
+C_80_45,ideal,crossing,True,true,Reached endpoint,Reached endpoint,4.517664308,4.277550963,10.55,0.0,24.65,4.116882454,378.5129372266697
+C_80_45,ideal,reverse,True,true,Reached endpoint,Reached endpoint,4.74987793,4.749877930,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+C_80_45,ideal,rotate_start,True,true,Reached endpoint,Reached endpoint,4.595509599,4.595509599,0.0,0.0,7.95,3.000000000,103.49088287703027
+C_80_45,ideal,duplicates,True,true,Reached endpoint,Reached endpoint,4.729428319,4.729428319,0.0,0.0,8.45,3.000000000,61.8716374441141
+C_80_45,ideal,cw_90,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.046484603,4.338262023,0.0,0.0,10.25,2.000000000,-50.01420362390374
+C_80_45,ideal,cw_75,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.029089327,4.942990872,0.0,0.0,9.55,3.000000190,-38.11726745769121
+C_80_45,ideal,ccw_75,True,true,Reached endpoint,Reached endpoint,4.710703006,4.710703006,0.0,0.0,9.50,2.000000190,39.271811906939085
+C_80_45,ideal,small_plus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.811643303,3.314551356,0.0,0.0,5.15,3.000001091,-3.2228868527657473
+C_80_45,ideal,small_minus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.811643303,4.125004715,0.0,0.0,5.15,4.000001091,2.506689265077541
+C_80_45,ideal,zigzag_turns,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.071220957,4.590785496,0.0,0.0,20.30,1.999996581,-33.70089782932894
+C_80_45,ideal,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.328387911,4.328387911,0.0,0.0,15.85,4.000000000,7.281516129680551
+C_80_45,ideal,near_goal_offset,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.790487127,3.263767766,0.0,0.0,4.35,3.066648158,3.541187539793827
+C_80_45,ideal,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.637487786,4.936311517,6.8500000000000005,0.0,7.10,5.000000000,6.443538539876909
+C_80_45,calibrated,straight,True,true,Reached endpoint,Reached endpoint,3.103429675,3.103429675,0.0,0.0,1.30,3.000000000,0.4717089334629881
+C_80_45,calibrated,right_angle,True,true,Reached endpoint,Reached endpoint,4.766874358,4.766874358,0.0,0.0,4.05,2.000000000,64.40933959683913
+C_80_45,calibrated,closed_square,True,true,Reached endpoint,Reached endpoint,4.5062614,4.787925585,4.65,0.0,9.45,0.000000000,232.69298834929486
+C_80_45,calibrated,s_curve,True,true,Reached endpoint,Reached endpoint,4.932871771,4.932871771,0.0,0.0,8.70,1.420185222,-60.79501519770823
+C_80_45,calibrated,crossing,True,true,Reached endpoint,Reached endpoint,4.328163322,4.760490403,16.5,0.0,11.10,3.116882454,354.6734459945963
+C_80_45,calibrated,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+C_80_45,calibrated,rotate_start,True,true,Reached endpoint,Reached endpoint,4.591764874,4.591764874,0.0,0.0,3.40,2.000000000,107.63230661798954
+C_80_45,calibrated,duplicates,True,true,Reached endpoint,Reached endpoint,4.741651434,4.741651434,0.0,0.0,3.85,1.000000000,61.30091366872227
+C_80_45,calibrated,cw_90,True,true,Reached endpoint,Reached endpoint,4.571555896,4.571555896,0.0,0.0,4.35,2.000000000,-69.9868242398523
+C_80_45,calibrated,cw_75,True,true,Reached endpoint,Reached endpoint,4.87039369,4.870393690,0.0,0.0,4.10,3.000000190,-56.93424050874892
+C_80_45,calibrated,ccw_75,True,true,Reached endpoint,Reached endpoint,4.998369257,4.998369257,0.0,0.0,3.70,4.000000190,62.624966306560886
+C_80_45,calibrated,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.018077342,4.018077342,0.0,0.0,2.10,4.000001091,-2.522316918122852
+C_80_45,calibrated,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.892949056,3.892949056,0.0,0.0,2.10,4.000001091,3.5157284466460865
+C_80_45,calibrated,zigzag_turns,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.055551132,4.650276175,0.0,0.0,9.45,0.999996581,-33.392968996195656
+C_80_45,calibrated,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.08739098,4.087390980,0.0,0.0,7.10,4.000000000,4.456907194508691
+C_80_45,calibrated,near_goal_offset,True,true,Reached endpoint,Reached endpoint,4.245064267,4.245064267,0.0,0.0,1.80,4.066648158,5.464553057311038
+C_80_45,calibrated,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.605619713,4.540025453,6.9,0.0,3.20,3.000000000,-8.030413908427139
+C_80_45,deadzone_20_23,straight,True,true,Reached endpoint,Reached endpoint,3.103429675,3.103429675,0.0,0.0,1.30,3.000000000,0.4717089334629881
+C_80_45,deadzone_20_23,right_angle,True,true,Reached endpoint,Reached endpoint,4.766874358,4.766874358,0.0,0.0,4.05,2.000000000,64.40933959683913
+C_80_45,deadzone_20_23,closed_square,True,true,Reached endpoint,Reached endpoint,4.5062614,4.787925585,4.65,0.0,9.45,0.000000000,232.69298834929486
+C_80_45,deadzone_20_23,s_curve,True,true,Reached endpoint,Reached endpoint,4.932871771,4.932871771,0.0,0.0,8.70,1.420185222,-60.79501519770823
+C_80_45,deadzone_20_23,crossing,True,true,Reached endpoint,Reached endpoint,4.328163322,4.760490403,16.5,0.0,11.10,3.116882454,354.6734459945963
+C_80_45,deadzone_20_23,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+C_80_45,deadzone_20_23,rotate_start,True,true,Reached endpoint,Reached endpoint,4.591764874,4.591764874,0.0,0.0,3.40,2.000000000,107.63230661798954
+C_80_45,deadzone_20_23,duplicates,True,true,Reached endpoint,Reached endpoint,4.741651434,4.741651434,0.0,0.0,3.85,1.000000000,61.30091366872227
+C_80_45,deadzone_20_23,cw_90,True,true,Reached endpoint,Reached endpoint,4.571555896,4.571555896,0.0,0.0,4.35,2.000000000,-69.9868242398523
+C_80_45,deadzone_20_23,cw_75,True,true,Reached endpoint,Reached endpoint,4.87039369,4.870393690,0.0,0.0,4.10,3.000000190,-56.93424050874892
+C_80_45,deadzone_20_23,ccw_75,True,true,Reached endpoint,Reached endpoint,4.998369257,4.998369257,0.0,0.0,3.70,4.000000190,62.624966306560886
+C_80_45,deadzone_20_23,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.018077342,4.018077342,0.0,0.0,2.10,4.000001091,-2.522316918122852
+C_80_45,deadzone_20_23,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.892949056,3.892949056,0.0,0.0,2.10,4.000001091,3.5157284466460865
+C_80_45,deadzone_20_23,zigzag_turns,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.055551132,4.650276175,0.0,0.0,9.45,0.999996581,-33.392968996195656
+C_80_45,deadzone_20_23,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.08739098,4.087390980,0.0,0.0,7.10,4.000000000,4.456907194508691
+C_80_45,deadzone_20_23,near_goal_offset,True,true,Reached endpoint,Reached endpoint,4.245064267,4.245064267,0.0,0.0,1.80,4.066648158,5.464553057311038
+C_80_45,deadzone_20_23,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.605619713,4.540025453,6.9,0.0,3.20,3.000000000,-8.030413908427139
+C_80_45,deadzone_evidence,straight,True,true,Reached endpoint,Reached endpoint,3.103429675,3.103429675,0.0,0.0,1.30,3.000000000,0.4717089334629881
+C_80_45,deadzone_evidence,right_angle,True,true,Reached endpoint,Reached endpoint,4.766874358,4.766874358,0.0,0.0,4.05,2.000000000,64.40933959683913
+C_80_45,deadzone_evidence,closed_square,True,true,Reached endpoint,Reached endpoint,4.5062614,4.787925585,4.65,0.0,9.45,0.000000000,232.69298834929486
+C_80_45,deadzone_evidence,s_curve,True,true,Reached endpoint,Reached endpoint,4.932871771,4.932871771,0.0,0.0,8.70,1.420185222,-60.79501519770823
+C_80_45,deadzone_evidence,crossing,True,true,Reached endpoint,Reached endpoint,4.328163322,4.760490403,16.5,0.0,11.10,3.116882454,354.6734459945963
+C_80_45,deadzone_evidence,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+C_80_45,deadzone_evidence,rotate_start,True,true,Reached endpoint,Reached endpoint,4.591764874,4.591764874,0.0,0.0,3.40,2.000000000,107.63230661798954
+C_80_45,deadzone_evidence,duplicates,True,true,Reached endpoint,Reached endpoint,4.741651434,4.741651434,0.0,0.0,3.85,1.000000000,61.30091366872227
+C_80_45,deadzone_evidence,cw_90,True,true,Reached endpoint,Reached endpoint,4.571555896,4.571555896,0.0,0.0,4.35,2.000000000,-69.9868242398523
+C_80_45,deadzone_evidence,cw_75,True,true,Reached endpoint,Reached endpoint,4.87039369,4.870393690,0.0,0.0,4.10,3.000000190,-56.93424050874892
+C_80_45,deadzone_evidence,ccw_75,True,true,Reached endpoint,Reached endpoint,4.998369257,4.998369257,0.0,0.0,3.70,4.000000190,62.624966306560886
+C_80_45,deadzone_evidence,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.018077342,4.018077342,0.0,0.0,2.10,4.000001091,-2.522316918122852
+C_80_45,deadzone_evidence,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.892949056,3.892949056,0.0,0.0,2.10,4.000001091,3.5157284466460865
+C_80_45,deadzone_evidence,zigzag_turns,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.055551132,4.650276175,0.0,0.0,9.45,0.999996581,-33.392968996195656
+C_80_45,deadzone_evidence,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.08739098,4.087390980,0.0,0.0,7.10,4.000000000,4.456907194508691
+C_80_45,deadzone_evidence,near_goal_offset,True,true,Reached endpoint,Reached endpoint,4.245064267,4.245064267,0.0,0.0,1.80,4.066648158,5.464553057311038
+C_80_45,deadzone_evidence,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.605619713,4.540025453,6.9,0.0,3.20,3.000000000,-8.030413908427139
+C_80_45,deadzone_harsh,straight,True,true,Reached endpoint,Reached endpoint,4.561998554,4.561998554,0.0,0.0,1.30,5.000000000,2.3409419141582544
+C_80_45,deadzone_harsh,right_angle,True,true,Reached endpoint,Reached endpoint,3.565833349,3.565833349,0.0,0.0,9.90,2.000000000,74.7181987301177
+C_80_45,deadzone_harsh,closed_square,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.030346725,3.561165078,0.0,0.0,26.75,1.000000000,254.82810145523476
+C_80_45,deadzone_harsh,s_curve,True,true,Reached endpoint,Reached endpoint,4.779113147,4.779113147,0.0,0.0,23.85,4.420185222,-45.649664960900374
+C_80_45,deadzone_harsh,crossing,True,true,Reached endpoint,Reached endpoint,4.677648539,3.570310920,25.0,0.0,18.75,2.116882454,356.3672782595526
+C_80_45,deadzone_harsh,reverse,True,true,Reached endpoint,Reached endpoint,4.952454854,4.952454854,7.75,7.75,7.80,5.000000000,180.915250368488
+C_80_45,deadzone_harsh,rotate_start,True,true,Reached endpoint,Reached endpoint,3.862955076,3.862955076,0.0,0.0,5.70,3.000000000,97.46221637300138
+C_80_45,deadzone_harsh,duplicates,True,true,Reached endpoint,Reached endpoint,4.13242468,4.132424680,0.0,0.0,9.30,2.000000000,72.921476480481
+C_80_45,deadzone_harsh,cw_90,True,true,Reached endpoint,Reached endpoint,3.190551011,3.190551011,0.0,0.0,8.75,3.000000000,-82.44342953375738
+C_80_45,deadzone_harsh,cw_75,True,true,Reached endpoint,Reached endpoint,3.851268221,3.851268221,0.0,0.0,8.50,4.000000190,-63.93056380193101
+C_80_45,deadzone_harsh,ccw_75,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.743607654,2.604443764,0.0,0.0,8.50,3.000000190,65.47331231022723
+C_80_45,deadzone_harsh,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.018077342,4.018077342,0.0,0.0,2.10,4.000001091,-2.522316918122852
+C_80_45,deadzone_harsh,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.892949056,3.892949056,0.0,0.0,2.10,4.000001091,3.5157284466460865
+C_80_45,deadzone_harsh,zigzag_turns,True,true,Reached endpoint,Reached endpoint,3.610451132,3.610451132,0.0,0.0,18.70,1.999996581,-12.026948826998861
+C_80_45,deadzone_harsh,turn_then_straight,True,true,Reached endpoint,Reached endpoint,3.87195449,3.871954490,0.0,0.0,17.70,3.000000000,-2.3106421297825714
+C_80_45,deadzone_harsh,near_goal_offset,True,true,Reached endpoint,Reached endpoint,3.090546584,3.090546584,0.0,0.0,2.05,3.066648158,6.955150030361972
+C_80_45,deadzone_harsh,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.398405312,4.711670885,11.75,0.0,5.85,4.000000000,-5.649259295192305
+D_80_60,ideal,straight,True,true,Reached endpoint,Reached endpoint,4.750091553,4.750091553,0.0,0.0,3.10,5.000000000,0.0
+D_80_60,ideal,right_angle,True,true,Reached endpoint,Reached endpoint,4.596373646,4.596373646,0.0,0.0,10.00,2.000000000,45.31963021281957
+D_80_60,ideal,closed_square,True,true,Reached endpoint,Reached endpoint,3.547606764,4.782590157,4.800000000000001,0.0,21.20,3.000000000,239.13306444792
+D_80_60,ideal,s_curve,True,true,Reached endpoint,Reached endpoint,4.71150598,4.711505980,0.0,0.0,20.10,0.000000000,-95.57298607663624
+D_80_60,ideal,crossing,True,true,Reached endpoint,Reached endpoint,4.517664308,3.707224311,10.55,0.0,24.05,3.116882454,375.052189638157
+D_80_60,ideal,reverse,True,true,Reached endpoint,Reached endpoint,4.74987793,4.749877930,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+D_80_60,ideal,rotate_start,True,true,Reached endpoint,Reached endpoint,4.59551393,4.595513930,0.0,0.0,7.90,3.000000000,103.49088287703027
+D_80_60,ideal,duplicates,True,true,Reached endpoint,Reached endpoint,4.729428319,4.729428319,0.0,0.0,8.45,3.000000000,61.8716374441141
+D_80_60,ideal,cw_90,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.046484603,4.338262023,0.0,0.0,10.25,2.000000000,-50.01420362390374
+D_80_60,ideal,cw_75,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.029089327,4.942990872,0.0,0.0,9.55,3.000000190,-38.11726745769121
+D_80_60,ideal,ccw_75,True,true,Reached endpoint,Reached endpoint,4.710703006,4.710703006,0.0,0.0,9.50,2.000000190,39.271811906939085
+D_80_60,ideal,small_plus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.811643303,3.314551356,0.0,0.0,5.15,3.000001091,-3.2228868527657473
+D_80_60,ideal,small_minus_5,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.811643303,4.125004715,0.0,0.0,5.15,4.000001091,2.506689265077541
+D_80_60,ideal,zigzag_turns,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.071220957,4.590785496,0.0,0.0,20.30,1.999996581,-33.70089782932894
+D_80_60,ideal,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.328387911,4.328387911,0.0,0.0,15.85,4.000000000,7.281516129680551
+D_80_60,ideal,near_goal_offset,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.790487127,3.263767766,0.0,0.0,4.35,3.066648158,3.541187539793827
+D_80_60,ideal,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.850356989,4.619478840,6.8500000000000005,0.0,7.10,5.000000000,4.772487936291726
+D_80_60,calibrated,straight,True,true,Reached endpoint,Reached endpoint,3.103429675,3.103429675,0.0,0.0,1.30,3.000000000,0.4717089334629881
+D_80_60,calibrated,right_angle,True,true,Reached endpoint,Reached endpoint,4.766874358,4.766874358,0.0,0.0,4.05,2.000000000,64.40933959683913
+D_80_60,calibrated,closed_square,True,true,Reached endpoint,Reached endpoint,4.872144023,4.742471774,4.6000000000000005,0.0,9.35,0.000000000,232.99419971064646
+D_80_60,calibrated,s_curve,True,true,Reached endpoint,Reached endpoint,4.841113412,4.841113412,0.0,0.0,8.60,1.420185222,-62.092594034143936
+D_80_60,calibrated,crossing,True,true,Reached endpoint,Reached endpoint,4.599298764,4.858249303,16.35,0.0,10.50,4.116882454,360.46681248315207
+D_80_60,calibrated,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+D_80_60,calibrated,rotate_start,True,true,Reached endpoint,Reached endpoint,4.434931564,4.434931564,0.0,0.0,3.20,3.000000000,105.60933433584533
+D_80_60,calibrated,duplicates,True,true,Reached endpoint,Reached endpoint,4.741651434,4.741651434,0.0,0.0,3.85,1.000000000,61.30091366872227
+D_80_60,calibrated,cw_90,True,true,Reached endpoint,Reached endpoint,4.571555896,4.571555896,0.0,0.0,4.35,2.000000000,-69.9868242398523
+D_80_60,calibrated,cw_75,True,true,Reached endpoint,Reached endpoint,4.87039369,4.870393690,0.0,0.0,4.10,3.000000190,-56.93424050874892
+D_80_60,calibrated,ccw_75,True,true,Reached endpoint,Reached endpoint,4.998369257,4.998369257,0.0,0.0,3.70,4.000000190,62.624966306560886
+D_80_60,calibrated,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.018077342,4.018077342,0.0,0.0,2.10,4.000001091,-2.522316918122852
+D_80_60,calibrated,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.892949056,3.892949056,0.0,0.0,2.10,4.000001091,3.5157284466460865
+D_80_60,calibrated,zigzag_turns,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.055551132,4.650276175,0.0,0.0,9.45,0.999996581,-33.392968996195656
+D_80_60,calibrated,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.08739098,4.087390980,0.0,0.0,7.10,4.000000000,4.456907194508691
+D_80_60,calibrated,near_goal_offset,True,true,Reached endpoint,Reached endpoint,4.245064267,4.245064267,0.0,0.0,1.80,4.066648158,5.464553057311038
+D_80_60,calibrated,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.66033441,4.999944501,6.9,0.0,3.00,4.000000000,-4.105734715562586
+D_80_60,deadzone_20_23,straight,True,true,Reached endpoint,Reached endpoint,3.103429675,3.103429675,0.0,0.0,1.30,3.000000000,0.4717089334629881
+D_80_60,deadzone_20_23,right_angle,True,true,Reached endpoint,Reached endpoint,4.766874358,4.766874358,0.0,0.0,4.05,2.000000000,64.40933959683913
+D_80_60,deadzone_20_23,closed_square,True,true,Reached endpoint,Reached endpoint,4.872144023,4.742471774,4.6000000000000005,0.0,9.35,0.000000000,232.99419971064646
+D_80_60,deadzone_20_23,s_curve,True,true,Reached endpoint,Reached endpoint,4.841113412,4.841113412,0.0,0.0,8.60,1.420185222,-62.092594034143936
+D_80_60,deadzone_20_23,crossing,True,true,Reached endpoint,Reached endpoint,4.599298764,4.858249303,16.35,0.0,10.50,4.116882454,360.46681248315207
+D_80_60,deadzone_20_23,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+D_80_60,deadzone_20_23,rotate_start,True,true,Reached endpoint,Reached endpoint,4.434931564,4.434931564,0.0,0.0,3.20,3.000000000,105.60933433584533
+D_80_60,deadzone_20_23,duplicates,True,true,Reached endpoint,Reached endpoint,4.741651434,4.741651434,0.0,0.0,3.85,1.000000000,61.30091366872227
+D_80_60,deadzone_20_23,cw_90,True,true,Reached endpoint,Reached endpoint,4.571555896,4.571555896,0.0,0.0,4.35,2.000000000,-69.9868242398523
+D_80_60,deadzone_20_23,cw_75,True,true,Reached endpoint,Reached endpoint,4.87039369,4.870393690,0.0,0.0,4.10,3.000000190,-56.93424050874892
+D_80_60,deadzone_20_23,ccw_75,True,true,Reached endpoint,Reached endpoint,4.998369257,4.998369257,0.0,0.0,3.70,4.000000190,62.624966306560886
+D_80_60,deadzone_20_23,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.018077342,4.018077342,0.0,0.0,2.10,4.000001091,-2.522316918122852
+D_80_60,deadzone_20_23,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.892949056,3.892949056,0.0,0.0,2.10,4.000001091,3.5157284466460865
+D_80_60,deadzone_20_23,zigzag_turns,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.055551132,4.650276175,0.0,0.0,9.45,0.999996581,-33.392968996195656
+D_80_60,deadzone_20_23,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.08739098,4.087390980,0.0,0.0,7.10,4.000000000,4.456907194508691
+D_80_60,deadzone_20_23,near_goal_offset,True,true,Reached endpoint,Reached endpoint,4.245064267,4.245064267,0.0,0.0,1.80,4.066648158,5.464553057311038
+D_80_60,deadzone_20_23,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.66033441,4.999944501,6.9,0.0,3.00,4.000000000,-4.105734715562586
+D_80_60,deadzone_evidence,straight,True,true,Reached endpoint,Reached endpoint,3.103429675,3.103429675,0.0,0.0,1.30,3.000000000,0.4717089334629881
+D_80_60,deadzone_evidence,right_angle,True,true,Reached endpoint,Reached endpoint,4.766874358,4.766874358,0.0,0.0,4.05,2.000000000,64.40933959683913
+D_80_60,deadzone_evidence,closed_square,True,true,Reached endpoint,Reached endpoint,4.872144023,4.742471774,4.6000000000000005,0.0,9.35,0.000000000,232.99419971064646
+D_80_60,deadzone_evidence,s_curve,True,true,Reached endpoint,Reached endpoint,4.841113412,4.841113412,0.0,0.0,8.60,1.420185222,-62.092594034143936
+D_80_60,deadzone_evidence,crossing,True,true,Reached endpoint,Reached endpoint,4.599298764,4.858249303,16.35,0.0,10.50,4.116882454,360.46681248315207
+D_80_60,deadzone_evidence,reverse,True,true,Reached endpoint,Reached endpoint,4.749908447,4.749908447,6.8500000000000005,6.85,6.90,5.000000000,180.00000500823595
+D_80_60,deadzone_evidence,rotate_start,True,true,Reached endpoint,Reached endpoint,4.434931564,4.434931564,0.0,0.0,3.20,3.000000000,105.60933433584533
+D_80_60,deadzone_evidence,duplicates,True,true,Reached endpoint,Reached endpoint,4.741651434,4.741651434,0.0,0.0,3.85,1.000000000,61.30091366872227
+D_80_60,deadzone_evidence,cw_90,True,true,Reached endpoint,Reached endpoint,4.571555896,4.571555896,0.0,0.0,4.35,2.000000000,-69.9868242398523
+D_80_60,deadzone_evidence,cw_75,True,true,Reached endpoint,Reached endpoint,4.87039369,4.870393690,0.0,0.0,4.10,3.000000190,-56.93424050874892
+D_80_60,deadzone_evidence,ccw_75,True,true,Reached endpoint,Reached endpoint,4.998369257,4.998369257,0.0,0.0,3.70,4.000000190,62.624966306560886
+D_80_60,deadzone_evidence,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.018077342,4.018077342,0.0,0.0,2.10,4.000001091,-2.522316918122852
+D_80_60,deadzone_evidence,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.892949056,3.892949056,0.0,0.0,2.10,4.000001091,3.5157284466460865
+D_80_60,deadzone_evidence,zigzag_turns,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,5.055551132,4.650276175,0.0,0.0,9.45,0.999996581,-33.392968996195656
+D_80_60,deadzone_evidence,turn_then_straight,True,true,Reached endpoint,Reached endpoint,4.08739098,4.087390980,0.0,0.0,7.10,4.000000000,4.456907194508691
+D_80_60,deadzone_evidence,near_goal_offset,True,true,Reached endpoint,Reached endpoint,4.245064267,4.245064267,0.0,0.0,1.80,4.066648158,5.464553057311038
+D_80_60,deadzone_evidence,rotate_start_90,True,true,Reached endpoint,Reached endpoint,3.66033441,4.999944501,6.9,0.0,3.00,4.000000000,-4.105734715562586
+D_80_60,deadzone_harsh,straight,True,true,Reached endpoint,Reached endpoint,4.561998554,4.561998554,0.0,0.0,1.30,5.000000000,2.3409419141582544
+D_80_60,deadzone_harsh,right_angle,True,true,Reached endpoint,Reached endpoint,3.565833349,3.565833349,0.0,0.0,9.90,2.000000000,74.7181987301177
+D_80_60,deadzone_harsh,closed_square,True,true,Reached endpoint,Reached endpoint,4.91621379,4.916213790,0.0,0.0,25.70,3.000000000,254.58073936037118
+D_80_60,deadzone_harsh,s_curve,True,true,Reached endpoint,Reached endpoint,4.779113147,4.779113147,0.0,0.0,23.85,4.420185222,-45.649664960900374
+D_80_60,deadzone_harsh,crossing,True,true,Reached endpoint,Reached endpoint,3.800360184,3.780636850,8.3,0.0,18.35,2.116882454,355.6394533528489
+D_80_60,deadzone_harsh,reverse,True,true,Reached endpoint,Reached endpoint,4.952454854,4.952454854,7.75,7.75,7.80,5.000000000,180.915250368488
+D_80_60,deadzone_harsh,rotate_start,True,true,Reached endpoint,Reached endpoint,3.558463442,3.558463442,0.0,0.0,5.60,3.000000000,97.81287828925625
+D_80_60,deadzone_harsh,duplicates,True,true,Reached endpoint,Reached endpoint,4.13242468,4.132424680,0.0,0.0,9.30,2.000000000,72.921476480481
+D_80_60,deadzone_harsh,cw_90,True,true,Reached endpoint,Reached endpoint,3.190551011,3.190551011,0.0,0.0,8.75,3.000000000,-82.44342953375738
+D_80_60,deadzone_harsh,cw_75,True,true,Reached endpoint,Reached endpoint,3.851268221,3.851268221,0.0,0.0,8.50,4.000000190,-63.93056380193101
+D_80_60,deadzone_harsh,ccw_75,False,true,Tree1 STOP before geometric endpoint,Reached endpoint,4.743607654,2.604443764,0.0,0.0,8.50,3.000000190,65.47331231022723
+D_80_60,deadzone_harsh,small_plus_5,True,true,Reached endpoint,Reached endpoint,4.018077342,4.018077342,0.0,0.0,2.10,4.000001091,-2.522316918122852
+D_80_60,deadzone_harsh,small_minus_5,True,true,Reached endpoint,Reached endpoint,3.892949056,3.892949056,0.0,0.0,2.10,4.000001091,3.5157284466460865
+D_80_60,deadzone_harsh,zigzag_turns,True,true,Reached endpoint,Reached endpoint,4.447894674,4.447894674,0.0,0.0,19.25,0.999996581,-16.123443566790932
+D_80_60,deadzone_harsh,turn_then_straight,True,true,Reached endpoint,Reached endpoint,3.87195449,3.871954490,0.0,0.0,17.70,3.000000000,-2.3106421297825714
+D_80_60,deadzone_harsh,near_goal_offset,True,true,Reached endpoint,Reached endpoint,3.090546584,3.090546584,0.0,0.0,2.05,3.066648158,6.955150030361972
+D_80_60,deadzone_harsh,rotate_start_90,True,true,Reached endpoint,Reached endpoint,4.577730648,4.625626531,10.45,0.0,5.50,4.000000000,-4.976900140804046

@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-11-19T15:39:46.027300+00:00",
+  "trial_id": "turn-fit-ccw04",
+  "attempt": 2,
+  "capture": "interface-20261119-153557Z",
+  "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+  "qualified_fit_input": false,
+  "rows": 5997,
+  "encoder_counts_constant": {
+    "left": 485,
+    "right": -328
+  },
+  "encoder_net_changes": {
+    "left": 0,
+    "right": 0
+  },
+  "encoder_absolute_changes": {
+    "left": 0,
+    "right": 0
+  },
+  "fixed_bias_native_Z_integral_deg": 9.307186693864967,
+  "provisional_analysis_status": "PENDING_PHYSICAL_OUTCOME",
+  "completion_user_exact": "转完了，有轻微偏移",
+  "endpoint_angle_confirmed": false,
+  "offset_type_confirmed": false,
+  "action_time_confirmed": false,
+  "interpretation": "User reports completing the turn, but the closed capture has no wheel-count changes. Preserve and exclude from fit/held-out. No conclusion about exact action timing, outside-window action, or hardware fault. Do not fit B=0 or merge unrecorded intervals. The slight offset is not the exclusion reason.",
+  "next": "Confirm whether current body axis is parallel to the90-degree vertical line; then consider CW04 directly. Do not immediately repeat CCW04.",
+  "input_sha256": {
+    "serial-raw.bin": "6CE53F62E9910E4A8A5B3AE066A8DC1D98FC03053203A1F5EFE5F8EF3C52B287",
+    "capture-metadata.json": "50BD258BD5B91F70C775E410B87CC15F51783C740CD7C919451CA1E37DBF62FC",
+    "trial-context-preassigned.json": "22E06A8AF14840B2E3CA10C6911A1FB7F543826A3673161751583B76EE05538A",
+    "manual-rotation-provisional-check.json": "2689E07DA2D19495DEB6F9D6D51D68C66D21FBC94DDCD1D41002910C934C03E4",
+    "user-observation-coverage.json": "85777A9C8FB95717F8DC65352CE9B8BB1B73DF75495E40748853A2ACD60FF5ED"
+  },
+  "raw_preserved": true,
+  "firmware_geometry_bias_unchanged": true
+}

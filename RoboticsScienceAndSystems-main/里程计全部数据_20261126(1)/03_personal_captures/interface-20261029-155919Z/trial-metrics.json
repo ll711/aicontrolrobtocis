@@ -1,0 +1,74 @@
+{
+  "interpretation": "Model-derived estimates only; no externally measured distance or angle is assumed.",
+  "sample_count": 5997,
+  "first_sample": {
+    "sample_time_ms": 1149208,
+    "left_encoder_count": 1380,
+    "right_encoder_count": 1413,
+    "odometry_x_mm": 392.23642,
+    "odometry_y_mm": -26.448931,
+    "odometry_theta_rad": -0.090408
+  },
+  "last_sample": {
+    "sample_time_ms": 1209198,
+    "left_encoder_count": 2068,
+    "right_encoder_count": 2089,
+    "odometry_x_mm": 582.844849,
+    "odometry_y_mm": -43.003704,
+    "odometry_theta_rad": -0.127819
+  },
+  "captured_sample_span_seconds": 59.99,
+  "nominal_model_parameters": {
+    "left_radius_mm": 16.0,
+    "right_radius_mm": 16.0,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.2805776302396689
+  },
+  "stationary_count_plateaus": {
+    "initial_duration_seconds": 2.211,
+    "initial_sample_count": 222,
+    "final_duration_seconds": 26.674,
+    "final_sample_count": 2667,
+    "counts_unchanged_throughout": false,
+    "definition": "Consecutive samples with both counts equal to the initial/final pair; durations overlap for an entirely stationary capture."
+  },
+  "wheel_count_changes": {
+    "left": {
+      "signed_count_change": 688,
+      "positive_count_change_total": 695,
+      "negative_count_change_total": -7,
+      "positive_change_intervals": 423,
+      "negative_change_intervals": 7,
+      "model_signed_wheel_travel_mm": 193.03740960489222
+    },
+    "right": {
+      "signed_count_change": 676,
+      "positive_count_change_total": 678,
+      "negative_count_change_total": -2,
+      "positive_change_intervals": 417,
+      "negative_change_intervals": 2,
+      "model_signed_wheel_travel_mm": 189.67047804201619
+    }
+  },
+  "model_motion": {
+    "signed_center_travel_mm": 191.3539438234542,
+    "absolute_integrated_center_distance_mm": 193.87914249561123,
+    "relative_initial_frame_x_mm": 191.32462616710697,
+    "relative_initial_frame_y_mm": 0.7218981550844212,
+    "endpoint_chord_mm": 191.32598808036911,
+    "unwrapped_heading_change_rad": -0.037410999999999986,
+    "unwrapped_heading_change_deg": -2.143492407363922
+  },
+  "limitations": [
+    "Caller must inspect analysis.json for health counters, dropped rows, restart evidence and other anomalies; this script does not certify capture validity.",
+    "Counts are differenced with signed 32-bit wrap handling; a hardware counter reset is not distinguishable from motion by this summary alone.",
+    "First and last captured samples define the trial; user must confirm that all intended motion, and no unrelated repositioning, lies between them.",
+    "Initial-frame coordinates rotate the pose difference by minus the initial logged heading; no firmware pose reset is assumed.",
+    "Absolute integrated center distance sums absolute signed center increments between captured samples. Unobserved reversals within an interval can make it underestimate total travel.",
+    "Unchanged encoder counts are an observation, not independent proof of no physical slip or movement.",
+    "Wheel travel, center travel, endpoint chord and forward displacement are distinct quantities; they are not external ground truth."
+  ],
+  "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-155919Z\\readings.csv",
+  "source_csv_sha256": "0a3b573a1160d0a5797ae4eb8f5932d7e559bf4220395baf95b38f86129150d1"
+}

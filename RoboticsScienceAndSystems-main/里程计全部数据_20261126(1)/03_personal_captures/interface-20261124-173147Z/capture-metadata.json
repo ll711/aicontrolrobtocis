@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-11-24T17:31:47.6669781Z",
+  "port": "COM14",
+  "baud": 115200,
+  "duration_seconds": 25,
+  "dtr_asserted": false,
+  "rts_asserted": false,
+  "application_bytes_written": 0,
+  "bytes_received": 229865,
+  "nonempty_lines": 2505,
+  "first_lines": [
+    "|ESP-ROM:esp32c3-api1-20210207",
+    "Build:Feb  7 2021",
+    "rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)",
+    "SPIWP:0xee"
+  ],
+  "last_lines": [
+    "000009b5,017b9cc8,01ca,01cb,0c27,fffffffd,00000007,023c,fd68,fe26,3f,06,0001,0000,0000,0000",
+    "000009b6,017bc3d0,01c4,01c4,0c2b,fffffffd,00000007,0236,fd72,fe36,3f,06,0001,0000,0000,0000",
+    "000009b7,017beadf,01c4,01c5,0c29,fffffffd,00000007,0234,fd6b,fe29,3f,06,0001,0000,0000,0000",
+    "000009b8,017c11ef,01c5,01c5,0c2b,fffffffd,00000007,0234,fd68,fe2"
+  ],
+  "output_directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261124-173147Z"
+}

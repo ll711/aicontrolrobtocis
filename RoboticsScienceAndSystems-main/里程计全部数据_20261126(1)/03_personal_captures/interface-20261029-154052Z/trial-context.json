@@ -1,0 +1,50 @@
+{
+  "trial_type": "single manual forward push with approximate ruler measurement",
+  "date_local": "2026-10-29",
+  "timezone": "Asia/Shanghai",
+  "capture_directory": "interface-20261029-154052Z",
+  "user_confirmed_setup": {
+    "top_stampc3_usb_connected": true,
+    "battery_supply_off": true,
+    "flat_surface_away_from_edge": true,
+    "ruler_available": true
+  },
+  "requested_distance_mm": 200,
+  "user_reports_in_order": [
+    "200mm左右，表面材质纸张，是的，只有一次推进，无明显打转",
+    "用直尺读出的，约 200 mm，未记更细刻度",
+    "明显超过200mm一小段，大概有不到1cm的误差"
+  ],
+  "external_reference": {
+    "method": "user-reported ruler reading",
+    "latest_interpretation": "slightly more than 200 mm, by approximately less than 10 mm",
+    "approximate_distance_range_mm": [200, 210],
+    "range_is_statistical_confidence_interval": false,
+    "exact_distance_mm": null,
+    "start_and_end_ruler_readings": null,
+    "ruler_resolution_mm": null,
+    "actual_heading_change_deg": null
+  },
+  "motion_context": {
+    "surface": "paper",
+    "user_confirmed_single_forward_push": true,
+    "user_reported_no_obvious_spinning": true,
+    "wheel_slip": "not independently assessed",
+    "paper_movement": "not assessed",
+    "physical_measurement_point": "same body point requested; exact point not recorded"
+  },
+  "data_quality": {
+    "valid_rows": 7495,
+    "euler_pairs_checked": 7494,
+    "euler_mismatches": 0,
+    "health_lines": 75,
+    "all_health_counters_zero": true,
+    "initial_stationary_count_seconds": 7.194,
+    "final_stationary_count_seconds": 32.706,
+    "excluded_partial_leading_line": true
+  },
+  "interpretation": "First approximate physical distance comparison. Model forward displacement about 189 mm is approximately 11-21 mm below the reported 200-210 mm range. This is not a precise accuracy bound or a completed calibration.",
+  "firmware_or_geometry_changed": false,
+  "capture_complete_and_serial_closed": true,
+  "next_step": "Repeat with recorded ruler start/end readings, consistent body reference point, secured paper and documented alignment. Retain independent validation trials before applying calibration."
+}

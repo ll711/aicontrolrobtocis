@@ -1,0 +1,16 @@
+{
+  "trial_id": "reverse100-05",
+  "capture": "interface-20261115-170551Z",
+  "date_local": "2026-11-16",
+  "supplement_kind": "Late user clarification; original context and provisional summary preserved",
+  "user_reply": "最后一次其余正常；角度图已铺平固定，小车电池关闭",
+  "conditions_confirmation_pending": false,
+  "condition_confirmation": "User confirms final reverse trial other conditions normal in response to paper movement/visible yaw or slip/cable slack question; not a quantitative zero-slip or heading measurement",
+  "printed_angle_preparation_user_reported": {
+    "laid_flat_and_fixed": true,
+    "battery_off": true,
+    "cardinal_geometry_checked": false
+  },
+  "changes_to_measured_values": false,
+  "original_context_sha256": "9671713db61bbe8f62fa6b1de4bbe5c2ae23a9c945acc81c875c29ecbc759faa"
+}

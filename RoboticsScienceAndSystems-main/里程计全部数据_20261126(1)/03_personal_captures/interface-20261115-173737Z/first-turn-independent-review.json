@@ -1,0 +1,441 @@
+{
+  "review": "Independent closed-capture numerical cross-check; no shared-state, firmware, hardware, geometry or fit changes",
+  "recorded_utc": "2026-11-15T17:44:19.458655+00:00",
+  "capture": "interface-20261115-173737Z",
+  "source_sha256": {
+    "serial-raw.bin": "E0C28C0DDE69D1466AABABD70FC4CC6D8707A354FA8E559FCFFFD15B28C44C03",
+    "preassigned_context": "B525039A7FE924141D5C06A52DDC417061F16E946E8A96A6BFA7110F7830E2CE",
+    "decoder": "7C0D1F42748B8CA4888CEB6574995A40D5AD79310021B533FB38E16E8C451401",
+    "stationary_integration_engine": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+    "CAL01_check": "A336822A654ED7F058020E50E97659029D14E9F85E56E73FA3090DA0EBEBDA84",
+    "frozen_Z_bias_manifest": "E2FE0773ACD27C4857B62A7977EF42AD260068699C36826415503391B1064CC5"
+  },
+  "complete_rows": 5998,
+  "epochs": 1,
+  "decode_events": [],
+  "boundary_fragments": [
+    {
+      "line": 1,
+      "reason": "unanchored_first_line",
+      "raw_hex": "31643764662c34383039656465322c303163352c303163352c306332622c30303030303137372c30303030303163652c303235612c666434332c666561332c33662c30362c303030302c303030302c303030302c303030300a"
+    }
+  ],
+  "sample_classes": {
+    "VALID": 5878,
+    "CLEAN_NOT_READY": 120,
+    "INVALID_HEALTH_OR_CONFIG": 0,
+    "INVALID_FLAGS": 0
+  },
+  "integration_breaks": [],
+  "integrated_span_seconds": 59.999018,
+  "all_health_counters_zero": true,
+  "first_counts": [
+    375,
+    462
+  ],
+  "last_counts": [
+    136,
+    686
+  ],
+  "whole_capture_delta_counts": {
+    "left": -239,
+    "right": 224
+  },
+  "fixed_B90_encoder_yaw_deg": {
+    "16.0": 82.70164666480603,
+    "16.85": 87.09517164387385
+  },
+  "native_Z_bias_frozen_dps": -3.1120296523517386,
+  "native_Z_integral_deg": {
+    "uncorrected": -96.10607912500011,
+    "corrected": 90.61264400298569
+  },
+  "diagnostic_CAL01_means_dps": {
+    "x": 5.321739263803681,
+    "y": -6.099948875255624,
+    "z": -3.1120296523517386
+  },
+  "diagnostic_XYZ_mean_removed_integrals_deg": {
+    "x": -1.1080246202637831,
+    "y": 4.011971270541899,
+    "z": 90.61264400298569
+  },
+  "diagnostic_bias_limit": "X/Y CAL01 means removed only for this explanatory axis comparison. No new fitted gyro scale, applied XY calibration, per-trial sign flip or firmware write.",
+  "encoder_change_range_seconds": [
+    37.688009,
+    55.757012
+  ],
+  "early_isolated_changes": [
+    {
+      "relative_seconds": 37.688009,
+      "dL": 0,
+      "dR": 1
+    },
+    {
+      "relative_seconds": 45.702,
+      "dL": 1,
+      "dR": 0
+    },
+    {
+      "relative_seconds": 46.153008,
+      "dL": 1,
+      "dR": 0
+    },
+    {
+      "relative_seconds": 47.423,
+      "dL": 1,
+      "dR": 0
+    }
+  ],
+  "last_changes": [
+    {
+      "relative_seconds": 55.017021,
+      "dL": -1,
+      "dR": 0
+    },
+    {
+      "relative_seconds": 55.037008,
+      "dL": -1,
+      "dR": 0
+    },
+    {
+      "relative_seconds": 55.046998,
+      "dL": -1,
+      "dR": 0
+    },
+    {
+      "relative_seconds": 55.367001,
+      "dL": 1,
+      "dR": 0
+    },
+    {
+      "relative_seconds": 55.506999,
+      "dL": 0,
+      "dR": -1
+    },
+    {
+      "relative_seconds": 55.737014,
+      "dL": 1,
+      "dR": 0
+    },
+    {
+      "relative_seconds": 55.746998,
+      "dL": 1,
+      "dR": 0
+    },
+    {
+      "relative_seconds": 55.757012,
+      "dL": 1,
+      "dR": 0
+    }
+  ],
+  "diagnostic_rate_windows": {
+    "pre_0_to_30_s": {
+      "selection": "Post hoc diagnostic only; no data exclusion or calibration fit",
+      "valid_rows": 2939,
+      "count_ranges": {
+        "left_raw_signed": [
+          375,
+          375
+        ],
+        "right_raw_signed": [
+          462,
+          462
+        ]
+      },
+      "CAL01_mean_removed_rates_dps": {
+        "x": {
+          "mean": -0.009941458427702443,
+          "sd_sample": 0.07316902740869854,
+          "min": -0.36923926380368055,
+          "max": 0.6895107361963193
+        },
+        "y": {
+          "mean": 0.007072897031737644,
+          "sd_sample": 0.3402637202358411,
+          "min": -2.7288011247443773,
+          "max": 2.5474488752556237
+        },
+        "z": {
+          "mean": 0.005800492773650498,
+          "sd_sample": 0.075154446514132,
+          "min": -0.5804703476482618,
+          "max": 0.4520296523517384
+        }
+      }
+    },
+    "main_encoder_motion_diagnostic_49_9_to_55_8_s": {
+      "selection": "Post hoc diagnostic only; no data exclusion or calibration fit",
+      "valid_rows": 578,
+      "count_ranges": {
+        "left_raw_signed": [
+          132,
+          377
+        ],
+        "right_raw_signed": [
+          463,
+          691
+        ]
+      },
+      "CAL01_mean_removed_rates_dps": {
+        "x": {
+          "mean": -0.0787937620735768,
+          "sd_sample": 0.40214055240410174,
+          "min": -1.8567392638036808,
+          "max": 1.4420107361963197
+        },
+        "y": {
+          "mean": 0.1302386676431666,
+          "sd_sample": 5.583021220173205,
+          "min": -39.30380112474438,
+          "max": 35.82369887525563
+        },
+        "z": {
+          "mean": 15.047831987991879,
+          "sd_sample": 13.866480184263446,
+          "min": -14.422970347648262,
+          "max": 53.59077965235174
+        }
+      }
+    },
+    "post_encoder_changes_55_8_to_end": {
+      "selection": "Post hoc diagnostic only; no data exclusion or calibration fit",
+      "valid_rows": 411,
+      "count_ranges": {
+        "left_raw_signed": [
+          136,
+          136
+        ],
+        "right_raw_signed": [
+          686,
+          686
+        ]
+      },
+      "CAL01_mean_removed_rates_dps": {
+        "x": {
+          "mean": -0.031778801516576,
+          "sd_sample": 0.185517369313773,
+          "min": -0.5704892638036805,
+          "max": 0.4445107361963192
+        },
+        "y": {
+          "mean": 1.4180176100488109,
+          "sd_sample": 9.568740623435625,
+          "min": -20.613801124744377,
+          "max": 33.47869887525563
+        },
+        "z": {
+          "mean": -0.07273616273341989,
+          "sd_sample": 0.4523580349926857,
+          "min": -1.8842203476482622,
+          "max": 5.990779652351739
+        }
+      }
+    },
+    "final_1_s_59_to_end": {
+      "selection": "Post hoc diagnostic only; no data exclusion or calibration fit",
+      "valid_rows": 97,
+      "count_ranges": {
+        "left_raw_signed": [
+          136,
+          136
+        ],
+        "right_raw_signed": [
+          686,
+          686
+        ]
+      },
+      "CAL01_mean_removed_rates_dps": {
+        "x": {
+          "mean": -0.014097511226361022,
+          "sd_sample": 0.22989141149052267,
+          "min": -0.5092392638036802,
+          "max": 0.4182607361963191
+        },
+        "y": {
+          "mean": 0.7629901123690255,
+          "sd_sample": 12.67688963394612,
+          "min": -20.613801124744377,
+          "max": 27.003698875255626
+        },
+        "z": {
+          "mean": -0.0846971517719731,
+          "sd_sample": 0.227569703957868,
+          "min": -0.527970347648262,
+          "max": 0.5657796523517384
+        }
+      }
+    }
+  },
+  "largest_absolute_Y_diagnostic_rate_rows": [
+    {
+      "relative_seconds": 53.196008,
+      "counts": [
+        191,
+        676
+      ],
+      "raw_xyz": [
+        773,
+        -5189,
+        2955
+      ],
+      "Y_CALmean_removed_dps": -39.30380112474438
+    },
+    {
+      "relative_seconds": 45.152008,
+      "counts": [
+        375,
+        463
+      ],
+      "raw_xyz": [
+        505,
+        3564,
+        -1007
+      ],
+      "Y_CALmean_removed_dps": 37.28494887525562
+    },
+    {
+      "relative_seconds": 52.836008,
+      "counts": [
+        203,
+        644
+      ],
+      "raw_xyz": [
+        412,
+        3397,
+        2662
+      ],
+      "Y_CALmean_removed_dps": 35.82369887525563
+    },
+    {
+      "relative_seconds": 52.825999,
+      "counts": [
+        204,
+        644
+      ],
+      "raw_xyz": [
+        430,
+        3260,
+        2502
+      ],
+      "Y_CALmean_removed_dps": 34.624948875255626
+    },
+    {
+      "relative_seconds": 53.186003,
+      "counts": [
+        191,
+        675
+      ],
+      "raw_xyz": [
+        742,
+        -4642,
+        2284
+      ],
+      "Y_CALmean_removed_dps": -34.51755112474439
+    },
+    {
+      "relative_seconds": 56.35801,
+      "counts": [
+        136,
+        686
+      ],
+      "raw_xyz": [
+        547,
+        3129,
+        -328
+      ],
+      "Y_CALmean_removed_dps": 33.47869887525563
+    },
+    {
+      "relative_seconds": 56.368,
+      "counts": [
+        136,
+        686
+      ],
+      "raw_xyz": [
+        547,
+        3119,
+        -295
+      ],
+      "Y_CALmean_removed_dps": 33.391198875255625
+    },
+    {
+      "relative_seconds": 56.347998,
+      "counts": [
+        136,
+        686
+      ],
+      "raw_xyz": [
+        549,
+        3098,
+        -341
+      ],
+      "Y_CALmean_removed_dps": 33.20744887525562
+    },
+    {
+      "relative_seconds": 56.378014,
+      "counts": [
+        136,
+        686
+      ],
+      "raw_xyz": [
+        551,
+        2999,
+        -356
+      ],
+      "Y_CALmean_removed_dps": 32.34119887525563
+    },
+    {
+      "relative_seconds": 56.338008,
+      "counts": [
+        136,
+        686
+      ],
+      "raw_xyz": [
+        560,
+        2987,
+        -260
+      ],
+      "Y_CALmean_removed_dps": 32.236198875255624
+    },
+    {
+      "relative_seconds": 52.856008,
+      "counts": [
+        200,
+        644
+      ],
+      "raw_xyz": [
+        418,
+        2978,
+        2332
+      ],
+      "Y_CALmean_removed_dps": 32.157448875255625
+    },
+    {
+      "relative_seconds": 56.328005,
+      "counts": [
+        136,
+        686
+      ],
+      "raw_xyz": [
+        554,
+        2931,
+        -311
+      ],
+      "Y_CALmean_removed_dps": 31.746198875255626
+    }
+  ],
+  "user_initial_report": "转好了，两个轮不太同步，其他无异常",
+  "user_clarification_forwarded_by_root": "两轮都在滚动，只是快慢不同；最终朝向约90°",
+  "physical_interpretation": "Clarification permits coarse printed-reference consideration by root; unequal rolling speed alone does not violate differential-drive yaw kinematics. It is not quantitative proof of zero slip or exact90deg.",
+  "physical_eligibility_decision_owned_by_root": true,
+  "axis_interpretation": "Large positive corrected native Z integral dominates CAL01-mean-removed XYZ integrals during reported positive turn, supporting a provisional direction hypothesis. Reverse-direction consistency and independent alignment still matter; no automatic gyro scale fit.",
+  "anomaly_interpretation": "Y fluctuations occur before/during the turn and persist after the final encoder change. At56.358010s Yraw3129 gives+33.4787dps relative CAL01mean; final1s Y range-20.6138..+27.0037dps despite constant wheel counts. Encoder-flat is not proven physical quiet; cause unresolved and all samples retained.",
+  "limitations": [
+    "Whole-capture endpoints include isolated preturn increments and small reversals; none deleted.",
+    "Printed-angle reference and physical placement uncertainty remain unquantified; approx90 is not exactgroundtruth.",
+    "GDA/BDU and clean transport do not establish atomic synchronous cross-sensor sampling or exclude hidden bottom counter effects.",
+    "Do not identify sensor axis by comparing uncorrected full XYZ integrals: X/Y stationary biases are nonzero.",
+    "No extra noise-focused physical test was requested by this review."
+  ]
+}

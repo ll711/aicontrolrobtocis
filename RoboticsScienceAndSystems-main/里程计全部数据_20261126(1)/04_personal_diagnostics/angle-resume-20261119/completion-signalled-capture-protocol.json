@@ -1,0 +1,25 @@
+{
+  "id": "HOST_COMPLETION_SIGNAL_V2",
+  "assigned_utc": "2026-11-19T15:12:46.263526+00:00",
+  "host_script": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\capture_serial_readonly_until_done.ps1",
+  "host_script_sha256": "21F2F376A96DA5FF0E7B3C43B10B75B7E07B44E8FBD91A7C3EDDE85996B1218F",
+  "adopted_after_root_source_review": true,
+  "minimum_seconds": 60,
+  "maximum_seconds": 180,
+  "tail_after_user_completion_signal_seconds": 3,
+  "stop_signal_name": "stop-requested.txt",
+  "user_flow": "Explicit GO in async question itself; only create host stopfile after user completion reply, then wait for closed metadata. Keep endpoint hands off.",
+  "motivation": "Two fixed60s captures did not observe reported action; improve temporal coverage, not measured outcomes. Preserve excluded trials.",
+  "unchanged": [
+    "firmware",
+    "r16.85",
+    "N358.3",
+    "baselineB90",
+    "CAL-only gyro bias",
+    "first/last2s encoder quiet gate",
+    "whole accepted-span gyro integration",
+    "preassigned fit roles and angles"
+  ],
+  "duration_caution": "If longer than60s, retain/report actual integrated time; residual gyro bias accumulates with recording duration. Do not compare variable-duration drift as identical exposure.",
+  "hard_timeout_policy": "No automatic fitted eligibility from timeout; inspect motion coverage, physical report, first/last quiet gate and any tail truncation."
+}

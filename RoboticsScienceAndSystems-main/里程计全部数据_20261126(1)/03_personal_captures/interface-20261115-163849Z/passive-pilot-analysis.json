@@ -1,0 +1,155 @@
+{
+  "status": "PASS_PASSIVE_TELEMETRY",
+  "label": "forward100-01",
+  "complete_rows": 6000,
+  "motion_count_change_observed": true,
+  "scope": "Entire capture is STOPPED with fresh encoder/zero-command ACKs; physical power, contact, displacement and slip require user observations.",
+  "model_kind": "OFFLINE_DOUBLE_PRECISION_EULER_REPLAY_NOT_ONBOARD_POSE_TELEMETRY",
+  "model_equations": "ds=(dl+dr)/2; dtheta=(dr-dl)/B; x+=ds*cos(old_theta); y+=ds*sin(old_theta); theta+=dtheta; no extra dt factor",
+  "geometry_fixed": {
+    "radius_mm": [
+      16.0,
+      16.85
+    ],
+    "separation_mm": 90.0,
+    "counts_per_revolution": 358.3
+  },
+  "reference": {
+    "signed_displacement_mm_supplied": 103.0,
+    "uncertainty_mm": null,
+    "note": "Supplied scalar only, not an exact ground truth. Keep start/end readings, uncertainty, surface and user wording in trial context. Comparison assumes approximately straight motion along initial +x."
+  },
+  "offline_replays": [
+    {
+      "radius_mm": 16.0,
+      "separation_mm": 90.0,
+      "counts_per_revolution": 358.3,
+      "mm_per_count": 0.2805776302396689,
+      "x_mm": 94.41119574300608,
+      "y_mm": 0.06735218769442362,
+      "theta_rad_unwrapped": 0.021822704574196466,
+      "theta_deg_unwrapped": 1.2503488696622937,
+      "signed_mean_wheel_travel_mm": 94.414372575648,
+      "initial_local_pose": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_estimate_minus_reference_mm": -8.588804256993924,
+      "reference_minus_x_estimate_mm": 8.588804256993924,
+      "relative_x_error_percent": -8.338644909702838
+    },
+    {
+      "radius_mm": 16.85,
+      "separation_mm": 90.0,
+      "counts_per_revolution": 358.3,
+      "mm_per_count": 0.29548331684615137,
+      "x_mm": 99.42642560978729,
+      "y_mm": 0.07469839472517348,
+      "theta_rad_unwrapped": 0.022982035754700668,
+      "theta_deg_unwrapped": 1.316773653363104,
+      "signed_mean_wheel_travel_mm": 99.43013611872934,
+      "initial_local_pose": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_estimate_minus_reference_mm": -3.5735743902127126,
+      "reference_minus_x_estimate_mm": 3.5735743902127126,
+      "relative_x_error_percent": -3.4694896992356434
+    }
+  ],
+  "replay_suppressed_if_invalid": false,
+  "counts": {
+    "left_count": {
+      "first": 258,
+      "last": 591,
+      "net_counts": 333,
+      "positive_counts": 339,
+      "negative_counts": -6,
+      "absolute_counts": 345,
+      "largest_abs_sample_increment": 3
+    },
+    "right_count": {
+      "first": 278,
+      "last": 618,
+      "net_counts": 340,
+      "positive_counts": 344,
+      "negative_counts": -4,
+      "absolute_counts": 348,
+      "largest_abs_sample_increment": 3
+    }
+  },
+  "stationarity": {
+    "pre_motion_stationary_ms": 8354,
+    "post_motion_stationary_ms": 13677,
+    "first_change_interval_elapsed_ms": [
+      8354,
+      8364
+    ],
+    "last_change_sample_elapsed_ms": 46343,
+    "definition": "Both counts unchanged; durations are observed lower bounds, not proof of chassis stillness."
+  },
+  "sample_interval_ms": {
+    "min": 10,
+    "max": 11,
+    "mean": 10.005000833472245
+  },
+  "observed_duration_ms": 60020,
+  "maximum_accepted_gap_ms": 30,
+  "first_row": {
+    "sample_ms": 305328,
+    "command_ms": 305328,
+    "left_count": 258,
+    "right_count": 278,
+    "state": 5,
+    "reason": 1,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 35,
+    "nz_attempt_ms": 122307,
+    "nz_result": 0,
+    "zero_attempt_ms": 305328
+  },
+  "last_row": {
+    "sample_ms": 365348,
+    "command_ms": 365348,
+    "left_count": 591,
+    "right_count": 618,
+    "state": 5,
+    "reason": 1,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 35,
+    "nz_attempt_ms": 122307,
+    "nz_result": 0,
+    "zero_attempt_ms": 365348
+  },
+  "boundary_lines_preserved_and_excluded": [
+    {
+      "line": 1,
+      "text": "305318,305318,258,278,5,1,0,0,1,1,0,0,0,35,122307,0,305318",
+      "reason": "unanchored first line"
+    }
+  ],
+  "errors": [],
+  "notes": [],
+  "raw_sha256": "4295d4b3f3d19fa681eb22d2be45cab050ad7e2a005a824cbb4693d63de7d297",
+  "capture_started_utc": "2026-11-15T16:38:50.0760960Z",
+  "capture_application_bytes_written": 0,
+  "source_metadata_fixture": null,
+  "metadata_sha256": "22d8e4af8a0c3813dad85817eaa24b8fe913ca03a4af566c01c746c65ca58bf1",
+  "analysis_script_sha256": "54073231262540debdea86c2ee631dde24ef12194c71a02c3c6f92a6de52a24a",
+  "model_source": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\Odometry_Radius_Candidate_V2\\OdometryModel.cpp",
+  "model_source_sha256": "db8d78f7c44f59232f3adba846196d1600e5c5afbd2e7af174df7936622a0e00"
+}

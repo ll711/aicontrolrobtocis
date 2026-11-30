@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-11-19T14:34:37.2186390Z",
+  "port": "COM14",
+  "baud": 115200,
+  "duration_seconds": 25,
+  "dtr_asserted": false,
+  "rts_asserted": false,
+  "application_bytes_written": 0,
+  "bytes_received": 229908,
+  "nonempty_lines": 2499,
+  "first_lines": [
+    "0000422c,0a1a5e6a,01cf,01d0,0c2a,ffffffeb,fffffff0,0259,fd48,fe42,3f,06,0000,0000,0000,0000",
+    "0000422d,0a1a8584,01c5,01c6,0c2b,ffffffeb,fffffff0,025d,fd46,fe3e,3f,06,0000,0000,0000,0000",
+    "0000422e,0a1aac8a,01c2,01c3,0c24,ffffffeb,fffffff0,024b,fd57,fe4d,3f,06,0000,0000,0000,0000",
+    "0000422f,0a1ad3a9,01ca,01ca,0c29,ffffffeb,fffffff0,0251,fd53,fe48,3f,06,0000,0000,0000,0000"
+  ],
+  "last_lines": [
+    "00004beb,0b97462d,01c5,01c6,0c2b,ffffffeb,fffffff0,0255,fd54,fe44,3f,06,0000,0000,0000,0000",
+    "00004bec,0b976d32,01cb,01cb,0c2b,ffffffeb,fffffff0,024b,fd52,fe44,3f,06,0000,0000,0000,0000",
+    "00004bed,0b97944f,01c3,01c4,0c2a,ffffffeb,fffffff0,025c,fd41,fe3f,3f,06,0000,0000,0000,0000",
+    "00004bee,0b97bb53,01c2,01c3,0c24,ffffffeb,fffffff0,0246,fd5a,fe52,3f,06,0000,0000,0000,0000"
+  ],
+  "output_directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261119-143437Z"
+}

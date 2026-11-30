@@ -1,0 +1,16 @@
+{
+  "capture": "interface-20261115-163454Z",
+  "date_local": "2026-11-16",
+  "timezone": "Asia/Shanghai",
+  "user_reply": "看到轮子开始转动后按了第二次，随后停下；全程悬空、未复位，电池已关闭",
+  "actual_motion_observed_before_second_press": true,
+  "physical_stop_observed_after_second_press": true,
+  "suspended_throughout_user_reported": true,
+  "reset_during_capture_user_reported": false,
+  "battery_off_after_trial_user_reported": true,
+  "combined_evidence_running_button_stop_function_supported": true,
+  "combined_evidence_basis": "User observed motion before second press and stop afterward; clean RUNNING then STOPPED/BUTTON telemetry, prior acknowledged output and both-wheel count progress, below automatic limits, zero-output latch.",
+  "physical_response_latency_measured": false,
+  "physical_stopping_distance_measured": false,
+  "limitation": "Single suspended functional check; 351 ms is software run-to-stop interval, not button response or physical braking latency. Automated analysis fields remain false because software alone cannot validate physical response."
+}

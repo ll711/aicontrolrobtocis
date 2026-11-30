@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-11-19T14:41:15.9116752Z",
+  "trial_id": "turn-fit-ccw02",
+  "attempt": 2,
+  "exact": "已基本对准，木桌，另我小车上面那个方片的灯光不亮了",
+  "start_heading_deg_approximate": 0,
+  "surface": "fixed paper on wooden table",
+  "LED_question_diagnostic": "interface-20261119-144011Z/led-question-interface-check.json",
+  "battery_off_last_explicit_confirmation": "两段都全程静止，未碰动、未复位或断电，电池关闭",
+  "angle_precision": "approximate, unquantified"
+}

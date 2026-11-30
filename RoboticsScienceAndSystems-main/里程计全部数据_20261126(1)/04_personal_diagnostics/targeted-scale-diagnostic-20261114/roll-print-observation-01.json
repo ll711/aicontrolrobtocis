@@ -1,0 +1,37 @@
+{
+  "date_local": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "user_distance_reply": "轮子转一圈约为105-106mm，这是否能计算大概直径？",
+  "user_method_reply": "画了标记，印在了纸上，所以应该没问题",
+  "reported_spacing_mm": {
+    "lower": 105,
+    "upper": 106,
+    "qualifier": "approximately"
+  },
+  "interpreted_method": "Tyre mark transferred to paper during rolling; exact consecutive-centre definition awaiting confirmation",
+  "wheel": "right",
+  "user_followup_reply": "清晰小印，右轮，无拖尾",
+  "spacing_definition_status": "Interpreted in context as successive impressions from same mark; user did not separately restate centre-to-centre/consecutive wording. Preserve as assumption, not exact turn/length certification.",
+  "consecutive_same_mark_centres_confirmed": null,
+  "imprint_dragging_report": "clear small impressions, no trailing reported",
+  "raw_encoder_capture_synchronised": false,
+  "video_received": false,
+  "video_recorded": null,
+  "independent_geometric_circumference_measured": false,
+  "conditional_calculation": {
+    "assumption": "Spacing is one revolution of forward pure rolling, with no slip and correctly identified consecutive impressions",
+    "diameter_mm": [
+      33.42253804929802,
+      33.74084793548181
+    ],
+    "rolling_radius_mm": [
+      16.71126902464901,
+      16.870423967740905
+    ],
+    "circumference_if_radius_16_mm": 100.53096491487338,
+    "circumference_if_radius_16_85_mm": 105.87167242597604,
+    "is_parameter_change": false
+  },
+  "conclusion_status": "Provisional external rollout observation, not confirmation of geometric diameter or cause of earlier scale discrepancy",
+  "pending": "Measure same right tyre stationary external circumference with thin paper strip as a different-method check; do not infer clear marks rule out all slip or validate old400mm baseline. No synchronous encoder capture exists for this rollout."
+}

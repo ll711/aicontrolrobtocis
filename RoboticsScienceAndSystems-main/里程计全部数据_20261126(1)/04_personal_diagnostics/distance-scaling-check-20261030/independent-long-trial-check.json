@@ -1,0 +1,116 @@
+{
+  "method": "Independent CSV computation using modular signed 32-bit count differencing and initial-heading transformation of logged endpoint pose, plus double-precision local Euler integration from counts. No trial-metrics values used.",
+  "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-161433Z\\readings.csv",
+  "source_predictions": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\distance-scaling-check-20261030\\predictions-before-capture.json",
+  "nominal_parameters": {
+    "wheel_radius_mm": 16,
+    "wheel_separation_mm": 90,
+    "counts_per_revolution": 358.3
+  },
+  "firmware_or_geometry_changed": false,
+  "sample_count": 7497,
+  "captured_sample_span_seconds": 74.998,
+  "first_sample": {
+    "sample_time_ms": 2063024,
+    "left_encoder_count": 3463,
+    "right_encoder_count": 3460,
+    "odometry_x_mm": 964.667114,
+    "odometry_y_mm": -112.054832,
+    "odometry_theta_rad": -0.202639
+  },
+  "last_sample": {
+    "sample_time_ms": 2138022,
+    "left_encoder_count": 4826,
+    "right_encoder_count": 4817,
+    "odometry_x_mm": 1337.341431,
+    "odometry_y_mm": -194.006409,
+    "odometry_theta_rad": -0.221345
+  },
+  "signed_count_changes_left_right": [
+    1363,
+    1357
+  ],
+  "negative_count_totals_left_right": [
+    0,
+    -1
+  ],
+  "model_signed_center_travel_mm": 381.5855771259497,
+  "model_absolute_integrated_center_distance_mm": 381.8661547561894,
+  "model_relative_x_mm": 381.5421493136325,
+  "model_relative_y_mm": -5.272174251410874,
+  "model_heading_delta_deg": -1.0717748515717163,
+  "model_endpoint_chord_mm": 381.5785731985006,
+  "independent_counts_euler_relative_x_y_mm_theta_deg": [
+    381.53839816714856,
+    -5.273744130159583,
+    -1.071727602567681
+  ],
+  "stationary_initial_final_seconds": [
+    18.6,
+    42.992
+  ],
+  "timestamps_strictly_increasing": true,
+  "health_line_count": 75,
+  "health_counters": {
+    "stop_fail": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    },
+    "encoder_fail": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    },
+    "model_fail": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    },
+    "dropped_rows": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    }
+  },
+  "analysis_anomalies": [],
+  "euler_checked_pairs": 7496,
+  "euler_mismatch_count": 0,
+  "euler_skipped_pairs": [],
+  "reference": {
+    "nominal_marked_distance_mm": 400,
+    "exact_measured_distance_mm": null,
+    "user_reports": "400 mm marked line prepared; visually aligned endpoint; paper unmoved; no obvious yaw; USB cable not taut",
+    "line_placement_and_targeting_uncertainty_mm": null,
+    "physical_reference_marker": "front of robot; exact offset from axle center not established"
+  },
+  "indicative_x_minus_nominal_reference_mm": -18.45785068636752,
+  "pre_observation_model_comparison": {
+    "proportional_prediction_x_mm": 378.9233930302967,
+    "constant_offset_prediction_x_mm": 389.4138999767029,
+    "observed_minus_proportional_prediction_mm": 2.618756283335756,
+    "observed_minus_constant_offset_prediction_mm": -7.871750663070429,
+    "closer_prediction": "proportional"
+  },
+  "interpretation": "For this nominal 400 mm trial, observed model forward displacement is closer to the pre-observation proportional prediction than to the constant-offset prediction. This is preliminary evidence favoring a proportional component under the tested conditions, not causal identification or calibrated accuracy.",
+  "limitations": [
+    "The 400 mm reference is nominal, with unquantified line-placement and visual-targeting uncertainty; the numeric discrepancy is indicative, not an exact physical error.",
+    "Only one longer-distance trial was observed, and the fitting inputs were three approximate/nominal trials near 200 mm.",
+    "No parameter was calibrated or changed; closer agreement with one illustrative extrapolation does not prove wheel-radius error or validate a correction.",
+    "Surface slip, alignment, marker geometry and measurement error are not excluded; user observation of no obvious yaw does not establish zero yaw.",
+    "Front-body-marker displacement can differ from the axle-center model when heading changes.",
+    "The two illustrative models are not exhaustive and their residuals do not represent statistical significance or confidence bounds."
+  ]
+}

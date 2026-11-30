@@ -1,0 +1,85 @@
+{
+  "trial_type": "longer-distance marked-line manual push",
+  "capture_started_utc": "2026-10-29T16:14:33.420295Z",
+  "capture_started_local": "2026-10-30T00:14:33.420295+08:00",
+  "timezone": "Asia/Shanghai",
+  "user_reports_in_order": [
+    "400 mm 已标好，小车已对准起点，线缆余量足够",
+    "看起来对准终点线，纸没动，无明显偏转，线缆未拉紧"
+  ],
+  "external_reference": {
+    "line_placement_and_targeting_uncertainty_mm": null,
+    "ruler_smallest_division_mm": 10,
+    "line_placement_method": "user marked400mm; whether ruler repositioned to construct it was not confirmed",
+    "end_alignment": "looks aligned with end line",
+    "precise_body_point_and_axle_offset": null,
+    "reference_point_user_description": "same car-front point as previous marked-line series",
+    "actual_heading_change_deg": null,
+    "nominal_line_spacing_mm": 400,
+    "exact_distance_mm": null
+  },
+  "motion_context": {
+    "negative_count_totals_left_right": [
+      0,
+      -1
+    ],
+    "paper_movement_user_report": "none",
+    "obvious_heading_deviation_user_report": "none",
+    "usb_tension_user_report": "not taut",
+    "surface": "paper"
+  },
+  "data_quality": {
+    "health_counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    },
+    "health_lines": 75,
+    "other_line_counts": {
+      "leading": 1,
+      "interspersed": 0,
+      "trailing": 0,
+      "no_valid_rows": 0
+    },
+    "euler_mismatches": 0,
+    "euler_pairs_checked": 7496,
+    "initial_stationary_count_seconds": 18.6,
+    "anomalies": [],
+    "valid_rows": 7497,
+    "final_stationary_count_seconds": 42.992
+  },
+  "capture_complete_and_serial_closed": true,
+  "firmware_or_geometry_changed": false,
+  "physical_accuracy_or_calibration_established": false,
+  "series_id": "repeat-400mm-20261030",
+  "series_trial_number": 1
+}

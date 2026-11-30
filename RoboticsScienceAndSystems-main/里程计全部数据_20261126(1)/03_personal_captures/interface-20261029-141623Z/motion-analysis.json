@@ -1,0 +1,451 @@
+{
+  "source": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-141623Z\\serial-raw.txt",
+  "source_sha256": "2ba679adbe73e6cc4b203e2c91b7f33ed10783ade872dd895022a93fb855f19e",
+  "analysis_type": "Independent parsing and nominal-model arithmetic; no hardware interaction; original C++ not executed.",
+  "valid_complete_rows": 7498,
+  "duration_s": 75.008,
+  "initial": {
+    "source_line": 1,
+    "time_ms": 361524,
+    "left_count": 507,
+    "right_count": 568,
+    "x_mm": 1.404827,
+    "y_mm": -0.081312,
+    "theta_rad": -0.02494
+  },
+  "final": {
+    "source_line": 7573,
+    "time_ms": 436532,
+    "left_count": 2996,
+    "right_count": 3351,
+    "x_mm": 512.341187,
+    "y_mm": 444.76123,
+    "theta_rad": 0.891612
+  },
+  "nominal_parameters": {
+    "left_radius_mm": 16,
+    "right_radius_mm": 16,
+    "wheel_separation_mm": 90,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.2805776302396689
+  },
+  "left_changes": {
+    "positive_intervals": 1509,
+    "negative_intervals": 24,
+    "zero_intervals": 5964,
+    "positive_count_sum": 2518,
+    "negative_count_sum": -29,
+    "signed_count_sum": 2489,
+    "absolute_count_sum": 2547,
+    "minimum_interval_delta": -2,
+    "maximum_interval_delta": 3
+  },
+  "right_changes": {
+    "positive_intervals": 1644,
+    "negative_intervals": 8,
+    "zero_intervals": 5845,
+    "positive_count_sum": 2791,
+    "negative_count_sum": -8,
+    "signed_count_sum": 2783,
+    "absolute_count_sum": 2799,
+    "minimum_interval_delta": -1,
+    "maximum_interval_delta": 5
+  },
+  "cumulative_nominal_motion": {
+    "left_signed_travel_mm": 698.3577216665359,
+    "right_signed_travel_mm": 780.8475449569986,
+    "center_signed_travel_mm": 739.6026333117672,
+    "center_absolute_step_sum_mm": 749.984005630635,
+    "left_absolute_travel_mm": 714.6312242204367,
+    "right_absolute_travel_mm": 785.3367870408333,
+    "heading_change_rad_from_counts": 0.9165535921162519,
+    "heading_change_deg_from_counts": 52.51465252581635,
+    "heading_change_rad_logged": 0.9165519999999999,
+    "heading_change_deg_logged": 52.51456130427462,
+    "xy_displacement_mm_logged": [
+      510.93636,
+      444.84254200000004
+    ],
+    "xy_displacement_norm_mm_logged": 677.4517334416315
+  },
+  "pose_ranges": {
+    "x_mm": {
+      "min": -0.979813,
+      "max": 512.783081
+    },
+    "y_mm": {
+      "min": -0.081312,
+      "max": 445.305908
+    },
+    "theta_rad": {
+      "min": -0.02494,
+      "max": 1.200248
+    }
+  },
+  "activity_segments": [
+    {
+      "segment": 1,
+      "start": {
+        "source_line": 390,
+        "time_ms": 365376,
+        "left_count": 507,
+        "right_count": 568,
+        "x_mm": 1.404827,
+        "y_mm": -0.081312,
+        "theta_rad": -0.02494
+      },
+      "end": {
+        "source_line": 396,
+        "time_ms": 365436,
+        "left_count": 498,
+        "right_count": 568,
+        "x_mm": 0.142385,
+        "y_mm": -0.064256,
+        "theta_rad": 0.003118
+      },
+      "duration_ms": 60,
+      "active_count_intervals": 6,
+      "left_count_change": -9,
+      "right_count_change": 0,
+      "left_positive_count_sum": 0,
+      "left_negative_count_sum": -9,
+      "right_positive_count_sum": 0,
+      "right_negative_count_sum": 0,
+      "nominal_left_signed_travel_mm": -2.5251986721570203,
+      "nominal_right_signed_travel_mm": 0.0,
+      "nominal_center_signed_travel_mm": -1.2625993360785102,
+      "nominal_center_absolute_step_sum_mm": 1.2625993360785102,
+      "logged_heading_change_deg": 1.6076049815780638,
+      "logged_xy_displacement_mm": [
+        -1.262442,
+        0.017056
+      ],
+      "stationary_pause_before_ms": 3852
+    },
+    {
+      "segment": 2,
+      "start": {
+        "source_line": 452,
+        "time_ms": 365996,
+        "left_count": 498,
+        "right_count": 568,
+        "x_mm": 0.142385,
+        "y_mm": -0.064256,
+        "theta_rad": 0.003118
+      },
+      "end": {
+        "source_line": 465,
+        "time_ms": 366126,
+        "left_count": 492,
+        "right_count": 567,
+        "x_mm": -0.839541,
+        "y_mm": -0.076502,
+        "theta_rad": 0.018705
+      },
+      "duration_ms": 130,
+      "active_count_intervals": 7,
+      "left_count_change": -6,
+      "right_count_change": -1,
+      "left_positive_count_sum": 0,
+      "left_negative_count_sum": -6,
+      "right_positive_count_sum": 0,
+      "right_negative_count_sum": -1,
+      "nominal_left_signed_travel_mm": -1.6834657814380134,
+      "nominal_right_signed_travel_mm": -0.2805776302396689,
+      "nominal_center_signed_travel_mm": -0.9820217058388412,
+      "nominal_center_absolute_step_sum_mm": 0.9820217058388412,
+      "logged_heading_change_deg": 0.8930693152704142,
+      "logged_xy_displacement_mm": [
+        -0.981926,
+        -0.012246000000000007
+      ],
+      "stationary_pause_before_ms": 560
+    },
+    {
+      "segment": 3,
+      "start": {
+        "source_line": 1824,
+        "time_ms": 379583,
+        "left_count": 492,
+        "right_count": 567,
+        "x_mm": -0.839541,
+        "y_mm": -0.076502,
+        "theta_rad": 0.018705
+      },
+      "end": {
+        "source_line": 2278,
+        "time_ms": 384085,
+        "left_count": 957,
+        "right_count": 1072,
+        "x_mm": 134.051178,
+        "y_mm": 17.625532,
+        "theta_rad": 0.143406
+      },
+      "duration_ms": 4502,
+      "active_count_intervals": 273,
+      "left_count_change": 465,
+      "right_count_change": 505,
+      "left_positive_count_sum": 469,
+      "left_negative_count_sum": -4,
+      "right_positive_count_sum": 508,
+      "right_negative_count_sum": -3,
+      "nominal_left_signed_travel_mm": 130.46859806144604,
+      "nominal_right_signed_travel_mm": 141.6917032710328,
+      "nominal_center_signed_travel_mm": 136.08015066623943,
+      "nominal_center_absolute_step_sum_mm": 138.0441940779171,
+      "logged_heading_change_deg": 7.144841001060879,
+      "logged_xy_displacement_mm": [
+        134.890719,
+        17.702034
+      ],
+      "stationary_pause_before_ms": 13457
+    },
+    {
+      "segment": 4,
+      "start": {
+        "source_line": 2354,
+        "time_ms": 384836,
+        "left_count": 957,
+        "right_count": 1072,
+        "x_mm": 134.051178,
+        "y_mm": 17.625532,
+        "theta_rad": 0.143406
+      },
+      "end": {
+        "source_line": 2549,
+        "time_ms": 386767,
+        "left_count": 1125,
+        "right_count": 1248,
+        "x_mm": 182.004593,
+        "y_mm": 22.833719,
+        "theta_rad": 0.168347
+      },
+      "duration_ms": 1931,
+      "active_count_intervals": 124,
+      "left_count_change": 168,
+      "right_count_change": 176,
+      "left_positive_count_sum": 168,
+      "left_negative_count_sum": 0,
+      "right_positive_count_sum": 177,
+      "right_negative_count_sum": -1,
+      "nominal_left_signed_travel_mm": 47.13704188026438,
+      "nominal_right_signed_travel_mm": 49.38166292218173,
+      "nominal_center_signed_travel_mm": 48.259352401223055,
+      "nominal_center_absolute_step_sum_mm": 48.539930031462724,
+      "logged_heading_change_deg": 1.4290140368357858,
+      "logged_xy_displacement_mm": [
+        47.95341500000001,
+        5.208186999999999
+      ],
+      "stationary_pause_before_ms": 751
+    },
+    {
+      "segment": 5,
+      "start": {
+        "source_line": 2984,
+        "time_ms": 391079,
+        "left_count": 1125,
+        "right_count": 1248,
+        "x_mm": 182.004593,
+        "y_mm": 22.833719,
+        "theta_rad": 0.168347
+      },
+      "end": {
+        "source_line": 4383,
+        "time_ms": 404936,
+        "left_count": 3000,
+        "right_count": 3352,
+        "x_mm": 512.783081,
+        "y_mm": 445.305908,
+        "theta_rad": 0.88226
+      },
+      "duration_ms": 13857,
+      "active_count_intervals": 1347,
+      "left_count_change": 1875,
+      "right_count_change": 2104,
+      "left_positive_count_sum": 1875,
+      "left_negative_count_sum": 0,
+      "right_positive_count_sum": 2104,
+      "right_negative_count_sum": 0,
+      "nominal_left_signed_travel_mm": 526.0830566993792,
+      "nominal_right_signed_travel_mm": 590.3353340242634,
+      "nominal_center_signed_travel_mm": 558.2091953618213,
+      "nominal_center_absolute_step_sum_mm": 558.2091953618213,
+      "logged_heading_change_deg": 40.90420183952314,
+      "logged_xy_displacement_mm": [
+        330.77848800000004,
+        422.472189
+      ],
+      "stationary_pause_before_ms": 4312
+    },
+    {
+      "segment": 6,
+      "start": {
+        "source_line": 4797,
+        "time_ms": 409038,
+        "left_count": 3000,
+        "right_count": 3352,
+        "x_mm": 512.783081,
+        "y_mm": 445.305908,
+        "theta_rad": 0.88226
+      },
+      "end": {
+        "source_line": 4876,
+        "time_ms": 409818,
+        "left_count": 2991,
+        "right_count": 3351,
+        "x_mm": 511.905975,
+        "y_mm": 444.21106,
+        "theta_rad": 0.9072
+      },
+      "duration_ms": 780,
+      "active_count_intervals": 10,
+      "left_count_change": -9,
+      "right_count_change": -1,
+      "left_positive_count_sum": 1,
+      "left_negative_count_sum": -10,
+      "right_positive_count_sum": 0,
+      "right_negative_count_sum": -1,
+      "nominal_left_signed_travel_mm": -2.5251986721570203,
+      "nominal_right_signed_travel_mm": -0.2805776302396689,
+      "nominal_center_signed_travel_mm": -1.4028881511983446,
+      "nominal_center_absolute_step_sum_mm": 1.6834657814380134,
+      "logged_heading_change_deg": 1.428956741056271,
+      "logged_xy_displacement_mm": [
+        -0.8771060000000261,
+        -1.0948480000000131
+      ],
+      "stationary_pause_before_ms": 4102
+    },
+    {
+      "segment": 7,
+      "start": {
+        "source_line": 4954,
+        "time_ms": 410589,
+        "left_count": 2991,
+        "right_count": 3351,
+        "x_mm": 511.905975,
+        "y_mm": 444.21106,
+        "theta_rad": 0.9072
+      },
+      "end": {
+        "source_line": 4982,
+        "time_ms": 410869,
+        "left_count": 2992,
+        "right_count": 3351,
+        "x_mm": 511.992767,
+        "y_mm": 444.321289,
+        "theta_rad": 0.904082
+      },
+      "duration_ms": 280,
+      "active_count_intervals": 3,
+      "left_count_change": 1,
+      "right_count_change": 0,
+      "left_positive_count_sum": 1,
+      "left_negative_count_sum": 0,
+      "right_positive_count_sum": 1,
+      "right_negative_count_sum": -1,
+      "nominal_left_signed_travel_mm": 0.2805776302396689,
+      "nominal_right_signed_travel_mm": 0.0,
+      "nominal_center_signed_travel_mm": 0.14028881511983446,
+      "nominal_center_absolute_step_sum_mm": 0.42086644535950335,
+      "logged_heading_change_deg": -0.17864824052178804,
+      "logged_xy_displacement_mm": [
+        0.08679200000000264,
+        0.11022900000000391
+      ],
+      "stationary_pause_before_ms": 771
+    },
+    {
+      "segment": 8,
+      "start": {
+        "source_line": 5067,
+        "time_ms": 411709,
+        "left_count": 2992,
+        "right_count": 3351,
+        "x_mm": 511.992767,
+        "y_mm": 444.321289,
+        "theta_rad": 0.904082
+      },
+      "end": {
+        "source_line": 5080,
+        "time_ms": 411839,
+        "left_count": 2996,
+        "right_count": 3351,
+        "x_mm": 512.341187,
+        "y_mm": 444.76123,
+        "theta_rad": 0.891612
+      },
+      "duration_ms": 130,
+      "active_count_intervals": 5,
+      "left_count_change": 4,
+      "right_count_change": 0,
+      "left_positive_count_sum": 4,
+      "left_negative_count_sum": 0,
+      "right_positive_count_sum": 1,
+      "right_negative_count_sum": -1,
+      "nominal_left_signed_travel_mm": 1.1223105209586757,
+      "nominal_right_signed_travel_mm": 0.0,
+      "nominal_center_signed_travel_mm": 0.5611552604793378,
+      "nominal_center_absolute_step_sum_mm": 0.8417328907190067,
+      "logged_heading_change_deg": -0.7144783705281419,
+      "logged_xy_displacement_mm": [
+        0.34841999999997597,
+        0.439941000000033
+      ],
+      "stationary_pause_before_ms": 840
+    }
+  ],
+  "segmentation_rule": "Activity interval: either encoder count changes between adjacent rows. Split if at least 500 ms of unchanged counts separates activity intervals. Timestamp gaps with unobserved counts are not independent proof of stationary wheels.",
+  "last_5s": {
+    "rows": 500,
+    "actual_span_ms": 4993,
+    "ranges": {
+      "left_count": {
+        "min": 2996,
+        "max": 2996,
+        "unique_values": 1
+      },
+      "right_count": {
+        "min": 3351,
+        "max": 3351,
+        "unique_values": 1
+      },
+      "x_mm": {
+        "min": 512.341187,
+        "max": 512.341187,
+        "unique_values": 1
+      },
+      "y_mm": {
+        "min": 444.76123,
+        "max": 444.76123,
+        "unique_values": 1
+      },
+      "theta_rad": {
+        "min": 0.891612,
+        "max": 0.891612,
+        "unique_values": 1
+      }
+    },
+    "all_count_and_pose_values_identical": true
+  },
+  "time_since_last_count_change_ms": 24693,
+  "nonpositive_timestamp_intervals": 0,
+  "max_timestamp_interval_ms": 11,
+  "excluded_incomplete_lines": [],
+  "user_context": "User confirms multiple forward pushes and then stopping. Distance was not measured. Physical rotations or repositioning are unconfirmed. The suggested 10–20 cm was an instruction, not an observed total distance.",
+  "caveats": [
+    "Distances and angles here are estimates using unchanged nominal geometry, not externally measured motion or calibration accuracy.",
+    "The capture starts with nonzero pose and encoder totals; report changes relative to the first row, not absolute totals as this push.",
+    "Encoder decreases can describe reverse wheel motion during handling; they do not by themselves diagnose a hardware fault.",
+    "A stationary tail verifies stable recorded counts/pose, not independent physical motor-stop measurement.",
+    "Without observed wheel-specific movements or an external trajectory, forward identity, left/right mapping, physical path shape and true travel cannot all be confirmed from counts alone."
+  ],
+  "interpretations": [
+    "Several separated count-activity periods agree with the user confirmation of multiple pushes.",
+    "Positive count increments dominate for both wheels, consistent with the reported forward pushing, but this does not establish physical left/right mapping.",
+    "The right wheel accumulates 294 more counts than the left; the nominal model therefore increases heading by about 52.515 degrees. Actual physical rotation is unmeasured.",
+    "All recorded count and pose fields are constant for the final 24.693 seconds, including the last 500 samples over 4.993 seconds.",
+    "Small negative count episodes are present; their cause cannot be identified from this record and they are not evidence of a hardware fault."
+  ]
+}

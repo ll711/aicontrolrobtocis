@@ -1,0 +1,49 @@
+{
+  "trial_id": "turn-fit-ccw05",
+  "role": "fit",
+  "reference_angle_deg": 90,
+  "reference_start_heading_deg": 0,
+  "reference_end_heading_deg": 90,
+  "direction": "counterclockwise viewed from above",
+  "role_assigned_before_capture": true,
+  "assigned_utc": "2026-11-24T17:41:04.4546922Z",
+  "boot_context": "RSS_LED_ZERO_20261125_postflash",
+  "bias_manifest": "../interface-20261124-173556Z/stationary-CAL01-bias.json",
+  "battery_off": true,
+  "physical_outcome": {
+    "status": "pending"
+  },
+  "geometry": {
+    "radius_mm": 16.85,
+    "cpr": 358.3,
+    "wheel_separation_mm": 90
+  },
+  "purpose": [
+    "wheelbase calibration",
+    "fixed-bias gyro comparison; no per-trial sign fitting"
+  ],
+  "independent_angle_reference": "Printed cardinal axes, two-point longitudinal chassis alignment; uncalibrated precision",
+  "gyro_yaw_relation": "First CCW turn supports native positive Z with positive CCW yaw; opposite turn consistent. This is not a quantified scale/absolute-accuracy verification.",
+  "attempt": 1,
+  "session_id": "angle-resume-20261125",
+  "original_preassignment": {
+    "file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\individual-completion-20261116\\turn-fit-ccw05-context.json",
+    "sha256": "8F9CB43DA20C7D5D16803D0717F2812578018B5033638561D43F23CBC68CE797",
+    "role_angle_geometry_preserved": true
+  },
+  "start_readiness_policy": "Requires prior record endpoint confirmation or separate readiness before capture; this preassigned file is not a readiness report.",
+  "current_surface": "fixed printed paper; verify supporting surface",
+  "timing_protocol": {
+    "multiple_turns": "flag for review; never recenter on a later event",
+    "no_event_timeout_s": 120,
+    "reference": "Start at printed 0-degree axis as confirmed on Nov25, end at approximately 90 degrees",
+    "name": "chat-first-encoder-motion-60-v1",
+    "earliest_event": "First healthy frame at least 4 counts from initial baseline on either wheel, no direction or angle selection",
+    "fixed_device_time_span_relative_to_event_s": [
+      -5,
+      55
+    ],
+    "parent_raw": "preserve all",
+    "initial_stationary_s": 5
+  }
+}

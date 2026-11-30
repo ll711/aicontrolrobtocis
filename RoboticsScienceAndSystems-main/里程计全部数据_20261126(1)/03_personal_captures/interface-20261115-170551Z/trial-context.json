@@ -1,0 +1,21 @@
+{
+  "trial_id": "reverse100-05",
+  "capture": "interface-20261115-170551Z",
+  "date_local": "2026-11-16",
+  "start_nominal_mm": 100,
+  "target_endpoint_mm": 0,
+  "actual_endpoint_mm": 0,
+  "actual_endpoint_qualifier": "approximately; inferred from reported actual backward travel approximately100 mm",
+  "signed_displacement_mm": -100,
+  "signed_displacement_qualifier": "approximately; user answered actual backward distance question",
+  "user_observation": "100mm左右",
+  "condition_confirmation": null,
+  "conditions_confirmation_pending": true,
+  "condition_note": "Paper movement, visible yaw/slip and cable slack follow-up unanswered at persistence time; do not infer that all were normal",
+  "readiness_reply": "第5次已准备好，第4次其余正常",
+  "reference_point": "same central nose point aligned from above",
+  "surface": "paper on wooden table",
+  "battery_off": true,
+  "trial_role": "validation of historical fixed geometry, not refit",
+  "physical_heading_measured": false
+}

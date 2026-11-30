@@ -1,0 +1,14 @@
+{
+  "rows": 5995,
+  "left_unique": [
+    710
+  ],
+  "right_unique": [
+    -565
+  ],
+  "Z_integral": {
+    "uncorrected": -225.93405700249969,
+    "corrected": 8.140453737252155
+  },
+  "breaks": []
+}

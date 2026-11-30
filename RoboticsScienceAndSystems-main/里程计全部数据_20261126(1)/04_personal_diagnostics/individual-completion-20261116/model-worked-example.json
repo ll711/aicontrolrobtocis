@@ -1,0 +1,153 @@
+{
+  "kind": "SOLVED_REAL_DATA_TEACHING_EXAMPLE_NOT_STUDENT_COMPLETED_WORK",
+  "date_local": "2026-11-16",
+  "hardware_accessed": false,
+  "source": {
+    "capture": "interface-20261115-163849Z",
+    "raw_path": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261115-163849Z\\serial-raw.bin",
+    "raw_sha256": "4295d4b3f3d19fa681eb22d2be45cab050ad7e2a005a824cbb4693d63de7d297",
+    "raw_line_numbering": "1-based text lines of serial-raw.txt / UTF-8 decoded serial-raw.bin; identical lines checked",
+    "csv_path": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261115-163849Z\\passive-pilot-readings.csv",
+    "csv_sha256": "20f63ac6f5a9854590583c493e8a97f605e93ee0c229e05a3d47deb36a3666c2",
+    "sample_columns": [
+      "sample_ms",
+      "command_ms",
+      "left_count",
+      "right_count",
+      "state",
+      "reason",
+      "left_request",
+      "right_request",
+      "motor_ack",
+      "encoder_ok",
+      "motor_fail",
+      "encoder_fail",
+      "dropped_rows",
+      "nz_seq",
+      "nz_attempt_ms",
+      "nz_result",
+      "zero_attempt_ms"
+    ],
+    "previous_raw_line": 3060,
+    "current_raw_line": 3061,
+    "previous_accepted_row_index0": 3058,
+    "current_accepted_row_index0": 3059,
+    "previous_raw_text": "335923,335923,271,288,5,1,0,0,1,1,0,0,0,35,122307,0,335923",
+    "current_raw_text": "335933,335933,272,290,5,1,0,0,1,1,0,0,0,35,122307,0,335933",
+    "previous_record": {
+      "sample_ms": 335923,
+      "command_ms": 335923,
+      "left_count": 271,
+      "right_count": 288,
+      "state": 5,
+      "reason": 1,
+      "left_request": 0,
+      "right_request": 0,
+      "motor_ack": 1,
+      "encoder_ok": 1,
+      "motor_fail": 0,
+      "encoder_fail": 0,
+      "dropped_rows": 0,
+      "nz_seq": 35,
+      "nz_attempt_ms": 122307,
+      "nz_result": 0,
+      "zero_attempt_ms": 335923
+    },
+    "current_record": {
+      "sample_ms": 335933,
+      "command_ms": 335933,
+      "left_count": 272,
+      "right_count": 290,
+      "state": 5,
+      "reason": 1,
+      "left_request": 0,
+      "right_request": 0,
+      "motor_ack": 1,
+      "encoder_ok": 1,
+      "motor_fail": 0,
+      "encoder_fail": 0,
+      "dropped_rows": 0,
+      "nz_seq": 35,
+      "nz_attempt_ms": 122307,
+      "nz_result": 0,
+      "zero_attempt_ms": 335933
+    }
+  },
+  "local_baseline": {
+    "raw_line": 2,
+    "accepted_row_index0": 0,
+    "sample_ms": 305328,
+    "left_count": 258,
+    "right_count": 278,
+    "pose_x_y_theta": [
+      0,
+      0,
+      0
+    ],
+    "note": "Offline replay resets pose only at the first accepted complete record; hardware encoder totals are not reset. Unanchored first raw line excluded under saved analysis protocol."
+  },
+  "model": {
+    "kind": "OFFLINE_DOUBLE_PRECISION_OLD_HEADING_EULER",
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "separation_mm": 90,
+    "counts_per_revolution": 358.3,
+    "source_path": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\Odometry_Radius_Candidate_V2\\OdometryModel.cpp",
+    "source_sha256": "db8d78f7c44f59232f3adba846196d1600e5c5afbd2e7af174df7936622a0e00",
+    "source_symbols": {
+      "baseline": "OdometryModel_c::update, lines39-43",
+      "signed_count_delta": "OdometryModel_c::update lines48-51 and countChange lines71-77",
+      "wheel_distance_mean_and_heading": "OdometryModel_c::update lines54-59",
+      "old_heading_Euler": "OdometryModel_c::update lines65-67"
+    },
+    "no_onboard_pose_in_current_capture": true,
+    "no_independent_physical_pose_at_each_sample": true
+  },
+  "calculation": {
+    "delta_left_counts": 1,
+    "delta_right_counts": 2,
+    "sample_interval_ms": 10.0,
+    "sample_interval_s": 0.01,
+    "mm_per_count": 0.29548331684615137,
+    "s_left_mm": 0.29548331684615137,
+    "s_right_mm": 0.5909666336923027,
+    "ds_mean_mm": 0.44322497526922705,
+    "dtheta_rad": 0.0032831479649572375,
+    "dtheta_deg": 0.1881105219090148,
+    "prior_pose_x_mm_y_mm_theta_rad": [
+      3.3979259661823895,
+      -0.0019402274147274916,
+      -0.009849443894871713
+    ],
+    "prior_theta_deg": -0.5643315657270445,
+    "prior_heading_crosscheck_from_net_count_difference_rad": -0.009849443894871713,
+    "dx_mm": 0.44320347647320535,
+    "dy_mm": -0.0043654489427634975,
+    "new_pose_x_mm_y_mm_theta_rad": [
+      3.841129442655595,
+      -0.00630567635749099,
+      -0.006566295929914475
+    ],
+    "new_theta_deg": -0.3762210438180296,
+    "prefix_replay_crosscheck_passed": true
+  },
+  "optional_interval_speed_estimates": {
+    "left_mm_s": 29.548331684615135,
+    "right_mm_s": 59.09666336923027,
+    "centre_mm_s": 44.3224975269227,
+    "yaw_rad_s": 0.32831479649572376,
+    "note": "Model interval-average estimates using host sample interval; not independently measured instantaneous ground speed."
+  },
+  "same_increment_at_nominal_radius_16mm": {
+    "mm_per_count": 0.2805776302396689,
+    "s_left_mm": 0.2805776302396689,
+    "s_right_mm": 0.5611552604793378,
+    "ds_mean_mm": 0.42086644535950335,
+    "dtheta_rad": 0.0031175292248852102,
+    "scale_ratio_16_85_over_16": 1.053125,
+    "note": "Same measured count increment, alternative model geometry only. If replaying full history at16, prior heading must also come from the16mm replay; do not simply scale final x/y."
+  },
+  "dimensional_reason": "Signed counts already integrate rotation over the interval: (mm/count)*count gives mm. Multiplying this distance by dt would give mm*s, the wrong unit. Interval speed instead divides displacement by seconds.",
+  "interpretation": "Right wheel increment exceeds left, so positive heading increment; prior heading is negative, so y still decreases and final heading remains negative. These are model predictions, not externally measured chassis motion.",
+  "learning_status": "Solved explanation prepared; learner teach-back or calculation has not yet been observed. Do not mark Exercise01 learner explanation complete from this file alone."
+}

@@ -1,0 +1,143 @@
+{
+  "record_type": "Held-out candidate-validation record; no refitting",
+  "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-164626Z\\readings.csv",
+  "source_csv_sha256": "b9e20162fd61e1770b3fc47ecb0666b8355bced44b16bfe53a0644167818475c",
+  "method": "Independent modular signed-count differencing and explicit old-heading Euler integration from local pose zero for both radii on the same new counts. Counterfactual radius16 is software replay, not a second physical experiment.",
+  "fixed_counts_per_revolution": 358.3,
+  "fixed_wheel_separation_mm": 90,
+  "actual_firmware_shared_radius_mm": 16.85,
+  "sample_count": 7496,
+  "sample_span_seconds": 74.987,
+  "first_sample": [
+    108359,
+    7606,
+    7556,
+    -8.9e-05,
+    0.00776,
+    0.026265
+  ],
+  "last_sample": [
+    183346,
+    8984,
+    8920,
+    404.959167,
+    -8.412603,
+    -0.019699
+  ],
+  "signed_count_changes_left_right": [
+    1378,
+    1364
+  ],
+  "negative_count_totals_left_right": [
+    0,
+    0
+  ],
+  "stationary_initial_final_seconds": [
+    18.599,
+    46.603
+  ],
+  "timestamps_strictly_increasing": true,
+  "logged_pose_in_initial_frame": {
+    "x_mm": 404.59844800567686,
+    "y_mm": -19.052490769526614,
+    "heading_delta_deg": -2.633543209539316
+  },
+  "actual_parameter_replay": {
+    "radius_mm": 16.85,
+    "x_mm": 404.59873088067286,
+    "y_mm": -19.05256815529215,
+    "heading_delta_deg": -2.633547306726208,
+    "signed_center_travel_mm": 405.10762739607253,
+    "absolute_integrated_center_distance_mm": 405.10762739607253
+  },
+  "counterfactual_old_parameter_replay": {
+    "radius_mm": 16.0,
+    "x_mm": 384.2362166321218,
+    "y_mm": -17.17969518291806,
+    "heading_delta_deg": -2.500697739324589,
+    "signed_center_travel_mm": 384.6719310585839,
+    "absolute_integrated_center_distance_mm": 384.6719310585839
+  },
+  "actual_replay_minus_logged_xy_mm": [
+    0.00028287499600310184,
+    -7.738576553606435e-05
+  ],
+  "health_line_count": 75,
+  "health_counters": {
+    "stop_fail": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    },
+    "encoder_fail": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    },
+    "model_fail": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    },
+    "dropped_rows": {
+      "observed": true,
+      "first": 0,
+      "last": 0,
+      "max": 0,
+      "net_change": 0,
+      "decrease_lines": []
+    }
+  },
+  "analysis_anomalies": [],
+  "euler_pairs_checked": 7495,
+  "euler_mismatches": 0,
+  "euler_skipped_pairs": [],
+  "analysis_selected_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "expected_code_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "code_id_check": {
+    "status": "not_observed",
+    "expected": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+    "unexpected_ids": [],
+    "absence_is_failure": false
+  },
+  "reference": {
+    "nominal_target_mm": 300,
+    "user_confirmed_overshoot_mm": 100,
+    "approximate_total_displacement_mm": 400,
+    "exact_measured_displacement_mm": null,
+    "user_reports": "Confirmed overshoot was 100 mm / 10 cm beyond the 300 mm line; paper unmoved; no obvious yaw; USB not taut.",
+    "new_distance_condition": false,
+    "uncertainty": "User-reported approximate overshoot; reference placement, visual targeting and marker geometry uncertainty not quantified."
+  },
+  "indicative_reference_comparison": {
+    "reference_mm": 400,
+    "actual_replay_x_minus_reference_mm": 4.598730880672861,
+    "counterfactual_old_x_minus_reference_mm": -15.763783367878204,
+    "logged_x_minus_reference_mm": 4.5984480056768575,
+    "candidate_minus_counterfactual_x_mm": 20.362514248551065
+  },
+  "limitations": [
+    "This record was not used to fit or update the candidate radius; the candidate remains16.85 mm.",
+    "The approximate400 mm displacement is a new held-out observation but not a previously unseen distance condition.",
+    "The paired parameter comparison uses the same measured counts and is not two independent physical trials.",
+    "Residuals are indicative because the external reference is approximate; they are not rigorous accuracy bounds.",
+    "Reported no obvious yaw is not proof of a straight path; lateral displacement and heading here are model estimates.",
+    "The front body marker and axle-center model can move differently during rotation.",
+    "One record does not establish generalization, repeated validation or calibrated heading accuracy."
+  ]
+}

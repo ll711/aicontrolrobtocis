@@ -1,0 +1,53 @@
+{
+  "date_local": "2026-11-15",
+  "timezone": "Asia/Shanghai",
+  "candidate": "Straight_Stop_Pilot_V1",
+  "user_upload_authorisation": "我希望不会影响我之后的小组任务，在此基础上，上传吧",
+  "physical_readiness_confirmation": "已确认：USB已连接、电池关闭、小车放稳，不按按钮",
+  "scope": "Top StampC3 upload plus battery-off static capture only",
+  "board": "ESP32-C3 QFN32 rev0.4, M5StampC3",
+  "port": "COM14",
+  "usb_vid": "1A86",
+  "usb_pid": "55D4",
+  "usb_serial": "5A6D017293",
+  "upload_cli_exit_code": 0,
+  "verified_flash_regions": 4,
+  "upload_log_sha256": "DA2A345404C86E2DD25F22F77A181D51B762081810FF4D2471A2AEEE38DC1EDE",
+  "source_sha256": {
+    "PilotControl.h": "948DD3A5187D452A267CEF868D1F23ADC44C63630F16E5F7BAB303B133BBC68C",
+    "PilotTransport.h": "1636E601979EBE8B215660B9C077901B9FE31563C3674010294F1166DD4B1024",
+    "Straight_Stop_Pilot_V1.ino": "784721AEC8DDF4DF4AC1E86D998A39917F019DE1A5B33A6844112DFFE51634A3",
+    "i2c_datatypes.h": "49F7637709CE30442944165A2FF13C64476E57D454FDD9B53165ACCCF549E9EC"
+  },
+  "flashed_files": {
+    "0x00000": "47F8C05BD1A66E6DC4B196C618B4FD37A4DE652F3096C27A1BB86ADB5C6D969B",
+    "0x08000": "148B959CBFF1C38AA8E1D5C0BA9D612C54997B945E56A63F41223EEF650653A1",
+    "0x0E000": "F94C5D786A7A8FAB06AC5D10E33BF37711A6697636DC037559EA19CC410A17F0",
+    "0x10000": "62C980819322BD04162EBE9F6F4DB97010ADD5B1F43D2A8A01B6D4C1C3D822E6"
+  },
+  "static_capture": "interface-20261115-151839Z",
+  "static_capture_started_local": "2026-11-15T23:18:39.6013653+08:00",
+  "static_rows": 804,
+  "static_result": "PASS",
+  "program_banner_observed": false,
+  "identity_evidence": "Verified flash of reviewed artifact plus matching17-column runtime schema; boot banner not captured",
+  "states_observed": [
+    1
+  ],
+  "nonzero_attempts_reported": 0,
+  "left_count_constant": 10,
+  "right_count_constant": -7,
+  "motor_fail": 0,
+  "encoder_fail": 0,
+  "dropped_rows": 0,
+  "static_raw_sha256": "febfcbda64301468be033a6abb4025136ce2ddf793ef070edec4b19530cd3051",
+  "serial_closed": true,
+  "capture_application_bytes_written": 0,
+  "zero_motor_requests_observed": true,
+  "physical_powered_run_performed": false,
+  "physical_stopping_validated": false,
+  "bottom_firmware_modified": false,
+  "geometry_settings_written": false,
+  "rollback_directory": "_checks/firmware-candidate-v2-20261030",
+  "group_compatibility": "Temporary top app only; course I2C layouts unchanged. No digital-twin/WiFi/pose interface here; later replace/integrate team app, do not parse new17-column CSV with old6-column odometry parser."
+}

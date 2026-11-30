@@ -1,0 +1,88 @@
+{
+  "trial_type": "400mm marked-line manual forward repeat",
+  "series_id": "repeat-400mm-20261030",
+  "series_trial_number": 2,
+  "capture_started_utc": "2026-10-29T16:21:50.2884479Z",
+  "capture_started_local": "2026-10-29T16:21:50.0000000+08:00",
+  "timezone": "Asia/Shanghai",
+  "user_reports_in_order": [
+    "第2/3次已准备好",
+    "看起来对准终点线，纸没动，无明显偏转，线缆未拉紧"
+  ],
+  "external_reference": {
+    "exact_distance_mm": null,
+    "ruler_smallest_division_mm": 10,
+    "reference_status": "nominal marked line distance, not exact",
+    "nominal_line_spacing_mm": 400,
+    "precise_body_point_and_axle_offset": null,
+    "actual_heading_change_deg": null,
+    "reference_point_user_description": "same car-front point as previous trials",
+    "end_alignment": "looks aligned with400mm end line",
+    "reference_numeric_for_comparison_mm": 400,
+    "estimated_end_offset_from_line_mm": null,
+    "line_placement_and_targeting_uncertainty_mm": null
+  },
+  "motion_context": {
+    "paper_movement_user_report": "none",
+    "obvious_heading_deviation_user_report": "none",
+    "negative_count_totals_left_right": [
+      -11,
+      -10
+    ],
+    "note": "Model curvature or small negative counts do not independently prove physical slipping, reversal or hardware failure.",
+    "surface": "paper",
+    "usb_tension_user_report": "not taut"
+  },
+  "data_quality": {
+    "health_lines": 75,
+    "final_stationary_count_seconds": 19.75,
+    "euler_pairs_checked": 7495,
+    "other_line_counts": {
+      "leading": 1,
+      "interspersed": 0,
+      "trailing": 0,
+      "no_valid_rows": 0
+    },
+    "euler_mismatches": 0,
+    "health_counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    },
+    "anomalies": [],
+    "initial_stationary_count_seconds": 11.736,
+    "valid_rows": 7496
+  },
+  "capture_complete_and_serial_closed": true,
+  "firmware_or_geometry_changed": false,
+  "physical_accuracy_or_calibration_established": false
+}

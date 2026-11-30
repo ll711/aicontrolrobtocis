@@ -1,0 +1,977 @@
+{
+  "scope": "Existing15 grounded captures only; no hardware, source, parameters or historical results changed",
+  "nominal_geometry_for_diagnosis": {
+    "radius_mm": 16,
+    "counts_per_revolution": 358.3,
+    "separation_mm": 90.0
+  },
+  "summary": {
+    "record_count": 15,
+    "max_abs_arc_minus_euler_x_mm": 0.0004086623717398652,
+    "max_arc_minus_euler_endpoint_norm_mm": 0.018587049473357264,
+    "max_abs_double_minus_float_logged_x_mm": 0.005900789538770823,
+    "all_references_exceed_r16_abs_net_centre": true,
+    "all_still_short_after_removing_opposite_increments": true,
+    "minimum_maximum_raw_centre_shortfall_percent": [
+      3.621584012673722,
+      5.736973485983145
+    ]
+  },
+  "records": [
+    {
+      "capture": "interface-20261029-155919Z",
+      "id": "T1",
+      "group": "historical_calibration",
+      "reference_mm": 203.0,
+      "reference_note": "approximate: 200 mm lines plus about 3 mm overshoot",
+      "rows": 5997,
+      "health_records": 60,
+      "initial_stationary_s": 2.211,
+      "final_stationary_s": 26.674,
+      "count_net_left_right": [
+        688,
+        676
+      ],
+      "positive_counts_left_right": [
+        695,
+        678
+      ],
+      "negative_counts_left_right": [
+        -7,
+        -2
+      ],
+      "mean_net_counts": 682.0,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 723.5074293934186,
+      "r16_signed_centre_from_endpoint_counts_mm": 191.35394382345422,
+      "r16_x_old_heading_euler_mm": 191.32486816129622,
+      "r16_x_constant_curvature_arc_mm": 191.32492518913156,
+      "arc_minus_euler_x_mm": 5.702783533934053e-05,
+      "arc_minus_euler_endpoint_norm_mm": 0.007870327182308045,
+      "euler_vs_arc_error_bound_mm": 0.16750676624620991,
+      "r16_heading_change_deg": -2.1434552051353593,
+      "absolute_centre_minus_absolute_x_mm": 0.029075662157993065,
+      "reference_abs_minus_centre_abs_mm": 11.646056176545784,
+      "centre_shortfall_percent_vs_reference": 5.736973485983145,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 192.6165431595327,
+        "increase_over_net_abs_centre_mm": 1.2625993360784946,
+        "remaining_shortfall_vs_reference_mm": 10.38345684046729,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        3,
+        4
+      ],
+      "logged_radius_mm": 16,
+      "double_replay_minus_logged_local_x_mm": 0.00024199418925263672,
+      "double_replay_minus_logged_local_y_mm": 2.9136300904952783e-05,
+      "source_hashes": {
+        "_checks\\interface-20261029-155919Z\\serial-raw.txt": "2dfb5331688d5e0210452ce8d94561b1629ebd3ba395366657758dd27149a189",
+        "_checks\\interface-20261029-155919Z\\serial-raw.bin": "2dfb5331688d5e0210452ce8d94561b1629ebd3ba395366657758dd27149a189",
+        "_checks\\interface-20261029-155919Z\\readings.csv": "0a3b573a1160d0a5797ae4eb8f5932d7e559bf4220395baf95b38f86129150d1",
+        "_checks\\interface-20261029-155919Z\\analysis.json": "229b6bc7c5a9f1e08f7dc82cd6b427fabac2c04962020122a4dd57efe0773772",
+        "_checks\\interface-20261029-155919Z\\trial-context.json": "5b2fe1d36b2d627846dfb8c4eac9151c27be2e1533d4ba1f13f92ff8ec6745d3"
+      },
+      "raw_boundary_exclusions": []
+    },
+    {
+      "capture": "interface-20261029-160225Z",
+      "id": "T2",
+      "group": "historical_calibration",
+      "reference_mm": 200.0,
+      "reference_note": "nominal line spacing; visually aligned endpoint",
+      "rows": 5997,
+      "health_records": 60,
+      "initial_stationary_s": 16.118,
+      "final_stationary_s": 34.828,
+      "count_net_left_right": [
+        684,
+        676
+      ],
+      "positive_counts_left_right": [
+        684,
+        676
+      ],
+      "negative_counts_left_right": [
+        0,
+        0
+      ],
+      "mean_net_counts": 680.0,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 712.8152013728263,
+      "r16_signed_centre_from_endpoint_counts_mm": 190.79278856297486,
+      "r16_x_old_heading_euler_mm": 190.70301290252362,
+      "r16_x_constant_curvature_arc_mm": 190.70325689087508,
+      "arc_minus_euler_x_mm": 0.0002439883514568919,
+      "arc_minus_euler_endpoint_norm_mm": 0.0035020167342563907,
+      "euler_vs_arc_error_bound_mm": 0.13645459809090732,
+      "r16_heading_change_deg": -1.4289701367569079,
+      "absolute_centre_minus_absolute_x_mm": 0.08977566045123808,
+      "reference_abs_minus_centre_abs_mm": 9.207211437025137,
+      "centre_shortfall_percent_vs_reference": 4.6036057185125685,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 190.79278856297486,
+        "increase_over_net_abs_centre_mm": 0.0,
+        "remaining_shortfall_vs_reference_mm": 9.207211437025137,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        2,
+        2
+      ],
+      "logged_radius_mm": 16,
+      "double_replay_minus_logged_local_x_mm": 0.000995357453973611,
+      "double_replay_minus_logged_local_y_mm": 0.00012399068038160266,
+      "source_hashes": {
+        "_checks\\interface-20261029-160225Z\\serial-raw.txt": "2a52647661f1c6fb4304c9c7d88f79f8ac4c0176f0b28be8c4ce240786de8da3",
+        "_checks\\interface-20261029-160225Z\\serial-raw.bin": "2a52647661f1c6fb4304c9c7d88f79f8ac4c0176f0b28be8c4ce240786de8da3",
+        "_checks\\interface-20261029-160225Z\\readings.csv": "460c78cdbb4e8985ac495631ae0c51bcd0284c3c479b60cdac63556fe0cdfe5d",
+        "_checks\\interface-20261029-160225Z\\analysis.json": "98f01dd1a14e47604642d0df90475236ef798fd859bde6e704866b237e994da6",
+        "_checks\\interface-20261029-160225Z\\trial-context.json": "2810ca71937840812ad3b71a1dc277249d4e4e4fbbae21d31570d326cbb5a084"
+      },
+      "raw_boundary_exclusions": [
+        {
+          "line": 1,
+          "kind": "invalid_or_partial_csv",
+          "reason": "expected six columns",
+          "text": "155877",
+          "position": "leading"
+        }
+      ]
+    },
+    {
+      "capture": "interface-20261029-160435Z",
+      "id": "T3",
+      "group": "historical_calibration",
+      "reference_mm": 200.0,
+      "reference_note": "nominal line spacing; visually aligned endpoint",
+      "rows": 5999,
+      "health_records": 60,
+      "initial_stationary_s": 9.985,
+      "final_stationary_s": 31.485,
+      "count_net_left_right": [
+        672,
+        677
+      ],
+      "positive_counts_left_right": [
+        673,
+        678
+      ],
+      "negative_counts_left_right": [
+        -1,
+        -1
+      ],
+      "mean_net_counts": 674.5,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 712.8152013728263,
+      "r16_signed_centre_from_endpoint_counts_mm": 189.24961159665668,
+      "r16_x_old_heading_euler_mm": 189.21348553548887,
+      "r16_x_constant_curvature_arc_mm": 189.21356574221593,
+      "arc_minus_euler_x_mm": 8.020672706265941e-05,
+      "arc_minus_euler_endpoint_norm_mm": 0.0024056864209359425,
+      "euler_vs_arc_error_bound_mm": 0.13623592085037728,
+      "r16_heading_change_deg": 0.8931063354730674,
+      "absolute_centre_minus_absolute_x_mm": 0.036126061167806256,
+      "reference_abs_minus_centre_abs_mm": 10.750388403343322,
+      "centre_shortfall_percent_vs_reference": 5.375194201671661,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 189.53018922689637,
+        "increase_over_net_abs_centre_mm": 0.28057763023969073,
+        "remaining_shortfall_vs_reference_mm": 10.469810773103632,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        2,
+        2
+      ],
+      "logged_radius_mm": 16,
+      "double_replay_minus_logged_local_x_mm": -0.0015706824432584199,
+      "double_replay_minus_logged_local_y_mm": 4.6707813074142734e-05,
+      "source_hashes": {
+        "_checks\\interface-20261029-160435Z\\serial-raw.txt": "976952c0ec3c4e7c8765d163b7a80aa2aab708688c147b8be1e02df6b3db2565",
+        "_checks\\interface-20261029-160435Z\\serial-raw.bin": "976952c0ec3c4e7c8765d163b7a80aa2aab708688c147b8be1e02df6b3db2565",
+        "_checks\\interface-20261029-160435Z\\readings.csv": "ff75c0072dfce2ab5e12191923c6fb97611838f0d00028690c666e5251825b8f",
+        "_checks\\interface-20261029-160435Z\\analysis.json": "5f43fa4ff31482f4dcda4fcee205b1add4a2373210aeec0555ca84fb4de01f68",
+        "_checks\\interface-20261029-160435Z\\trial-context.json": "203595c0833b1d860f8173f86324ff13df392ff7c9a9e486086577511468ffab"
+      },
+      "raw_boundary_exclusions": []
+    },
+    {
+      "capture": "interface-20261029-161433Z",
+      "id": "T4",
+      "group": "historical_calibration",
+      "reference_mm": 400.0,
+      "reference_note": "nominal line spacing; visually aligned endpoint",
+      "rows": 7497,
+      "health_records": 75,
+      "initial_stationary_s": 18.6,
+      "final_stationary_s": 42.992,
+      "count_net_left_right": [
+        1363,
+        1357
+      ],
+      "positive_counts_left_right": [
+        1363,
+        1358
+      ],
+      "negative_counts_left_right": [
+        0,
+        -1
+      ],
+      "mean_net_counts": 1360.0,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 1425.6304027456526,
+      "r16_signed_centre_from_endpoint_counts_mm": 381.5855771259497,
+      "r16_x_old_heading_euler_mm": 381.53839816714856,
+      "r16_x_constant_curvature_arc_mm": 381.53847246666885,
+      "arc_minus_euler_x_mm": 7.429952029269771e-05,
+      "arc_minus_euler_endpoint_norm_mm": 0.0030634606990024775,
+      "euler_vs_arc_error_bound_mm": 0.24535586387499628,
+      "r16_heading_change_deg": -1.071727602567681,
+      "absolute_centre_minus_absolute_x_mm": 0.04717895880116885,
+      "reference_abs_minus_centre_abs_mm": 18.414422874050274,
+      "centre_shortfall_percent_vs_reference": 4.6036057185125685,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 381.72586594106957,
+        "increase_over_net_abs_centre_mm": 0.14028881511984537,
+        "remaining_shortfall_vs_reference_mm": 18.27413405893043,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        3,
+        3
+      ],
+      "logged_radius_mm": 16,
+      "double_replay_minus_logged_local_x_mm": -0.003751146483921275,
+      "double_replay_minus_logged_local_y_mm": -0.0015698787487092858,
+      "source_hashes": {
+        "_checks\\interface-20261029-161433Z\\serial-raw.txt": "798c339c2f7bf2e533f8cf4c0e8e545642e3f3e55342de8095cef56240d8d9a3",
+        "_checks\\interface-20261029-161433Z\\serial-raw.bin": "798c339c2f7bf2e533f8cf4c0e8e545642e3f3e55342de8095cef56240d8d9a3",
+        "_checks\\interface-20261029-161433Z\\readings.csv": "6e026b6600196a0a4de874a51d38ef1ed145a7b205e9b6bc12987cd363d2b8dc",
+        "_checks\\interface-20261029-161433Z\\analysis.json": "87f01c51ca8ed5c7ef6cbd8758fe024fdb453def2f5dbf77fd6e3ca1895bd4e6",
+        "_checks\\interface-20261029-161433Z\\trial-context.json": "5782f2c8cc38e0ab29a9e1510b4b5e067122d067ec3c2cb80c53094dc7f805f9"
+      },
+      "raw_boundary_exclusions": [
+        {
+          "line": 1,
+          "kind": "invalid_or_partial_csv",
+          "reason": "expected six columns",
+          "text": "202639",
+          "position": "leading"
+        }
+      ]
+    },
+    {
+      "capture": "interface-20261029-162150Z",
+      "id": "T5",
+      "group": "historical_calibration",
+      "reference_mm": 400.0,
+      "reference_note": "nominal line spacing; visually aligned endpoint",
+      "rows": 7496,
+      "health_records": 75,
+      "initial_stationary_s": 11.736,
+      "final_stationary_s": 19.75,
+      "count_net_left_right": [
+        1358,
+        1359
+      ],
+      "positive_counts_left_right": [
+        1369,
+        1369
+      ],
+      "negative_counts_left_right": [
+        -11,
+        -10
+      ],
+      "mean_net_counts": 1358.5,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 1425.6304027456526,
+      "r16_signed_centre_from_endpoint_counts_mm": 381.16471068059025,
+      "r16_x_old_heading_euler_mm": 380.6019196730755,
+      "r16_x_constant_curvature_arc_mm": 380.60151101070375,
+      "arc_minus_euler_x_mm": -0.0004086623717398652,
+      "arc_minus_euler_endpoint_norm_mm": 0.018587049473357264,
+      "euler_vs_arc_error_bound_mm": 0.329546601479164,
+      "r16_heading_change_deg": 0.17862126709461523,
+      "absolute_centre_minus_absolute_x_mm": 0.5627910075147611,
+      "reference_abs_minus_centre_abs_mm": 18.835289319409753,
+      "centre_shortfall_percent_vs_reference": 4.708822329852438,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 384.1107757981068,
+        "increase_over_net_abs_centre_mm": 2.9460651175165253,
+        "remaining_shortfall_vs_reference_mm": 15.889224201893228,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        6,
+        7
+      ],
+      "logged_radius_mm": 16,
+      "double_replay_minus_logged_local_x_mm": -0.005900789538770823,
+      "double_replay_minus_logged_local_y_mm": -0.0009293160653491839,
+      "source_hashes": {
+        "_checks\\interface-20261029-162150Z\\serial-raw.txt": "0a4e7bf427fff79ea8bba846a3e730786c881fe0e79a70f195e6595a0a001b7d",
+        "_checks\\interface-20261029-162150Z\\serial-raw.bin": "9b49db300b67a5f6b01f29e8170c7a46f67ecc2eafd09cb054cd271ee89143df",
+        "_checks\\interface-20261029-162150Z\\readings.csv": "909392fb28f81f06e95a40e669151de001376fea100c3186807285c7fffc521a",
+        "_checks\\interface-20261029-162150Z\\analysis.json": "880f3580fcd5e094dc74c33e1661536833c884ebca7d397efc06bb963f0234b6",
+        "_checks\\interface-20261029-162150Z\\trial-context.json": "ee7c1451566371b4b5ac118a72a3548faf9e72160b3bd04e6e2d9e09114b502a"
+      },
+      "raw_boundary_exclusions": [
+        {
+          "line": 1,
+          "kind": "invalid_or_partial_csv",
+          "reason": "time and encoder counts must be integers",
+          "text": "&�\tr������R2499893,4838,4828,1340.489624,-194.711243,-0.224462",
+          "position": "leading"
+        }
+      ]
+    },
+    {
+      "capture": "interface-20261029-162413Z",
+      "id": "T6",
+      "group": "historical_calibration",
+      "reference_mm": 405.0,
+      "reference_note": "approximate: 400 mm lines plus about 5 mm overshoot",
+      "rows": 7495,
+      "health_records": 75,
+      "initial_stationary_s": 26.834,
+      "final_stationary_s": 36.818,
+      "count_net_left_right": [
+        1366,
+        1364
+      ],
+      "positive_counts_left_right": [
+        1366,
+        1364
+      ],
+      "negative_counts_left_right": [
+        0,
+        0
+      ],
+      "mean_net_counts": 1365.0,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 1443.4507827799732,
+      "r16_signed_centre_from_endpoint_counts_mm": 382.98846527714807,
+      "r16_x_old_heading_euler_mm": 382.9417386828976,
+      "r16_x_constant_curvature_arc_mm": 382.94181503093444,
+      "arc_minus_euler_x_mm": 7.634803682776692e-05,
+      "arc_minus_euler_endpoint_norm_mm": 0.002624775649129001,
+      "euler_vs_arc_error_bound_mm": 0.26372475207954327,
+      "r16_heading_change_deg": -0.3572425341892263,
+      "absolute_centre_minus_absolute_x_mm": 0.04672659425045822,
+      "reference_abs_minus_centre_abs_mm": 22.011534722851934,
+      "centre_shortfall_percent_vs_reference": 5.434946845148626,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 382.98846527714807,
+        "increase_over_net_abs_centre_mm": 0.0,
+        "remaining_shortfall_vs_reference_mm": 22.011534722851934,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        4,
+        6
+      ],
+      "logged_radius_mm": 16,
+      "double_replay_minus_logged_local_x_mm": -0.004846569277844992,
+      "double_replay_minus_logged_local_y_mm": -0.0025195919843650216,
+      "source_hashes": {
+        "_checks\\interface-20261029-162413Z\\serial-raw.txt": "300d2a7d0e3cc5abba6da897da8d7c9be774eb9c5f1297d7534ef6fa1b8b4e13",
+        "_checks\\interface-20261029-162413Z\\serial-raw.bin": "300d2a7d0e3cc5abba6da897da8d7c9be774eb9c5f1297d7534ef6fa1b8b4e13",
+        "_checks\\interface-20261029-162413Z\\readings.csv": "0c02229382046d87b025332592314ed0427661a2aa82d07b3bc9233aca1bbf5a",
+        "_checks\\interface-20261029-162413Z\\analysis.json": "131a6f46ec208f0184860bcd03cd8b025e65847ddb905909bf2ae19f72d745be",
+        "_checks\\interface-20261029-162413Z\\trial-context.json": "8855b3d81ece5b663cf0983c16ac5e78ecdb6dd9ac943f4858cc3516b453fb2a"
+      },
+      "raw_boundary_exclusions": []
+    },
+    {
+      "capture": "interface-20261029-164626Z",
+      "id": "V1",
+      "group": "historical_held_out",
+      "reference_mm": 400.0,
+      "reference_note": "300 mm target plus confirmed approximately100 mm overshoot",
+      "rows": 7496,
+      "health_records": 75,
+      "initial_stationary_s": 18.599,
+      "final_stationary_s": 46.603,
+      "count_net_left_right": [
+        1378,
+        1364
+      ],
+      "positive_counts_left_right": [
+        1378,
+        1364
+      ],
+      "negative_counts_left_right": [
+        0,
+        0
+      ],
+      "mean_net_counts": 1371.0,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 1425.6304027456526,
+      "r16_signed_centre_from_endpoint_counts_mm": 384.6719310585861,
+      "r16_x_old_heading_euler_mm": 384.2362166321218,
+      "r16_x_constant_curvature_arc_mm": 384.2360531741184,
+      "arc_minus_euler_x_mm": -0.00016345800338513072,
+      "arc_minus_euler_endpoint_norm_mm": 0.009186053243825442,
+      "euler_vs_arc_error_bound_mm": 0.2370461287348458,
+      "r16_heading_change_deg": -2.500697739324589,
+      "absolute_centre_minus_absolute_x_mm": 0.43571442646430114,
+      "reference_abs_minus_centre_abs_mm": 15.328068941413903,
+      "centre_shortfall_percent_vs_reference": 3.832017235353476,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 384.6719310585861,
+        "increase_over_net_abs_centre_mm": 0.0,
+        "remaining_shortfall_vs_reference_mm": 15.328068941413903,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        3,
+        3
+      ],
+      "logged_radius_mm": 16.85,
+      "double_replay_minus_logged_local_x_mm": 0.00028287499600310184,
+      "double_replay_minus_logged_local_y_mm": -7.738576553606435e-05,
+      "source_hashes": {
+        "_checks\\interface-20261029-164626Z\\serial-raw.txt": "5b6fcd418ce2c4a781910e86f4442338dced3929ba3b6ee83fd19436d767156a",
+        "_checks\\interface-20261029-164626Z\\serial-raw.bin": "5b6fcd418ce2c4a781910e86f4442338dced3929ba3b6ee83fd19436d767156a",
+        "_checks\\interface-20261029-164626Z\\readings.csv": "b9e20162fd61e1770b3fc47ecb0666b8355bced44b16bfe53a0644167818475c",
+        "_checks\\interface-20261029-164626Z\\analysis.json": "b5566d9af093052e209b7e560d089c6c5bb222b2a6e21a09eea1e9846f77aea1",
+        "_checks\\interface-20261029-164626Z\\trial-context.json": "b433238b9cc8f53d97312fdb903bec2b551a7e72dd1f9b783f1f0eaec92fff0c"
+      },
+      "raw_boundary_exclusions": [
+        {
+          "line": 1,
+          "kind": "invalid_or_partial_csv",
+          "reason": "expected six columns",
+          "text": "0.026265",
+          "position": "leading"
+        }
+      ]
+    },
+    {
+      "capture": "interface-20261029-164931Z",
+      "id": "V2",
+      "group": "historical_held_out",
+      "reference_mm": 302.0,
+      "reference_note": "300 mm target plus possibly about2 mm overshoot; nominal300 sensitivity also retained",
+      "rows": 7496,
+      "health_records": 75,
+      "initial_stationary_s": 38.97,
+      "final_stationary_s": 29.025,
+      "count_net_left_right": [
+        1043,
+        1023
+      ],
+      "positive_counts_left_right": [
+        1043,
+        1023
+      ],
+      "negative_counts_left_right": [
+        0,
+        0
+      ],
+      "mean_net_counts": 1033.0,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 1076.3509540729676,
+      "r16_signed_centre_from_endpoint_counts_mm": 289.836692037578,
+      "r16_x_old_heading_euler_mm": 289.5375237905507,
+      "r16_x_constant_curvature_arc_mm": 289.53750932809584,
+      "arc_minus_euler_x_mm": -1.4462454885233456e-05,
+      "arc_minus_euler_endpoint_norm_mm": 0.005690032494186049,
+      "euler_vs_arc_error_bound_mm": 0.1968095164772707,
+      "r16_heading_change_deg": -3.5724253418922696,
+      "absolute_centre_minus_absolute_x_mm": 0.2991682470272963,
+      "reference_abs_minus_centre_abs_mm": 12.163307962421982,
+      "centre_shortfall_percent_vs_reference": 4.027585418020524,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 289.836692037578,
+        "increase_over_net_abs_centre_mm": 0.0,
+        "remaining_shortfall_vs_reference_mm": 12.163307962421982,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        4,
+        4
+      ],
+      "logged_radius_mm": 16.85,
+      "double_replay_minus_logged_local_x_mm": 0.0008422994344527979,
+      "double_replay_minus_logged_local_y_mm": 4.107517524332138e-05,
+      "source_hashes": {
+        "_checks\\interface-20261029-164931Z\\serial-raw.txt": "c854265ceaf12351870dd768df1773be7b683186d9f65dc0da5460a01a278199",
+        "_checks\\interface-20261029-164931Z\\serial-raw.bin": "c854265ceaf12351870dd768df1773be7b683186d9f65dc0da5460a01a278199",
+        "_checks\\interface-20261029-164931Z\\readings.csv": "e5480b59aeaa246923ccf3c92021c8dee472b53164a3de9219d124c9abd202d9",
+        "_checks\\interface-20261029-164931Z\\analysis.json": "3542a4b88af9417fe2bca58739e780efcda0294ff601fb2659a96f2531feb19f",
+        "_checks\\interface-20261029-164931Z\\trial-context.json": "9fab6f37bcb4df71997db2891dcb3caef5c4449e31c29aa51cb2709db5d2f13b"
+      },
+      "raw_boundary_exclusions": []
+    },
+    {
+      "capture": "interface-20261029-170335Z",
+      "id": "V3",
+      "group": "historical_held_out",
+      "reference_mm": -200.0,
+      "reference_note": "Nominal signed displacement; visually aligned 200 to 0 mm, heading maintained qualitatively.",
+      "rows": 7496,
+      "health_records": 75,
+      "initial_stationary_s": 0.71,
+      "final_stationary_s": 44.403,
+      "count_net_left_right": [
+        -679,
+        -695
+      ],
+      "positive_counts_left_right": [
+        11,
+        2
+      ],
+      "negative_counts_left_right": [
+        -690,
+        -697
+      ],
+      "mean_net_counts": -687.0,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": -712.8152013728263,
+      "r16_signed_centre_from_endpoint_counts_mm": -192.75683197465256,
+      "r16_x_old_heading_euler_mm": -192.68932069928204,
+      "r16_x_constant_curvature_arc_mm": -192.68920504048114,
+      "arc_minus_euler_x_mm": 0.00011565880089392522,
+      "arc_minus_euler_endpoint_norm_mm": 0.009621254382560333,
+      "euler_vs_arc_error_bound_mm": 0.12945692639393816,
+      "r16_heading_change_deg": -2.8579402735138144,
+      "absolute_centre_minus_absolute_x_mm": 0.0675112753705207,
+      "reference_abs_minus_centre_abs_mm": 7.243168025347444,
+      "centre_shortfall_percent_vs_reference": 3.621584012673722,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 194.5805865712104,
+        "increase_over_net_abs_centre_mm": 1.8237545965578477,
+        "remaining_shortfall_vs_reference_mm": 5.419413428789596,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        3,
+        3
+      ],
+      "logged_radius_mm": 16.85,
+      "double_replay_minus_logged_local_x_mm": 0.000351067793076254,
+      "double_replay_minus_logged_local_y_mm": 0.0001982929823531876,
+      "source_hashes": {
+        "_checks\\interface-20261029-170335Z\\serial-raw.txt": "b79caf7d1c5bd38f929d7d3d7d874978bd7ad737176c6cef43ff7399cd2933d4",
+        "_checks\\interface-20261029-170335Z\\serial-raw.bin": "dd445fea6540743254723465c6e63d712b649639777e0d84e70155e822fd8322",
+        "_checks\\interface-20261029-170335Z\\readings.csv": "791ce01abfc78efb6897b8eb36285a5079394e290f98eacd656c32eb62a3095e",
+        "_checks\\interface-20261029-170335Z\\analysis.json": "2c5499bb4bf39fd14d8e0b330502e74b946ff4a044ae674f71b9dc606693d93c",
+        "_checks\\interface-20261029-170335Z\\trial-context.json": "95e412c2dc55f2354a326d2cfcd9b8c5709bac2c138c109f44f52aaf34834e0e"
+      },
+      "raw_boundary_exclusions": [
+        {
+          "line": 1,
+          "kind": "invalid_or_partial_csv",
+          "reason": "time and encoder counts must be integers",
+          "text": "&I�ʺbj���r���ª�bj�r������R1137773,10571,10399,773.283997,-162.041855,-0.374278",
+          "position": "leading"
+        }
+      ]
+    },
+    {
+      "capture": "interface-20261105-030057Z",
+      "id": "200mm_1",
+      "group": "translation-postcalibration-200mm-1mm-ruler-20261105",
+      "reference_mm": 199,
+      "reference_note": "user reading, uncertainty unquantified",
+      "rows": 7496,
+      "health_records": 75,
+      "initial_stationary_s": 19.76,
+      "final_stationary_s": 48.244,
+      "count_net_left_right": [
+        675,
+        678
+      ],
+      "positive_counts_left_right": [
+        675,
+        678
+      ],
+      "negative_counts_left_right": [
+        0,
+        0
+      ],
+      "mean_net_counts": 676.5,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 709.2511253659621,
+      "r16_signed_centre_from_endpoint_counts_mm": 189.81076685713603,
+      "r16_x_old_heading_euler_mm": 189.75557915435093,
+      "r16_x_constant_curvature_arc_mm": 189.75562845145515,
+      "arc_minus_euler_x_mm": 4.929710422629796e-05,
+      "arc_minus_euler_endpoint_norm_mm": 0.0010956799643132874,
+      "euler_vs_arc_error_bound_mm": 0.14323359254734663,
+      "r16_heading_change_deg": 0.5358638012838401,
+      "absolute_centre_minus_absolute_x_mm": 0.055187702785104875,
+      "reference_abs_minus_centre_abs_mm": 9.18923314286397,
+      "centre_shortfall_percent_vs_reference": 4.617705096916567,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 189.81076685713603,
+        "increase_over_net_abs_centre_mm": 0.0,
+        "remaining_shortfall_vs_reference_mm": 9.18923314286397,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        2,
+        3
+      ],
+      "logged_radius_mm": 16.85,
+      "double_replay_minus_logged_local_x_mm": -0.00013830752075705277,
+      "double_replay_minus_logged_local_y_mm": -3.713140331651488e-05,
+      "source_hashes": {
+        "_checks\\interface-20261105-030057Z\\serial-raw.txt": "4520fcc7f85ca4e0175d1ad577d22815fd703e353e9d730047e46218b7067da6",
+        "_checks\\interface-20261105-030057Z\\serial-raw.bin": "4520fcc7f85ca4e0175d1ad577d22815fd703e353e9d730047e46218b7067da6",
+        "_checks\\interface-20261105-030057Z\\readings.csv": "f26bdf9cc6d548fe63a79b7b4d777e3d882969228d711f4a365ae4ed79a67a59",
+        "_checks\\interface-20261105-030057Z\\analysis.json": "9bd3b9b7ba336b32599abaec7444bef12a337bf6b59c41b3f8b616ff6aa68a79",
+        "_checks\\interface-20261105-030057Z\\trial-context.json": "1dca5a51395a252eaeefcaf4d5bc3e8dac862de9c13967b76a39b1ed760ea568"
+      },
+      "raw_boundary_exclusions": []
+    },
+    {
+      "capture": "interface-20261105-030401Z",
+      "id": "200mm_2",
+      "group": "translation-postcalibration-200mm-1mm-ruler-20261105",
+      "reference_mm": 200,
+      "reference_note": "approximately",
+      "rows": 7497,
+      "health_records": 74,
+      "initial_stationary_s": 11.165,
+      "final_stationary_s": 31.886,
+      "count_net_left_right": [
+        685,
+        678
+      ],
+      "positive_counts_left_right": [
+        702,
+        680
+      ],
+      "negative_counts_left_right": [
+        -17,
+        -2
+      ],
+      "mean_net_counts": 681.5,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 712.8152013728263,
+      "r16_signed_centre_from_endpoint_counts_mm": 191.21365500833437,
+      "r16_x_old_heading_euler_mm": 191.18147168678325,
+      "r16_x_constant_curvature_arc_mm": 191.18131059605568,
+      "arc_minus_euler_x_mm": -0.00016109072757330978,
+      "arc_minus_euler_endpoint_norm_mm": 0.011588452471760918,
+      "euler_vs_arc_error_bound_mm": 0.15985306282764866,
+      "r16_heading_change_deg": -1.2503488696622946,
+      "absolute_centre_minus_absolute_x_mm": 0.03218332155111625,
+      "reference_abs_minus_centre_abs_mm": 8.78634499166563,
+      "centre_shortfall_percent_vs_reference": 4.393172495832815,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 193.87914249561123,
+        "increase_over_net_abs_centre_mm": 2.665487487276863,
+        "remaining_shortfall_vs_reference_mm": 6.120857504388766,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        2,
+        2
+      ],
+      "logged_radius_mm": 16.85,
+      "double_replay_minus_logged_local_x_mm": -0.0015972875619354454,
+      "double_replay_minus_logged_local_y_mm": -0.00017940950517303378,
+      "source_hashes": {
+        "_checks\\interface-20261105-030401Z\\serial-raw.txt": "89e995ff5c0cd139a3ace88e1a5f7e0fca13e414d5d6f10b615d9c4f19cf10c2",
+        "_checks\\interface-20261105-030401Z\\serial-raw.bin": "89e995ff5c0cd139a3ace88e1a5f7e0fca13e414d5d6f10b615d9c4f19cf10c2",
+        "_checks\\interface-20261105-030401Z\\readings.csv": "ed25279c1c55d6171cc0046f9a29111c4dbfc77ee6675db72bf490a4e8e03ec4",
+        "_checks\\interface-20261105-030401Z\\analysis.json": "abc6cedcb66b235f8059030abcbf2fe299e8a6181b7bfa3a279b9682b7af0c31",
+        "_checks\\interface-20261105-030401Z\\trial-context.json": "5dacfd810611491d71374e04d8fb747f90284a94f21f650edfe151c53295392a"
+      },
+      "raw_boundary_exclusions": []
+    },
+    {
+      "capture": "interface-20261105-031100Z",
+      "id": "200mm_3",
+      "group": "translation-postcalibration-200mm-1mm-ruler-20261105",
+      "reference_mm": 200,
+      "reference_note": "approximately, same as previous trial",
+      "rows": 7494,
+      "health_records": 75,
+      "initial_stationary_s": 7.114,
+      "final_stationary_s": 34.047,
+      "count_net_left_right": [
+        676,
+        671
+      ],
+      "positive_counts_left_right": [
+        677,
+        672
+      ],
+      "negative_counts_left_right": [
+        -1,
+        -1
+      ],
+      "mean_net_counts": 673.5,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 712.8152013728263,
+      "r16_signed_centre_from_endpoint_counts_mm": 188.96903396641702,
+      "r16_x_old_heading_euler_mm": 188.94192847160275,
+      "r16_x_constant_curvature_arc_mm": 188.94199822407225,
+      "arc_minus_euler_x_mm": 6.975246949991742e-05,
+      "arc_minus_euler_endpoint_norm_mm": 0.007216935840920478,
+      "euler_vs_arc_error_bound_mm": 0.12923824915340787,
+      "r16_heading_change_deg": -0.8931063354730666,
+      "absolute_centre_minus_absolute_x_mm": 0.02710549481426483,
+      "reference_abs_minus_centre_abs_mm": 11.030966033582985,
+      "centre_shortfall_percent_vs_reference": 5.515483016791493,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 189.24961159665668,
+        "increase_over_net_abs_centre_mm": 0.2805776302396623,
+        "remaining_shortfall_vs_reference_mm": 10.750388403343322,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        3,
+        3
+      ],
+      "logged_radius_mm": 16.85,
+      "double_replay_minus_logged_local_x_mm": -0.00039594400649889394,
+      "double_replay_minus_logged_local_y_mm": -2.542926368187537e-05,
+      "source_hashes": {
+        "_checks\\interface-20261105-031100Z\\serial-raw.txt": "95166aa3ccac27b3ff6b390e52819352a7d798486825075b9ffb6e73b2562b82",
+        "_checks\\interface-20261105-031100Z\\serial-raw.bin": "95166aa3ccac27b3ff6b390e52819352a7d798486825075b9ffb6e73b2562b82",
+        "_checks\\interface-20261105-031100Z\\readings.csv": "bce2eb6d8485141d7d07fc4f1d113a2a8d36553fa2492320f26cd3c8af561a38",
+        "_checks\\interface-20261105-031100Z\\analysis.json": "f206928c40ef822157b7aabef3edb04fa6e1cdbfd798d6a5ce5667a9e149ccf4",
+        "_checks\\interface-20261105-031100Z\\trial-context.json": "ac1ab9592b0df54e0deec106cba8c83f301e58f79c0282fa905ab22e11a2e786"
+      },
+      "raw_boundary_exclusions": [
+        {
+          "line": 1,
+          "kind": "invalid_or_partial_csv",
+          "reason": "expected six columns",
+          "text": "4.435364,-91.156647,-0.272501",
+          "position": "leading"
+        }
+      ]
+    },
+    {
+      "capture": "interface-20261105-031308Z",
+      "id": "200mm_4",
+      "group": "translation-postcalibration-200mm-1mm-ruler-20261105",
+      "reference_mm": 200,
+      "reference_note": "user reading, uncertainty unquantified",
+      "rows": 7497,
+      "health_records": 75,
+      "initial_stationary_s": 1.241,
+      "final_stationary_s": 47.574,
+      "count_net_left_right": [
+        679,
+        677
+      ],
+      "positive_counts_left_right": [
+        680,
+        679
+      ],
+      "negative_counts_left_right": [
+        -1,
+        -2
+      ],
+      "mean_net_counts": 678.0,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 712.8152013728263,
+      "r16_signed_centre_from_endpoint_counts_mm": 190.23163330249554,
+      "r16_x_old_heading_euler_mm": 190.1928718007657,
+      "r16_x_constant_curvature_arc_mm": 190.19294835661356,
+      "arc_minus_euler_x_mm": 7.655584786903091e-05,
+      "arc_minus_euler_endpoint_norm_mm": 0.0017530570701662339,
+      "euler_vs_arc_error_bound_mm": 0.1478258145984828,
+      "r16_heading_change_deg": -0.35724253418922747,
+      "absolute_centre_minus_absolute_x_mm": 0.03876150172985149,
+      "reference_abs_minus_centre_abs_mm": 9.768366697504462,
+      "centre_shortfall_percent_vs_reference": 4.884183348752231,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 190.65249974785502,
+        "increase_over_net_abs_centre_mm": 0.42086644535947926,
+        "remaining_shortfall_vs_reference_mm": 9.347500252144982,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        2,
+        2
+      ],
+      "logged_radius_mm": 16.85,
+      "double_replay_minus_logged_local_x_mm": -0.0008008922800968321,
+      "double_replay_minus_logged_local_y_mm": -0.0012544953835509354,
+      "source_hashes": {
+        "_checks\\interface-20261105-031308Z\\serial-raw.txt": "3e65903c1d11f28d78fcf5f7e932d12125ce5926a9912a586023df81f3380c1b",
+        "_checks\\interface-20261105-031308Z\\serial-raw.bin": "3e65903c1d11f28d78fcf5f7e932d12125ce5926a9912a586023df81f3380c1b",
+        "_checks\\interface-20261105-031308Z\\readings.csv": "305b1b18c407139dee6aa8d221df872f8fdc8b1f22fbc4e21c72e975e44133bb",
+        "_checks\\interface-20261105-031308Z\\analysis.json": "9ebad0d919c8485ea6fc5095374ee41ced290f26c62237f8e35f6f2a7b7e841a",
+        "_checks\\interface-20261105-031308Z\\trial-context.json": "e93e725e01b08bd6e998dbf509c5a98fa2923ca8f39129c249896e7af954a1f3"
+      },
+      "raw_boundary_exclusions": []
+    },
+    {
+      "capture": "interface-20261105-031633Z",
+      "id": "200mm_5",
+      "group": "translation-postcalibration-200mm-1mm-ruler-20261105",
+      "reference_mm": 201,
+      "reference_note": "user reading, uncertainty unquantified",
+      "rows": 7498,
+      "health_records": 75,
+      "initial_stationary_s": 8.014,
+      "final_stationary_s": 0.941,
+      "count_net_left_right": [
+        695,
+        681
+      ],
+      "positive_counts_left_right": [
+        702,
+        682
+      ],
+      "negative_counts_left_right": [
+        -7,
+        -1
+      ],
+      "mean_net_counts": 688.0,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 716.3792773796904,
+      "r16_signed_centre_from_endpoint_counts_mm": 193.03740960489222,
+      "r16_x_old_heading_euler_mm": 192.6642020284234,
+      "r16_x_constant_curvature_arc_mm": 192.66395226674058,
+      "arc_minus_euler_x_mm": -0.00024976168282364597,
+      "arc_minus_euler_endpoint_norm_mm": 0.008310365331670478,
+      "euler_vs_arc_error_bound_mm": 0.15044994148484636,
+      "r16_heading_change_deg": -2.500697739324587,
+      "absolute_centre_minus_absolute_x_mm": 0.37320757646881475,
+      "reference_abs_minus_centre_abs_mm": 7.962590395107782,
+      "centre_shortfall_percent_vs_reference": 3.9614877587600903,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 194.1597201258509,
+        "increase_over_net_abs_centre_mm": 1.1223105209586777,
+        "remaining_shortfall_vs_reference_mm": 6.840279874149104,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        2,
+        2
+      ],
+      "logged_radius_mm": 16.85,
+      "double_replay_minus_logged_local_x_mm": 0.0029888638003399137,
+      "double_replay_minus_logged_local_y_mm": -0.0006430142904232383,
+      "source_hashes": {
+        "_checks\\interface-20261105-031633Z\\serial-raw.txt": "1342d6e36d972fcb60b591923a7260aac1e3e694da2ecbcb8813b7bb94205edf",
+        "_checks\\interface-20261105-031633Z\\serial-raw.bin": "1342d6e36d972fcb60b591923a7260aac1e3e694da2ecbcb8813b7bb94205edf",
+        "_checks\\interface-20261105-031633Z\\readings.csv": "ac675032aa8fb8a3e1f083ea208ffbd287f5f9a20956bebfc16ae4a747b9e5ef",
+        "_checks\\interface-20261105-031633Z\\analysis.json": "f28fbbcfeed4b7cc257079ffd45041b8bd58f9051015698620762b7c7b39dedc",
+        "_checks\\interface-20261105-031633Z\\trial-context.json": "d9cd4f70db5e060843724826434aa6bbbf29c2a1c07afd37ef50910af720898f"
+      },
+      "raw_boundary_exclusions": []
+    },
+    {
+      "capture": "interface-20261112-152243Z",
+      "id": "400mm_1",
+      "group": "translation-postcalibration-400mm-1mm-ruler-20261112",
+      "reference_mm": 400,
+      "reference_note": "approximately; close to400mm",
+      "rows": 7503,
+      "health_records": 75,
+      "initial_stationary_s": 9.975,
+      "final_stationary_s": 45.242,
+      "count_net_left_right": [
+        1345,
+        1362
+      ],
+      "positive_counts_left_right": [
+        1352,
+        1366
+      ],
+      "negative_counts_left_right": [
+        -7,
+        -4
+      ],
+      "mean_net_counts": 1353.5,
+      "expected_mean_counts_if_reference_and_nominal_geometry_true": 1425.6304027456526,
+      "r16_signed_centre_from_endpoint_counts_mm": 379.7618225293919,
+      "r16_x_old_heading_euler_mm": 379.1524421104388,
+      "r16_x_constant_curvature_arc_mm": 379.15267582599034,
+      "arc_minus_euler_x_mm": 0.00023371555153062218,
+      "arc_minus_euler_endpoint_norm_mm": 0.0015611315263203672,
+      "euler_vs_arc_error_bound_mm": 0.2945582429943163,
+      "r16_heading_change_deg": 3.0365615406084294,
+      "absolute_centre_minus_absolute_x_mm": 0.6093804189530942,
+      "reference_abs_minus_centre_abs_mm": 20.238177470608093,
+      "centre_shortfall_percent_vs_reference": 5.059544367652023,
+      "opposite_increment_removal_diagnostic": {
+        "hypothetical_absolute_centre_mm": 381.30499949571004,
+        "increase_over_net_abs_centre_mm": 1.5431769663181285,
+        "remaining_shortfall_vs_reference_mm": 18.695000504289965,
+        "is_valid_correction": false
+      },
+      "dt_min_max_ms": [
+        10,
+        11
+      ],
+      "max_abs_count_increment_left_right": [
+        3,
+        3
+      ],
+      "logged_radius_mm": 16.85,
+      "double_replay_minus_logged_local_x_mm": -0.00034139845530489765,
+      "double_replay_minus_logged_local_y_mm": 0.0008962839114943222,
+      "source_hashes": {
+        "_checks\\interface-20261112-152243Z\\serial-raw.txt": "f6399348179d5835c8dd60de9eefbb319d053a197938b35c67cda0d23e9f6a90",
+        "_checks\\interface-20261112-152243Z\\serial-raw.bin": "f6399348179d5835c8dd60de9eefbb319d053a197938b35c67cda0d23e9f6a90",
+        "_checks\\interface-20261112-152243Z\\readings.csv": "3fa4da12c5c582de4cd609bd03ea9d8552055b9e2a69c9248e52c9e82412b219",
+        "_checks\\interface-20261112-152243Z\\analysis.json": "50106ce66feba50d36f83d2daed01cf0265969dcb0c665e43e9a5019db7f5200",
+        "_checks\\interface-20261112-152243Z\\trial-context.json": "152742a5cd5ae689dc1e9764856024020d5eb59535f9dfd8c1cb117677f7c552"
+      },
+      "raw_boundary_exclusions": []
+    }
+  ],
+  "limitations": [
+    "External readings retain their original approximate/unquantified uncertainty.",
+    "Constant-curvature integration is an offline numerical alternative per sample, not physical truth.",
+    "Removing reverse increments is an invalid odometry estimator, used only to bound whether those few increments could explain the scale mismatch.",
+    "Cumulative count conservation excludes upper-layer sample-rate multiplication as the source of missing total counts, not bottom-level edge loss or sliding.",
+    "Observed stationary count plateaus do not prove the robot body was stationary without independent reference."
+  ]
+}

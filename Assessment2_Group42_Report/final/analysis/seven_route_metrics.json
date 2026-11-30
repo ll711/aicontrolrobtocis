@@ -1,0 +1,219 @@
+[
+ {
+  "route": "closed_square",
+  "sim_s": 19.2,
+  "real_s": 10.989,
+  "end_gap_mm": 2.38,
+  "sim_end": [
+   0.09426,
+   3.546354,
+   92.83
+  ],
+  "real_end": [
+   2.08,
+   2.23,
+   252.57
+  ],
+  "heading_diff_deg": 159.74,
+  "sim_reverse_s": 4.8,
+  "sim_both_neg_s": 2.8,
+  "real_both_neg_ge0p2_s": 0.0,
+  "sim_len": 711.8,
+  "real_len": 729.9,
+  "sim_goal_mm": 3.547607,
+  "sim_status": "Reached endpoint",
+  "actions": {
+   "FORWARD": 1410,
+   "REVERSE": 480,
+   "ROTATE": 30,
+   "STOP": 1
+  },
+  "sim_rows": 1997,
+  "real_rows": 212
+ },
+ {
+  "route": "left_angle",
+  "sim_s": 7.3,
+  "real_s": 4.836,
+  "end_gap_mm": 4.11,
+  "sim_end": [
+   200.306915,
+   119.841064,
+   100.31
+  ],
+  "real_end": [
+   196.77,
+   121.93,
+   49.3
+  ],
+  "heading_diff_deg": -51.01,
+  "sim_reverse_s": 0.0,
+  "sim_both_neg_s": 0.0,
+  "real_both_neg_ge0p2_s": 0.0,
+  "sim_len": 323.7,
+  "real_len": 324.2,
+  "sim_goal_mm": 4.754734,
+  "sim_status": "Reached endpoint",
+  "actions": {
+   "FORWARD": 730,
+   "STOP": 1
+  },
+  "sim_rows": 807,
+  "real_rows": 103
+ },
+ {
+  "route": "s_curve",
+  "sim_s": 14.6,
+  "real_s": 10.477,
+  "end_gap_mm": 1.9,
+  "sim_end": [
+   320.440704,
+   2.248097,
+   152.07
+  ],
+  "real_end": [
+   321.5,
+   0.67,
+   -38.4
+  ],
+  "heading_diff_deg": 169.52,
+  "sim_reverse_s": 11.55,
+  "sim_both_neg_s": 4.25,
+  "real_both_neg_ge0p2_s": 0.0,
+  "sim_len": 441.6,
+  "real_len": 468.8,
+  "sim_goal_mm": 4.578387,
+  "sim_status": "Reached endpoint",
+  "actions": {
+   "FORWARD": 265,
+   "ROTATE": 40,
+   "REVERSE": 1155,
+   "STOP": 1
+  },
+  "sim_rows": 1537,
+  "real_rows": 202
+ },
+ {
+  "route": "straight",
+  "sim_s": 3.05,
+  "real_s": 2.124,
+  "end_gap_mm": 0.56,
+  "sim_end": [
+   295.562256,
+   0.115048,
+   0.48
+  ],
+  "real_end": [
+   295.86,
+   0.59,
+   -2.32
+  ],
+  "heading_diff_deg": -2.8,
+  "sim_reverse_s": 0.0,
+  "sim_both_neg_s": 0.0,
+  "real_both_neg_ge0p2_s": 0.0,
+  "sim_len": 294.6,
+  "real_len": 294.9,
+  "sim_goal_mm": 4.677637,
+  "sim_status": "Reached endpoint",
+  "actions": {
+   "FORWARD": 305,
+   "STOP": 1
+  },
+  "sim_rows": 382,
+  "real_rows": 54
+ },
+ {
+  "route": "crossing",
+  "sim_s": 18.45,
+  "real_s": 10.597,
+  "end_gap_mm": 4.26,
+  "sim_end": [
+   295.49176,
+   0.478282,
+   174.04
+  ],
+  "real_end": [
+   299.75,
+   0.36,
+   172.01
+  ],
+  "heading_diff_deg": -2.02,
+  "sim_reverse_s": 14.05,
+  "sim_both_neg_s": 8.85,
+  "real_both_neg_ge0p2_s": 2.37,
+  "sim_len": 670.6,
+  "real_len": 722.3,
+  "sim_goal_mm": 4.533539,
+  "sim_status": "Reached endpoint",
+  "actions": {
+   "FORWARD": 420,
+   "REVERSE": 1405,
+   "ROTATE": 20,
+   "STOP": 1
+  },
+  "sim_rows": 1922,
+  "real_rows": 199
+ },
+ {
+  "route": "reverse",
+  "sim_s": 6.85,
+  "real_s": 3.028,
+  "end_gap_mm": 3.33,
+  "sim_end": [
+   -295.312531,
+   0.0,
+   0.0
+  ],
+  "real_end": [
+   -298.63,
+   -0.26,
+   -1.25
+  ],
+  "heading_diff_deg": -1.25,
+  "sim_reverse_s": 6.85,
+  "sim_both_neg_s": 6.85,
+  "real_both_neg_ge0p2_s": 2.973,
+  "sim_len": 294.9,
+  "real_len": 298.3,
+  "sim_goal_mm": 4.687469,
+  "sim_status": "Reached endpoint",
+  "actions": {
+   "REVERSE": 685,
+   "STOP": 1
+  },
+  "sim_rows": 762,
+  "real_rows": 71
+ },
+ {
+  "route": "rotate_start",
+  "sim_s": 7.45,
+  "real_s": 3.022,
+  "end_gap_mm": 5.62,
+  "sim_end": [
+   -4.396626,
+   173.403336,
+   45.64
+  ],
+  "real_end": [
+   1.19,
+   172.78,
+   84.67
+  ],
+  "heading_diff_deg": 39.03,
+  "sim_reverse_s": 0.0,
+  "sim_both_neg_s": 0.0,
+  "real_both_neg_ge0p2_s": 0.0,
+  "sim_len": 185.8,
+  "real_len": 178.2,
+  "sim_goal_mm": 4.677569,
+  "sim_status": "Reached endpoint",
+  "actions": {
+   "ROTATE": 15,
+   "FORWARD": 730,
+   "STOP": 1
+  },
+  "sim_rows": 822,
+  "real_rows": 70
+ }
+]

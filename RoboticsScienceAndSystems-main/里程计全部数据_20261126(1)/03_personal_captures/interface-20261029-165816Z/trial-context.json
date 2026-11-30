@@ -1,0 +1,90 @@
+{
+  "trial_type": "airborne isolated physical wheel mapping and forward-sign check",
+  "selected_physical_wheel": "left",
+  "user_report": "只拨了左轮，轮胎顶部朝车头移动，右轮未碰",
+  "user_confirmed_stable_hold_wheels_off_surface": true,
+  "instructed_orientation": "body upright, robot front away from user; selected tire top moves toward robot front",
+  "battery_supply_off": true,
+  "actual_firmware_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "model_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "measured_counts": {
+    "left": {
+      "signed_count_change": 505,
+      "positive_count_change_total": 506,
+      "negative_count_change_total": -1,
+      "positive_change_intervals": 238,
+      "negative_change_intervals": 1,
+      "model_signed_wheel_travel_mm": 149.21907500730643
+    },
+    "right": {
+      "signed_count_change": 0,
+      "positive_count_change_total": 0,
+      "negative_count_change_total": 0,
+      "positive_change_intervals": 0,
+      "negative_change_intervals": 0,
+      "model_signed_wheel_travel_mm": 0.0
+    }
+  },
+  "stationary_count_plateaus": {
+    "initial_duration_seconds": 39.82,
+    "initial_sample_count": 3981,
+    "final_duration_seconds": 1.701,
+    "final_sample_count": 171,
+    "counts_unchanged_throughout": false,
+    "definition": "Consecutive samples with both counts equal to the initial/final pair; durations overlap for an entirely stationary capture."
+  },
+  "physical_body_displacement_mm": null,
+  "physical_body_heading_change_deg": null,
+  "eligible_for_physical_distance_or_heading_calibration": false,
+  "eligible_for_candidate_radius_validation": false,
+  "used_for_parameter_fitting": false,
+  "interpretation": "Encoder channel identity/sign evidence only. Airborne wheel rotation drives model pose without proving physical body translation or rotation.",
+  "quality": {
+    "euler_pairs_checked": 4495,
+    "health_counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    },
+    "valid_rows": 4496,
+    "anomalies": [],
+    "health_lines": 45
+  },
+  "capture_complete_and_serial_closed_before_putting_down": true,
+  "firmware_or_parameters_changed": false
+}

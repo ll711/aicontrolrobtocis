@@ -91,6 +91,9 @@ bool predict(const tree1_embedded::Output& decision,
     const double remaining = decision.geometry.features[8];
     if (!std::isfinite(goal) || !std::isfinite(remaining) || goal < 0 || remaining < 0)
         return false;
+    // Tree 1 speed demand. Exactly 1 leaves every product below unchanged.
+    if (!std::isfinite(decision.speed_scale)) return false;
+    diag.demandScale = clamp(decision.speed_scale, 0.0, 1.0);
 
     const std::int8_t direction = decision.mode == Action::FORWARD ? 1 : -1;
 #if TREE2_USE_LEGACY
@@ -114,6 +117,7 @@ bool predict(const tree1_embedded::Output& decision,
     diag.cosScale = clamp(std::cos(angle), 0.0, 1.0);
     diag.distanceScale = clamp(distanceToGo / tree1::Config{}.lookahead_distance, 0.0, 1.0);
     double base = (direction > 0 ? FORWARD_PWM : -REVERSE_PWM) * diag.cosScale * diag.distanceScale;
+    if (diag.demandScale != 1.0) base *= diag.demandScale;
 #if !TREE2_USE_LEGACY
     if (direction > 0) {
         diag.speedScale = tree2_measured::forwardSpeedScale(static_cast<float>(angle), difference);
@@ -134,14 +138,14 @@ bool predict(const tree1_embedded::Output& decision,
     if (direction > 0) {
         diag.feasibility = tree2_feasibility::allocateForward(
             base, differential, previousLeft, previousRight,
-            FORWARD_PWM * diag.distanceScale, feedback, state, PWM_LIMIT, allowSpin);
+            FORWARD_PWM * diag.distanceScale * diag.demandScale, feedback, state, PWM_LIMIT, allowSpin);
         command = {diag.feasibility.left, diag.feasibility.right};
     } else {
 #if TREE2_FEASIBILITY_REVERSE
         // Mirrored rules: reverse creep near the goal, lift, pivot, spin, stall recovery.
         diag.feasibility = tree2_feasibility::allocateReverse(
             base, differential, previousLeft, previousRight,
-            REVERSE_PWM * diag.distanceScale, feedback, state, PWM_LIMIT, allowSpin);
+            REVERSE_PWM * diag.distanceScale * diag.demandScale, feedback, state, PWM_LIMIT, allowSpin);
         command = {diag.feasibility.left, diag.feasibility.right};
 #else
         if (state) state->reset();  // REVERSE unconstrained in this build

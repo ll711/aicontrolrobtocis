@@ -1,0 +1,104 @@
+{
+  "status": "NO_COMMUNICATION_RECOVERY_OBSERVED",
+  "scope": "One user-reported ON/OFF press from unknown initial battery-power state; no reset/start instructed",
+  "capture": "interface-20261115-160837Z",
+  "date_local": "2026-11-16",
+  "timezone": "Asia/Shanghai",
+  "complete_numeric_rows": 6000,
+  "first_numeric_line_unanchored_but_syntactically_complete": true,
+  "first_row": {
+    "sample_ms": 0,
+    "command_ms": 274193,
+    "left_count": 0,
+    "right_count": 0,
+    "state": 5,
+    "reason": 5,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 0,
+    "encoder_ok": 0,
+    "motor_fail": 54811,
+    "encoder_fail": 27405,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 274193
+  },
+  "last_row": {
+    "sample_ms": 0,
+    "command_ms": 334213,
+    "left_count": 0,
+    "right_count": 0,
+    "state": 5,
+    "reason": 5,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 0,
+    "encoder_ok": 0,
+    "motor_fail": 66809,
+    "encoder_fail": 33404,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 334213
+  },
+  "observed_command_span_ms": 60020,
+  "states_observed": [
+    5
+  ],
+  "reasons_observed": [
+    5
+  ],
+  "motor_ack_values": [
+    0
+  ],
+  "encoder_ok_values": [
+    0
+  ],
+  "all_samples_are_unrefreshed_cache": true,
+  "cached_counts_values": {
+    "left": [
+      0
+    ],
+    "right": [
+      0
+    ]
+  },
+  "error_counter_delta": {
+    "motor_fail": 11998,
+    "encoder_fail": 5999,
+    "dropped_rows": 0
+  },
+  "per_row_error_increment_values": {
+    "motor_fail": [
+      2
+    ],
+    "encoder_fail": [
+      1
+    ]
+  },
+  "error_plateau_observed": false,
+  "command_interval_ms": {
+    "min": 10,
+    "max": 11,
+    "mean": 10.005000833472245
+  },
+  "command_time_reset_observed": false,
+  "boot_header_observed": false,
+  "all_zero_requests": true,
+  "nonzero_attempts_values": [
+    0
+  ],
+  "stopped_latch_persisted_in_observed_interval": true,
+  "user_observation": "只按了一次，两轮仍静止，未动其他按钮",
+  "initial_battery_power_state": "unknown; user correction supersedes previous assumption",
+  "final_battery_power_state": "not determined from this telemetry",
+  "invalid_or_nonnumeric_lines": [],
+  "capture_application_bytes_written": 0,
+  "serial_closed_by_capture_finally": true,
+  "raw_sha256": "9229d107582fe2ed30df8a9ed26dd27a68fa666463c2fca36af89fa504936ef3",
+  "interpretation": "Top application is running and repeatedly attempting zero writes and encoder reads, but no successful bottom-interface communication was observed. MOTOR_IO does not diagnose physical motor damage. Zero counts are cache defaults, not real encoder readings. No observed reboot or autonomous rearm in this capture.",
+  "physical_motor_response_validated": false
+}

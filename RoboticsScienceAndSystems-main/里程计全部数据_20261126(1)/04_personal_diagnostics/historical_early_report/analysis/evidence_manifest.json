@@ -1,0 +1,266 @@
+{
+  "created_local_date": "2026-10-30",
+  "timezone": "Asia/Shanghai",
+  "scope": "A1 individual report from existing data; no new physical tests, serial access, upload or refitting.",
+  "fixed_parameters": {
+    "counts_per_wheel_revolution": 358.3,
+    "wheel_separation_mm": 90.0
+  },
+  "baseline_common_radius_mm": 16.0,
+  "deployed_candidate_common_radius_mm": 16.85,
+  "historical_fit_optimum_mm": 16.848718068084914,
+  "historical_fit_objective": "Unweighted sum of squared (count-replayed forward X minus provisional ruler reference) residuals in mm^2 across all six trials.",
+  "training_rmse_mm": {
+    "r16": 16.03524618755437,
+    "r16_85": 1.3099665944776868
+  },
+  "training_rmse_is_physical_accuracy": false,
+  "residual_definition": "Signed longitudinal endpoint residual e = x_replay - D_reference; initial local pose (0,0,0); old-heading Euler order.",
+  "comparison": "Same count increments replayed at both radii; old-radius held-out results are counterfactual, not separate physical runs.",
+  "reference_resolution_note": "Ruler divisions 10 mm. Line placement, alignment and sub-division overshoot estimates have unquantified uncertainty. No error bars or confidence intervals estimated.",
+  "v2_sensitivity": {
+    "alternative_nominal_reference_mm": 300.0,
+    "r16_residual_mm": -10.462476209449505,
+    "r16_85_residual_mm": 4.8848477215470325,
+    "meaning": "Alternative reference convention, not an uncertainty interval or another trial."
+  },
+  "timezone_provenance_notes": [
+    {
+      "capture": "interface-20261029-162150Z",
+      "correct_start_Asia_Shanghai": "2026-10-30T00:21:50.2884479+08:00"
+    },
+    {
+      "capture": "interface-20261029-162413Z",
+      "correct_start_Asia_Shanghai": "2026-10-30T00:24:13.7021932+08:00"
+    }
+  ],
+  "timezone_note": "Original trial-context.json local fields for these two captures are incorrectly converted; UTC fields and CSV are unaffected. Originals preserved. Capture IDs use UTC Z.",
+  "excluded_evidence": "Airborne left/right wheel checks support mapping/sign only, not physical pose, wheel radius or heading accuracy. Earlier exploratory pushes have no role in the six-run fit or three held-out comparisons.",
+  "records": [
+    {
+      "id": "T1",
+      "group": "calibration",
+      "capture": "interface-20261029-155919Z",
+      "reference_mm": 203.0,
+      "reference_note": "approximate: 200 mm lines plus about 3 mm overshoot",
+      "replay_r16": {
+        "x_mm": 191.32486816129625,
+        "y_mm": 0.7219272913853224,
+        "theta_rad": -0.03741035069862254,
+        "samples": 5997,
+        "sha256": "0a3b573a1160d0a5797ae4eb8f5932d7e559bf4220395baf95b38f86129150d1"
+      },
+      "replay_r16_85": {
+        "x_mm": 201.48566224686692,
+        "y_mm": 0.8006520024310164,
+        "theta_rad": -0.03939777557948685,
+        "samples": 5997,
+        "sha256": "0a3b573a1160d0a5797ae4eb8f5932d7e559bf4220395baf95b38f86129150d1"
+      },
+      "residual_r16_mm": -11.675131838703749,
+      "residual_r16_85_mm": -1.514337753133077,
+      "reference_is_exact": false
+    },
+    {
+      "id": "T2",
+      "group": "calibration",
+      "capture": "interface-20261029-160225Z",
+      "reference_mm": 200.0,
+      "reference_note": "nominal line spacing; visually aligned endpoint",
+      "replay_r16": {
+        "x_mm": 190.7030129025238,
+        "y_mm": -5.644378605891358,
+        "theta_rad": -0.02494023379908169,
+        "samples": 5997,
+        "sha256": "460c78cdbb4e8985ac495631ae0c51bcd0284c3c479b60cdac63556fe0cdfe5d"
+      },
+      "replay_r16_85": {
+        "x_mm": 200.8237993136597,
+        "y_mm": -6.259903650050591,
+        "theta_rad": -0.026265183719657918,
+        "samples": 5997,
+        "sha256": "460c78cdbb4e8985ac495631ae0c51bcd0284c3c479b60cdac63556fe0cdfe5d"
+      },
+      "residual_r16_mm": -9.296987097476205,
+      "residual_r16_85_mm": 0.8237993136596913,
+      "reference_is_exact": false
+    },
+    {
+      "id": "T3",
+      "group": "calibration",
+      "capture": "interface-20261029-160435Z",
+      "reference_mm": 200.0,
+      "reference_note": "nominal line spacing; visually aligned endpoint",
+      "replay_r16": {
+        "x_mm": 189.21348553548935,
+        "y_mm": 3.4224607555553095,
+        "theta_rad": 0.015587646124426055,
+        "samples": 5999,
+        "sha256": "ff75c0072dfce2ab5e12191923c6fb97611838f0d00028690c666e5251825b8f"
+      },
+      "replay_r16_85": {
+        "x_mm": 199.2613024861926,
+        "y_mm": 3.7957229888629898,
+        "theta_rad": 0.01641573982478619,
+        "samples": 5999,
+        "sha256": "ff75c0072dfce2ab5e12191923c6fb97611838f0d00028690c666e5251825b8f"
+      },
+      "residual_r16_mm": -10.786514464510645,
+      "residual_r16_85_mm": -0.7386975138074092,
+      "reference_is_exact": false
+    },
+    {
+      "id": "T4",
+      "group": "calibration",
+      "capture": "interface-20261029-161433Z",
+      "reference_mm": 400.0,
+      "reference_note": "nominal line spacing; visually aligned endpoint",
+      "replay_r16": {
+        "x_mm": 381.53839816714884,
+        "y_mm": -5.273744130159556,
+        "theta_rad": -0.018705175349311265,
+        "samples": 7497,
+        "sha256": "6e026b6600196a0a4de874a51d38ef1ed145a7b205e9b6bc12987cd363d2b8dc"
+      },
+      "replay_r16_85": {
+        "x_mm": 401.8022064955919,
+        "y_mm": -5.848925421162306,
+        "theta_rad": -0.01969888778974342,
+        "samples": 7497,
+        "sha256": "6e026b6600196a0a4de874a51d38ef1ed145a7b205e9b6bc12987cd363d2b8dc"
+      },
+      "residual_r16_mm": -18.46160183285116,
+      "residual_r16_85_mm": 1.8022064955919177,
+      "reference_is_exact": false
+    },
+    {
+      "id": "T5",
+      "group": "calibration",
+      "capture": "interface-20261029-162150Z",
+      "reference_mm": 400.0,
+      "reference_note": "nominal line spacing; visually aligned endpoint",
+      "replay_r16": {
+        "x_mm": 380.60191967307543,
+        "y_mm": 18.281691839800036,
+        "theta_rad": 0.0031175292248852085,
+        "samples": 7496,
+        "sha256": "909392fb28f81f06e95a40e669151de001376fea100c3186807285c7fffc521a"
+      },
+      "replay_r16_85": {
+        "x_mm": 400.756775759725,
+        "y_mm": 20.274322492863742,
+        "theta_rad": 0.003283147964957253,
+        "samples": 7496,
+        "sha256": "909392fb28f81f06e95a40e669151de001376fea100c3186807285c7fffc521a"
+      },
+      "residual_r16_mm": -19.39808032692457,
+      "residual_r16_85_mm": 0.7567757597249738,
+      "reference_is_exact": false
+    },
+    {
+      "id": "T6",
+      "group": "calibration",
+      "capture": "interface-20261029-162413Z",
+      "reference_mm": 405.0,
+      "reference_note": "approximate: 400 mm lines plus about 5 mm overshoot",
+      "replay_r16": {
+        "x_mm": 382.9417386829002,
+        "y_mm": 4.263876117419816,
+        "theta_rad": -0.0062350584497704205,
+        "samples": 7495,
+        "sha256": "0c02229382046d87b025332592314ed0427661a2aa82d07b3bc9233aca1bbf5a"
+      },
+      "replay_r16_85": {
+        "x_mm": 403.2801514857499,
+        "y_mm": 4.728906818737121,
+        "theta_rad": -0.006566295929914472,
+        "samples": 7495,
+        "sha256": "0c02229382046d87b025332592314ed0427661a2aa82d07b3bc9233aca1bbf5a"
+      },
+      "residual_r16_mm": -22.058261317099777,
+      "residual_r16_85_mm": -1.7198485142500886,
+      "reference_is_exact": false
+    },
+    {
+      "id": "V1",
+      "group": "held_out",
+      "capture": "interface-20261029-164626Z",
+      "reference_mm": 400.0,
+      "reference_note": "300 mm target plus confirmed approximately100 mm overshoot",
+      "replay_r16": {
+        "x_mm": 384.2362166321218,
+        "y_mm": -17.179695182918053,
+        "theta_rad": -0.04364540914839295,
+        "samples": 7496,
+        "sha256": "b9e20162fd61e1770b3fc47ecb0666b8355bced44b16bfe53a0644167818475c"
+      },
+      "replay_r16_85": {
+        "x_mm": 404.59873088067434,
+        "y_mm": -19.05256815529213,
+        "theta_rad": -0.04596407150940132,
+        "samples": 7496,
+        "sha256": "b9e20162fd61e1770b3fc47ecb0666b8355bced44b16bfe53a0644167818475c"
+      },
+      "residual_r16_mm": -15.763783367878204,
+      "residual_r16_85_mm": 4.5987308806743386,
+      "reference_is_exact": false
+    },
+    {
+      "id": "V2",
+      "group": "held_out",
+      "capture": "interface-20261029-164931Z",
+      "reference_mm": 302.0,
+      "reference_note": "300 mm target plus possibly about2 mm overshoot; nominal300 sensitivity also retained",
+      "replay_r16": {
+        "x_mm": 289.5375237905505,
+        "y_mm": -12.929996378131744,
+        "theta_rad": -0.062350584497704205,
+        "samples": 7496,
+        "sha256": "e5480b59aeaa246923ccf3c92021c8dee472b53164a3de9219d124c9abd202d9"
+      },
+      "replay_r16_85": {
+        "x_mm": 304.88484772154703,
+        "y_mm": -14.33972435419904,
+        "theta_rad": -0.06566295929914476,
+        "samples": 7496,
+        "sha256": "e5480b59aeaa246923ccf3c92021c8dee472b53164a3de9219d124c9abd202d9"
+      },
+      "residual_r16_mm": -12.462476209449505,
+      "residual_r16_85_mm": 2.8848477215470325,
+      "reference_is_exact": false
+    },
+    {
+      "id": "V3",
+      "group": "held_out",
+      "capture": "interface-20261029-170335Z",
+      "reference_mm": -200.0,
+      "reference_note": "Nominal signed displacement; visually aligned 200 to 0 mm, heading maintained qualitatively.",
+      "replay_r16": {
+        "x_mm": -192.6893206992815,
+        "y_mm": 4.035462898937731,
+        "theta_rad": -0.049880467598163364,
+        "samples": 7496,
+        "sha256": "791ce01abfc78efb6897b8eb36285a5079394e290f98eacd656c32eb62a3095e"
+      },
+      "replay_r16_85": {
+        "x_mm": -202.91818728175605,
+        "y_mm": 4.47551334484419,
+        "theta_rad": -0.052530367439315814,
+        "samples": 7496,
+        "sha256": "791ce01abfc78efb6897b8eb36285a5079394e290f98eacd656c32eb62a3095e"
+      },
+      "residual_r16_mm": 7.310679300718505,
+      "residual_r16_85_mm": -2.9181872817560475,
+      "reference_is_exact": false
+    }
+  ],
+  "code_source": {
+    "path": "RoboticsScienceAndSystems-main/StampC3_Template/OdometryModel.cpp",
+    "sha256": "db8d78f7c44f59232f3adba846196d1600e5c5afbd2e7af174df7936622a0e00"
+  },
+  "audit": "All nine count replays agree with stored results within 1e-7 mm; timestamps increase; no recorded analysis anomalies or nonzero health counters. This is data/software consistency, not external physical accuracy.",
+  "public_sources": [
+    "https://semtm0043-42.github.io/phase-1.html",
+    "https://github.com/paulodowd/RoboticsScienceAndSystems"
+  ]
+}

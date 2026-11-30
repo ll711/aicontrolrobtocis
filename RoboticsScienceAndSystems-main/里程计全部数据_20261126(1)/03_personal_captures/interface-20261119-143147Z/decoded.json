@@ -1,0 +1,91 @@
+{
+  "rows": 2491,
+  "epochs": 1,
+  "metadata": [
+    {
+      "line": 10,
+      "text": "# RSS_ENCODER_GYRO_LOGGER_V1; OFFLINE_ONLY; zero_output_only; battery_OFF_manual_test"
+    },
+    {
+      "line": 11,
+      "text": "# all_fields_HEX; 92_bytes_per_row; counts_signed32; gyro_signed16; times_us; seq_includes_drops"
+    },
+    {
+      "line": 12,
+      "text": "# DS33_expected_WHO=69; gyro_CTRL2=40; CTRL3=44; 104Hz; +/-245dps; raw*0.00875=dps; no_bias_correction"
+    },
+    {
+      "line": 13,
+      "text": "# accel_OFF; FIFO_OFF; native_XYZ; BDU; no_geometry_writes; no_mag; host_100Hz; missed_sensor_updates_UNKNOWN"
+    },
+    {
+      "line": 14,
+      "text": "# flags:01=config_ok,02=encoder_ok,04=gyro_ready,08=gyro_ok,10=zero_ACK,20=status_ok,40=time_clipped"
+    },
+    {
+      "line": 15,
+      "text": "# counters_u16_saturate_FFFF; failed_values_zero_INVALID; gyro_fault_latches_until_reboot; t0_wraps_2^32us"
+    },
+    {
+      "line": 16,
+      "text": "# init:addr=6b,config_ok=1,error=0; error:1=identity,2=write,3=readback"
+    },
+    {
+      "line": 17,
+      "text": "# seq,t0,enc_dt,g_off,g_dt,L,R,gx,gy,gz,flags,status,zfail,efail,gfail,drop"
+    }
+  ],
+  "events": [],
+  "rejected_fragments": [
+    {
+      "line": 1,
+      "reason": "unanchored_first_line",
+      "raw_hex": "98c6d81aff4553502d524f4d3a657370333263332d617069312d32303231303230370d0a"
+    },
+    {
+      "line": 2,
+      "reason": "non_schema_line",
+      "raw_hex": "4275696c643a46656220203720323032310d0a"
+    },
+    {
+      "line": 3,
+      "reason": "non_schema_line",
+      "raw_hex": "7273743a3078312028504f5745524f4e292c626f6f743a30786320285350495f464153545f464c4153485f424f4f54290d0a"
+    },
+    {
+      "line": 4,
+      "reason": "non_schema_line",
+      "raw_hex": "53504957503a307865650d0a"
+    },
+    {
+      "line": 5,
+      "reason": "non_schema_line",
+      "raw_hex": "6d6f64653a44494f2c20636c6f636b206469763a310d0a"
+    },
+    {
+      "line": 6,
+      "reason": "non_schema_line",
+      "raw_hex": "6c6f61643a307833666364353832302c6c656e3a3078313130630d0a"
+    },
+    {
+      "line": 7,
+      "reason": "non_schema_line",
+      "raw_hex": "6c6f61643a307834303363626631302c6c656e3a30786235340d0a"
+    },
+    {
+      "line": 8,
+      "reason": "non_schema_line",
+      "raw_hex": "6c6f61643a307834303363653731302c6c656e3a3078326638630d0a"
+    },
+    {
+      "line": 9,
+      "reason": "non_schema_line",
+      "raw_hex": "656e74727920307834303363626631300d0a"
+    }
+  ],
+  "sensor_updates_missed": "UNKNOWN: no FIFO, hardware sample sequence, or source timestamp",
+  "time_limitation": "Unwrapped only within continuous capture epochs; gaps >=2^31 us ambiguous; first wrap count unknown",
+  "physical_validation": false,
+  "invalid_raw_values_are_placeholders": true,
+  "input_path": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261119-143147Z\\serial-raw.bin"
+}

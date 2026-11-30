@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "capture": "interface-20261105-030057Z",
+  "series_id": "translation-postcalibration-200mm-1mm-ruler-20261105",
+  "allocation": "post-calibration evaluation; not used to refit",
+  "parameters_fixed": {
+    "counts_per_wheel_revolution": 358.3,
+    "wheel_separation_mm": 90,
+    "deployed_shared_radius_mm": 16.85
+  },
+  "reference": {
+    "start_mm": 0,
+    "endpoint_mm": 199,
+    "signed_displacement_mm": 199,
+    "nominal_target_mm": 200,
+    "ruler_division_mm": 1,
+    "uncertainty": "Unquantified. A 1 mm graduation is not a +/-1 mm accuracy bound.",
+    "user_observations": {
+      "paper_moved": false,
+      "obvious_yaw": false,
+      "usb_taut": false,
+      "slip_explicitly_reported": null
+    }
+  },
+  "method": "Independent standard-library Python replay of every signed counter increment from local (0,0,0), previous-heading Euler order. No imported analysis/replay functions; no hardware access; no parameter refit. Both radius results use the same physical record; r=16.00 is a software counterfactual.",
+  "source_sha256": {
+    "readings.csv": "f26bdf9cc6d548fe63a79b7b4d777e3d882969228d711f4a365ae4ed79a67a59",
+    "serial-raw.txt": "4520fcc7f85ca4e0175d1ad577d22815fd703e353e9d730047e46218b7067da6",
+    "analysis.json": "9bd3b9b7ba336b32599abaec7444bef12a337bf6b59c41b3f8b616ff6aa68a79",
+    "trial-metrics.json": "a1b97d8fbbe5f3400fb7923d25f6ee3ec02cdb13c98d401b0fca496d35f02bd0"
+  },
+  "checks": {
+    "valid_rows": 7496,
+    "raw_numeric_rows_equal_csv": true,
+    "raw_health_rows": 75,
+    "raw_health_counters_max": {
+      "stop_fail": 0,
+      "encoder_fail": 0,
+      "model_fail": 0,
+      "dropped_rows": 0
+    },
+    "raw_unclassified_nonempty_lines": [],
+    "raw_final_line_terminated": true,
+    "timestamp_pairs": 7495,
+    "timestamp_min_step_ms": 10,
+    "timestamp_max_step_ms": 11,
+    "timestamp_strictly_increasing": true,
+    "analysis_anomalies": [],
+    "analysis_euler_pairs": 7495,
+    "analysis_euler_mismatches": 0,
+    "observed_code_id_status": "not_observed",
+    "firmware_identity_note": "No code ID banner in this capture; selected parameters/expected ID are not direct identity observation.",
+    "stationary_count_plateaus": {
+      "initial_seconds": 19.76,
+      "final_seconds": 48.244,
+      "initial_rows": 1976,
+      "final_rows": 4823
+    }
+  },
+  "wheel_counts": {
+    "left": {
+      "net_counts": 675,
+      "positive_counts": 675,
+      "negative_counts": 0,
+      "first_count": 3,
+      "last_count": 678
+    },
+    "right": {
+      "net_counts": 678,
+      "positive_counts": 678,
+      "negative_counts": 0,
+      "first_count": -36,
+      "last_count": 642
+    }
+  },
+  "replays": {
+    "16.00": {
+      "shared_radius_mm": 16.0,
+      "x_mm": 189.75557915435093,
+      "y_mm": 4.1963271143437755,
+      "heading_change_rad": 0.009352587674655627,
+      "heading_change_deg": 0.5358638012838401,
+      "signed_centre_travel_mm": 189.81076685713631,
+      "signed_residual_x_minus_reference_mm": -9.244420845649074,
+      "absolute_residual_mm": 9.244420845649074
+    },
+    "16.85": {
+      "shared_radius_mm": 16.85,
+      "x_mm": 199.8300055770994,
+      "y_mm": 4.653966334964999,
+      "heading_change_rad": 0.009849443894871707,
+      "heading_change_deg": 0.5643315657270441,
+      "signed_centre_travel_mm": 199.89446384642164,
+      "signed_residual_x_minus_reference_mm": 0.8300055770993993,
+      "absolute_residual_mm": 0.8300055770993993
+    }
+  },
+  "logged_local_pose_change": {
+    "x_mm": 199.83014388462016,
+    "y_mm": 4.654003466368316,
+    "heading_change_rad": 0.009848999999999997
+  },
+  "candidate_replay_minus_logged": {
+    "x_mm": -0.00013830752075705277,
+    "y_mm": -3.713140331651488e-05,
+    "heading_change_rad": 4.438948717107316e-07
+  },
+  "interpretation": "Single record favours the frozen candidate against the reported 199 mm reference. Do not infer physical x/y/heading accuracy or statistical precision from this one trial; retain with the new measurement-method group and await all five records."
+}

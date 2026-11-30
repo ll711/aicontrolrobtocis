@@ -1,0 +1,9 @@
+{
+  "capture": "interface-20261115-154156Z",
+  "user_reply": "两轮都短暂转动并自行停止，电池已关闭；方向不确定",
+  "both_wheels_briefly_rotated": true,
+  "stopped_before_battery_off_by_user_report": true,
+  "battery_off_confirmed": true,
+  "physical_rotation_direction": "unknown",
+  "suspended": true
+}

@@ -1,0 +1,8 @@
+full: passed True cases 11070 mismatches 0 max_geom_err 1.7763568394002505e-15
+fboff: passed True cases 11070 mismatches 0 max_geom_err 1.7763568394002505e-15
+keep0: passed True cases 11070 mismatches 0 max_geom_err 1.7763568394002505e-15
+v1: passed True cases 11070 mismatches 0 max_geom_err 1.7763568394002505e-15
+off: passed True cases 11070 mismatches 0 max_geom_err 1.7763568394002505e-15
+legacy: passed True cases 11070 mismatches 0 max_geom_err 1.7763568394002505e-15
+full: passed True cases 11070 mismatches 0
+pwm45: passed True cases 11070 mismatches 0

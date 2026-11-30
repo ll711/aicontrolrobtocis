@@ -1,0 +1,85 @@
+{
+  "interpretation": "Model-derived estimates only; no externally measured distance or angle is assumed.",
+  "sample_count": 7496,
+  "first_sample": {
+    "sample_time_ms": 293401,
+    "left_encoder_count": 9001,
+    "right_encoder_count": 8917,
+    "odometry_x_mm": 407.025299,
+    "odometry_y_mm": -8.484819,
+    "odometry_theta_rad": -0.085362
+  },
+  "last_sample": {
+    "sample_time_ms": 368389,
+    "left_encoder_count": 10044,
+    "right_encoder_count": 9940,
+    "odometry_x_mm": 709.576599,
+    "odometry_y_mm": -48.766285,
+    "odometry_theta_rad": -0.151025
+  },
+  "captured_sample_span_seconds": 74.988,
+  "selected_model_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "nominal_model_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "expected_code_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "code_id_verification": "Not available from numeric CSV; inspect the corresponding analysis.json. Expected ID is a caller declaration, not proof of observed firmware.",
+  "stationary_count_plateaus": {
+    "initial_duration_seconds": 38.97,
+    "initial_sample_count": 3896,
+    "final_duration_seconds": 29.025,
+    "final_sample_count": 2902,
+    "counts_unchanged_throughout": false,
+    "definition": "Consecutive samples with both counts equal to the initial/final pair; durations overlap for an entirely stationary capture."
+  },
+  "wheel_count_changes": {
+    "left": {
+      "signed_count_change": 1043,
+      "positive_count_change_total": 1043,
+      "negative_count_change_total": 0,
+      "positive_change_intervals": 584,
+      "negative_change_intervals": 0,
+      "model_signed_wheel_travel_mm": 308.1890994705359
+    },
+    "right": {
+      "signed_count_change": 1023,
+      "positive_count_change_total": 1023,
+      "negative_count_change_total": 0,
+      "positive_change_intervals": 563,
+      "negative_change_intervals": 0,
+      "model_signed_wheel_travel_mm": 302.2794331336128
+    }
+  },
+  "model_motion": {
+    "signed_center_travel_mm": 305.2342663020744,
+    "absolute_integrated_center_distance_mm": 305.2342663020744,
+    "relative_initial_frame_x_mm": 304.88400542211076,
+    "relative_initial_frame_y_mm": -14.339765429374285,
+    "endpoint_chord_mm": 305.2210438924537,
+    "unwrapped_heading_change_rad": -0.065663,
+    "unwrapped_heading_change_deg": -3.7622127701675243
+  },
+  "limitations": [
+    "Caller must inspect analysis.json for health counters, dropped rows, restart evidence and other anomalies; this script does not certify capture validity.",
+    "Selected radius/CPR affect count-derived travel only. Logged pose differences are not recomputed with these parameters; they describe the captured firmware pose. Use matching analyzer parameters to verify consistency.",
+    "nominal_model_parameters is retained as a compatibility alias of selected_model_parameters; the key does not assert that supplied geometry is a default or physically calibrated.",
+    "Counts are differenced with signed 32-bit wrap handling; a hardware counter reset is not distinguishable from motion by this summary alone.",
+    "First and last captured samples define the trial; user must confirm that all intended motion, and no unrelated repositioning, lies between them.",
+    "Initial-frame coordinates rotate the pose difference by minus the initial logged heading; no firmware pose reset is assumed.",
+    "Absolute integrated center distance sums absolute signed center increments between captured samples. Unobserved reversals within an interval can make it underestimate total travel.",
+    "Unchanged encoder counts are an observation, not independent proof of no physical slip or movement.",
+    "Wheel travel, center travel, endpoint chord and forward displacement are distinct quantities; they are not external ground truth."
+  ],
+  "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-164931Z\\readings.csv",
+  "source_csv_sha256": "e5480b59aeaa246923ccf3c92021c8dee472b53164a3de9219d124c9abd202d9"
+}

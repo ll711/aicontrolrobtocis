@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-11-24T17:39:37.7411195Z",
+  "physical_outcome": {
+    "no_reset_basis": "no interruption reported under hands-off, battery-off instructions; sequence independently checked",
+    "reference_start_deg": 0,
+    "reference_end_deg": 90,
+    "actual_angle_deg": 90,
+    "centre_translation_observed": true,
+    "status": "confirmed",
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "reference_precision": "approximately aligned to printed axes, precision unquantified",
+    "exact": "约90°，整体有轻微侧移，其余正常，已松手",
+    "independent_alignment_confirmed": true
+  }
+}

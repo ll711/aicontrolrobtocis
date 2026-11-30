@@ -1,0 +1,1335 @@
+diff --git a/RoboticsScienceAndSystems-main/CMakeLists.txt b/RoboticsScienceAndSystems-main/CMakeLists.txt
+index dce8143..1ad3409 100644
+--- a/RoboticsScienceAndSystems-main/CMakeLists.txt
++++ b/RoboticsScienceAndSystems-main/CMakeLists.txt
+@@ -53,6 +53,10 @@ add_executable(tree2_feasibility_tests tests/tree2_feasibility_tests.cpp)
+ target_link_libraries(tree2_feasibility_tests PRIVATE tree_adapters)
+ add_test(NAME tree2_feasibility COMMAND tree2_feasibility_tests)
+ 
++add_executable(tree1_feedback_tests tests/tree1_feedback_tests.cpp)
++target_link_libraries(tree1_feedback_tests PRIVATE tree_adapters)
++add_test(NAME tree1_heading_feedback COMMAND tree1_feedback_tests)
++
+ add_executable(route_command_tests tests/route_command_tests.cpp)
+ target_link_libraries(route_command_tests PRIVATE tree_adapters)
+ add_test(NAME route_commands COMMAND route_command_tests)
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/Controller.pde b/RoboticsScienceAndSystems-main/DigitalTwin/Controller.pde
+index 6ea970e..d66fdf1 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/Controller.pde
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/Controller.pde
+@@ -45,7 +45,7 @@ class Controller_c {
+       (int)(leftCount-decisionLeftCount),(int)(rightCount-decisionRightCount));
+     decisionLeftCount=leftCount;decisionRightCount=rightCount;decisionCountsValid=true;
+     decision=core.step(p.x/1000.0d,p.y/1000.0d,p.theta,
+-      (int)robot.motors.left.pwm,(int)robot.motors.right.pwm,feedback);
++      (int)robot.motors.left.pwm,(int)robot.motors.right.pwm,feedback,now);
+     if(!decision.valid) { running=false;status=core.error;robot.setMotorPWM(0,0);return; }
+     robot.setMotorPWM(decision.left,decision.right);
+     if(decision.action==TreeModels.STOP) {
+diff --git a/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java b/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
+index 08a00c3..45aa3d3 100644
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
+@@ -18,7 +18,38 @@ public final class TwoTreeController {
+   private static final boolean KEEP_ROUTE_DIRECTION=Boolean.parseBoolean(System.getProperty("tree1.keepRouteDirection",
+     FEASIBILITY && !Boolean.getBoolean("tree2.legacy")?"true":"false"));
+   /** Mirror tree2_motor::FORWARD_PWM / REVERSE_PWM / ROTATE_PWM_LIMIT in Tree2MotorController.h. */
+-  public static final double FORWARD_PWM=80, REVERSE_PWM=35, ROTATE_PWM_LIMIT=60;
++  public static final double FORWARD_PWM=Double.parseDouble(System.getProperty("tree2.forwardPwm","80")),
++    REVERSE_PWM=Double.parseDouble(System.getProperty("tree2.reversePwm","35")),
++    ROTATE_PWM_LIMIT=Double.parseDouble(System.getProperty("tree2.rotatePwmLimit","60"));
++  /** Mirror of tree1_embedded::HeadingFeedbackConfig (Tree1PathController.h). Each part is
++   * disabled by its neutral value; -Dtree1.feedback=false gives off(). Properties
++   * tree1.fb.* override single parameters for ablation runs. */
++  public static final class HeadingFeedback {
++    public double gateDeg=0, exitDeg=0, exitRateDegS=0, predictS=0;
++    public boolean hysteresis=false;
++    public int maxRotateDecisions=0;
++    public double cornerPreviewM=0, cornerMinScale=1, lookaheadTimeS=0, lookaheadMaxM=0;
++    public double nominalDtS=0.05, maxValidRateRadS=10, nearGoalM=0.05;
++    public static HeadingFeedback off() { return new HeadingFeedback(); }
++    private static double p(String k,double d) { return Double.parseDouble(System.getProperty("tree1.fb."+k,String.valueOf(d))); }
++    public static HeadingFeedback fromProperties() {
++      HeadingFeedback c=new HeadingFeedback();
++      if(!Boolean.parseBoolean(System.getProperty("tree1.feedback",String.valueOf(KEEP_ROUTE_DIRECTION)))) return c;
++      c.gateDeg=p("gateDeg",40); c.exitDeg=p("exitDeg",8); c.exitRateDegS=p("exitRateDegS",30);
++      c.hysteresis=Boolean.parseBoolean(System.getProperty("tree1.fb.hysteresis","true"));
++      c.predictS=p("predictS",0.11); c.maxRotateDecisions=(int)p("maxRotateDecisions",100);
++      c.cornerPreviewM=p("cornerPreviewM",0.03); c.cornerMinScale=p("cornerMinScale",0.6);
++      c.lookaheadTimeS=p("lookaheadTimeS",0.2); c.lookaheadMaxM=p("lookaheadMaxM",0.04);
++      return c;
++    }
++  }
++  public static final int SUP_NONE=0, SUP_GATE=1, SUP_HOLD=2, SUP_SETTLED=3, SUP_RELEASED=4, SUP_COAST=5;
++  public HeadingFeedback headingFeedback=HeadingFeedback.fromProperties();
++  private double previousYaw=0; private long previousTimeMs=0;
++  private boolean havePreviousTime=false, rotating=false;
++  private int rotateDecisions=0;
++  private int latchedTarget=0, latchedProgress=0;
++  private boolean haveLatch=false;
+   public final MotorFeasibility.State motionState=new MotorFeasibility.State();
+   private final MotorPolicy experimentalMotorPolicy;
+   public TwoTreeController() { this(null); }
+@@ -41,6 +72,10 @@ public final class TwoTreeController {
+     // Diagnostics (mirror of tree2_motor::Diagnostics).
+     public int preLeft=0, preRight=0, feasibility=MotorFeasibility.NOT_APPLIED, minLeft=0, minRight=0, boostLeft=0, boostRight=0;
+     public double base=0, difference=0, speedScale=1;
++    // Heading-feedback supervisor (mirror of tree1_embedded::Output).
++    public double tree1Speed=1, headingRate=0, predicted=0, lookahead=0;
++    public boolean rateValid=false;
++    public int supervisor=SUP_NONE;
+     public String name() { return new String[]{"FORWARD","REVERSE","ROTATE","STOP"}[action]; }
+   }
+   private static double clamp(double x,double lo,double hi) { return Math.max(lo,Math.min(hi,x)); }
+@@ -49,11 +84,17 @@ public final class TwoTreeController {
+     a-=Math.PI;
+     return KEEP_ROUTE_DIRECTION && a>=Math.PI-ANGULAR_TIE ? -Math.PI : a;
+   }
++  private static double wrapPlain(double a) {
++    a=(a+Math.PI)%(2*Math.PI); if(a<0) a+=2*Math.PI; return a-Math.PI;
++  }
+   private static int pwm(double x) {
+     x=clamp(x,-100,100);
+     return (int)Math.copySign(Math.floor(Math.abs(x)+0.5),x);
+   }
+-  public void reset() { progress=0; havePrevious=false; credit=0; finishDecisions=0; motionState.reset(); }
++  public void reset() {
++    progress=0; havePrevious=false; credit=0; finishDecisions=0; motionState.reset();
++    previousYaw=0; havePreviousTime=false; rotating=false; rotateDecisions=0; haveLatch=false;
++  }
+   public boolean ready() { return count>=2; }
+   public int sampleCount() { return count; }
+   private boolean fail(String reason) { count=0; reset(); error=reason; return false; }
+@@ -92,6 +133,12 @@ public final class TwoTreeController {
+   }
+   public Decision step(double x,double y,double yaw,int prevL,int prevR) { return step(x,y,yaw,prevL,prevR,null); }
+   public Decision step(double x,double y,double yaw,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
++    return step(x,y,yaw,prevL,prevR,feedback,-1);
++  }
++  /** tMs >= 0: decision time in ms (mirrors Tree1PathController::stepAt); negative: nominal period. */
++  public Decision step(double x,double y,double yaw,int prevL,int prevR,MotorFeasibility.Feedback feedback,long tMs) {
++    final boolean haveTime=tMs>=0;
++    final HeadingFeedback fb=headingFeedback;
+     Decision out=new Decision();
+     if(!ready() || !Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(yaw)) {
+       error="invalid path or pose"; return out;
+@@ -110,10 +157,29 @@ public final class TwoTreeController {
+       if(!havePrevious && d>best) break;
+       if(d<best) { best=d; nextProgress=i; }
+     }
++    // Heading rate from successive odometry headings (invalid -> no rate feedback).
++    double rateCw=0,speed=0; boolean rateValid=false;
++    if(havePrevious) {
++      double nominal=fb.nominalDtS,dt=nominal; boolean dtOk=true;
++      if(haveTime) { dtOk=havePreviousTime; dt=(tMs-previousTimeMs)/1000.0; }
++      dtOk=dtOk && Double.isFinite(nominal) && nominal>0 && dt>=0.5*nominal && dt<=3.0*nominal;
++      if(dtOk) {
++        double rate=-wrapPlain(yaw-previousYaw)/dt;
++        if(Double.isFinite(rate) && Math.abs(rate)<=fb.maxValidRateRadS) {
++          rateCw=rate; speed=Math.hypot(previousX-x,previousY-y)/dt; rateValid=Double.isFinite(speed);
++          if(!rateValid) { rateCw=0; speed=0; }
++        }
++      }
++    }
++    double preview=TreeModels.LOOKAHEAD;
++    if(fb.lookaheadTimeS>0 && rateValid) {
++      double longest=fb.lookaheadMaxM>preview?fb.lookaheadMaxM:preview, wanted=speed*fb.lookaheadTimeS;
++      preview=wanted<preview?preview:(wanted>longest?longest:wanted);
++    }
+     int target=count-1; double travelled=0;
+     for(int i=nextProgress+1;i<count;i++) {
+       travelled+=Math.hypot(px[i]-px[i-1],py[i]-py[i-1]);
+-      if(travelled+1e-12>=TreeModels.LOOKAHEAD) { target=i; break; }
++      if(travelled+1e-12>=preview) { target=i; break; }
+     }
+     // Keep a sharp bend from folding the preview onto the current position.
+     // Only the target moves; the progress index still follows the original path.
+@@ -121,6 +187,9 @@ public final class TwoTreeController {
+       while(target+1<count && arc[target+1]-arc[nextProgress]<=2*TreeModels.LOOKAHEAD &&
+             Math.hypot(px[target]-x,py[target]-y)<TreeModels.LOOKAHEAD/2) target++;
+     }
++    if(haveLatch && (nextProgress!=latchedProgress || latchedTarget>=count ||
++       Math.hypot(px[latchedTarget]-x,py[latchedTarget]-y)<0.4*TreeModels.LOOKAHEAD)) haveLatch=false;
++    if(fb.hysteresis && haveLatch) target=latchedTarget;
+     double vx=px[target]-x,vy=py[target]-y,d=Math.hypot(vx,vy);
+     int ti=Math.min(nextProgress,count-2);
+     double tx=px[ti+1]-px[ti],ty=py[ti+1]-py[ti],len=Math.hypot(tx,ty);
+@@ -156,10 +225,58 @@ public final class TwoTreeController {
+       if(Math.abs(out.angle)>rotateThreshold) out.action=TreeModels.ROTATE;
+       else out.action=reverse?TreeModels.REVERSE:TreeModels.FORWARD;
+     }
++    // ---- Heading-feedback supervisor (mirror of Tree1PathController.cpp) ----
++    double delta=out.angle, predicted=delta;
++    if(fb.predictS>0 && rateValid && out.action!=TreeModels.STOP) predicted=wrapPlain(delta-rateCw*fb.predictS);
++    int supervisor=SUP_NONE;
++    double gate=fb.gateDeg*Math.PI/180.0, exitBand=fb.exitDeg*Math.PI/180.0;
++    boolean nearGoal=target==count-1 && goal<fb.nearGoalM;
++    boolean supervise=out.action!=TreeModels.STOP && !out.terminal && !nearGoal;
++    if(!supervise) { rotating=false; rotateDecisions=0; }
++    else {
++      boolean travelMode=out.action==TreeModels.FORWARD || out.action==TreeModels.REVERSE;
++      boolean rotate=out.action==TreeModels.ROTATE;
++      if(gate>0 && travelMode && Math.abs(delta)>gate) { rotate=true; supervisor=SUP_GATE; }
++      if(fb.hysteresis) {
++        if(rotate) rotating=true;
++        if(rotating) {
++          boolean rateOk=!rateValid || fb.exitRateDegS<=0 || Math.abs(rateCw)<=fb.exitRateDegS*Math.PI/180.0;
++          if(out.action!=TreeModels.ROTATE && Math.abs(predicted)<=exitBand && rateOk) {
++            rotating=false; rotateDecisions=0; rotate=false; supervisor=SUP_SETTLED;
++          } else if(fb.maxRotateDecisions>0 && ++rotateDecisions>fb.maxRotateDecisions) {
++            rotating=false; rotateDecisions=0; rotate=out.action==TreeModels.ROTATE; supervisor=SUP_RELEASED;
++          } else {
++            rotate=true; if(supervisor==SUP_NONE) supervisor=SUP_HOLD;
++          }
++        }
++      }
++      if(rotate && (fb.hysteresis || gate>0 || fb.predictS>0)) {
++        out.action=TreeModels.ROTATE;
++        if(Math.abs(predicted)<=exitBand || (predicted>0)!=(delta>0)) { delta=0; supervisor=SUP_COAST; }
++        else delta=predicted;
++      } else if(rotate) out.action=TreeModels.ROTATE;
++    }
++    out.angle=delta;
++    double tree1Speed=1.0;
++    if(fb.cornerPreviewM>0 && fb.cornerMinScale<1 && (out.action==TreeModels.FORWARD || out.action==TreeModels.REVERSE)) {
++      int j=ti;
++      while(j+2<count && arc[j]-arc[nextProgress]<fb.cornerPreviewM) j++;
++      double ax=px[j+1]-px[j],ay=py[j+1]-py[j];
++      if(Math.hypot(ax,ay)>1e-12) {
++        double turn=Math.abs(wrapPlain(Math.atan2(ay,ax)-Math.atan2(ty,tx)));
++        double floor=fb.cornerMinScale>0?fb.cornerMinScale:0, fraction=turn>=Math.PI/2?1.0:turn/(Math.PI/2);
++        tree1Speed=1.0-(1.0-floor)*fraction;
++      }
++    }
++    if(rotating && out.action==TreeModels.ROTATE) { latchedTarget=target; latchedProgress=nextProgress; haveLatch=true; }
++    else if(out.action==TreeModels.STOP || !supervise) haveLatch=false;
++    out.tree1Speed=tree1Speed; out.headingRate=rateCw; out.rateValid=rateValid;
++    out.predicted=predicted; out.lookahead=preview; out.supervisor=supervisor;
+     out.progress=nextProgress;out.target=target;out.targetX=px[target];out.targetY=py[target];
+     if(!havePrevious) credit=limit;
+     else credit=clamp(allowance-(arc[nextProgress]-arc[progress]),0,limit);
+     previousX=x;previousY=y;havePrevious=true;progress=nextProgress;
++    previousYaw=yaw; previousTimeMs=tMs; havePreviousTime=haveTime;
+     out.valid=motors(out,prevL,prevR,feedback); error=out.valid?"":"invalid motor input";
+     return out;
+   }
+@@ -183,15 +300,18 @@ public final class TwoTreeController {
+     float difference=TreeModels.difference((float)a,signal,prevL,prevR);
+     if(!Float.isFinite(difference)) return false;
+     double distance=clamp(Math.max(out.features[7],out.features[8])/TreeModels.LOOKAHEAD,0,1);
++    if(!Double.isFinite(out.tree1Speed)) return false;
++    double demand=clamp(out.tree1Speed,0,1);
+     double base=(signal>0?FORWARD_PWM:-REVERSE_PWM)*clamp(Math.cos(a),0,1)*distance;
++    if(demand!=1.0) base*=demand;
+     if(signal>0) { out.speedScale=TreeModels.forwardSpeedScale((float)a,difference); base*=out.speedScale; }
+     double limit=2*(100-Math.abs(base)),diff=clamp(difference,-limit,limit);
+     out.left=pwm(base-diff/2);out.right=pwm(base+diff/2);
+     out.preLeft=out.left;out.preRight=out.right;out.base=base;out.difference=difference;
+     if(FEASIBILITY) {
+       MotorFeasibility.Result r=null;
+-      if(signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,FORWARD_PWM*distance,feedback,motionState,100,SPIN);
+-      else if(REVERSE_FEASIBILITY) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,REVERSE_PWM*distance,feedback,motionState,100,SPIN);
++      if(signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,FORWARD_PWM*distance*demand,feedback,motionState,100,SPIN);
++      else if(REVERSE_FEASIBILITY) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,REVERSE_PWM*distance*demand,feedback,motionState,100,SPIN);
+       else motionState.reset();
+       if(r!=null) {
+         out.left=r.left;out.right=r.right;out.feasibility=r.status;
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp
+index cea86a9..2057b56 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp
+@@ -116,7 +116,8 @@ bool Controller_c::publishStatus(RobotWifiAP_c& server) {
+ }
+ 
+ Controller_c::Controller_c()
+-    : update_timer(UPDATE_INTERVAL_MS), model_timer(MODEL_INTERVAL_MS),
++    : odometry(ODOMETRY_WHEEL_RADIUS_MM, ODOMETRY_WHEEL_SEPARATION_MM, 358.3f),
++      update_timer(UPDATE_INTERVAL_MS), model_timer(MODEL_INTERVAL_MS),
+       telemetry_timer(TELEMETRY_INTERVAL_MS) {
+     reset();
+ }
+@@ -214,7 +215,8 @@ void Controller_c::runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsig
+     const tree1_embedded::Pose pose = {
+         odometry.pose.x * 0.001, odometry.pose.y * 0.001, odometry.pose.theta
+     };
+-    if (!path_controller.step(pose, decision)) {
++    // The decision timestamp lets Tree 1 measure the heading rate over the real interval.
++    if (!path_controller.stepAt(pose, now, decision)) {
+         stopWithError(robot, path_controller.lastError());
+         return;
+     }
+@@ -265,9 +267,11 @@ void Controller_c::publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned
+     // leaf_value,interpolated,envelope,tree2_difference,speed_scale,cos_scale,
+     // distance_scale,base,pre_left,pre_right,feasibility,min_left,min_right,
+     // boost_left,boost_right,moving_left,moving_right,base_min,final_left,
+-    // final_right,enc_delta_left,enc_delta_right,reason
++    // final_right,enc_delta_left,enc_delta_right,reason,heading_rate_cw_deg_s,
++    // rate_valid,predicted_error_cw_deg,tree1_speed_scale,lookahead_mm,supervisor
++    // (the six heading-feedback fields are appended so older parsers keep working)
+     const char* format = "DBG,%lu,%s,%s,%.2f,%.2f,%d,%.3f,%.3f,%.3f,%.3f,%.4f,%.4f,%.4f,%.3f,"
+-                         "%d,%d,%s,%d,%d,%d,%d,%d,%d,%.2f,%d,%d,%ld,%ld,%s\n";
++                         "%d,%d,%s,%d,%d,%d,%d,%d,%d,%.2f,%d,%d,%ld,%ld,%s,%.2f,%d,%.2f,%.3f,%.1f,%u\n";
+ #define TREE2_DEBUG_ARGS now, action, tree2_motor::branchName(d.branch), \
+         -d.targetHeadingCwRad * deg, d.headingErrorRad * deg, d.leafId, \
+         static_cast<double>(d.leafValue), static_cast<double>(d.interpolated), \
+@@ -275,7 +279,9 @@ void Controller_c::publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned
+         static_cast<double>(d.speedScale), d.cosScale, d.distanceScale, d.base, \
+         d.preLeft, d.preRight, tree2_feasibility::statusName(f.status), f.minLeft, f.minRight, \
+         f.boostLeft, f.boostRight, f.movingLeft ? 1 : 0, f.movingRight ? 1 : 0, f.baseMin, \
+-        d.finalLeft, d.finalRight, static_cast<long>(delta_left), static_cast<long>(delta_right), reason
++        d.finalLeft, d.finalRight, static_cast<long>(delta_left), static_cast<long>(delta_right), reason, \
++        decision.heading_rate_cw * deg, decision.heading_rate_valid ? 1 : 0, decision.predicted_delta * deg, \
++        decision.speed_scale, decision.lookahead_m * 1000.0, static_cast<unsigned>(decision.supervisor)
+     if (remote_connected && !server.printf(format, TREE2_DEBUG_ARGS)) {
+         loseRemoteConnection(robot, server, "remote debug write failed; upload route again");
+     }
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h
+index 8b4f73f..2dfafa4 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h
+@@ -14,6 +14,22 @@
+ #define TREE2_DEBUG_TELEMETRY 1
+ #endif
+ 
++// Odometry geometry. The course default (r = 16 mm, B = 90 mm) under-reports
++// rotation by about 8 % on this robot: on ten held-out +/-180 deg turns against
++// paper references its heading RMSE is 15.7 deg, versus 1.9 deg with the ruler
++// calibration r = 16.85 mm, B = 86.888 mm (odometry archive 02_report_evidence,
++// model.json). Set ODOMETRY_CALIBRATED_GEOMETRY=0 to restore the course default.
++#ifndef ODOMETRY_CALIBRATED_GEOMETRY
++#define ODOMETRY_CALIBRATED_GEOMETRY 1
++#endif
++#if ODOMETRY_CALIBRATED_GEOMETRY
++#define ODOMETRY_WHEEL_RADIUS_MM 16.85f
++#define ODOMETRY_WHEEL_SEPARATION_MM 86.888f
++#else
++#define ODOMETRY_WHEEL_RADIUS_MM 16.0f
++#define ODOMETRY_WHEEL_SEPARATION_MM 90.0f
++#endif
++
+ /** Path -> frozen HAT action/angle -> Tree 2 PWM difference -> motors. */
+ class Controller_c {
+ public:
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp
+index 6e54b0b..21a1506 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp
+@@ -34,6 +34,11 @@ void Tree1PathController::reset() {
+     previous_position_ = {};
+     progress_credit_ = 0;
+     have_previous_position_ = false;
++    previous_yaw_ = 0;
++    have_previous_time_ = false;
++    rotating_ = false;
++    rotate_decisions_ = 0;
++    have_latch_ = false;
+     error_ = ready() ? "" : "no path loaded";
+ }
+ 
+@@ -122,6 +127,14 @@ bool Tree1PathController::loadPath(const Point* points, std::size_t count,
+ }
+ 
+ bool Tree1PathController::step(Pose pose, Output& output) {
++    return stepImpl(pose, false, 0, output);
++}
++
++bool Tree1PathController::stepAt(Pose pose, unsigned long now_ms, Output& output) {
++    return stepImpl(pose, true, now_ms, output);
++}
++
++bool Tree1PathController::stepImpl(Pose pose, bool have_time, unsigned long now_ms, Output& output) {
+     output = Output{};
+     if (!ready()) {
+         error_ = "no path loaded";
+@@ -177,11 +190,44 @@ bool Tree1PathController::step(Pose pose, Output& output) {
+         }
+     }
+ 
++    // Heading rate from successive odometry headings. A missing, irregular or
++    // implausible interval marks the sample invalid; every consumer then falls
++    // back to the behaviour without rate feedback for this decision.
++    double rate_cw = 0;
++    double speed = 0;
++    bool rate_valid = false;
++    if (continuous && have_previous_position_) {
++        const double nominal = feedback_.nominal_dt_s;
++        double dt = nominal;
++        bool dt_ok = true;
++        if (have_time) {
++            dt_ok = have_previous_time_;
++            dt = static_cast<double>(static_cast<unsigned long>(now_ms - previous_time_ms_)) / 1000.0;
++        }
++        dt_ok = dt_ok && std::isfinite(nominal) && nominal > 0 && dt >= 0.5 * nominal && dt <= 3.0 * nominal;
++        if (dt_ok) {
++            const double rate = -wrap(pose.yaw_ros - previous_yaw_, false) / dt;  // clockwise positive
++            if (std::isfinite(rate) && std::abs(rate) <= feedback_.max_valid_rate_rad_s) {
++                rate_cw = rate;
++                speed = distance(previous_position_, {pose.x, pose.y}) / dt;
++                rate_valid = std::isfinite(speed);
++                if (!rate_valid) { rate_cw = 0; speed = 0; }
++            }
++        }
++    }
++    // Speed-adaptive preview: L = clamp(v * T, L0, Lmax). L0 is the trained lookahead.
++    double preview = config_.lookahead_distance;
++    if (continuous && feedback_.lookahead_time_s > 0 && rate_valid) {
++        const double longest = feedback_.lookahead_max_m > preview ? feedback_.lookahead_max_m : preview;
++        const double wanted = speed * feedback_.lookahead_time_s;
++        preview = wanted < preview ? preview : (wanted > longest ? longest : wanted);
++    }
++
+     std::size_t target = count_ - 1;
+     double travelled = 0;
+     for (std::size_t i = progress + 1; i < count_; ++i) {
+         travelled += distance(path_[i - 1], path_[i]);
+-        if (travelled + kDuplicateTolerance >= config_.lookahead_distance) {
++        if (travelled + kDuplicateTolerance >= preview) {
+             target = i;
+             break;
+         }
+@@ -196,6 +242,15 @@ bool Tree1PathController::step(Pose pose, Output& output) {
+                distance({pose.x, pose.y}, path_[target]) < lookahead / 2)
+             ++target;
+     }
++    // Release the latch once progress advances, or once the robot is within 0.4 x the
++    // trained lookahead (8 mm) of the latched point. That is above the tree's largest
++    // learned STOP distance (7.0 mm, node 5), so driving onto a frozen target cannot
++    // reach a near-target STOP leaf, and below the 10 mm fold-back threshold that
++    // causes the target flips the latch exists to suppress.
++    if (have_latch_ && (progress != latched_progress_ || latched_target_ >= count_ ||
++                        distance({pose.x, pose.y}, path_[latched_target_]) < 0.4 * lookahead))
++        have_latch_ = false;
++    if (continuous && feedback_.hysteresis && have_latch_) target = latched_target_;
+     const Point point = path_[target];
+     const double vx = point.x - pose.x;
+     const double vy = point.y - pose.y;
+@@ -271,6 +326,93 @@ bool Tree1PathController::step(Pose pose, Output& output) {
+         if (std::abs(delta) > rotate_threshold) mode = tree1_model::Action::ROTATE;
+         else mode = reverse ? tree1_model::Action::REVERSE : tree1_model::Action::FORWARD;
+     }
++
++    // ---- Heading-feedback supervisor (Tree 1 output constraint) ----
++    // e = delta (clockwise). With a valid heading rate w, the error expected
++    // once the current command has taken effect is e - w * tau.
++    double predicted = delta;
++    if (feedback_.predict_s > 0 && rate_valid && mode != tree1_model::Action::STOP)
++        predicted = wrap(delta - rate_cw * feedback_.predict_s, false);
++    Supervisor supervisor = Supervisor::None;
++    const double gate = feedback_.gate_deg * kPi / 180.0;
++    const double exit_band = feedback_.exit_deg * kPi / 180.0;
++    const bool near_goal = target == count_ - 1 && goal < feedback_.near_goal_m;
++    const bool supervise = continuous && mode != tree1_model::Action::STOP && !terminal && !near_goal;
++    if (!supervise) {
++        rotating_ = false;
++        rotate_decisions_ = 0;
++    } else {
++        const bool travel_mode = mode == tree1_model::Action::FORWARD || mode == tree1_model::Action::REVERSE;
++        bool rotate = mode == tree1_model::Action::ROTATE;
++        if (gate > 0 && travel_mode && std::abs(delta) > gate) {
++            rotate = true;
++            supervisor = Supervisor::Gate;
++        }
++        if (feedback_.hysteresis) {
++            if (rotate) rotating_ = true;
++            if (rotating_) {
++                const bool rate_ok = !rate_valid || feedback_.exit_rate_deg_s <= 0 ||
++                    std::abs(rate_cw) <= feedback_.exit_rate_deg_s * kPi / 180.0;
++                if (mode != tree1_model::Action::ROTATE && std::abs(predicted) <= exit_band && rate_ok) {
++                    rotating_ = false;
++                    rotate_decisions_ = 0;
++                    rotate = false;
++                    supervisor = Supervisor::Settled;
++                } else if (feedback_.max_rotate_decisions > 0 &&
++                           ++rotate_decisions_ > feedback_.max_rotate_decisions) {
++                    // Safety release: hand control back to the tree's own choice.
++                    rotating_ = false;
++                    rotate_decisions_ = 0;
++                    rotate = mode == tree1_model::Action::ROTATE;
++                    supervisor = Supervisor::Released;
++                } else {
++                    rotate = true;
++                    if (supervisor == Supervisor::None) supervisor = Supervisor::Hold;
++                }
++            }
++        }
++        if (rotate && (feedback_.hysteresis || gate > 0 || feedback_.predict_s > 0)) {
++            mode = tree1_model::Action::ROTATE;
++            // Coast (zero rotation request) once the predicted error is inside the
++            // exit band or the measured rate would carry the heading past the target.
++            if (std::abs(predicted) <= exit_band || (predicted > 0) != (delta > 0)) {
++                delta = 0;
++                supervisor = Supervisor::Coast;
++            } else {
++                delta = predicted;
++            }
++        } else if (rotate) {
++            mode = tree1_model::Action::ROTATE;
++        }
++    }
++    // Corner speed demand: scale the travel request by the path turn within the preview.
++    double speed_scale = 1.0;
++    if (continuous && feedback_.corner_preview_m > 0 && feedback_.corner_min_scale < 1 &&
++        (mode == tree1_model::Action::FORWARD || mode == tree1_model::Action::REVERSE)) {
++        std::size_t j = tangent_index;
++        while (j + 2 < count_ && arc_[j] - arc_[progress] < feedback_.corner_preview_m) ++j;
++        const double ax = path_[j + 1].x - path_[j].x;
++        const double ay = path_[j + 1].y - path_[j].y;
++        if (std::hypot(ax, ay) > kDuplicateTolerance) {
++            const double turn = std::abs(wrap(std::atan2(ay, ax) - std::atan2(ty, tx), false));
++            const double floor = feedback_.corner_min_scale > 0 ? feedback_.corner_min_scale : 0;
++            const double fraction = turn >= kPi / 2 ? 1.0 : turn / (kPi / 2);
++            speed_scale = 1.0 - (1.0 - floor) * fraction;
++        }
++    }
++    if (rotating_ && mode == tree1_model::Action::ROTATE) {
++        latched_target_ = target;
++        latched_progress_ = progress;
++        have_latch_ = true;
++    } else if (mode == tree1_model::Action::STOP || !supervise) {
++        have_latch_ = false;
++    }
++    output.speed_scale = speed_scale;
++    output.heading_rate_cw = rate_cw;
++    output.heading_rate_valid = rate_valid;
++    output.predicted_delta = predicted;
++    output.lookahead_m = preview;
++    output.supervisor = supervisor;
+     output.mode = mode;
+     output.signal = tree1_model::signal(mode);
+     output.delta_theta = delta;
+@@ -286,6 +428,9 @@ bool Tree1PathController::step(Pose pose, Output& output) {
+         }
+         previous_position_ = {pose.x, pose.y};
+         have_previous_position_ = true;
++        previous_yaw_ = pose.yaw_ros;
++        previous_time_ms_ = now_ms;
++        have_previous_time_ = have_time;
+     }
+     progress_ = progress;
+     error_ = "";
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h
+index 402f300..668c4be 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h
+@@ -3,6 +3,7 @@
+ #include "tree1_config.hpp"
+ #include "tree1_model.hpp"
+ #include <cstddef>
++#include <cstdint>
+ 
+ // The trained spacing is 1 mm. This capacity permits about 4.095 m of sampled
+ // path and uses 96 KiB for points and cumulative distances. Store this controller
+@@ -21,8 +22,81 @@
+ #endif
+ #endif
+ 
++// Heading-feedback supervisor around the frozen Tree 1 (encoder-odometry heading;
++// no new sensor). Set to 0 to restore the direction-lock release exactly.
++#ifndef TREE1_HEADING_FEEDBACK
++#define TREE1_HEADING_FEEDBACK TREE1_KEEP_ROUTE_DIRECTION
++#endif
++#if TREE1_HEADING_FEEDBACK && !TREE1_KEEP_ROUTE_DIRECTION
++#error "TREE1_HEADING_FEEDBACK requires TREE1_KEEP_ROUTE_DIRECTION (it relies on the locked travel direction and fold-back preview)"
++#endif
++// Deployed supervisor parameters, tuned on held-out tuning routes only
++// (experiments/tree1_odometry_heading_feedback/sim/tuning/best.json). The predict
++// horizon lies in the 0.05-0.11 s range of the measured command->yaw-rate latency.
++#ifndef TREE1_FB_GATE_DEG
++#define TREE1_FB_GATE_DEG 40.0
++#endif
++#ifndef TREE1_FB_EXIT_DEG
++#define TREE1_FB_EXIT_DEG 8.0
++#endif
++#ifndef TREE1_FB_EXIT_RATE_DEG_S
++#define TREE1_FB_EXIT_RATE_DEG_S 30.0
++#endif
++#ifndef TREE1_FB_PREDICT_S
++#define TREE1_FB_PREDICT_S 0.11
++#endif
++#ifndef TREE1_FB_MAX_ROTATE_DECISIONS
++#define TREE1_FB_MAX_ROTATE_DECISIONS 100
++#endif
++#ifndef TREE1_FB_CORNER_PREVIEW_M
++#define TREE1_FB_CORNER_PREVIEW_M 0.03
++#endif
++#ifndef TREE1_FB_CORNER_MIN_SCALE
++#define TREE1_FB_CORNER_MIN_SCALE 0.6
++#endif
++#ifndef TREE1_FB_LOOKAHEAD_TIME_S
++#define TREE1_FB_LOOKAHEAD_TIME_S 0.2
++#endif
++#ifndef TREE1_FB_LOOKAHEAD_MAX_M
++#define TREE1_FB_LOOKAHEAD_MAX_M 0.04
++#endif
++
+ namespace tree1_embedded {
+ 
++// Every part is disabled by its neutral value, so HeadingFeedbackConfig::off()
++// reproduces the release without the supervisor bit for bit.
++struct HeadingFeedbackConfig {
++    double gate_deg = 0;               // FORWARD/REVERSE with |heading error| above: rotate in place.
++    double exit_deg = 0;               // A held rotation settles when |predicted error| <= exit_deg
++    double exit_rate_deg_s = 0;        // and |heading rate| <= this (0: rate not required).
++    bool hysteresis = false;           // Hold ROTATE until settled.
++    double predict_s = 0;              // Heading-rate lead time tau; 0 disables prediction.
++    unsigned max_rotate_decisions = 0; // Safety release for a held rotation (0: unlimited).
++    double corner_preview_m = 0;       // Corner speed demand preview; 0 disables.
++    double corner_min_scale = 1;       // Speed demand when the path turns >= 90 deg within the preview.
++    double lookahead_time_s = 0;       // Dynamic lookahead L = clamp(v*T, L0, max); 0 disables.
++    double lookahead_max_m = 0;
++    double nominal_dt_s = 0.05;        // Decision period assumed when no timestamp is supplied.
++    double max_valid_rate_rad_s = 10;  // Heading-rate samples above this are rejected as invalid.
++    // Inactive when the target is the endpoint and goal < this: the trained tree and the
++    // finish band handle the final approach. Covers the 40 mm maximum preview + 10 mm.
++    double near_goal_m = 0.05;
++    static HeadingFeedbackConfig off() { return HeadingFeedbackConfig{}; }
++    static HeadingFeedbackConfig deployed() {
++        HeadingFeedbackConfig c;
++        if (!TREE1_HEADING_FEEDBACK) return c;
++        c.gate_deg = TREE1_FB_GATE_DEG; c.exit_deg = TREE1_FB_EXIT_DEG;
++        c.exit_rate_deg_s = TREE1_FB_EXIT_RATE_DEG_S; c.hysteresis = true;
++        c.predict_s = TREE1_FB_PREDICT_S; c.max_rotate_decisions = TREE1_FB_MAX_ROTATE_DECISIONS;
++        c.corner_preview_m = TREE1_FB_CORNER_PREVIEW_M; c.corner_min_scale = TREE1_FB_CORNER_MIN_SCALE;
++        c.lookahead_time_s = TREE1_FB_LOOKAHEAD_TIME_S; c.lookahead_max_m = TREE1_FB_LOOKAHEAD_MAX_M;
++        return c;
++    }
++};
++
++// Supervisor action recorded in Output::supervisor (telemetry/debug only).
++enum class Supervisor : std::uint8_t { None = 0, Gate = 1, Hold = 2, Settled = 3, Released = 4, Coast = 5 };
++
+ struct Point {
+     double x = 0;
+     double y = 0;
+@@ -53,6 +127,14 @@ struct Output {
+     // Exact geometric terminal condition. A STOP output always stops the
+     // motors, including when a learned STOP occurs before this condition.
+     bool terminal = false;
++    // Heading-feedback supervisor outputs. speed_scale is a Tree 1 speed demand
++    // (0, 1] that the Tree 2 adapter multiplies into its base PWM.
++    double speed_scale = 1.0;
++    double heading_rate_cw = 0;        // rad/s from successive odometry headings.
++    bool heading_rate_valid = false;
++    double predicted_delta = 0;        // delta - heading_rate * tau (clockwise radians).
++    double lookahead_m = 0;
++    Supervisor supervisor = Supervisor::None;
+ };
+ 
+ enum class ProgressMode {
+@@ -80,7 +162,12 @@ public:
+     void clear();  // Unload the route.
+ 
+     // Failure returns false and writes a zero-initialized STOP output.
++    // step() assumes the nominal decision period; stepAt() measures it from
++    // a millisecond clock (unsigned wrap-around is handled).
+     bool step(Pose pose, Output& output);
++    bool stepAt(Pose pose, unsigned long now_ms, Output& output);
++    void setHeadingFeedback(const HeadingFeedbackConfig& config) { feedback_ = config; }
++    const HeadingFeedbackConfig& headingFeedback() const { return feedback_; }
+     bool ready() const { return count_ >= 2; }
+     std::size_t sampleCount() const { return count_; }
+     const char* lastError() const { return error_; }
+@@ -97,8 +184,21 @@ private:
+     bool have_previous_position_ = false;
+     bool route_reverse_ = false;
+     unsigned finish_decisions_ = 0;
++    HeadingFeedbackConfig feedback_ = HeadingFeedbackConfig::deployed();
++    double previous_yaw_ = 0;
++    unsigned long previous_time_ms_ = 0;
++    bool have_previous_time_ = false;
++    bool rotating_ = false;
++    unsigned rotate_decisions_ = 0;
++    // Target latched by a held rotation and kept until route progress advances, so a
++    // lookahead threshold crossed while turning on the spot, or while creeping off
++    // after the turn, cannot flip the goal heading.
++    std::size_t latched_target_ = 0;
++    std::size_t latched_progress_ = 0;
++    bool have_latch_ = false;
+     const char* error_ = "no path loaded";
+ 
++    bool stepImpl(Pose pose, bool have_time, unsigned long now_ms, Output& output);
+     bool append(Point point);
+     bool failLoad(const char* message);
+ };
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.cpp b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.cpp
+index 812002d..751c1d3 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.cpp
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.cpp
+@@ -91,6 +91,9 @@ bool predict(const tree1_embedded::Output& decision,
+     const double remaining = decision.geometry.features[8];
+     if (!std::isfinite(goal) || !std::isfinite(remaining) || goal < 0 || remaining < 0)
+         return false;
++    // Tree 1 speed demand. Exactly 1 leaves every product below unchanged.
++    if (!std::isfinite(decision.speed_scale)) return false;
++    diag.demandScale = clamp(decision.speed_scale, 0.0, 1.0);
+ 
+     const std::int8_t direction = decision.mode == Action::FORWARD ? 1 : -1;
+ #if TREE2_USE_LEGACY
+@@ -114,6 +117,7 @@ bool predict(const tree1_embedded::Output& decision,
+     diag.cosScale = clamp(std::cos(angle), 0.0, 1.0);
+     diag.distanceScale = clamp(distanceToGo / tree1::Config{}.lookahead_distance, 0.0, 1.0);
+     double base = (direction > 0 ? FORWARD_PWM : -REVERSE_PWM) * diag.cosScale * diag.distanceScale;
++    if (diag.demandScale != 1.0) base *= diag.demandScale;
+ #if !TREE2_USE_LEGACY
+     if (direction > 0) {
+         diag.speedScale = tree2_measured::forwardSpeedScale(static_cast<float>(angle), difference);
+@@ -134,14 +138,14 @@ bool predict(const tree1_embedded::Output& decision,
+     if (direction > 0) {
+         diag.feasibility = tree2_feasibility::allocateForward(
+             base, differential, previousLeft, previousRight,
+-            FORWARD_PWM * diag.distanceScale, feedback, state, PWM_LIMIT, allowSpin);
++            FORWARD_PWM * diag.distanceScale * diag.demandScale, feedback, state, PWM_LIMIT, allowSpin);
+         command = {diag.feasibility.left, diag.feasibility.right};
+     } else {
+ #if TREE2_FEASIBILITY_REVERSE
+         // Mirrored rules: reverse creep near the goal, lift, pivot, spin, stall recovery.
+         diag.feasibility = tree2_feasibility::allocateReverse(
+             base, differential, previousLeft, previousRight,
+-            REVERSE_PWM * diag.distanceScale, feedback, state, PWM_LIMIT, allowSpin);
++            REVERSE_PWM * diag.distanceScale * diag.demandScale, feedback, state, PWM_LIMIT, allowSpin);
+         command = {diag.feasibility.left, diag.feasibility.right};
+ #else
+         if (state) state->reset();  // REVERSE unconstrained in this build
+diff --git a/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.h b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.h
+index 7b6f7a7..f1c9f2a 100644
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.h
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorController.h
+@@ -34,11 +34,23 @@ struct Command {
+ 
+ // Signed integer PWM units in the robot middleware protocol.
+ constexpr int PWM_LIMIT = 100;
+-// 80/60: PWM set used by the team route reproduction (Path_Reproduction_方向修正).
+-// Previous defaults were FORWARD 45 / ROTATE limit 35.
+-constexpr double FORWARD_PWM = 80.0;
+-constexpr double REVERSE_PWM = 35.0;
+-constexpr double ROTATE_PWM_LIMIT = 60.0;
++// PWM set, selectable at build time (platformio env stampc3_pwm45 selects 45/35/35).
++// 80/60: set used by the team route reproduction (Path_Reproduction_方向修正).
++// 45/35 is the only set inside the measured motor range (controldata: 22-46 PWM) and the
++// set the Tree 1 heading-feedback supervisor is validated for; see
++// experiments/tree1_odometry_heading_feedback/FINAL_REPORT.md before a physical test.
++#ifndef TREE2_FORWARD_PWM
++#define TREE2_FORWARD_PWM 80.0
++#endif
++#ifndef TREE2_REVERSE_PWM
++#define TREE2_REVERSE_PWM 35.0
++#endif
++#ifndef TREE2_ROTATE_PWM_LIMIT
++#define TREE2_ROTATE_PWM_LIMIT 60.0
++#endif
++constexpr double FORWARD_PWM = TREE2_FORWARD_PWM;
++constexpr double REVERSE_PWM = TREE2_REVERSE_PWM;
++constexpr double ROTATE_PWM_LIMIT = TREE2_ROTATE_PWM_LIMIT;
+ 
+ enum class Branch : std::uint8_t {
+     Invalid = 0, Stop = 1, Rotate = 2, ForwardMeasured = 3, ForwardLegacy = 4, Reverse = 5
+@@ -57,6 +69,7 @@ struct Diagnostics {
+     float difference = 0;           // final Tree 2 prediction used for mixing
+     float speedScale = 1;           // forwardSpeedScale
+     double cosScale = 0, distanceScale = 0;
++    double demandScale = 1;         // Tree 1 speed demand (Output::speed_scale), clamped to [0, 1]
+     double base = 0;                // average PWM before feasibility
+     std::int16_t preLeft = 0, preRight = 0;  // before dead-zone compensation
+     tree2_feasibility::Result feasibility{};
+diff --git a/RoboticsScienceAndSystems-main/platformio.ini b/RoboticsScienceAndSystems-main/platformio.ini
+index 979c2c3..54ac0cc 100644
+--- a/RoboticsScienceAndSystems-main/platformio.ini
++++ b/RoboticsScienceAndSystems-main/platformio.ini
+@@ -28,3 +28,9 @@ build_flags = ${env:stampc3.build_flags} -DTREE2_USE_LEGACY=1 -DTREE2_MOTOR_FEAS
+ [env:stampc3_no_feasibility]
+ extends = env:stampc3
+ build_flags = ${env:stampc3.build_flags} -DTREE2_MOTOR_FEASIBILITY=0
++
++; 45/35/35 PWM set: inside the measured motor range; recommended for the first physical
++; test of the Tree 1 heading-feedback build (experiments/tree1_odometry_heading_feedback).
++[env:stampc3_pwm45]
++extends = env:stampc3
++build_flags = ${env:stampc3.build_flags} -DTREE2_FORWARD_PWM=45 -DTREE2_REVERSE_PWM=35 -DTREE2_ROTATE_PWM_LIMIT=35
+diff --git a/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp b/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
+index 5943af7..bb76cc0 100644
+--- a/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
++++ b/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
+@@ -224,6 +224,16 @@ void deployedTree2At75Degrees() {
+         f.robot.right_pwm = 50 * side;
+         f.cycle(60);
+         const auto& d = f.controller.lastDecision();
++#if TREE1_HEADING_FEEDBACK
++        // 75 deg exceeds the heading-feedback gate: Tree 1 rotates in place instead
++        // of handing a counter-rotating FORWARD request to Tree 2 (see
++        // experiments/tree1_odometry_heading_feedback). Clockwise error -> left forward.
++        require(d.mode == tree1_model::Action::ROTATE, "supervisor rotates in place on the 75 degree fixture");
++        require(d.delta_theta * side > 0, "rotation request points towards the route heading");
++        require(f.robot.left_pwm * side > 0 && f.robot.right_pwm * side < 0,
++                "in-place rotation drives the wheels in opposite directions");
++        continue;
++#endif
+         require(d.mode == tree1_model::Action::FORWARD, "Tree1 selects FORWARD on the 75 degree fixture");
+         const float old = Tree2Model::predict(static_cast<float>(d.delta_theta), 1, -50*side, 50*side);
+         const float measured = tree2_measured::predict(static_cast<float>(d.delta_theta), 1, -50*side, 50*side);
+diff --git a/RoboticsScienceAndSystems-main/tests/offline_sim/AblationPolicy.java b/RoboticsScienceAndSystems-main/tests/offline_sim/AblationPolicy.java
+index 5fd8725..3a7e0a8 100644
+--- a/RoboticsScienceAndSystems-main/tests/offline_sim/AblationPolicy.java
++++ b/RoboticsScienceAndSystems-main/tests/offline_sim/AblationPolicy.java
+@@ -33,14 +33,17 @@ public final class AblationPolicy implements TwoTreeController.MotorPolicy {
+     float difference=TreeModels.difference((float)a,signal,prevL,prevR);
+     if(!Float.isFinite(difference))return false;
+     double distance=clamp(Math.max(out.features[7],out.features[8])/TreeModels.LOOKAHEAD,0,1);
++    if(!Double.isFinite(out.tree1Speed))return false;
++    double demand=clamp(out.tree1Speed,0,1);
+     double base=(signal>0?forwardPwm:-35)*(cos?clamp(Math.cos(a),0,1):1.0)*distance;
++    if(demand!=1.0) base*=demand;
+     if(signal>0 && speedScale) base*=TreeModels.forwardSpeedScale((float)a,difference);
+     double limit=2*(100-Math.abs(base)),diff=clamp(difference,-limit,limit);
+     out.left=pwm(base-diff/2);out.right=pwm(base+diff/2);
+     out.preLeft=out.left;out.preRight=out.right;out.base=base;out.difference=difference;
+     MotorFeasibility.Result r=null;
+-    if(feasibility && signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,forwardPwm*distance,fb,st,100,spin);
+-    else if(reverse && signal<0) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,35*distance,fb,st,100,spin);
++    if(feasibility && signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,forwardPwm*distance*demand,fb,st,100,spin);
++    else if(reverse && signal<0) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,35*distance*demand,fb,st,100,spin);
+     else if(st!=null) st.reset();
+     if(r!=null){
+       out.left=r.left;out.right=r.right;out.feasibility=r.status;lastStatus=r.status;
+diff --git a/RoboticsScienceAndSystems-main/tests/run_tree2_postfix_validation.py b/RoboticsScienceAndSystems-main/tests/run_tree2_postfix_validation.py
+index e687502..7f60f01 100644
+--- a/RoboticsScienceAndSystems-main/tests/run_tree2_postfix_validation.py
++++ b/RoboticsScienceAndSystems-main/tests/run_tree2_postfix_validation.py
+@@ -27,7 +27,10 @@ V2_CONTROLLERS = {"original": "1:1:0", "fix_v1": "1:1:1", "fix_v2": "1:1:2"}
+ PATHFIX_CONTROLLERS = {"fix_v2": "1:1:2", "fix_v2_path": "1:1:2"}
+ # JVM properties per controller. Earlier validations predate the patch, so they pin it off.
+ CONTROLLER_PROPS = {}
+-DEFAULT_CONTROLLER_PROPS = {"tree1.keepRouteDirection": "false"}
++DEFAULT_CONTROLLER_PROPS = {"tree1.keepRouteDirection": "false", "tree1.feedback": "false"}
++# Tree 1 heading-feedback supervisor (experiments/tree1_odometry_heading_feedback): same v2
++# motor layer and direction lock, supervisor off vs on.
++FEEDBACK_CONTROLLERS = {"fix_v2_path": "1:1:2", "fix_v2_path_fb": "1:1:2"}
+ DYNAMICS = {
+     "ideal": ("ideal", {}),
+     "calibrated": ("calibrated", {}),
+@@ -159,6 +162,8 @@ def main():
+     ap.add_argument("--config"); ap.add_argument("--dynamics")
+     ap.add_argument("--v2", action="store_true", help="original / fix_v1 / fix_v2 into simulation-results/tree2-v2-reverse-spin-validation")
+     ap.add_argument("--pathfix", action="store_true", help="fix_v2 vs fix_v2 + Tree1 route-direction patch into simulation-results/tree1-route-direction-validation")
++    ap.add_argument("--out", type=Path, help="write to this folder instead (use to re-run a historical mode without touching its results)")
++    ap.add_argument("--feedback", action="store_true", help="direction lock without vs with the Tree1 heading-feedback supervisor into simulation-results/tree1-heading-feedback-validation")
+     a = ap.parse_args()
+     global OUT, BUILD, CONTROLLERS, CONTROLLER_PROPS
+     if a.v2:
+@@ -169,8 +174,16 @@ def main():
+         OUT = ROOT / "simulation-results/tree1-route-direction-validation"
+         BUILD = ROOT / "build-host/tree1-route-direction-validation/sketch"
+         CONTROLLERS = PATHFIX_CONTROLLERS
+-        CONTROLLER_PROPS = {"fix_v2": {"tree1.keepRouteDirection": "false"},
+-                            "fix_v2_path": {"tree1.keepRouteDirection": "true"}}
++        CONTROLLER_PROPS = {"fix_v2": {"tree1.keepRouteDirection": "false", "tree1.feedback": "false"},
++                            "fix_v2_path": {"tree1.keepRouteDirection": "true", "tree1.feedback": "false"}}
++    if a.feedback:
++        OUT = ROOT / "simulation-results/tree1-heading-feedback-validation"
++        BUILD = ROOT / "build-host/tree1-heading-feedback-validation/sketch"
++        CONTROLLERS = FEEDBACK_CONTROLLERS
++        CONTROLLER_PROPS = {"fix_v2_path": {"tree1.keepRouteDirection": "true", "tree1.feedback": "false"},
++                            "fix_v2_path_fb": {"tree1.keepRouteDirection": "true", "tree1.feedback": "true"}}
++    if a.out:
++        OUT = a.out
+     OUT.mkdir(parents=True, exist_ok=True)
+     {"build": lambda: build(), "equivalence": equivalence, "rollouts": lambda: rollouts(a),
+      "metrics": lambda: metrics(a), "aggregate": lambda: aggregate(a)}[a.phase]()
+diff --git a/RoboticsScienceAndSystems-main/tests/tree1_feedback_tests.cpp b/RoboticsScienceAndSystems-main/tests/tree1_feedback_tests.cpp
+new file mode 100755
+index 0000000..086a319
+--- /dev/null
++++ b/RoboticsScienceAndSystems-main/tests/tree1_feedback_tests.cpp
+@@ -0,0 +1,306 @@
++// Unit tests for the Tree 1 heading-feedback supervisor and the Tree 1 speed
++// demand consumed by the Tree 2 adapter. Desktop only; no Arduino APIs.
++#include "Tree1PathController.h"
++#include "Tree2MotorController.h"
++#include <climits>
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++
++namespace {
++int checks = 0;
++void require(bool ok, const char* what) {
++    ++checks;
++    if (!ok) { std::printf("FAIL: %s\n", what); std::exit(1); }
++}
++constexpr double kPi = 3.14159265358979323846;
++constexpr double kDeg = kPi / 180.0;
++using tree1_model::Action;
++using tree1_embedded::HeadingFeedbackConfig;
++using tree1_embedded::Output;
++using tree1_embedded::Point;
++using tree1_embedded::Pose;
++using tree1_embedded::Supervisor;
++using tree1_embedded::Tree1PathController;
++
++// Fixed reference parameters, independent of the deployed macros.
++HeadingFeedbackConfig reference() {
++    HeadingFeedbackConfig c;
++    c.gate_deg = 40; c.exit_deg = 8; c.exit_rate_deg_s = 30; c.hysteresis = true;
++    c.predict_s = 0.08; c.max_rotate_decisions = 100;
++    c.corner_preview_m = 0.04; c.corner_min_scale = 0.6;
++    c.lookahead_time_s = 0.15; c.lookahead_max_m = 0.04;
++    return c;
++}
++
++const Point kStraight[]{{0, 0}, {0.3, 0}};
++
++// yaw_deg is the CCW odometry yaw; on a +x route the clockwise error equals yaw.
++Output at(Tree1PathController& p, double yaw_deg, unsigned long t, double x = 0, double y = 0) {
++    Output o;
++    require(p.stepAt({x, y, yaw_deg * kDeg}, t, o), "step accepted");
++    return o;
++}
++
++void gateAndHysteresis() {
++    static Tree1PathController p;
++    require(p.loadPath(kStraight, 2), "straight loads");
++    p.setHeadingFeedback(reference());
++    Output o = at(p, 60, 0);
++    require(o.mode == Action::ROTATE && o.supervisor == Supervisor::Gate, "60 deg FORWARD request is gated to ROTATE");
++    require(o.delta_theta > 0 && !o.heading_rate_valid, "first decision: clockwise request, no rate yet");
++    // Rotate clockwise at 60 deg/s (3 deg per 50 ms decision).
++    double yaw = 60; unsigned long t = 0;
++    bool saw_hold = false;
++    while (yaw > 12) {
++        yaw -= 3; t += 50;
++        o = at(p, yaw, t);
++        require(o.heading_rate_valid && std::abs(o.heading_rate_cw - 60 * kDeg) < 1e-6, "60 deg/s heading rate measured");
++        require(o.mode == Action::ROTATE, "rotation held above the exit band");
++        if (yaw < 40) saw_hold = saw_hold || o.supervisor == Supervisor::Hold;
++    }
++    require(saw_hold, "below the gate the rotation is held by hysteresis");
++    // e = 9 deg, rate 60 deg/s -> predicted 9 - 4.8 = 4.2 deg: coast, not yet settled (rate > 30).
++    yaw = 9; t += 50;
++    o = at(p, yaw, t);
++    require(o.mode == Action::ROTATE && o.supervisor == Supervisor::Coast && o.delta_theta == 0,
++            "predicted error inside the band: zero rotation request (coast)");
++    require(std::abs(o.predicted_delta - (9 - 60 * 0.08) * kDeg) < 1e-9, "predicted error = e - rate * tau");
++    // Coasting slows to 20 deg/s: settled -> the tree's FORWARD resumes.
++    yaw = 8; t += 50;
++    o = at(p, yaw, t);
++    require(o.mode == Action::FORWARD && o.supervisor == Supervisor::Settled, "settled rotation returns to FORWARD");
++    yaw = 7.5; t += 50;
++    o = at(p, yaw, t);
++    require(o.mode == Action::FORWARD && o.supervisor == Supervisor::None, "no hold after settling");
++}
++
++void overshootPrediction() {
++    static Tree1PathController p;
++    require(p.loadPath(kStraight, 2), "straight loads");
++    p.setHeadingFeedback(reference());
++    unsigned long t = 0;
++    for (double yaw : {60.0, 52.0, 44.0, 36.0, 28.0, 20.0}) { at(p, yaw, t); t += 50; }
++    // 20 -> 12 deg in 50 ms = 160 deg/s: predicted 12 - 12.8 = -0.8 deg -> sign flip -> coast.
++    const Output o = at(p, 12, t);
++    require(o.mode == Action::ROTATE && o.delta_theta == 0 && o.supervisor == Supervisor::Coast,
++            "a predicted overshoot stops the rotation request");
++    require(o.predicted_delta < 0, "prediction crosses the target");
++}
++
++void invalidTiming() {
++    static Tree1PathController p;
++    require(p.loadPath(kStraight, 2), "straight loads");
++    p.setHeadingFeedback(reference());
++    at(p, 60, 1000);
++    Output o = at(p, 45, 1050);
++    require(o.heading_rate_valid && o.mode == Action::ROTATE, "300 deg/s over 50 ms is a valid rate sample");
++    // A 500 ms gap (> 3 x nominal) invalidates the rate; settling then uses the error alone.
++    o = at(p, 6, 1550);
++    require(!o.heading_rate_valid && o.heading_rate_cw == 0, "irregular interval: rate marked invalid");
++    require(o.mode == Action::FORWARD && o.supervisor == Supervisor::Settled, "invalid rate: settle on the error band only");
++    // Implausible rate (> 10 rad/s) is rejected as well.
++    static Tree1PathController q;
++    require(q.loadPath(kStraight, 2), "straight loads");
++    q.setHeadingFeedback(reference());
++    at(q, 0, 0);
++    o = at(q, 35, 50);  // 700 deg/s
++    require(!o.heading_rate_valid, "heading jump above the plausibility cap is rejected");
++    // Clock wrap-around: 20 ms before ULONG_MAX to 30 ms after -> 50 ms.
++    static Tree1PathController w;
++    require(w.loadPath(kStraight, 2), "straight loads");
++    w.setHeadingFeedback(reference());
++    at(w, 20, ULONG_MAX - 19);
++    o = at(w, 17, 30);
++    require(o.heading_rate_valid && std::abs(o.heading_rate_cw - 60 * kDeg) < 1e-6, "millisecond clock wrap handled");
++    // step() without a clock assumes the nominal period.
++    static Tree1PathController n;
++    require(n.loadPath(kStraight, 2), "straight loads");
++    n.setHeadingFeedback(reference());
++    require(n.step({0, 0, 20 * kDeg}, o) && n.step({0, 0, 17 * kDeg}, o), "untimed steps accepted");
++    require(o.heading_rate_valid && std::abs(o.heading_rate_cw - 60 * kDeg) < 1e-6, "untimed step uses the nominal 50 ms");
++}
++
++void safetyRelease() {
++    static Tree1PathController p;
++    require(p.loadPath(kStraight, 2), "straight loads");
++    HeadingFeedbackConfig c = reference();
++    c.max_rotate_decisions = 3;
++    p.setHeadingFeedback(c);
++    unsigned long t = 0;
++    Output o = at(p, 60, t);
++    // The cap counts every held decision, including the one that started the rotation.
++    for (int i = 0; i < 2; ++i) { t += 50; o = at(p, 20, t); }  // stuck at 20 deg (e.g. stalled)
++    require(o.mode == Action::ROTATE, "held for the permitted decisions");
++    t += 50; o = at(p, 20, t);
++    require(o.supervisor == Supervisor::Released && o.mode == Action::FORWARD, "held rotation released to the tree");
++}
++
++void stopPriorityAndNearGoal() {
++    static Tree1PathController p;
++    require(p.loadPath(kStraight, 2), "straight loads");
++    p.setHeadingFeedback(reference());
++    Output o = at(p, 60, 0, 0.299, 0);
++    require(o.terminal && o.mode == Action::STOP && o.supervisor == Supervisor::None,
++            "geometric endpoint STOP is never overridden");
++    p.reset();
++    o = at(p, 60, 0, 0.285, 0);  // 15 mm from the end: target is the endpoint
++    require(o.supervisor == Supervisor::None, "supervisor inactive within near_goal of the endpoint");
++}
++
++void reverseRoute() {
++    static Tree1PathController p;
++    const Point back[]{{0, 0}, {-0.3, 0}};
++    require(p.loadPath(back, 2), "reverse route loads");
++    p.setHeadingFeedback(reference());
++    Output o = at(p, 0, 0);
++    require(o.mode == Action::REVERSE && o.speed_scale == 1.0, "straight reverse route backs up at full demand");
++    p.reset();
++    o = at(p, 60, 0);
++    require(o.mode == Action::ROTATE && o.supervisor == Supervisor::Gate, "reverse route with 60 deg error rotates first");
++    unsigned long t = 0; double yaw = 60;
++    while (o.mode == Action::ROTATE && t < 6000) { yaw -= 1; t += 50; o = at(p, yaw, t); }  // 20 deg/s
++    require(o.mode == Action::REVERSE, "after settling the reverse route resumes REVERSE, not FORWARD");
++}
++
++void cornerSpeedAndLookahead() {
++    static Tree1PathController p;
++    const Point corner[]{{0, 0}, {0.1, 0}, {0.1, 0.1}};
++    require(p.loadPath(corner, 3), "corner loads");
++    p.setHeadingFeedback(reference());
++    Output o = at(p, 0, 0, 0.02, 0);
++    require(o.mode == Action::FORWARD && std::abs(o.speed_scale - 1.0) < 1e-12, "straight ahead: full speed demand");
++    p.reset();
++    o = at(p, 0, 0, 0.07, 0);
++    require(std::abs(o.speed_scale - 0.6) < 1e-9, "90 deg corner within 40 mm: minimum speed demand");
++    // Speed-adaptive lookahead on the straight route.
++    static Tree1PathController s;
++    require(s.loadPath(kStraight, 2), "straight loads");
++    s.setHeadingFeedback(reference());
++    at(s, 0, 0, 0.0, 0);
++    o = at(s, 0, 50, 0.015, 0);  // 300 mm/s -> 45 mm, capped at 40 mm
++    require(std::abs(o.lookahead_m - 0.04) < 1e-12 && o.geometry.target_index == o.geometry.progress_index + 40,
++            "fast travel: lookahead capped at 40 mm");
++    o = at(s, 0, 100, 0.017, 0);  // 40 mm/s -> 6 mm, floored at 20 mm
++    require(std::abs(o.lookahead_m - 0.02) < 1e-12, "slow travel: trained 20 mm lookahead");
++}
++
++void latchedTarget() {
++    // Hairpin: the fold-back extension switches target when the robot crosses a
++    // 10 mm distance threshold. Find two nearby poses with the same progress
++    // where the unlatched selection differs.
++    const Point hairpin[]{{0, 0}, {0.1, 0}, {0.1, 0.01}, {0, 0.01}};
++    double found_x = -1, y1 = 0, y2 = 0;
++    std::size_t t1 = 0, t2 = 0;
++    for (double x = 0.080; x < 0.0995 && found_x < 0; x += 0.0005) {
++        for (double y = -0.004; y < 0.004 && found_x < 0; y += 0.0005) {
++            static Tree1PathController a, b;
++            require(a.loadPath(hairpin, 4) && b.loadPath(hairpin, 4), "hairpin loads");
++            a.setHeadingFeedback(HeadingFeedbackConfig::off());
++            b.setHeadingFeedback(HeadingFeedbackConfig::off());
++            Output oa, ob;
++            require(a.step({x, y, 0}, oa) && b.step({x, y + 0.0005, 0}, ob), "scan steps");
++            if (oa.geometry.progress_index == ob.geometry.progress_index &&
++                oa.geometry.target_index != ob.geometry.target_index) {
++                found_x = x; y1 = y; y2 = y + 0.0005;
++                t1 = oa.geometry.target_index; t2 = ob.geometry.target_index;
++            }
++        }
++    }
++    require(found_x >= 0 && t1 != t2, "a fold-back target switch exists near the hairpin");
++    static Tree1PathController p;
++    require(p.loadPath(hairpin, 4), "hairpin loads");
++    p.setHeadingFeedback(reference());
++    Output o = at(p, 120, 0, found_x, y1);  // large error: gate -> held rotation
++    require(o.mode == Action::ROTATE && o.geometry.target_index == t1, "rotation starts towards the first target");
++    const std::size_t progress = o.geometry.progress_index;
++    o = at(p, 118, 50, found_x, y2);         // 0.5 mm shift while turning on the spot
++    require(o.geometry.progress_index == progress && o.geometry.target_index == t1,
++            "held rotation keeps its latched target across the fold-back threshold");
++
++    // Settling does not drop the latch while route progress is unchanged; advancing does.
++    static Tree1PathController q;
++    require(q.loadPath(hairpin, 4), "hairpin loads");
++    q.setHeadingFeedback(reference());
++    o = at(q, 0, 0, found_x, y1);
++    // Heading 60 deg clockwise of the bearing to t1 (bearing ~ +90 deg near the hairpin), so
++    // the robot still faces along the first leg: a forward run with a 60 deg error.
++    const double yaw60 = -(o.target_heading_cw / kDeg) - 60;
++    q.reset();
++    o = at(q, yaw60, 0, found_x, y1);
++    require(o.mode == Action::ROTATE && o.geometry.target_index == t1, "60 deg error to t1 is gated");
++    HeadingFeedbackConfig wide = reference();
++    wide.exit_deg = 179; wide.exit_rate_deg_s = 0;  // force the held rotation to settle next decision
++    q.setHeadingFeedback(wide);
++    o = at(q, yaw60, 50, found_x, y2);
++    require(o.supervisor == Supervisor::Settled && o.geometry.target_index == t1 &&
++            o.geometry.progress_index == progress, "settled with unchanged progress: latched target kept");
++    o = at(q, yaw60, 100, found_x, y2);
++    require(o.geometry.target_index == t1, "latch persists while progress has not advanced");
++    o = at(q, yaw60, 150, found_x + 0.006, y2);
++    require(o.geometry.progress_index > progress, "progress advanced");
++    static Tree1PathController fresh;
++    require(fresh.loadPath(hairpin, 4), "hairpin loads");
++    fresh.setHeadingFeedback(HeadingFeedbackConfig::off());
++    Output ref;
++    require(fresh.step({found_x + 0.006, y2, yaw60 * kDeg}, ref), "reference step");
++    require(o.geometry.target_index != t1 || ref.geometry.target_index == t1,
++            "after progress advances the target is selected afresh");
++
++    // Driving onto the latched point releases the latch before the tree's near-target STOP.
++    static Tree1PathController r2;
++    require(r2.loadPath(hairpin, 4), "hairpin loads");
++    r2.setHeadingFeedback(reference());
++    o = at(r2, yaw60, 0, found_x, y1);
++    require(o.mode == Action::ROTATE && o.geometry.target_index == t1, "hold latches t1");
++    const Point tp = o.geometry.target;
++    o = at(r2, yaw60, 50, tp.x - 0.002, tp.y);
++    require(!o.terminal && o.mode != Action::STOP && o.geometry.target_index != t1,
++            "2 mm from the latched point: latch released, no premature STOP");
++}
++
++void offIsNeutral() {
++    static Tree1PathController p;
++    require(p.loadPath(kStraight, 2), "straight loads");
++    p.setHeadingFeedback(HeadingFeedbackConfig::off());
++    const Output o = at(p, 60, 0);
++    require(o.mode == Action::FORWARD && o.supervisor == Supervisor::None && o.speed_scale == 1.0 &&
++            o.lookahead_m == 0.02, "off(): the tree's FORWARD, unit demand, trained lookahead");
++}
++
++void tree2SpeedDemand() {
++    Output o;
++    o.mode = Action::FORWARD;
++    o.geometry.features[7] = o.geometry.features[8] = 1;
++    tree2_motor::Command full, half;
++    tree2_motor::Diagnostics df, dh;
++    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, full, &df), "unit demand accepted");
++    o.speed_scale = 0.5;
++    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, half, &dh), "half demand accepted");
++    require(std::abs(dh.base - 0.5 * df.base) < 1e-12 && dh.demandScale == 0.5, "Tree 2 base scales with the Tree 1 demand");
++    o.speed_scale = NAN;
++    require(!tree2_motor::predict(o, 0, 0, nullptr, nullptr, half, &dh), "non-finite demand is rejected");
++    o.speed_scale = 3.0;
++    require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, half, &dh) && dh.demandScale == 1.0, "demand clamped to 1");
++}
++}  // namespace
++
++int main() {
++#if !TREE1_KEEP_ROUTE_DIRECTION
++    // Rollback builds (no direction lock, no fold-back preview) cannot enable the supervisor.
++    std::printf("SKIP: heading-feedback supervisor requires the direction-lock build\n");
++    return 0;
++#endif
++    gateAndHysteresis();
++    overshootPrediction();
++    invalidTiming();
++    safetyRelease();
++    stopPriorityAndNearGoal();
++    reverseRoute();
++    cornerSpeedAndLookahead();
++    latchedTarget();
++    offIsNeutral();
++    tree2SpeedDemand();
++    std::printf("PASS: %d Tree 1 heading-feedback checks\n", checks);
++    return 0;
++}
+diff --git a/RoboticsScienceAndSystems-main/tests/offline_sim/FeedbackRollouts.java b/RoboticsScienceAndSystems-main/tests/offline_sim/FeedbackRollouts.java
+new file mode 100755
+index 0000000..f731c8a
+--- /dev/null
++++ b/RoboticsScienceAndSystems-main/tests/offline_sim/FeedbackRollouts.java
+@@ -0,0 +1,181 @@
++import java.io.*;
++import java.lang.reflect.*;
++import java.nio.file.*;
++import java.util.*;
++
++/** Headless closed-loop rollouts with a separated "true" pose and controller pose.
++ *
++ * Uses the real DigitalTwin motor/odometry classes and TwoTreeController. The loop
++ * mirrors DigitalTwin/Controller.pde exactly (10 ms physics, 50 ms decisions, integer
++ * encoder feedback). With all perturbations off and est=exact it reproduces
++ * OfflineRollouts trace-for-trace. Never talks to hardware.
++ *
++ * args: policy dynamics outputFolder
++ *   policy   = deployed | ablation:<cos>:<speedScale>:<feasibility 0/1/2>:<forwardPwm>:<rotateLimit>
++ *   dynamics = ideal | calibrated | deadzone (stiction via -Dstiction.*)
++ * properties (all optional):
++ *   truth.radius / truth.separation   true robot geometry in mm (default 16 / 90)
++ *   est = exact | counts               controller pose: true float pose, or integer-count
++ *                                      odometry like the firmware (default exact)
++ *   est.radius / est.separation        geometry of the counts estimator (default 16 / 90)
++ *   pert.yawNoiseDeg / pert.xyNoiseMm  Gaussian noise on the controller pose (per decision)
++ *   pert.delayDecisions                controller sees the pose/counts k decisions late
++ *   pert.jitterMs                      decision period drawn from {50-j, 50, 50+j}
++ *   pert.leftGain                      left wheel speed multiplier (actuation asymmetry)
++ *   pert.reverseMirror=k               negative PWM: speed = -k * forward map(|PWM|) instead of the
++ *                                      model's uncalibrated 1.25*PWM fallback (real logs: k ~ 0.9 at 35 PWM)
++ *   pert.seed                          noise seed (default 20261130)
++ *   routes = bench | team | all        team vertices from -Dteam.routes=<csv>
++ */
++public class FeedbackRollouts {
++  static double prop(String k, double d) { return Double.parseDouble(System.getProperty(k, String.valueOf(d))); }
++
++  static final class Route { String name; double[][] pts; float yaw; Route(String n,double[][] p,float y){name=n;pts=p;yaw=y;} }
++
++  static List<Route> routes() throws IOException {
++    String which = System.getProperty("routes", "all");
++    List<Route> out = new ArrayList<>();
++    if (!which.equals("team"))
++      for (int s = 0; s < OfflineRollouts.NAMES.length; s++)
++        out.add(new Route(OfflineRollouts.NAMES[s], OfflineRollouts.ROUTES[s], OfflineRollouts.YAW[s]));
++    if (!which.equals("bench")) {
++      Map<String, List<double[]>> team = new LinkedHashMap<>();
++      for (String line : Files.readAllLines(Paths.get(System.getProperty("team.routes")))) {
++        line = line.replace("﻿", "").trim();
++        if (line.isEmpty() || line.startsWith("route,")) continue;
++        String[] f = line.split(",");
++        team.computeIfAbsent(f[0], k -> new ArrayList<>()).add(new double[]{Double.parseDouble(f[1]), Double.parseDouble(f[2])});
++      }
++      for (Map.Entry<String, List<double[]>> e : team.entrySet())
++        out.add(new Route("team_" + e.getKey(), e.getValue().toArray(new double[0][]), 0f));
++    }
++    return out;
++  }
++
++  // Optional fields (absent in the 127c76f baseline build) are read reflectively.
++  static double fd(Object o, String f, double def) {
++    try { return ((Number) o.getClass().getField(f).get(o)).doubleValue(); } catch (ReflectiveOperationException e) { return def; }
++  }
++  static boolean fb(Object o, String f) {
++    try { return o.getClass().getField(f).getBoolean(o); } catch (ReflectiveOperationException e) { return false; }
++  }
++
++  public static void main(String[] a) throws Exception {
++    String spec = a[0], dynamics = a[1]; File folder = new File(a[2]); folder.mkdirs();
++    final float truthR = (float) prop("truth.radius", 16), truthB = (float) prop("truth.separation", 90);
++    final boolean counts = System.getProperty("est", "exact").equals("counts");
++    final double estR = prop("est.radius", 16), estB = prop("est.separation", 90), cpr = 358.3;
++    final double yawNoise = Math.toRadians(prop("pert.yawNoiseDeg", 0)), xyNoise = prop("pert.xyNoiseMm", 0);
++    final int delay = (int) prop("pert.delayDecisions", 0), jitter = (int) prop("pert.jitterMs", 0);
++    final double leftGain = prop("pert.leftGain", 1), reverseMirror = prop("pert.reverseMirror", 0);
++    Method timedStep = null;
++    for (Method m : TwoTreeController.class.getMethods())
++      if (m.getName().equals("step") && m.getParameterCount() == 7) timedStep = m;
++    int passes = 0;
++    List<Route> rs = routes();
++    try (PrintWriter summary = new PrintWriter(new File(folder, "summary.csv"));
++         PrintWriter routesOut = new PrintWriter(new File(folder, "routes.csv"))) {
++      routesOut.println("scenario,vertex,x_mm,y_mm,initial_yaw_rad");
++      summary.println("scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step");
++      for (Route route : rs) {
++        double[][] pts = route.pts;
++        for (int j = 0; j < pts.length; j++)
++          routesOut.printf(Locale.US, "%s,%d,%.12f,%.12f,%.12f%n", route.name, j, pts[j][0], pts[j][1], route.yaw);
++        Random rng = new Random((long) prop("pert.seed", 20261130) ^ route.name.hashCode());
++        DigitalTwin app = new DigitalTwin();
++        PImage image = new PImage(420, 297, 1); Arrays.fill(image.pixels, 0xffffffff);
++        DigitalTwin.RobotSimulation_c r = app.new RobotSimulation_c(truthR, truthB, image, 135, 0);
++        r.motors.setMode(dynamics);
++        TwoTreeController core = spec.equals("deployed") ? new TwoTreeController() : new TwoTreeController(OfflineRollouts.policy(spec));
++        AblationPolicy.lastStatus = 0;
++        r.resetForRun(0, 0, route.yaw, 0, 0);  // same start as OfflineRollouts and UserRouteReplay
++        double[][] m = new double[pts.length][2];
++        for (int j = 0; j < pts.length; j++) { m[j][0] = (float) pts[j][0] / 1000.0d; m[j][1] = (float) pts[j][1] / 1000.0d; }
++        if (!core.loadPath(m)) throw new AssertionError(core.error);
++        core.reset();
++        // Counts estimator (firmware OdometryModel: integer deltas, old-heading Euler step).
++        double ex = r.odometry.pose.x, ey = r.odometry.pose.y, eth = r.odometry.pose.theta;
++        long prevCL = 0, prevCR = 0;
++        ArrayDeque<double[]> history = new ArrayDeque<>();
++        boolean running = true, countsValid = false; long decisionL = 0, decisionR = 0;
++        long lastUpdate = 0, lastModel = 0, period = 50, step = 0; int decisions = 0;
++        TwoTreeController.Decision d = new TwoTreeController.Decision();
++        String status = "Running";
++        double prevTx = r.odometry.pose.x, prevTy = r.odometry.pose.y;
++        try (PrintWriter trace = new PrintWriter(new File(folder, route.name + ".csv"))) {
++          trace.println("t_ms,x_mm,y_mm,yaw,est_x_mm,est_y_mm,est_yaw,action,supervisor,angle_rad,predicted_rad,rate_cw_rad_s,rate_valid,tree1_speed,lookahead_mm,progress,target,goal_mm,remaining_mm,left_pwm,right_pwm,left_count,right_count,feasibility_status,v_true_mm_s,running");
++          while (running && step < 30000) {
++            r.advanceTime(10); step++;
++            long now = r.getMillis();
++            // --- controller (mirror of Controller.pde) ---
++            if (now - lastUpdate >= 10) {
++              lastUpdate = now;
++              long cl = (long) Math.floor(r.odometry.encoders.left), cr = (long) Math.floor(r.odometry.encoders.right);
++              if (counts) {  // firmware odometry update every 10 ms cycle
++                double dl = (cl - prevCL) * 2 * Math.PI * estR / cpr, dr = (cr - prevCR) * 2 * Math.PI * estR / cpr;
++                prevCL = cl; prevCR = cr;
++                double dist = (dl + dr) / 2;
++                ex += dist * Math.cos(eth); ey += dist * Math.sin(eth); eth += (dr - dl) / estB;
++              }
++              if (now - lastModel >= period) {
++                lastModel = now;
++                if (jitter > 0) period = 50 + (rng.nextInt(3) - 1) * jitter;
++                double px, py, pth;
++                if (counts) { px = ex; py = ey; pth = eth; }
++                else { px = r.odometry.pose.x; py = r.odometry.pose.y; pth = r.odometry.pose.theta; }
++                history.addLast(new double[]{px, py, pth, cl, cr});
++                while (history.size() > delay + 1) history.removeFirst();
++                double[] seen = history.peekFirst();
++                double sx = seen[0], sy = seen[1], sth = seen[2];
++                if (yawNoise > 0) sth += rng.nextGaussian() * yawNoise;
++                if (xyNoise > 0) { sx += rng.nextGaussian() * xyNoise; sy += rng.nextGaussian() * xyNoise; }
++                long fl = (long) seen[3], fr = (long) seen[4];
++                MotorFeasibility.Feedback feedback = new MotorFeasibility.Feedback(countsValid, (int) (fl - decisionL), (int) (fr - decisionR));
++                decisionL = fl; decisionR = fr; countsValid = true;
++                int pl = (int) r.motors.left.pwm, pr = (int) r.motors.right.pwm;
++                if (timedStep != null)
++                  d = (TwoTreeController.Decision) timedStep.invoke(core, sx / 1000.0d, sy / 1000.0d, sth, pl, pr, feedback, now);
++                else d = core.step(sx / 1000.0d, sy / 1000.0d, sth, pl, pr, feedback);
++                decisions++;
++                if (!d.valid) { running = false; status = core.error; r.setMotorPWM(0, 0); }
++                else {
++                  r.setMotorPWM(d.left, d.right);
++                  if (d.action == TreeModels.STOP) { running = false; status = d.terminal ? "Reached endpoint" : "Tree1 STOP before geometric endpoint"; }
++                }
++                double v = Math.hypot(r.odometry.pose.x - prevTx, r.odometry.pose.y - prevTy) / 0.05;
++                double heading = r.odometry.pose.theta, dx = r.odometry.pose.x - prevTx, dy = r.odometry.pose.y - prevTy;
++                if (dx * Math.cos(heading) + dy * Math.sin(heading) < 0) v = -v;
++                prevTx = r.odometry.pose.x; prevTy = r.odometry.pose.y;
++                trace.printf(Locale.US, "%d,%.6f,%.6f,%.9f,%.6f,%.6f,%.9f,%s,%d,%.9f,%.9f,%.6f,%d,%.6f,%.3f,%d,%d,%.6f,%.6f,%d,%d,%d,%d,%d,%.3f,%d%n",
++                  now, r.odometry.pose.x, r.odometry.pose.y, r.odometry.pose.theta, sx, sy, sth, d.name(),
++                  (int) fd(d, "supervisor", 0), d.angle, fd(d, "predicted", d.angle), fd(d, "headingRate", 0), fb(d, "rateValid") ? 1 : 0,
++                  fd(d, "tree1Speed", 1), fd(d, "lookahead", 0.02) * 1000, d.progress, d.target, d.features[7] * 1000, d.features[8] * 1000,
++                  d.left, d.right, cl, cr, d.feasibility, v, running ? 1 : 0);
++              }
++            }
++            // --- physics (mirror of RobotSimulation_c.updatePhysics, with true geometry) ---
++            r.motors.update();
++            if (reverseMirror > 0) {  // only meaningful with the calibrated/deadzone motor model
++              if (r.motors.left.pwm < 0 && r.motors.left.speedMmPerMs != 0)
++                r.motors.left.speedMmPerMs = (float) (-reverseMirror * MotorCalibration.speedMmS(-r.motors.left.pwm, true) / 1000.0);
++              if (r.motors.right.pwm < 0 && r.motors.right.speedMmPerMs != 0)
++                r.motors.right.speedMmPerMs = (float) (-reverseMirror * MotorCalibration.speedMmS(-r.motors.right.pwm, false) / 1000.0);
++            }
++            float ld = (float) (r.motors.left.speedMmPerMs * leftGain) * 10, rd = r.motors.right.speedMmPerMs * 10;
++            r.odometry.update(ld, rd, truthB);
++          }
++        }
++        double[] end = pts[pts.length - 1];
++        double err = Math.hypot(r.odometry.pose.x - end[0], r.odometry.pose.y - end[1]);
++        double[] last = history.peekLast();
++        double errEst = last == null ? err : Math.hypot((counts ? ex : r.odometry.pose.x) - end[0], (counts ? ey : r.odometry.pose.y) - end[1]);
++        boolean stoppedAtEnd = !running && d.terminal;
++        boolean success = stoppedAtEnd && err <= 5.0;
++        if (success) passes++;
++        summary.printf(Locale.US, "%s,%b,%b,%b,%.2f,%.6f,%.6f,%.6f,%s,%d,%b%n", route.name, success, stoppedAtEnd && errEst <= 5.0,
++          d.terminal, step / 100.0, err, errEst, d.features[8] * 1000, running ? "timeout" : status, decisions, timedStep != null);
++      }
++    }
++    System.out.printf(Locale.US, "%s %s passes=%d/%d%n", spec, dynamics, passes, rs.size());
++  }
++}

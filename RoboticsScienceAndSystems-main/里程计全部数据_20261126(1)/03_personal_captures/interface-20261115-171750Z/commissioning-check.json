@@ -1,0 +1,215 @@
+{
+  "status": "PASS_INTERFACE_READY_FOR_DELIBERATE_STATIONARY_CALIBRATION",
+  "capture": "interface-20261115-171750Z",
+  "closed_by_root": true,
+  "rows": 806,
+  "epochs": 1,
+  "raw_sha256": "524f79cd36c3bc63e32bfff4d6879c39ce67ef5a068ea626b74a89f1e4ef397d",
+  "decoded_rows_match_raw": true,
+  "boundary": [
+    {
+      "line": 1,
+      "reason": "unanchored_first_line",
+      "raw_hex": "30302c303030302c303030302c303030300a"
+    }
+  ],
+  "boot_banner_or_init_metadata_observed": false,
+  "sequence": {
+    "first": 2220,
+    "last": 3025,
+    "gaps": 0,
+    "strictly_increasing": true
+  },
+  "flags_counts_decimal": {
+    "51": 18,
+    "63": 788
+  },
+  "status_counts_decimal": {
+    "4": 18,
+    "6": 788
+  },
+  "all_config_readback_reported_ok": true,
+  "config_evidence": "Flag 01 from deployed source verifies WHO_AM_I and intended configuration on every poll; capture has no boot banner/register dump.",
+  "all_encoder_valid": true,
+  "all_zero_command_ACK": true,
+  "all_status_valid": true,
+  "timing_clipped_rows": 0,
+  "health_counters": {
+    "zero_fail": {
+      "first": 0,
+      "last": 0,
+      "max": 0
+    },
+    "encoder_fail": {
+      "first": 0,
+      "last": 0,
+      "max": 0
+    },
+    "gyro_fail": {
+      "first": 0,
+      "last": 0,
+      "max": 0
+    },
+    "dropped_rows": {
+      "first": 0,
+      "last": 0,
+      "max": 0
+    }
+  },
+  "encoder_counts": {
+    "left_raw_signed": {
+      "first": 365,
+      "last": 365,
+      "unique": [
+        365
+      ]
+    },
+    "right_raw_signed": {
+      "first": 462,
+      "last": 462,
+      "unique": [
+        462
+      ]
+    }
+  },
+  "host_timing": {
+    "first_t0_us": 22227267,
+    "last_t0_us": 30281276,
+    "span_us": 8054009,
+    "observed_Hz": 99.95022354705588,
+    "interval_us": {
+      "n": 805,
+      "mean": 10004.980124223603,
+      "sd_sample": 71.975255577229,
+      "min": 9978,
+      "max": 11018,
+      "median": 10000
+    },
+    "encoder_transaction_us": {
+      "n": 806,
+      "mean": 453.95781637717124,
+      "sd_sample": 4.565678843326834,
+      "min": 450,
+      "max": 471,
+      "median": 452.0
+    },
+    "gyro_poll_window_us": {
+      "n": 806,
+      "mean": 3105.786600496278,
+      "sd_sample": 45.03350437043996,
+      "min": 2806,
+      "max": 3119,
+      "median": 3113.0
+    },
+    "encoder_begin_to_gyro_end_us": {
+      "n": 806,
+      "mean": 3560.5124069478907,
+      "sd_sample": 45.092883793984505,
+      "min": 3257,
+      "max": 3589,
+      "median": 3567.0
+    }
+  },
+  "gyro_readiness": {
+    "valid_rows": 788,
+    "not_ready_rows": 18,
+    "not_ready_percent": 2.2332506203473947,
+    "max_consecutive_not_ready": 1,
+    "valid_interval_us": {
+      "n": 787,
+      "mean": 10221.092757306225,
+      "sd_sample": 1455.7357889788548,
+      "min": 9960,
+      "max": 20013,
+      "median": 10000
+    },
+    "intervals_over_15000us": 17,
+    "observed_valid_read_Hz": 97.83689706613625,
+    "sensor_ODR_nominal_Hz": 104,
+    "unread_sensor_update_count": "UNKNOWN; no FIFO/source sequence/timestamp; NOT equivalent to count of not-ready rows"
+  },
+  "gyro_axes": {
+    "x": {
+      "raw_LSB": {
+        "n": 788,
+        "mean": 610.1281725888325,
+        "sd_sample": 7.239772136976002,
+        "min": 590,
+        "max": 633,
+        "median": 610.0
+      },
+      "uncorrected_dps": {
+        "n": 788,
+        "mean": 5.338621510152285,
+        "sd_sample": 0.0633480061985401,
+        "min": 5.1625000000000005,
+        "max": 5.53875,
+        "median": 5.3375
+      }
+    },
+    "y": {
+      "raw_LSB": {
+        "n": 788,
+        "mean": -698.6294416243654,
+        "sd_sample": 42.0864028807259,
+        "min": -862,
+        "max": -582,
+        "median": -699.0
+      },
+      "uncorrected_dps": {
+        "n": 788,
+        "mean": -6.113007614213198,
+        "sd_sample": 0.36825602520635164,
+        "min": -7.5425,
+        "max": -5.0925,
+        "median": -6.116250000000001
+      }
+    },
+    "z": {
+      "raw_LSB": {
+        "n": 788,
+        "mean": -358.88578680203045,
+        "sd_sample": 6.489530304520849,
+        "min": -381,
+        "max": -339,
+        "median": -359.0
+      },
+      "uncorrected_dps": {
+        "n": 788,
+        "mean": -3.1402506345177668,
+        "sd_sample": 0.05678339016455743,
+        "min": -3.33375,
+        "max": -2.9662500000000005,
+        "median": -3.1412500000000003
+      }
+    }
+  },
+  "uncorrected_angle_proxy": {
+    "method": "Trapezoids between consecutive valid gyro rows using gyro-poll END host timestamps; invalid placeholder zero rows excluded. Bridges missing polls; not physical angle ground truth.",
+    "valid_endpoint_span_us": 8044000,
+    "bridged_gaps_over_15000us": 17,
+    "degrees": {
+      "x": 42.940766085,
+      "y": -49.162281192500004,
+      "z": -25.25828690875
+    }
+  },
+  "user_observation": {
+    "exact": "小车一直静止，没有碰车或拉线，电池关闭",
+    "source": "Parent relayed user reply for upload plus this 8-second capture",
+    "separate_from_telemetry": true
+  },
+  "interpretation": "Clean interface and user-reported stationarity support proceeding to a deliberately timed stationary bias dataset and independent validation. Means below are this short record only, not an applied calibration.",
+  "hardware_actions_by_this_agent": false,
+  "firmware_or_parameters_changed_by_this_agent": false,
+  "gyro_calibrated": false,
+  "geometry_calibrated": false,
+  "limitations": [
+    "Constant encoder counts do not independently establish chassis angular stationarity; physical observation is user reported.",
+    "Nonzero gyro means do not identify a hardware fault or a cold-start cause.",
+    "BDU protects 16-bit words, not simultaneous XYZ or encoder/gyro sampling.",
+    "Host transaction windows are not sensor conversion timestamps; count of missed hardware updates is unknown.",
+    "No bias subtraction or parameter update performed.",
+    "This short single record cannot establish repeatability, thermal stability, axis direction/scale or angular accuracy."
+  ]
+}

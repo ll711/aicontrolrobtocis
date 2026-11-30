@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-11-19T14:44:44.7093874Z",
+  "physical_outcome": {
+    "status": "confirmed",
+    "independent_alignment_confirmed": true,
+    "actual_angle_deg": 90,
+    "reference_start_deg": 0,
+    "reference_end_deg": 90,
+    "reference_precision": "approximate printed cardinal alignment; angle uncertainty not quantified",
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No reset reported under no-button instructions, and continuous stream/forward sequence in this session; not a separate explicit per-trial confirmation",
+    "exact": "到90度了，但是有偏离中轴线",
+    "alignment_clarification_exact": "与90°竖线基本平行，只是整体偏到一侧",
+    "rolling_clarification_exact": "两轮都滚动，无明显拖滑，纸没动、USB未拉紧",
+    "centre_translation_reported": true,
+    "interpretation": "Coarse physical angular reference accepted. Centre translation does not by itself invalidate wheel-difference yaw; qualitative observations do not prove zero slip or zero pitch/roll."
+  }
+}

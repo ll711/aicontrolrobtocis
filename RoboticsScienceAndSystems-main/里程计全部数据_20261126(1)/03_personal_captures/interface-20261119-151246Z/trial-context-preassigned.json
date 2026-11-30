@@ -1,0 +1,82 @@
+{
+  "trial_id": "turn-fit-cw03",
+  "role": "fit",
+  "reference_angle_deg": -90,
+  "reference_start_heading_deg": 90,
+  "reference_end_heading_deg": 0,
+  "direction": "clockwise viewed from above",
+  "role_assigned_before_capture": true,
+  "assigned_utc": "2026-11-19T15:12:46.264527+00:00",
+  "boot_context": "RSS_ENCODER_GYRO_LOGGER_V1-session-20261119",
+  "bias_manifest": "../interface-20261119-143343Z/stationary-CAL01-bias.json",
+  "battery_off": true,
+  "physical_outcome": {
+    "status": "pending"
+  },
+  "geometry": {
+    "radius_mm": 16.85,
+    "cpr": 358.3,
+    "wheel_separation_mm": 90
+  },
+  "purpose": [
+    "wheelbase calibration",
+    "fixed-bias gyro comparison; no per-trial sign fitting"
+  ],
+  "independent_angle_reference": "Printed cardinal axes, two-point longitudinal chassis alignment; uncalibrated precision",
+  "gyro_yaw_relation": "First CCW turn supports native positive Z with positive CCW yaw; opposite turn consistent. This is not a quantified scale/absolute-accuracy verification.",
+  "attempt": 4,
+  "session_id": "angle-resume-20261119",
+  "original_preassignment": {
+    "file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\individual-completion-20261116\\turn-fit-cw03-context.json",
+    "sha256": "CE70665F21B7BBBA68DF32576D932FEB2DCC4418247145030CBD63F06D860F8E",
+    "role_angle_geometry_preserved": true
+  },
+  "start_readiness_policy": "At approximately90 degrees with wheels on paper, hands off chassis and USB, at least5s still before readiness reply. Then wait for explicit GO. Stop/release after motion; retain original first/last2s quiet-count gates.",
+  "current_surface": "fixed paper on wooden table, to recheck if user changes conditions",
+  "previous_attempt": {
+    "capture": "interface-20261119-145132Z",
+    "status": "MOTION_NOT_COVERED_BY_CAPTURE",
+    "preserved": true
+  },
+  "start_readiness_note": "Unmeasured repositioning to approximately90 completed while capture closed, battery remainsOFF. Waited for explicit readiness before retry.",
+  "previous_attempts": [
+    {
+      "capture": "interface-20261119-145132Z",
+      "status": "MOTION_NOT_COVERED_BY_CAPTURE"
+    },
+    {
+      "capture": "interface-20261119-145656Z",
+      "status": "START_QUIET_GATE_FAILED"
+    },
+    {
+      "capture": "interface-20261119-150333Z",
+      "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE"
+    }
+  ],
+  "capture_protocol": {
+    "id": "HOST_COMPLETION_SIGNAL_V2",
+    "assigned_utc": "2026-11-19T15:12:46.263526+00:00",
+    "host_script": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\capture_serial_readonly_until_done.ps1",
+    "host_script_sha256": "21F2F376A96DA5FF0E7B3C43B10B75B7E07B44E8FBD91A7C3EDDE85996B1218F",
+    "adopted_after_root_source_review": true,
+    "minimum_seconds": 60,
+    "maximum_seconds": 180,
+    "tail_after_user_completion_signal_seconds": 3,
+    "stop_signal_name": "stop-requested.txt",
+    "user_flow": "Explicit GO in async question itself; only create host stopfile after user completion reply, then wait for closed metadata. Keep endpoint hands off.",
+    "motivation": "Two fixed60s captures did not observe reported action; improve temporal coverage, not measured outcomes. Preserve excluded trials.",
+    "unchanged": [
+      "firmware",
+      "r16.85",
+      "N358.3",
+      "baselineB90",
+      "CAL-only gyro bias",
+      "first/last2s encoder quiet gate",
+      "whole accepted-span gyro integration",
+      "preassigned fit roles and angles"
+    ],
+    "duration_caution": "If longer than60s, retain/report actual integrated time; residual gyro bias accumulates with recording duration. Do not compare variable-duration drift as identical exposure.",
+    "hard_timeout_policy": "No automatic fitted eligibility from timeout; inspect motion coverage, physical report, first/last quiet gate and any tail truncation."
+  },
+  "start_readiness_user_exact": "已在约90°，松手静置完成，等待开始指令"
+}

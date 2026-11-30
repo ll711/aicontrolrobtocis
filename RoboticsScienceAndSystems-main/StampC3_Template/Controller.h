@@ -14,6 +14,22 @@
 #define TREE2_DEBUG_TELEMETRY 1
 #endif
 
+// Odometry geometry. The course default (r = 16 mm, B = 90 mm) under-reports
+// rotation by about 8 % on this robot: on ten held-out +/-180 deg turns against
+// paper references its heading RMSE is 15.7 deg, versus 1.9 deg with the ruler
+// calibration r = 16.85 mm, B = 86.888 mm (odometry archive 02_report_evidence,
+// model.json). Set ODOMETRY_CALIBRATED_GEOMETRY=0 to restore the course default.
+#ifndef ODOMETRY_CALIBRATED_GEOMETRY
+#define ODOMETRY_CALIBRATED_GEOMETRY 1
+#endif
+#if ODOMETRY_CALIBRATED_GEOMETRY
+#define ODOMETRY_WHEEL_RADIUS_MM 16.85f
+#define ODOMETRY_WHEEL_SEPARATION_MM 86.888f
+#else
+#define ODOMETRY_WHEEL_RADIUS_MM 16.0f
+#define ODOMETRY_WHEEL_SEPARATION_MM 90.0f
+#endif
+
 /** Path -> frozen HAT action/angle -> Tree 2 PWM difference -> motors. */
 class Controller_c {
 public:

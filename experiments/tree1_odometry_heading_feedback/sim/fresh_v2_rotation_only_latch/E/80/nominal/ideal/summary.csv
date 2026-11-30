@@ -1,0 +1,29 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step
+team_fresh_00,true,true,true,9.55,4.712049,4.712049,3.826743,Reached endpoint,191,true
+team_fresh_01,true,true,true,7.90,4.297292,4.297292,2.815264,Reached endpoint,158,true
+team_fresh_02,true,true,true,16.40,4.756444,4.756444,3.994550,Reached endpoint,328,true
+team_fresh_03,true,true,true,13.35,4.616384,4.616384,4.358305,Reached endpoint,267,true
+team_fresh_04,true,true,true,16.50,4.696188,4.696188,1.910955,Reached endpoint,330,true
+team_fresh_05,true,true,true,18.95,4.390447,4.390447,1.464583,Reached endpoint,379,true
+team_fresh_06,true,true,true,17.00,4.788258,4.788258,4.733793,Reached endpoint,340,true
+team_fresh_07,true,true,true,13.90,4.291809,4.291809,3.853424,Reached endpoint,278,true
+team_fresh_08,true,true,true,15.45,4.893955,4.893955,1.632757,Reached endpoint,309,true
+team_fresh_09,true,true,true,7.15,4.991778,4.991778,0.000000,Reached endpoint,143,true
+team_fresh_10,true,true,true,14.10,4.631983,4.631983,4.107802,Reached endpoint,282,true
+team_fresh_11,true,true,true,15.45,4.969049,4.969049,2.666529,Reached endpoint,309,true
+team_fresh_12,true,true,true,8.75,4.975460,4.975460,3.988472,Reached endpoint,175,true
+team_fresh_13,true,true,true,14.00,4.431330,4.431330,0.242326,Reached endpoint,280,true
+team_fresh_14,true,true,true,14.75,4.485066,4.485066,4.264484,Reached endpoint,295,true
+team_fresh_15,true,true,true,8.05,4.862147,4.862147,3.908968,Reached endpoint,161,true
+team_fresh_16,true,true,true,12.90,4.697476,4.697476,2.300783,Reached endpoint,258,true
+team_fresh_17,true,true,true,10.15,4.583928,4.583928,2.610477,Reached endpoint,203,true
+team_fresh_18,true,true,true,15.50,4.613822,4.613822,3.248913,Reached endpoint,310,true
+team_fresh_19,false,false,false,14.25,5.072255,5.072255,1.688489,Tree1 STOP before geometric endpoint,285,true
+team_fresh_20,true,true,true,10.55,4.705434,4.705434,0.000000,Reached endpoint,211,true
+team_fresh_21,true,true,true,19.60,4.484996,4.484996,4.651867,Reached endpoint,392,true
+team_fresh_22,true,true,true,17.85,4.855433,4.855433,3.609453,Reached endpoint,357,true
+team_fresh_23,true,true,true,12.10,4.439276,4.439276,3.914397,Reached endpoint,242,true
+team_fresh_rev_0,true,true,true,5.40,4.480025,4.480025,4.750723,Reached endpoint,108,true
+team_fresh_rev_1,true,true,true,7.55,3.940513,3.940513,3.662369,Reached endpoint,151,true
+team_fresh_rev_2,true,true,true,4.75,4.225816,4.225816,3.891572,Reached endpoint,95,true
+team_fresh_rev_3,true,true,true,4.10,4.254411,4.254411,3.947936,Reached endpoint,82,true

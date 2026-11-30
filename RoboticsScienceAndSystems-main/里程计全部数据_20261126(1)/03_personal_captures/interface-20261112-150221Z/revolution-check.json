@@ -1,0 +1,69 @@
+{
+  "capture": "interface-20261112-150221Z",
+  "wheel": "right",
+  "reported_turns": 3,
+  "reported_turns_qualification": "User replied basically same as above; interpreted as three turns, approximate alignment, no backturn, other wheel untouched, analogous to preceding left-wheel trial",
+  "outcome_reply": "基本同上",
+  "wheel_count_changes": {
+    "left": {
+      "signed_count_change": 0,
+      "positive_count_change_total": 0,
+      "negative_count_change_total": 0,
+      "positive_change_intervals": 0,
+      "negative_change_intervals": 0,
+      "model_signed_wheel_travel_mm": 0.0
+    },
+    "right": {
+      "signed_count_change": 1071,
+      "positive_count_change_total": 1075,
+      "negative_count_change_total": -4,
+      "positive_change_intervals": 632,
+      "negative_change_intervals": 4,
+      "model_signed_wheel_travel_mm": 316.4626323422281
+    }
+  },
+  "conditional_counts_per_revolution": 357.0,
+  "stationary_count_plateaus": {
+    "initial_duration_seconds": 7.133,
+    "initial_sample_count": 714,
+    "final_duration_seconds": 48.984,
+    "final_sample_count": 4897,
+    "counts_unchanged_throughout": false,
+    "definition": "Consecutive samples with both counts equal to the initial/final pair; durations overlap for an entirely stationary capture."
+  },
+  "valid_rows": 7499,
+  "health_records": 75,
+  "anomaly_count": 0,
+  "hypotheses": {
+    "current_nominal": {
+      "counts_per_revolution": 358.3,
+      "expected_net_count": 1074.9,
+      "observed_minus_expected_count": -3.900000000000091,
+      "relative_difference_percent": -0.36282444878593667,
+      "equivalent_total_alignment_error_degrees": -3.918504046888174
+    },
+    "equivalent_if_radius_16_mm": {
+      "counts_per_revolution": 340.22551928783383,
+      "expected_net_count": 1020.6765578635016,
+      "observed_minus_expected_count": 50.32344213649844,
+      "relative_difference_percent": 4.930400502372301,
+      "equivalent_total_alignment_error_degrees": 53.248325425620905
+    }
+  },
+  "source_sha256": {
+    "analysis.json": "0d546a35f729576462b6cf60e30b754d21e8d0aa7d4fab5a4e022f3501015dff",
+    "trial-metrics.json": "87f079d837eab5e886cd1f9cba38f78b889fdcf05ce7b4eef66bccc79000c7da",
+    "trial-context.json": "e3379deb7db75f34e8355465ac3b9e5dec116ab86d60f477231261373951ce51",
+    "serial-raw.txt": "f0b451ec96ee1397e21b2258bc83f711c2705c0c24937599a3b5c2eab56b0931",
+    "readings.csv": "832ec459f1d32ae659ec2bc8a5a02dbebe0a2c76897f528b9ce90439fcc3f302"
+  },
+  "parameters_changed": false,
+  "limitations": [
+    "Turn count and endpoint alignment are user observations with unquantified angular uncertainty.",
+    "Computed counts/turn is a conditional diagnostic, not a newly calibrated CPR.",
+    "The equivalent CPR is hypothetical, not independently measured.",
+    "Single slow forward suspended-wheel trial does not establish reverse or loaded/speed-dependent counting performance.",
+    "Health counters describe upper-layer communication/logging, not all bottom-level encoder faults.",
+    "All positive/negative changes are retained. Neither model pose nor wheel radius is physical ground truth here."
+  ]
+}

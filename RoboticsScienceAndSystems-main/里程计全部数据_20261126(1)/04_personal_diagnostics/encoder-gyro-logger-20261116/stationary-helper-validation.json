@@ -1,0 +1,18 @@
+{
+  "status": "OFFLINE_HELPER_CHECKS_AND_INDEPENDENT_SOURCE_REVIEW_COMPLETE",
+  "analysis_sha256": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+  "test_source_sha256": "E2312E48BBEA81A91771CE2E0B8818A44B61F910FE9AC47439ABF590FAEAC55B",
+  "test_log_sha256": "6D97697BF76E7286DF93D2028AFA44A59F49FFFDD6EEE243DE868FF33134B6D7",
+  "frozen_bias_manifest_sha256": "E2FE0773ACD27C4857B62A7977EF42AD260068699C36826415503391B1064CC5",
+  "test_status": "PASS",
+  "review_agent": "/root/final_stop_check_review",
+  "review_result": "No blocking integration or freeze defect found. Previous-valid left rectangle and bounded clean-NOT_READY bridging reviewed. Immutable outputs and CAL-only fit confirmed.",
+  "review_limits": [
+    "Cross-capture micros wrap fails later-uptime check closed; current few-minute series has no wrap.",
+    "Use integrated valid-endpoint duration, not full host capture length, as drift denominator."
+  ],
+  "three_records_completed": true,
+  "figure_visually_checked": true,
+  "raw_or_firmware_changed": false,
+  "hardware_actions_by_analysis_agent": false
+}

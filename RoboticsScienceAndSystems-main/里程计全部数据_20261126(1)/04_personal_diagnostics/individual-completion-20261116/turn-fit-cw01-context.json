@@ -1,0 +1,29 @@
+{
+  "trial_id": "turn-fit-cw01",
+  "role": "fit",
+  "reference_angle_deg": -90,
+  "reference_start_heading_deg": 90,
+  "reference_end_heading_deg": 0,
+  "direction": "clockwise viewed from above",
+  "role_assigned_before_capture": true,
+  "assigned_utc": "2026-11-15T17:42:55.9930356Z",
+  "boot_context": "RSS_ENCODER_GYRO_LOGGER_V1-upload-before-171750Z",
+  "bias_manifest": "../interface-20261115-172533Z/stationary-CAL01-bias.json",
+  "battery_off": true,
+  "start_ready_basis": "User confirms previous CCW turn ended approximately90 degrees and was told to hold position; return directly without repositioning",
+  "start_ready_user_reply": "两轮都在滚动，只是快慢不同；最终朝向约90°",
+  "physical_outcome": {
+    "status": "pending"
+  },
+  "geometry": {
+    "cpr": 358.3,
+    "wheel_separation_mm": 90,
+    "radius_mm": 16.85
+  },
+  "purpose": [
+    "wheelbase clockwise calibration trial1",
+    "opposite-direction nativeZ sign consistency"
+  ],
+  "independent_angle_reference": "Printed cardinal axes, two-point longitudinal chassis alignment; uncalibrated precision",
+  "gyro_yaw_relation": "First CCW turn supports positive nativeZ with positive CCW yaw; no per-trial sign fitting"
+}

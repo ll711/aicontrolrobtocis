@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-11-19T15:30:50.100068+00:00",
+  "timestamp_meaning": "Archival entry time, not observed physical action time",
+  "trial_id": "turn-fit-ccw04",
+  "attempt": 1,
+  "capture": "interface-20261119-151635Z",
+  "completion_user_exact": "约90°，已松手，仅整体位置偏移",
+  "reported_endpoint_heading_deg_approximate": 90,
+  "hands_released_reported": true,
+  "overall_translation_reported": true,
+  "physical_action_timing_independently_established": false,
+  "interpretation": "User reports approximate 90-degree completion and release with overall position offset. This report does not establish that the action occurred within the recorded window.",
+  "qualified_fit_input": false
+}

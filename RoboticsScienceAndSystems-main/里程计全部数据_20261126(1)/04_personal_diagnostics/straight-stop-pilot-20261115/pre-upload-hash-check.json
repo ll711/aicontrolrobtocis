@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "source",
+    "name": "PilotControl.h",
+    "sha256": "948DD3A5187D452A267CEF868D1F23ADC44C63630F16E5F7BAB303B133BBC68C",
+    "matches": true
+  },
+  {
+    "kind": "source",
+    "name": "PilotTransport.h",
+    "sha256": "1636E601979EBE8B215660B9C077901B9FE31563C3674010294F1166DD4B1024",
+    "matches": true
+  },
+  {
+    "kind": "source",
+    "name": "Straight_Stop_Pilot_V1.ino",
+    "sha256": "784721AEC8DDF4DF4AC1E86D998A39917F019DE1A5B33A6844112DFFE51634A3",
+    "matches": true
+  },
+  {
+    "kind": "source",
+    "name": "i2c_datatypes.h",
+    "sha256": "49F7637709CE30442944165A2FF13C64476E57D454FDD9B53165ACCCF549E9EC",
+    "matches": true
+  },
+  {
+    "kind": "artifact",
+    "name": "boot_app0.bin",
+    "sha256": "F94C5D786A7A8FAB06AC5D10E33BF37711A6697636DC037559EA19CC410A17F0",
+    "matches": true
+  },
+  {
+    "kind": "artifact",
+    "name": "build.options.json",
+    "sha256": "C5DEF9EB021A0241BA09C13B2BF3CC63EA009D67A13562C3544D4D32DD624565",
+    "matches": true
+  },
+  {
+    "kind": "artifact",
+    "name": "compile_commands.json",
+    "sha256": "0DC1075BB84B0FE356C6F5AD75BBDDBF863036EF4786E345B904FA1DC5ECE3E9",
+    "matches": true
+  },
+  {
+    "kind": "artifact",
+    "name": "Straight_Stop_Pilot_V1.ino.bin",
+    "sha256": "62C980819322BD04162EBE9F6F4DB97010ADD5B1F43D2A8A01B6D4C1C3D822E6",
+    "matches": true
+  },
+  {
+    "kind": "artifact",
+    "name": "Straight_Stop_Pilot_V1.ino.bootloader.bin",
+    "sha256": "47F8C05BD1A66E6DC4B196C618B4FD37A4DE652F3096C27A1BB86ADB5C6D969B",
+    "matches": true
+  },
+  {
+    "kind": "artifact",
+    "name": "Straight_Stop_Pilot_V1.ino.elf",
+    "sha256": "6691196903FED11C5CC2DA0482742C656E0422E3D80BE0627CD3A31588CB9188",
+    "matches": true
+  },
+  {
+    "kind": "artifact",
+    "name": "Straight_Stop_Pilot_V1.ino.map",
+    "sha256": "E165F64AA2D37F47FF6153A903193409F6CAE9DC7D247996E1704D85FF6F75BD",
+    "matches": true
+  },
+  {
+    "kind": "artifact",
+    "name": "Straight_Stop_Pilot_V1.ino.merged.bin",
+    "sha256": "978117E7A1A1B9C9B8460D9442200BA2DDA73C3AFBEB56B00253BA0097DCB824",
+    "matches": true
+  },
+  {
+    "kind": "artifact",
+    "name": "Straight_Stop_Pilot_V1.ino.partitions.bin",
+    "sha256": "148B959CBFF1C38AA8E1D5C0BA9D612C54997B945E56A63F41223EEF650653A1",
+    "matches": true
+  }
+]

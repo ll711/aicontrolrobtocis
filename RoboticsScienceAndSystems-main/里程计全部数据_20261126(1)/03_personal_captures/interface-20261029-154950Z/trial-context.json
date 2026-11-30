@@ -1,0 +1,55 @@
+{
+  "trial_type": "two successive forward pushes within one endpoint-comparison trial",
+  "date_local": "2026-10-29",
+  "timezone": "Asia/Shanghai",
+  "capture_directory": "interface-20261029-154950Z",
+  "setup": {
+    "port": "COM14",
+    "battery_supply_off_and_top_usb_connected": "setup requested and user replied ready",
+    "paper_fixation": "requested; user later reported paper probably did not move",
+    "firmware_or_geometry_changed": false,
+    "serial_application_bytes_written": 0
+  },
+  "requested_distance_mm": 200,
+  "user_reports_in_order": [
+    "已准备好，0mm",
+    "205mm左右，直尺一格一厘米，前后两次，纸张应该无移动，无明显偏转",
+    "本次分两下向前推，最后停在约205 mm处"
+  ],
+  "external_reference": {
+    "method": "user-reported ruler readings",
+    "start_reading_mm": 0,
+    "approximate_end_reading_mm": 205,
+    "approximate_displacement_mm": 205,
+    "ruler_smallest_division_mm": 10,
+    "exact_distance_mm": null,
+    "measurement_uncertainty_mm": null,
+    "actual_heading_change_deg": null,
+    "limitation": "205 mm is an estimated reading between 10 mm graduations, not a measurement established to 1 mm precision. No uncertainty interval is assumed from the graduation size alone."
+  },
+  "motion_context": {
+    "surface": "paper",
+    "forward_push_count_user_reported": 2,
+    "independent_trial_count": 1,
+    "backward_pull_user_reported": false,
+    "paper_movement_user_report": "probably none",
+    "obvious_heading_deviation_user_report": "none",
+    "wheel_slip": "not independently assessed",
+    "physical_measurement_point": "same body point requested; exact point not recorded"
+  },
+  "data_quality": {
+    "valid_rows": 7495,
+    "captured_sample_span_seconds": 74.978,
+    "euler_pairs_checked": 7494,
+    "euler_mismatches": 0,
+    "health_lines": 75,
+    "all_health_counters_zero": true,
+    "initial_stationary_count_seconds": 19.2,
+    "final_stationary_count_seconds": 47.644,
+    "negative_count_increments_observed": false,
+    "parsing_anomalies": 0
+  },
+  "interpretation": "Model forward displacement about 191.3 mm is about 14 mm below the approximate 205 mm ruler reading. Two forward pushes with an intermediate stop remain one start-to-end comparison. This does not establish precise accuracy, repeatability or a unique cause of the discrepancy.",
+  "capture_complete_and_serial_closed": true,
+  "next_step": "Improve external distance readings and reference-point alignment, then gather repeated measurements under consistent conditions before calibration. Keep independent validation trials separate."
+}

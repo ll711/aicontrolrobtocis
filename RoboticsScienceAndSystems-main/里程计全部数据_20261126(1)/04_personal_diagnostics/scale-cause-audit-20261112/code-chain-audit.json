@@ -1,0 +1,287 @@
+{
+  "date_local": "2026-11-12",
+  "scope": "Offline code/provenance audit only; no parameter/source changes, hardware access, upload or new experiment",
+  "support_files": [
+    {
+      "name": "Robot.cpp",
+      "current_sha256": "4929ce56961e98af06516d4dc5dfde1f24ad7885227c8821d4af62ade4ca0137",
+      "matches_preupload": true,
+      "matches_course_copy": true
+    },
+    {
+      "name": "Robot.h",
+      "current_sha256": "7fd2a4d0b5289842d2631d28fa56976bb55876ef87467babe815610691e7be65",
+      "matches_preupload": true,
+      "matches_course_copy": true
+    },
+    {
+      "name": "OdometryModel.cpp",
+      "current_sha256": "db8d78f7c44f59232f3adba846196d1600e5c5afbd2e7af174df7936622a0e00",
+      "matches_preupload": true,
+      "matches_course_copy": true
+    },
+    {
+      "name": "OdometryModel.h",
+      "current_sha256": "04a06fc2f1e881730e04a1ab3ec8904f58a8a6810414c3721a2655329392c327",
+      "matches_preupload": true,
+      "matches_course_copy": true
+    },
+    {
+      "name": "TaskTimer.cpp",
+      "current_sha256": "5214c34007db47006e26bd58d88ab0ef54f9dc6cd1ff27e4d660a79a64847888",
+      "matches_preupload": true,
+      "matches_course_copy": true
+    },
+    {
+      "name": "TaskTimer.h",
+      "current_sha256": "22593f52e25e148b0dd702c92a25807f2f78b11af7c7be4c3c0366b9d57f7fbf",
+      "matches_preupload": true,
+      "matches_course_copy": true
+    },
+    {
+      "name": "i2c_datatypes.h",
+      "current_sha256": "49f7637709ce30442944165a2ff13c64476e57d454fdd9b53165acccf549e9ec",
+      "matches_preupload": true,
+      "matches_course_copy": true
+    }
+  ],
+  "ino_sha256": "28958fc97b01922eeab83bad2a24a966aaa88c5dbdb67495f604f462636c900e",
+  "ino_matches_preupload": true,
+  "ino_matches_deployment_record": true,
+  "archive_checks": [
+    {
+      "name": "Odometry_Radius_Candidate_V2.ino.bin",
+      "bytes": 333056,
+      "hash_matches_manifest": true,
+      "size_matches_manifest": true
+    },
+    {
+      "name": "Odometry_Radius_Candidate_V2.ino.bootloader.bin",
+      "bytes": 19520,
+      "hash_matches_manifest": true,
+      "size_matches_manifest": true
+    },
+    {
+      "name": "Odometry_Radius_Candidate_V2.ino.partitions.bin",
+      "bytes": 3072,
+      "hash_matches_manifest": true,
+      "size_matches_manifest": true
+    },
+    {
+      "name": "boot_app0.bin",
+      "bytes": 8192,
+      "hash_matches_manifest": true,
+      "size_matches_manifest": true
+    },
+    {
+      "name": "flash_args",
+      "bytes": 238,
+      "hash_matches_manifest": true,
+      "size_matches_manifest": true
+    },
+    {
+      "name": "build.options.json",
+      "bytes": 710,
+      "hash_matches_manifest": true,
+      "size_matches_manifest": true
+    }
+  ],
+  "archive_app_matches_deployment": true,
+  "recorded_build": {
+    "additionalFiles": "..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..",
+    "builtInLibrariesFolders": "C:\\Users\\bookc\\AppData\\Local\\Arduino15\\libraries",
+    "compiler.optimization_flags": "-Os",
+    "customBuildProperties": "",
+    "fqbn": "m5stack:esp32:m5stack_stamp_c3:CDCOnBoot=default,UploadSpeed=115200",
+    "hardwareFolders": "C:\\Users\\bookc\\AppData\\Local\\Arduino15\\packages\\m5stack\\hardware\\esp32\\3.3.9,C:\\Users\\bookc\\AppData\\Local\\Arduino15\\packages\\m5stack\\hardware\\esp32\\3.3.9",
+    "otherLibrariesFolders": "c:\\Users\\bookc\\OneDrive\\Documents\\Arduino\\libraries",
+    "sketchLocation": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\Odometry_Radius_Candidate_V2"
+  },
+  "live_identity_evidence_from_saved_capture": {
+    "capture": "interface-20261112-145906Z",
+    "code_id": {
+      "status": "observed_match",
+      "expected": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+      "unexpected_ids": [],
+      "absence_is_failure": false
+    },
+    "metadata": [
+      {
+        "line": 10,
+        "text": "# RSS_ODOMETRY_RADIUS_CANDIDATE_V2"
+      },
+      {
+        "line": 11,
+        "text": "# geometry,left_radius_mm=16.850,right_radius_mm=16.850,wheel_separation_mm=90.000,counts_per_revolution=358.300"
+      },
+      {
+        "line": 12,
+        "text": "# Only zero motor requests; no movement helpers or self-test."
+      },
+      {
+        "line": 13,
+        "text": "# First successful encoder read establishes the local baseline."
+      },
+      {
+        "line": 14,
+        "text": "# sample_time_ms is captured immediately after a successful read."
+      }
+    ]
+  },
+  "provenance_limit": "Saved upload log reports four verified segments; current archived source/app hashes and latest saved banner agree. No fresh flash readback; compiled sketch copy in retained temp sketch directory is absent. Source-to-binary proof rests on saved build/upload provenance, not a new reproducible build.",
+  "operand_ranges": [
+    {
+      "capture": "interface-20261105-030057Z",
+      "rows": 7496,
+      "csv_sha256": "f26bdf9cc6d548fe63a79b7b4d777e3d882969228d711f4a365ae4ed79a67a59",
+      "max_abs_counter": 678,
+      "max_abs_increment": 3,
+      "net_counts": [
+        675,
+        678
+      ],
+      "telescoping_counts_exact": true
+    },
+    {
+      "capture": "interface-20261105-030401Z",
+      "rows": 7497,
+      "csv_sha256": "ed25279c1c55d6171cc0046f9a29111c4dbfc77ee6675db72bf490a4e8e03ec4",
+      "max_abs_counter": 1387,
+      "max_abs_increment": 2,
+      "net_counts": [
+        685,
+        678
+      ],
+      "telescoping_counts_exact": true
+    },
+    {
+      "capture": "interface-20261105-031100Z",
+      "rows": 7494,
+      "csv_sha256": "bce2eb6d8485141d7d07fc4f1d113a2a8d36553fa2492320f26cd3c8af561a38",
+      "max_abs_counter": 2055,
+      "max_abs_increment": 3,
+      "net_counts": [
+        676,
+        671
+      ],
+      "telescoping_counts_exact": true
+    },
+    {
+      "capture": "interface-20261105-031308Z",
+      "rows": 7497,
+      "csv_sha256": "305b1b18c407139dee6aa8d221df872f8fdc8b1f22fbc4e21c72e975e44133bb",
+      "max_abs_counter": 2743,
+      "max_abs_increment": 2,
+      "net_counts": [
+        679,
+        677
+      ],
+      "telescoping_counts_exact": true
+    },
+    {
+      "capture": "interface-20261105-031633Z",
+      "rows": 7498,
+      "csv_sha256": "ac675032aa8fb8a3e1f083ea208ffbd287f5f9a20956bebfc16ae4a747b9e5ef",
+      "max_abs_counter": 3453,
+      "max_abs_increment": 2,
+      "net_counts": [
+        695,
+        681
+      ],
+      "telescoping_counts_exact": true
+    },
+    {
+      "capture": "interface-20261112-152243Z",
+      "rows": 7503,
+      "csv_sha256": "3fa4da12c5c582de4cd609bd03ea9d8552055b9e2a69c9248e52c9e82412b219",
+      "max_abs_counter": 2431,
+      "max_abs_increment": 3,
+      "net_counts": [
+        1345,
+        1362
+      ],
+      "telescoping_counts_exact": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "snapshot_to_getter",
+      "status": "verified_source",
+      "evidence": [
+        "Robot.cpp:48",
+        "Robot.cpp:137",
+        "Robot.cpp:141",
+        "i2c_datatypes.h:112"
+      ],
+      "finding": "One successful getEncoders call copies an int32[2] pair; named getters return count[0]/count[1] without scale, sign, unit or time conversion. last_encoders is not used by the diagnostic odometry."
+    },
+    {
+      "id": "transport_completeness",
+      "status": "verified_upper_layer_only",
+      "evidence": [
+        "Robot.cpp:258",
+        "Robot.cpp:262",
+        "Robot.cpp:273"
+      ],
+      "finding": "Register selection ACK and exact request/read byte lengths checked; partial reads are discarded and caches only committed on success. This does not certify lower-board pair atomicity, encoder ISR integrity, or freshness: payload has no sequence/timestamp/error field."
+    },
+    {
+      "id": "delta_conversion",
+      "status": "verified_source_and_ranges",
+      "evidence": [
+        "OdometryModel.cpp:39",
+        "OdometryModel.cpp:48",
+        "OdometryModel.cpp:71"
+      ],
+      "finding": "First pair establishes baseline. Integer int64 subtraction and signed32 wrap precede float conversion. Observed small increments are exactly representable in float; no plausible 5% integer rounding mechanism in these rows."
+    },
+    {
+      "id": "distance_formula",
+      "status": "verified_source",
+      "evidence": [
+        "OdometryModel.cpp:54",
+        "OdometryModel.cpp:58",
+        "OdometryModel.cpp:59"
+      ],
+      "finding": "Uses each wheel delta times 2*pi*radius/CPR, then mean for translation and difference/separation for yaw. No diameter/radius factor error, double averaging, gear factor applied twice, or dt multiplication found."
+    },
+    {
+      "id": "timer",
+      "status": "verified_source",
+      "evidence": [
+        "TaskTimer.cpp:11",
+        "Odometry_Radius_Candidate_V2.ino:60",
+        "Odometry_Radius_Candidate_V2.ino:74"
+      ],
+      "finding": "10ms timer schedules cumulative-count snapshots, not individual encoder pulses. Changing spacing cannot itself scale net count; endpoint difference telescopes. Missing intervening samples can affect curved integration, not cumulative net distance absent reset/loss at source."
+    },
+    {
+      "id": "integration",
+      "status": "verified_source",
+      "evidence": [
+        "OdometryModel.cpp:65",
+        "Odometry_Radius_Candidate_V2.ino:80"
+      ],
+      "finding": "Previous-heading Euler, radians, millimetres; logged pose is the local StampC3 model rather than bottom-board getPose. CSV prints counts as signed32 and pose to6 decimals. Finite integration and float effects must be numerically bounded, not assumed absent."
+    },
+    {
+      "id": "stop_semantics",
+      "status": "observed_command_unknown_bottom_behavior",
+      "evidence": [
+        "Odometry_Radius_Candidate_V2.ino:65",
+        "Robot.cpp:180"
+      ],
+      "finding": "Diagnostic sends zero PWM before every encoder read. It therefore measures manually backdriven wheels under that command/gear load; local sources do not establish whether lower zero handling coasts or brakes. Do not infer slip from this alone."
+    },
+    {
+      "id": "bottom_firmware",
+      "status": "unavailable_in_examined_local_repository",
+      "evidence": [
+        "RoboticsScienceAndSystems-main/README.md",
+        "i2c_datatypes.h:146"
+      ],
+      "finding": "Repository contains StampC3 interface plus Processing DigitalTwin, no32U4 encoder ISR or I2C server implementation. Header documents nominal358.3 wheel counts/revolution; getter code cannot independently prove bottom counting mode or ratio. Cannot rule out load/speed dependent missed edges, non-atomic bottom snapshot or bottom zero-command behavior."
+    }
+  ],
+  "conclusion": "No upper-layer code mechanism explaining a common~5% count-to-distance deficit was found. Bottom counting integrity and physical/reference assumptions remain unresolved; this audit does not establish a physical wheel radius or justify a new correction factor."
+}

@@ -1,0 +1,20 @@
+{
+  "trial_id": "reverse100-03",
+  "capture": "interface-20261115-170100Z",
+  "date_local": "2026-11-16",
+  "start_nominal_mm": 100,
+  "target_endpoint_mm": 0,
+  "actual_endpoint_mm": 0,
+  "actual_endpoint_qualifier": "approximately; inferred from reported actual backward travel approximately100 mm",
+  "signed_displacement_mm": -100,
+  "signed_displacement_qualifier": "approximately; user answered actual backward distance question",
+  "user_observation": "100mm左右",
+  "condition_followup_reply": "第4次已准备好，第3次其余正常",
+  "condition_confirmation": "Other conditions normal confirmed separately; no independent zero-slip or heading measurement",
+  "readiness_reply": "确认，第3次已准备好",
+  "reference_point": "same central nose point aligned from above",
+  "surface": "paper on wooden table",
+  "battery_off": true,
+  "trial_role": "validation of historical fixed geometry, not refit",
+  "physical_heading_measured": false
+}

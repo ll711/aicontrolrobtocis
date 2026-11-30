@@ -1,0 +1,1 @@
+Operator reported pressing power during trial; end early and preserve raw data.

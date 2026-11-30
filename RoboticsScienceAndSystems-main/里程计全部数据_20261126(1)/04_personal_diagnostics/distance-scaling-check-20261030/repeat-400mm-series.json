@@ -1,0 +1,105 @@
+{
+  "series_id": "repeat-400mm-20261030",
+  "status": "three_captures_completed_and_analyzed",
+  "nominal_line_spacing_mm": 400,
+  "ruler_smallest_division_mm": 10,
+  "reference_point": "same car-front point requested",
+  "trials": [
+    {
+      "trial": 1,
+      "capture_directory": "interface-20261029-161433Z",
+      "context_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-161433Z\\trial-context.json",
+      "metrics_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-161433Z\\trial-metrics.json",
+      "numeric_reference_for_comparison_mm": 400,
+      "reference_status": "nominal400mm, visually aligned",
+      "reference_is_exact": false,
+      "model_motion": {
+        "signed_center_travel_mm": 381.5855771259497,
+        "absolute_integrated_center_distance_mm": 381.8661547561894,
+        "relative_initial_frame_x_mm": 381.5421493136325,
+        "relative_initial_frame_y_mm": -5.272174251410874,
+        "endpoint_chord_mm": 381.5785731985006,
+        "unwrapped_heading_change_rad": -0.018705999999999973,
+        "unwrapped_heading_change_deg": -1.0717748515717163
+      },
+      "indicative_forward_discrepancy_mm": -18.45785068636752,
+      "valid_rows": 7497,
+      "euler_mismatches": 0,
+      "health_lines": 75,
+      "anomalies": []
+    },
+    {
+      "trial": 2,
+      "capture_directory": "interface-20261029-162150Z",
+      "context_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-162150Z\\trial-context.json",
+      "metrics_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-162150Z\\trial-metrics.json",
+      "numeric_reference_for_comparison_mm": 400,
+      "reference_status": "nominal400mm, visually aligned",
+      "reference_is_exact": false,
+      "model_motion": {
+        "signed_center_travel_mm": 381.1647106805902,
+        "absolute_integrated_center_distance_mm": 387.05684091562324,
+        "relative_initial_frame_x_mm": 380.60782046261426,
+        "relative_initial_frame_y_mm": 18.28262115586537,
+        "endpoint_chord_mm": 381.04667330083134,
+        "unwrapped_heading_change_rad": 0.0031170000000000087,
+        "unwrapped_heading_change_deg": 0.1785909447422781
+      },
+      "indicative_forward_discrepancy_mm": -19.392179537385744,
+      "valid_rows": 7496,
+      "euler_mismatches": 0,
+      "health_lines": 75,
+      "anomalies": []
+    },
+    {
+      "trial": 3,
+      "capture_directory": "interface-20261029-162413Z",
+      "context_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-162413Z\\trial-context.json",
+      "metrics_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-162413Z\\trial-metrics.json",
+      "numeric_reference_for_comparison_mm": 405,
+      "reference_status": "approximate405mm, approximately5mm overshoot",
+      "reference_is_exact": false,
+      "model_motion": {
+        "signed_center_travel_mm": 382.98846527714807,
+        "absolute_integrated_center_distance_mm": 382.98846527714807,
+        "relative_initial_frame_x_mm": 382.94658525217545,
+        "relative_initial_frame_y_mm": 4.266395709404165,
+        "endpoint_chord_mm": 382.9703504041154,
+        "unwrapped_heading_change_rad": -0.006235000000000018,
+        "unwrapped_heading_change_deg": -0.35723918526406934
+      },
+      "indicative_forward_discrepancy_mm": -22.053414747824547,
+      "valid_rows": 7495,
+      "euler_mismatches": 0,
+      "health_lines": 75,
+      "anomalies": []
+    }
+  ],
+  "model_output_statistics": {
+    "n": 3,
+    "model_forward_x_mean_mm": 381.69885167614075,
+    "model_forward_x_sample_sd_mm": 1.1772306095385718,
+    "sample_sd_denominator": 2,
+    "model_forward_x_min_mm": 380.60782046261426,
+    "model_forward_x_max_mm": 382.94658525217545,
+    "interpretation": "Scatter of the whole manual procedure at approximately400mm, including a5mm final-trial overshoot; not isolated sensor repeatability or physical accuracy."
+  },
+  "hypothesis_record": "predictions-before-capture.json",
+  "first_long_trial_comparison": "comparison.json",
+  "independent_check_record": "repeated-long-trial-crosscheck.json",
+  "calibration_applied": false,
+  "firmware_changed": false,
+  "serial_closed": true,
+  "no_background_capture": true,
+  "limitations": [
+    "The first two references are nominal400mm; the third is approximately405mm, not an identical400mm trial.",
+    "Reference placement, targeting, physical heading and axle-to-body-marker offset remain unmeasured.",
+    "Second trial has model-derived curvature and small negative count increments; retain it with context rather than discarding it after seeing results.",
+    "Any parameter fitting to these records uses training data and requires new independent validation."
+  ],
+  "completed_utc": "2026-10-29T16:29:51.3234408Z",
+  "completed_local": "2026-10-30T00:29:51.3252574+08:00",
+  "offline_common_radius_preview": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\common-radius-preview-20261030\\common-radius-preview.json",
+  "used_for_candidate_fitting": true,
+  "independent_validation_of_candidate": false
+}

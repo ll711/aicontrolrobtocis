@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "program_banner_observed": false,
+  "complete_rows": 800,
+  "columns": 17,
+  "states_observed": [
+    1
+  ],
+  "sample_interval_ms": {
+    "min": 10,
+    "max": 11,
+    "mean": 10.005006257822277
+  },
+  "first_row": {
+    "sample_ms": 48430,
+    "command_ms": 48430,
+    "left_count": 132,
+    "right_count": 146,
+    "state": 1,
+    "reason": 0,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 48430
+  },
+  "last_row": {
+    "sample_ms": 56424,
+    "command_ms": 56424,
+    "left_count": 132,
+    "right_count": 146,
+    "state": 1,
+    "reason": 0,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 56424
+  },
+  "boundary_fragments_preserved": [],
+  "errors": [],
+  "raw_sha256": "3d01566c5458e3f89c847031d87eb0320a377e51ce60d26a5e2668c859e35dd6",
+  "capture_application_bytes_written": 0,
+  "serial_closed_by_capture_finally": true,
+  "physical_motor_response_validated": false
+}

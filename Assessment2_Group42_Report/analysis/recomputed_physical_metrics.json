@@ -1,0 +1,92 @@
+{
+  "1795627750891": {
+    "label": "Run A (fwd 80 / rot 45)",
+    "file": "physical-1795627750891.csv",
+    "t0_ms": 30539,
+    "rows_signal1": 300,
+    "straight_mean_cmd_LR": [
+      81.2,
+      78.1
+    ],
+    "straight_speed_median_mm_s": 269.4,
+    "rotate_cmd": [
+      -45,
+      45
+    ],
+    "rotate_rows": 4,
+    "rotate_start_s": 0.8,
+    "rotate_end_s": 0.95,
+    "yaw_at_rotate_start_deg": 1.43,
+    "yaw_at_rotate_last_row_deg": 27.33,
+    "first_cmd_after_rotate": [
+      -5,
+      14
+    ],
+    "dominant_low_cmd": [
+      -4,
+      16
+    ],
+    "dominant_low_cmd_rows": 279,
+    "post_rotate_counts_until_stall_LR": [
+      -27,
+      34
+    ],
+    "stall_onset_s": 1.15,
+    "stall_rows": 276,
+    "stall_duration_s": 13.811,
+    "stall_cmd_set": [
+      [
+        -4,
+        16
+      ]
+    ],
+    "yaw_at_stall_deg": 38.22,
+    "final_yaw_deg": 38.22,
+    "yaw_change_during_stall_deg": 0.0
+  },
+  "1795627938649": {
+    "label": "Run B (fwd 80 / rot 60)",
+    "file": "physical-1795627938649.csv",
+    "t0_ms": 26953,
+    "rows_signal1": 206,
+    "straight_mean_cmd_LR": [
+      81.6,
+      78.2
+    ],
+    "straight_speed_median_mm_s": 272.2,
+    "rotate_cmd": [
+      -60,
+      60
+    ],
+    "rotate_rows": 4,
+    "rotate_start_s": 0.803,
+    "rotate_end_s": 0.953,
+    "yaw_at_rotate_start_deg": 0.36,
+    "yaw_at_rotate_last_row_deg": 38.05,
+    "first_cmd_after_rotate": [
+      -5,
+      14
+    ],
+    "dominant_low_cmd": [
+      -3,
+      18
+    ],
+    "dominant_low_cmd_rows": 183,
+    "post_rotate_counts_until_stall_LR": [
+      -31,
+      43
+    ],
+    "stall_onset_s": 1.156,
+    "stall_rows": 182,
+    "stall_duration_s": 9.105,
+    "stall_cmd_set": [
+      [
+        -3,
+        18
+      ]
+    ],
+    "yaw_at_stall_deg": 51.26,
+    "final_yaw_deg": 51.26,
+    "yaw_change_during_stall_deg": 0.0
+  }
+}

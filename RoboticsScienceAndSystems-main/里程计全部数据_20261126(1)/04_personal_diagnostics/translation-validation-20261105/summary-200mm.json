@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "series_id": "translation-postcalibration-200mm-1mm-ruler-20261105",
+  "planned_trials": 5,
+  "completed_trials": 5,
+  "purpose": "Five new post-calibration forward records at a previously calibrated nominal distance, using the frozen radius; not an unseen-distance validation condition",
+  "allocation": "evaluation; do not refit to these records",
+  "parameters_frozen_before_recording": {
+    "radius_mm": 16.85,
+    "wheel_separation_mm": 90,
+    "counts_per_wheel_revolution": 358.3
+  },
+  "reference_method": {
+    "start_mark_mm": 0,
+    "target_mark_mm": 200,
+    "marker": "same front-body point used previously, as confirmed by readiness reply",
+    "ruler_smallest_division_mm": 1,
+    "actual_endpoints": "User readings retained per trial; do not substitute target",
+    "uncertainty": "not yet quantified; 1 mm graduation is not proof of 1 mm accuracy"
+  },
+  "reference_note": "Each residual uses its own reported endpoint minus start; nominal 200 mm is not substituted. Explicit approximate readings remain approximate. A 1 mm division is not an accuracy bound.",
+  "residual_definition": "e = count-replayed local longitudinal X minus user-reported signed displacement, in mm",
+  "baseline_interpretation": "r=16.00 and r=16.85 replay the same five physical count records; r=16.00 is a software counterfactual, not another set of robot runs.",
+  "trials": [
+    {
+      "trial_num": 1,
+      "capture": "interface-20261105-030057Z",
+      "reference_start_mm": 0.0,
+      "reference_endpoint_mm": 199.0,
+      "reference_signed_displacement_mm": 199.0,
+      "reference_explicitly_approximate": false,
+      "reference_status": "User reading; not exact ground truth",
+      "reference_qualifier": null,
+      "physical_outcome_reply": "199mm，未移动，无明显偏转，未拉紧",
+      "outcome_resolution": null,
+      "replays": {
+        "16.00": {
+          "x_mm": 189.75557915435093,
+          "signed_residual_mm": -9.244420845649074,
+          "absolute_residual_mm": 9.244420845649074
+        },
+        "16.85": {
+          "x_mm": 199.8300055770994,
+          "signed_residual_mm": 0.8300055770993993,
+          "absolute_residual_mm": 0.8300055770993993
+        }
+      },
+      "absolute_residual_reduction_mm": 8.414415268549675,
+      "candidate_absolute_residual_comparison": "improved",
+      "candidate_model_y_mm": 4.653966334964999,
+      "candidate_model_heading_change_deg": 0.5643315657270441,
+      "raw_health_rows": 75,
+      "valid_rows": 7496,
+      "stationary_count_plateaus": {
+        "initial_seconds": 19.76,
+        "final_seconds": 48.244,
+        "initial_rows": 1976,
+        "final_rows": 4823
+      },
+      "excluded_boundary_fragments": [],
+      "source_sha256": {
+        "readings.csv": "f26bdf9cc6d548fe63a79b7b4d777e3d882969228d711f4a365ae4ed79a67a59",
+        "serial-raw.txt": "4520fcc7f85ca4e0175d1ad577d22815fd703e353e9d730047e46218b7067da6",
+        "analysis.json": "9bd3b9b7ba336b32599abaec7444bef12a337bf6b59c41b3f8b616ff6aa68a79",
+        "trial-metrics.json": "a1b97d8fbbe5f3400fb7923d25f6ee3ec02cdb13c98d401b0fca496d35f02bd0",
+        "serial-raw.bin": "4520fcc7f85ca4e0175d1ad577d22815fd703e353e9d730047e46218b7067da6",
+        "trial-context.json": "1dca5a51395a252eaeefcaf4d5bc3e8dac862de9c13967b76a39b1ed760ea568",
+        "radius-comparison.json": "8c16875e6c1e9e898a8fbc0738bb9eadfa1ab71c5d6b08d5d42c85a9eaf3443e"
+      }
+    },
+    {
+      "trial_num": 2,
+      "capture": "interface-20261105-030401Z",
+      "reference_start_mm": 0.0,
+      "reference_endpoint_mm": 200.0,
+      "reference_signed_displacement_mm": 200.0,
+      "reference_explicitly_approximate": true,
+      "reference_status": "Approximate user reading",
+      "reference_qualifier": "approximately, as stated by user",
+      "physical_outcome_reply": "200mm左右，无移动，无明显偏转大话，usb未拉紧",
+      "outcome_resolution": null,
+      "replays": {
+        "16.00": {
+          "x_mm": 191.18147168678325,
+          "signed_residual_mm": -8.818528313216746,
+          "absolute_residual_mm": 8.818528313216746
+        },
+        "16.85": {
+          "x_mm": 201.33429091382297,
+          "signed_residual_mm": 1.3342909138229686,
+          "absolute_residual_mm": 1.3342909138229686
+        }
+      },
+      "absolute_residual_reduction_mm": 7.484237399393777,
+      "candidate_absolute_residual_comparison": "improved",
+      "candidate_model_y_mm": -3.048688585850784,
+      "candidate_model_heading_change_deg": -1.3167736533631027,
+      "raw_health_rows": 74,
+      "valid_rows": 7497,
+      "stationary_count_plateaus": {
+        "initial_seconds": 11.165,
+        "final_seconds": 31.886,
+        "initial_rows": 1117,
+        "final_rows": 3188
+      },
+      "excluded_boundary_fragments": [],
+      "source_sha256": {
+        "readings.csv": "ed25279c1c55d6171cc0046f9a29111c4dbfc77ee6675db72bf490a4e8e03ec4",
+        "serial-raw.txt": "89e995ff5c0cd139a3ace88e1a5f7e0fca13e414d5d6f10b615d9c4f19cf10c2",
+        "analysis.json": "abc6cedcb66b235f8059030abcbf2fe299e8a6181b7bfa3a279b9682b7af0c31",
+        "trial-metrics.json": "f41f4a7ee38620f39b4965e3b4df30ff207cb24a0f462fb9e15cebfd15af89bf",
+        "serial-raw.bin": "89e995ff5c0cd139a3ace88e1a5f7e0fca13e414d5d6f10b615d9c4f19cf10c2",
+        "trial-context.json": "5dacfd810611491d71374e04d8fb747f90284a94f21f650edfe151c53295392a",
+        "radius-comparison.json": "00d3354207acb4ddcdbd29bce85e437715cc4665e7921759035212a5557b74b5"
+      }
+    },
+    {
+      "trial_num": 3,
+      "capture": "interface-20261105-031100Z",
+      "reference_start_mm": 0.0,
+      "reference_endpoint_mm": 200.0,
+      "reference_signed_displacement_mm": 200.0,
+      "reference_explicitly_approximate": true,
+      "reference_status": "Approximate user reading",
+      "reference_qualifier": "approximately; user says same as preceding trial",
+      "physical_outcome_reply": "同上",
+      "outcome_resolution": "Same as trial2: approximately200mm, paper unmoved, no obvious yaw, USB not taut. Does not upgrade unconfirmed slip detail.",
+      "replays": {
+        "16.00": {
+          "x_mm": 188.94192847160275,
+          "signed_residual_mm": -11.05807152839725,
+          "absolute_residual_mm": 11.05807152839725
+        },
+        "16.85": {
+          "x_mm": 198.97635510088224,
+          "signed_residual_mm": -1.0236448991177554,
+          "absolute_residual_mm": 1.0236448991177554
+        }
+      },
+      "absolute_residual_reduction_mm": 10.034426629279494,
+      "candidate_absolute_residual_comparison": "improved",
+      "candidate_model_y_mm": -1.656717087424186,
+      "candidate_model_heading_change_deg": -0.9405526095450744,
+      "raw_health_rows": 75,
+      "valid_rows": 7494,
+      "stationary_count_plateaus": {
+        "initial_seconds": 7.114,
+        "final_seconds": 34.047,
+        "initial_rows": 712,
+        "final_rows": 3404
+      },
+      "excluded_boundary_fragments": [
+        {
+          "line": 1,
+          "kind": "invalid_or_partial_csv",
+          "reason": "expected six columns",
+          "text": "4.435364,-91.156647,-0.272501",
+          "position": "leading"
+        }
+      ],
+      "source_sha256": {
+        "readings.csv": "bce2eb6d8485141d7d07fc4f1d113a2a8d36553fa2492320f26cd3c8af561a38",
+        "serial-raw.txt": "95166aa3ccac27b3ff6b390e52819352a7d798486825075b9ffb6e73b2562b82",
+        "analysis.json": "f206928c40ef822157b7aabef3edb04fa6e1cdbfd798d6a5ce5667a9e149ccf4",
+        "trial-metrics.json": "55a65ecb4b71cc19359e182ce2941fe5a957151f2495a888cf8c750c91161e93",
+        "serial-raw.bin": "95166aa3ccac27b3ff6b390e52819352a7d798486825075b9ffb6e73b2562b82",
+        "trial-context.json": "ac1ab9592b0df54e0deec106cba8c83f301e58f79c0282fa905ab22e11a2e786",
+        "radius-comparison.json": "eaa3c6340fd2af6dac56ba16f0d68cc283ab63276eab4ebca5dc667c1ef9f9f7"
+      }
+    },
+    {
+      "trial_num": 4,
+      "capture": "interface-20261105-031308Z",
+      "reference_start_mm": 0.0,
+      "reference_endpoint_mm": 200.0,
+      "reference_signed_displacement_mm": 200.0,
+      "reference_explicitly_approximate": false,
+      "reference_status": "User reading; not exact ground truth",
+      "reference_qualifier": null,
+      "physical_outcome_reply": "200mm，未移动，无明显偏转，未拉紧",
+      "outcome_resolution": null,
+      "replays": {
+        "16.00": {
+          "x_mm": 190.1928718007657,
+          "signed_residual_mm": -9.807128199234313,
+          "absolute_residual_mm": 9.807128199234313
+        },
+        "16.85": {
+          "x_mm": 200.29241602679846,
+          "signed_residual_mm": 0.29241602679846324,
+          "absolute_residual_mm": 0.29241602679846324
+        }
+      },
+      "absolute_residual_reduction_mm": 9.51471217243585,
+      "candidate_absolute_residual_comparison": "improved",
+      "candidate_model_y_mm": -3.3615052071939737,
+      "candidate_model_heading_change_deg": -0.3762210438180301,
+      "raw_health_rows": 75,
+      "valid_rows": 7497,
+      "stationary_count_plateaus": {
+        "initial_seconds": 1.241,
+        "final_seconds": 47.574,
+        "initial_rows": 125,
+        "final_rows": 4756
+      },
+      "excluded_boundary_fragments": [],
+      "source_sha256": {
+        "readings.csv": "305b1b18c407139dee6aa8d221df872f8fdc8b1f22fbc4e21c72e975e44133bb",
+        "serial-raw.txt": "3e65903c1d11f28d78fcf5f7e932d12125ce5926a9912a586023df81f3380c1b",
+        "analysis.json": "9ebad0d919c8485ea6fc5095374ee41ced290f26c62237f8e35f6f2a7b7e841a",
+        "trial-metrics.json": "e0ecf0403dbb7e973ca96f2d2df46fd81ec9ace4ba9d72b508bd17e6bf434656",
+        "serial-raw.bin": "3e65903c1d11f28d78fcf5f7e932d12125ce5926a9912a586023df81f3380c1b",
+        "trial-context.json": "e93e725e01b08bd6e998dbf509c5a98fa2923ca8f39129c249896e7af954a1f3",
+        "radius-comparison.json": "d7f00ded650db85e3be5f1db6bba78c8a99b00de6693e27dfe1b3943e2ab61f2"
+      }
+    },
+    {
+      "trial_num": 5,
+      "capture": "interface-20261105-031633Z",
+      "reference_start_mm": 0.0,
+      "reference_endpoint_mm": 201.0,
+      "reference_signed_displacement_mm": 201.0,
+      "reference_explicitly_approximate": false,
+      "reference_status": "User reading; not exact ground truth",
+      "reference_qualifier": null,
+      "physical_outcome_reply": "201mm，其余同上",
+      "outcome_resolution": "Endpoint201mm; same as trial4 for paper unmoved, no obvious yaw, USB not taut; slip not explicitly confirmed",
+      "replays": {
+        "16.00": {
+          "x_mm": 192.6642020284234,
+          "signed_residual_mm": -8.335797971576596,
+          "absolute_residual_mm": 8.335797971576596
+        },
+        "16.85": {
+          "x_mm": 202.85663783851854,
+          "signed_residual_mm": 1.8566378385185374,
+          "absolute_residual_mm": 1.8566378385185374
+        }
+      },
+      "absolute_residual_reduction_mm": 6.479160133058059,
+      "candidate_absolute_residual_comparison": "improved",
+      "candidate_model_y_mm": -12.714043634295995,
+      "candidate_model_heading_change_deg": -2.633547306726208,
+      "raw_health_rows": 75,
+      "valid_rows": 7498,
+      "stationary_count_plateaus": {
+        "initial_seconds": 8.014,
+        "final_seconds": 0.941,
+        "initial_rows": 802,
+        "final_rows": 95
+      },
+      "excluded_boundary_fragments": [],
+      "source_sha256": {
+        "readings.csv": "ac675032aa8fb8a3e1f083ea208ffbd287f5f9a20956bebfc16ae4a747b9e5ef",
+        "serial-raw.txt": "1342d6e36d972fcb60b591923a7260aac1e3e694da2ecbcb8813b7bb94205edf",
+        "analysis.json": "f28fbbcfeed4b7cc257079ffd45041b8bd58f9051015698620762b7c7b39dedc",
+        "trial-metrics.json": "99f64e3d1bbce65a4c27f38c48cda2ae88bc25d58208995153320b894fdb9f6d",
+        "serial-raw.bin": "1342d6e36d972fcb60b591923a7260aac1e3e694da2ecbcb8813b7bb94205edf",
+        "trial-context.json": "d9cd4f70db5e060843724826434aa6bbbf29c2a1c07afd37ef50910af720898f",
+        "radius-comparison.json": "6e70277835e9edf9d2f1f3a0abcf1df47beb1b0e0121d61dbab652299b2e275a"
+      }
+    }
+  ],
+  "statistics": {
+    "16.00": {
+      "n": 5,
+      "mean_bias_mm": -9.452789371614795,
+      "sample_sd_mm": 1.048315449687681,
+      "sample_sd_denominator": "n-1",
+      "rmse_mm": 9.499178866078728,
+      "mae_mm": 9.452789371614795,
+      "median_signed_residual_mm": -9.244420845649074,
+      "minimum_signed_residual_mm": -11.05807152839725,
+      "maximum_signed_residual_mm": -8.335797971576596
+    },
+    "16.85": {
+      "n": 5,
+      "mean_bias_mm": 0.6579410914243227,
+      "sample_sd_mm": 1.1051322519771876,
+      "sample_sd_denominator": "n-1",
+      "rmse_mm": 1.1874090766339818,
+      "mae_mm": 1.0673990510714249,
+      "median_signed_residual_mm": 0.8300055770993993,
+      "minimum_signed_residual_mm": -1.0236448991177554,
+      "maximum_signed_residual_mm": 1.8566378385185374
+    }
+  },
+  "paired_absolute_residual_comparison": {
+    "n": 5,
+    "improved_count": 5,
+    "unchanged_count": 0,
+    "worse_count": 0,
+    "mean_reduction_mm": 8.38539032054337,
+    "median_reduction_mm": 8.414415268549675
+  },
+  "limitations": [
+    "Five new records at a previously calibrated distance; not an unseen-distance condition.",
+    "External reference uncertainty remains unquantified, including placement, reading, alignment and the front-marker/axle-centre distinction.",
+    "Residual sample SD describes the observed combined variation, not isolated sensor precision; actual distances differ between runs.",
+    "No significance, confidence interval, or general positioning-accuracy claim is established by this summary.",
+    "Historical 10 mm-graduation training and evaluation records are not pooled with this new group.",
+    "All five records retained; no radius is refitted; model lateral/heading estimates are not independent physical measurements."
+  ],
+  "input_sha256": {
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\translation-validation-20261105\\series.json": "c3bbdbdc6f4881562ccba5a6564b872b34c36c206e1941e5df3a9058b5696552",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030057Z\\trial-context.json": "1dca5a51395a252eaeefcaf4d5bc3e8dac862de9c13967b76a39b1ed760ea568",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030057Z\\radius-comparison.json": "8c16875e6c1e9e898a8fbc0738bb9eadfa1ab71c5d6b08d5d42c85a9eaf3443e",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030057Z\\readings.csv": "f26bdf9cc6d548fe63a79b7b4d777e3d882969228d711f4a365ae4ed79a67a59",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030057Z\\serial-raw.txt": "4520fcc7f85ca4e0175d1ad577d22815fd703e353e9d730047e46218b7067da6",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030057Z\\analysis.json": "9bd3b9b7ba336b32599abaec7444bef12a337bf6b59c41b3f8b616ff6aa68a79",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030057Z\\trial-metrics.json": "a1b97d8fbbe5f3400fb7923d25f6ee3ec02cdb13c98d401b0fca496d35f02bd0",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030057Z\\serial-raw.bin": "4520fcc7f85ca4e0175d1ad577d22815fd703e353e9d730047e46218b7067da6",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030401Z\\trial-context.json": "5dacfd810611491d71374e04d8fb747f90284a94f21f650edfe151c53295392a",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030401Z\\radius-comparison.json": "00d3354207acb4ddcdbd29bce85e437715cc4665e7921759035212a5557b74b5",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030401Z\\readings.csv": "ed25279c1c55d6171cc0046f9a29111c4dbfc77ee6675db72bf490a4e8e03ec4",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030401Z\\serial-raw.txt": "89e995ff5c0cd139a3ace88e1a5f7e0fca13e414d5d6f10b615d9c4f19cf10c2",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030401Z\\analysis.json": "abc6cedcb66b235f8059030abcbf2fe299e8a6181b7bfa3a279b9682b7af0c31",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030401Z\\trial-metrics.json": "f41f4a7ee38620f39b4965e3b4df30ff207cb24a0f462fb9e15cebfd15af89bf",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-030401Z\\serial-raw.bin": "89e995ff5c0cd139a3ace88e1a5f7e0fca13e414d5d6f10b615d9c4f19cf10c2",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031100Z\\trial-context.json": "ac1ab9592b0df54e0deec106cba8c83f301e58f79c0282fa905ab22e11a2e786",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031100Z\\radius-comparison.json": "eaa3c6340fd2af6dac56ba16f0d68cc283ab63276eab4ebca5dc667c1ef9f9f7",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031100Z\\readings.csv": "bce2eb6d8485141d7d07fc4f1d113a2a8d36553fa2492320f26cd3c8af561a38",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031100Z\\serial-raw.txt": "95166aa3ccac27b3ff6b390e52819352a7d798486825075b9ffb6e73b2562b82",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031100Z\\analysis.json": "f206928c40ef822157b7aabef3edb04fa6e1cdbfd798d6a5ce5667a9e149ccf4",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031100Z\\trial-metrics.json": "55a65ecb4b71cc19359e182ce2941fe5a957151f2495a888cf8c750c91161e93",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031100Z\\serial-raw.bin": "95166aa3ccac27b3ff6b390e52819352a7d798486825075b9ffb6e73b2562b82",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031308Z\\trial-context.json": "e93e725e01b08bd6e998dbf509c5a98fa2923ca8f39129c249896e7af954a1f3",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031308Z\\radius-comparison.json": "d7f00ded650db85e3be5f1db6bba78c8a99b00de6693e27dfe1b3943e2ab61f2",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031308Z\\readings.csv": "305b1b18c407139dee6aa8d221df872f8fdc8b1f22fbc4e21c72e975e44133bb",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031308Z\\serial-raw.txt": "3e65903c1d11f28d78fcf5f7e932d12125ce5926a9912a586023df81f3380c1b",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031308Z\\analysis.json": "9ebad0d919c8485ea6fc5095374ee41ced290f26c62237f8e35f6f2a7b7e841a",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031308Z\\trial-metrics.json": "e0ecf0403dbb7e973ca96f2d2df46fd81ec9ace4ba9d72b508bd17e6bf434656",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031308Z\\serial-raw.bin": "3e65903c1d11f28d78fcf5f7e932d12125ce5926a9912a586023df81f3380c1b",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031633Z\\trial-context.json": "d9cd4f70db5e060843724826434aa6bbbf29c2a1c07afd37ef50910af720898f",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031633Z\\radius-comparison.json": "6e70277835e9edf9d2f1f3a0abcf1df47beb1b0e0121d61dbab652299b2e275a",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031633Z\\readings.csv": "ac675032aa8fb8a3e1f083ea208ffbd287f5f9a20956bebfc16ae4a747b9e5ef",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031633Z\\serial-raw.txt": "1342d6e36d972fcb60b591923a7260aac1e3e694da2ecbcb8813b7bb94205edf",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031633Z\\analysis.json": "f28fbbcfeed4b7cc257079ffd45041b8bd58f9051015698620762b7c7b39dedc",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031633Z\\trial-metrics.json": "99f64e3d1bbce65a4c27f38c48cda2ae88bc25d58208995153320b894fdb9f6d",
+    "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261105-031633Z\\serial-raw.bin": "1342d6e36d972fcb60b591923a7260aac1e3e694da2ecbcb8813b7bb94205edf"
+  },
+  "script_sha256": "61585cc9b977970f77face6bb9da22a74e8a2b4469d56f5ee644708cc5f84ff7"
+}

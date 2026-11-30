@@ -1,0 +1,7 @@
+{
+  "capture": "interface-20261115-153440Z",
+  "user_reply": "已按两次并松手，电池一直关闭，轮子没动",
+  "scope": "Battery-OFF countdown cancellation only, not running motor braking",
+  "no_new_upload": true,
+  "no_parameter_changes": true
+}

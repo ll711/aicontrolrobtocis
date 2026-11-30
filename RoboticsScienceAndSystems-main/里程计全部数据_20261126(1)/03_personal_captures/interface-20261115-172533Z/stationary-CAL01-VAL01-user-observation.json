@@ -1,0 +1,11 @@
+{
+  "exact": "两段都未碰动、未复位或断电，电池保持关闭",
+  "applies_to": [
+    "CAL01/interface-20261115-172533Z",
+    "VAL01/interface-20261115-172614Z"
+  ],
+  "source": "Parent relayed user confirmation after both closed captures",
+  "separate_from_telemetry": true,
+  "whole_board_previously_powered_before_upload": true,
+  "cold_start_claim": false
+}

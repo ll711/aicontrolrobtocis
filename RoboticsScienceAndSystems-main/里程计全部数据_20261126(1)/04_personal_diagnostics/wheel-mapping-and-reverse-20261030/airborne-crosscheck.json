@@ -1,0 +1,233 @@
+{
+  "purpose": "Physical wheel-to-encoder-channel mapping and forward-count sign checks only",
+  "method": "Independent CSV count differencing with signed32-bit wrap handling; net and absolute changes both examined. User-confirmed isolated physical actions provide wheel identity/direction evidence.",
+  "source_mapping": {
+    "getLeftEncoderCount": "Robot.cpp returns encoders.count[0] without sign inversion",
+    "getRightEncoderCount": "Robot.cpp returns encoders.count[1] without sign inversion"
+  },
+  "trials": [
+    {
+      "capture": "interface-20261029-165816Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-165816Z\\readings.csv",
+      "source_csv_sha256": "2babbbdd62ece4729216894fd08755f6238a36316fc98964bc8b58adcb6df920",
+      "user_confirmed_action": "Only physical left wheel rotated forward, top of tire toward robot front; other wheel untouched; wheels airborne.",
+      "sample_count": 4496,
+      "sample_span_seconds": 44.972,
+      "first_sample": [
+        818924,
+        10064,
+        9941,
+        712.630554,
+        -49.310497,
+        -0.213405
+      ],
+      "last_sample": [
+        863896,
+        10569,
+        9941,
+        746.312683,
+        -106.487694,
+        -1.871392
+      ],
+      "channel_statistics": {
+        "left": {
+          "signed_net": 505,
+          "absolute_total": 507,
+          "positive_total": 506,
+          "negative_total": -1,
+          "positive_intervals": 238,
+          "negative_intervals": 1,
+          "unique_count_values": 238
+        },
+        "right": {
+          "signed_net": 0,
+          "absolute_total": 0,
+          "positive_total": 0,
+          "negative_total": 0,
+          "positive_intervals": 0,
+          "negative_intervals": 0,
+          "unique_count_values": 1
+        }
+      },
+      "stationary_initial_final_seconds": [
+        39.82,
+        1.701
+      ],
+      "timestamps_strictly_increasing": true,
+      "expected_channel_forward_net_positive": true,
+      "other_channel_no_absolute_change": true,
+      "mapping_interpretation": "The confirmed physical left-wheel forward action corresponds to the named left channel with positive net count; other channel unchanged.",
+      "synthetic_heading_change_deg_logged": -94.99565758755682,
+      "synthetic_heading_change_deg_from_counts": -94.99581356405247,
+      "health_line_count": 45,
+      "health_counters": {
+        "stop_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "encoder_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "model_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "dropped_rows": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        }
+      },
+      "analysis_anomalies": [],
+      "euler_pairs_checked": 4495,
+      "euler_mismatch_count": 0,
+      "euler_skipped_pairs": [],
+      "selected_parameters": {
+        "left_radius_mm": 16.85,
+        "right_radius_mm": 16.85,
+        "wheel_separation_mm": 90.0,
+        "counts_per_revolution": 358.3,
+        "mm_per_count": 0.29548331684615137
+      },
+      "code_id_check": {
+        "status": "not_observed",
+        "expected": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+        "unexpected_ids": [],
+        "absence_is_failure": false
+      },
+      "eligible_for_physical_distance_or_heading_calibration": false
+    },
+    {
+      "capture": "interface-20261029-165956Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-165956Z\\readings.csv",
+      "source_csv_sha256": "6d73dfd28420519d9e2683343c7af6ca3fc1cd6e1c80056d4cea72a3bada1060",
+      "user_confirmed_action": "Only physical right wheel rotated forward, top of tire toward robot front; other wheel untouched; wheels airborne.",
+      "sample_count": 4497,
+      "sample_span_seconds": 44.983,
+      "first_sample": [
+        918053,
+        10568,
+        9941,
+        746.356445,
+        -106.346581,
+        -1.868109
+      ],
+      "last_sample": [
+        963036,
+        10568,
+        10373,
+        769.389526,
+        -160.259018,
+        -0.449791
+      ],
+      "channel_statistics": {
+        "left": {
+          "signed_net": 0,
+          "absolute_total": 0,
+          "positive_total": 0,
+          "negative_total": 0,
+          "positive_intervals": 0,
+          "negative_intervals": 0,
+          "unique_count_values": 1
+        },
+        "right": {
+          "signed_net": 432,
+          "absolute_total": 432,
+          "positive_total": 432,
+          "negative_total": 0,
+          "positive_intervals": 108,
+          "negative_intervals": 0,
+          "unique_count_values": 109
+        }
+      },
+      "stationary_initial_final_seconds": [
+        16.839,
+        25.723
+      ],
+      "timestamps_strictly_increasing": true,
+      "expected_channel_forward_net_positive": true,
+      "other_channel_no_absolute_change": true,
+      "mapping_interpretation": "The confirmed physical right-wheel forward action corresponds to the named right channel with positive net count; other channel unchanged.",
+      "synthetic_heading_change_deg_logged": 81.2636354074359,
+      "synthetic_heading_change_deg_from_counts": 81.2637454646944,
+      "health_line_count": 45,
+      "health_counters": {
+        "stop_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "encoder_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "model_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "dropped_rows": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        }
+      },
+      "analysis_anomalies": [],
+      "euler_pairs_checked": 4496,
+      "euler_mismatch_count": 0,
+      "euler_skipped_pairs": [],
+      "selected_parameters": {
+        "left_radius_mm": 16.85,
+        "right_radius_mm": 16.85,
+        "wheel_separation_mm": 90.0,
+        "counts_per_revolution": 358.3,
+        "mm_per_count": 0.29548331684615137
+      },
+      "code_id_check": {
+        "status": "not_observed",
+        "expected": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+        "unexpected_ids": [],
+        "absence_is_failure": false
+      },
+      "eligible_for_physical_distance_or_heading_calibration": false
+    }
+  ],
+  "conclusion": "Both isolated forward wheel actions activate only their corresponding named channel, with positive net counts. This supports physical left->count[0], physical right->count[1], and forward-positive signs under tested conditions.",
+  "limitations": [
+    "These are airborne wheel tests. All reported pose/heading changes are synthetic model integration, not independently measured robot body movement.",
+    "Exclude both records from all physical distance, wheel-radius, heading-accuracy and wheel-separation calibration datasets.",
+    "Forward wheel signs are supported; backward/ground motion behavior is a separate test.",
+    "One count of opposite-direction change in a manually rotated wheel can reflect small reversal/settling; it is not independently diagnosed as a fault.",
+    "No wheel revolution angle was measured; these observations cannot determine CPR.",
+    "Zero stop-failure counters report command acknowledgements, not an independent motor-stop measurement."
+  ]
+}

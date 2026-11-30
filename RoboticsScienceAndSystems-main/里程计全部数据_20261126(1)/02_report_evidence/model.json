@@ -1,0 +1,20 @@
+{
+  "default_radius_mm": 16.0,
+  "effective_radius_mm": 16.85,
+  "unrounded_radius_fit_mm": 16.848718068084914,
+  "counts_per_wheel_revolution": 358.3,
+  "baseline_wheelbase_mm": 90.0,
+  "frozen_effective_wheelbase_mm": 86.88825006977393,
+  "wheelbase_frozen_utc": "2026-11-24T17:52:14.366861+00:00",
+  "original_wheelbase_manifest_sha256": "870F18F8E7350FA629510910051E1A36F9656365A56CC6AF24AC381DE37A7BD9",
+  "radius_calibration_capture_ids": [
+    "interface-20261029-155919Z",
+    "interface-20261029-160225Z",
+    "interface-20261029-160435Z",
+    "interface-20261029-161433Z",
+    "interface-20261029-162150Z",
+    "interface-20261029-162413Z"
+  ],
+  "physical_tyre_external_diameter_mm_approximate": 32,
+  "diameter_ruler_smallest_division_mm": 1
+}

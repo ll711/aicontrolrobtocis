@@ -3,6 +3,7 @@
 #include "tree1_config.hpp"
 #include "tree1_model.hpp"
 #include <cstddef>
+#include <cstdint>
 
 // The trained spacing is 1 mm. This capacity permits about 4.095 m of sampled
 // path and uses 96 KiB for points and cumulative distances. Store this controller
@@ -21,7 +22,99 @@
 #endif
 #endif
 
+// Heading-feedback supervisor around the frozen Tree 1 (encoder-odometry heading;
+// no new sensor). Set to 0 to restore the direction-lock release exactly.
+#ifndef TREE1_HEADING_FEEDBACK
+#define TREE1_HEADING_FEEDBACK TREE1_KEEP_ROUTE_DIRECTION
+#endif
+#if TREE1_HEADING_FEEDBACK && !TREE1_KEEP_ROUTE_DIRECTION
+#error "TREE1_HEADING_FEEDBACK requires TREE1_KEEP_ROUTE_DIRECTION (it relies on the locked travel direction and fold-back preview)"
+#endif
+// Deployed supervisor parameters, tuned on held-out tuning routes only
+// (experiments/tree1_odometry_heading_feedback/sim/tuning/best.json). The predict
+// horizon lies in the 0.05-0.11 s range of the measured command->yaw-rate latency.
+#ifndef TREE1_FB_GATE_DEG
+#define TREE1_FB_GATE_DEG 40.0
+#endif
+#ifndef TREE1_FB_EXIT_DEG
+#define TREE1_FB_EXIT_DEG 8.0
+#endif
+#ifndef TREE1_FB_EXIT_RATE_DEG_S
+#define TREE1_FB_EXIT_RATE_DEG_S 30.0
+#endif
+#ifndef TREE1_FB_PREDICT_S
+#define TREE1_FB_PREDICT_S 0.11
+#endif
+#ifndef TREE1_FB_MAX_ROTATE_DECISIONS
+#define TREE1_FB_MAX_ROTATE_DECISIONS 100
+#endif
+#ifndef TREE1_FB_CORNER_PREVIEW_M
+#define TREE1_FB_CORNER_PREVIEW_M 0.03
+#endif
+#ifndef TREE1_FB_CORNER_MIN_SCALE
+#define TREE1_FB_CORNER_MIN_SCALE 0.6
+#endif
+#ifndef TREE1_FB_LOOKAHEAD_TIME_S
+#define TREE1_FB_LOOKAHEAD_TIME_S 0.2
+#endif
+#ifndef TREE1_FB_LOOKAHEAD_MAX_M
+#define TREE1_FB_LOOKAHEAD_MAX_M 0.04
+#endif
+// Endpoint approach speed demand (Digital Twin round): scale = clamp(goal / zone, min, 1)
+// in the last zone of the route, so one decision period plus ~50 ms actuation latency
+// cannot carry the robot through the 5 mm goal disc at 80/60 PWM.
+#ifndef TREE1_FB_END_ZONE_M
+#define TREE1_FB_END_ZONE_M 0.08
+#endif
+#ifndef TREE1_FB_END_MIN_SCALE
+#define TREE1_FB_END_MIN_SCALE 0.35
+#endif
+// Final-approach watchdog: safe (non-terminal) STOP after this many decisions inside
+// near_goal_m without finishing (an orbit around the goal); 0 disables. 200 = 10 s.
+#ifndef TREE1_FB_FINAL_MAX_DECISIONS
+#define TREE1_FB_FINAL_MAX_DECISIONS 200
+#endif
+
 namespace tree1_embedded {
+
+// Every part is disabled by its neutral value, so HeadingFeedbackConfig::off()
+// reproduces the release without the supervisor bit for bit.
+struct HeadingFeedbackConfig {
+    double gate_deg = 0;               // FORWARD/REVERSE with |heading error| above: rotate in place.
+    double exit_deg = 0;               // A held rotation settles when |predicted error| <= exit_deg
+    double exit_rate_deg_s = 0;        // and |heading rate| <= this (0: rate not required).
+    bool hysteresis = false;           // Hold ROTATE until settled.
+    double predict_s = 0;              // Heading-rate lead time tau; 0 disables prediction.
+    unsigned max_rotate_decisions = 0; // Safety release for a held rotation (0: unlimited).
+    double corner_preview_m = 0;       // Corner speed demand preview; 0 disables.
+    double corner_min_scale = 1;       // Speed demand when the path turns >= 90 deg within the preview.
+    double lookahead_time_s = 0;       // Dynamic lookahead L = clamp(v*T, L0, max); 0 disables.
+    double lookahead_max_m = 0;
+    double nominal_dt_s = 0.05;        // Decision period assumed when no timestamp is supplied.
+    double max_valid_rate_rad_s = 10;  // Heading-rate samples above this are rejected as invalid.
+    // Inactive when the target is the endpoint and goal < this: the trained tree and the
+    // finish band handle the final approach. Covers the 40 mm maximum preview + 10 mm.
+    double near_goal_m = 0.05;
+    double end_zone_m = 0;             // Endpoint approach demand zone; 0 disables.
+    double end_min_scale = 1;          // Lowest endpoint approach demand.
+    unsigned final_max_decisions = 0;  // Final-approach watchdog (0: off).
+    static HeadingFeedbackConfig off() { return HeadingFeedbackConfig{}; }
+    static HeadingFeedbackConfig deployed() {
+        HeadingFeedbackConfig c;
+        if (!TREE1_HEADING_FEEDBACK) return c;
+        c.gate_deg = TREE1_FB_GATE_DEG; c.exit_deg = TREE1_FB_EXIT_DEG;
+        c.exit_rate_deg_s = TREE1_FB_EXIT_RATE_DEG_S; c.hysteresis = true;
+        c.predict_s = TREE1_FB_PREDICT_S; c.max_rotate_decisions = TREE1_FB_MAX_ROTATE_DECISIONS;
+        c.corner_preview_m = TREE1_FB_CORNER_PREVIEW_M; c.corner_min_scale = TREE1_FB_CORNER_MIN_SCALE;
+        c.lookahead_time_s = TREE1_FB_LOOKAHEAD_TIME_S; c.lookahead_max_m = TREE1_FB_LOOKAHEAD_MAX_M;
+        c.end_zone_m = TREE1_FB_END_ZONE_M; c.end_min_scale = TREE1_FB_END_MIN_SCALE;
+        c.final_max_decisions = TREE1_FB_FINAL_MAX_DECISIONS;
+        return c;
+    }
+};
+
+// Supervisor action recorded in Output::supervisor (telemetry/debug only).
+enum class Supervisor : std::uint8_t { None = 0, Gate = 1, Hold = 2, Settled = 3, Released = 4, Coast = 5, FinalTimeout = 6 };
 
 struct Point {
     double x = 0;
@@ -53,6 +146,14 @@ struct Output {
     // Exact geometric terminal condition. A STOP output always stops the
     // motors, including when a learned STOP occurs before this condition.
     bool terminal = false;
+    // Heading-feedback supervisor outputs. speed_scale is a Tree 1 speed demand
+    // (0, 1] that the Tree 2 adapter multiplies into its base PWM.
+    double speed_scale = 1.0;
+    double heading_rate_cw = 0;        // rad/s from successive odometry headings.
+    bool heading_rate_valid = false;
+    double predicted_delta = 0;        // delta - heading_rate * tau (clockwise radians).
+    double lookahead_m = 0;
+    Supervisor supervisor = Supervisor::None;
 };
 
 enum class ProgressMode {
@@ -80,7 +181,12 @@ public:
     void clear();  // Unload the route.
 
     // Failure returns false and writes a zero-initialized STOP output.
+    // step() assumes the nominal decision period; stepAt() measures it from
+    // a millisecond clock (unsigned wrap-around is handled).
     bool step(Pose pose, Output& output);
+    bool stepAt(Pose pose, unsigned long now_ms, Output& output);
+    void setHeadingFeedback(const HeadingFeedbackConfig& config) { feedback_ = config; }
+    const HeadingFeedbackConfig& headingFeedback() const { return feedback_; }
     bool ready() const { return count_ >= 2; }
     std::size_t sampleCount() const { return count_; }
     const char* lastError() const { return error_; }
@@ -97,8 +203,20 @@ private:
     bool have_previous_position_ = false;
     bool route_reverse_ = false;
     unsigned finish_decisions_ = 0;
+    HeadingFeedbackConfig feedback_ = HeadingFeedbackConfig::deployed();
+    double previous_yaw_ = 0;
+    unsigned long previous_time_ms_ = 0;
+    bool have_previous_time_ = false;
+    bool rotating_ = false;
+    unsigned rotate_decisions_ = 0;
+    // Committed preview target (hysteresis): the target index never moves back along the
+    // route, so a hairpin cannot alternate between points before and after the bend.
+    std::size_t latched_target_ = 0;
+    bool have_latch_ = false;
+    unsigned final_decisions_ = 0;
     const char* error_ = "no path loaded";
 
+    bool stepImpl(Pose pose, bool have_time, unsigned long now_ms, Output& output);
     bool append(Point point);
     bool failLoad(const char* message);
 };

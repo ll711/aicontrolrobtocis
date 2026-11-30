@@ -1,0 +1,4 @@
+record,pose_timestamp_ms,x_mm,y_mm,heading_deg,distance_to_incoming_segment_mm,distance_to_return_segment_mm,abs_heading_difference_from_return_tangent_deg,logged_progress_at_next_sim_decision
+simulation_preceding_pose_for_first_REVERSE,19130,6.131464,153.227997,180.085191,6.772003000000012,6.131464,89.91480899999999,567
+physical_before_nearest_segment_change,74818,1.69,159.97,225.0624055897484,0.030000000000001137,1.69,44.93759441025159,
+physical_after_nearest_segment_change,74874,0.52,158.76,227.20584070133282,1.240000000000009,0.52,42.79415929866718,

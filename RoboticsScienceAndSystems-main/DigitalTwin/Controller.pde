@@ -45,7 +45,7 @@ class Controller_c {
       (int)(leftCount-decisionLeftCount),(int)(rightCount-decisionRightCount));
     decisionLeftCount=leftCount;decisionRightCount=rightCount;decisionCountsValid=true;
     decision=core.step(p.x/1000.0d,p.y/1000.0d,p.theta,
-      (int)robot.motors.left.pwm,(int)robot.motors.right.pwm,feedback);
+      (int)robot.motors.left.pwm,(int)robot.motors.right.pwm,feedback,now);
     if(!decision.valid) { running=false;status=core.error;robot.setMotorPWM(0,0);return; }
     robot.setMotorPWM(decision.left,decision.right);
     if(decision.action==TreeModels.STOP) {

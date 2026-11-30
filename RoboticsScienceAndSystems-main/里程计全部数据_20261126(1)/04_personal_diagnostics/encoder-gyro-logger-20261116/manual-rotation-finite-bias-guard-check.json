@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "invalid_bias_cases_rejected": 10,
+  "valid_bias_cases_accepted": 3,
+  "archived_source_sha256": "3D37829BE76A7B2D6EDFAEA7A9C7DE3065C49F214F1CEFFC61F559C33CDB3179",
+  "current_source_sha256": "A0E600F7747796E54BAC6DCD122A5300C518F8E15C7FC4CE250941F3F47CDAD8",
+  "existing_real_capture_finite_bias_results_identical": true,
+  "CAL_manifest_sha256_unchanged": "E2FE0773ACD27C4857B62A7977EF42AD260068699C36826415503391B1064CC5",
+  "existing_result_files_read_only_sha256": {
+    "manual-rotation-confirmed-check.json": "3FEB2A91CB6A17F58040B9DA0F5AD900B1724A9A2E9D9ABE2BB5C580C8E744C8",
+    "manual-rotation-provisional-check.json": "11C60A7ACEE2F21F895DC3BAB27FE68F9A80BC204CC6B6DF075F3AD0DD9B3916"
+  },
+  "hardware_accessed": false,
+  "capture_files_rewritten": false
+}

@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-11-24T18:28:02.109471+00:00",
+  "physical_outcome": {
+    "status": "confirmed",
+    "actual_angle_deg": 180,
+    "reference_start_deg": 0,
+    "reference_end_deg": 180,
+    "reference_precision": "approximate printed axes, uncertainty unquantified",
+    "independent_alignment_confirmed": true,
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No interruption reported; epoch and sequence checked independently",
+    "exact": "最终约180°，已松手，两轮、纸和线正常。补充：有轻微偏移",
+    "centre_translation_observed": true
+  }
+}

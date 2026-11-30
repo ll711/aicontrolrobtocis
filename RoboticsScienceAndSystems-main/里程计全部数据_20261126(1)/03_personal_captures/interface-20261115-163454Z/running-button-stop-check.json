@@ -1,0 +1,77 @@
+{
+  "classification": "RUNNING_BUTTON_STOP_TELEMETRY",
+  "candidate_classification": "RUNNING_BUTTON_STOP_TELEMETRY",
+  "errors": [],
+  "notes": [],
+  "capture": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261115-163454Z",
+  "raw_sha256": "602b2154225554f65b2316c91380613c03cc578af8c2c9d7f5186553479b0a73",
+  "complete_rows": 6002,
+  "state_trace": [
+    {
+      "state": 1,
+      "reason": 0,
+      "row_index": 0,
+      "command_ms": 69720,
+      "sample_ms": 69720,
+      "name": "READY"
+    },
+    {
+      "state": 2,
+      "reason": 0,
+      "row_index": 4959,
+      "command_ms": 119335,
+      "sample_ms": 119335,
+      "name": "PRESS_HELD"
+    },
+    {
+      "state": 3,
+      "reason": 0,
+      "row_index": 5022,
+      "command_ms": 119965,
+      "sample_ms": 119965,
+      "name": "DELAY"
+    },
+    {
+      "state": 4,
+      "reason": 0,
+      "row_index": 5222,
+      "command_ms": 121966,
+      "sample_ms": 121966,
+      "name": "RUNNING"
+    },
+    {
+      "state": 5,
+      "reason": 1,
+      "row_index": 5257,
+      "command_ms": 122317,
+      "sample_ms": 122317,
+      "name": "STOPPED"
+    }
+  ],
+  "final_stop_reason": 1,
+  "prior_acknowledged_running_nonzero": true,
+  "fresh_running_count_progress_before_stop": {
+    "left_count": 112,
+    "right_count": 102
+  },
+  "positive_progress_both_wheels_before_stop": true,
+  "nonzero_attempts_final": 35,
+  "software_run_to_stop_interval_ms": 351,
+  "post_stop_latched_ms": 7443,
+  "first_running_to_first_fresh_stop_absolute_counts": {
+    "left_count": 116,
+    "right_count": 105
+  },
+  "automatic_limit_reached_in_stop_sample_window": false,
+  "boundary_fragments_preserved_and_excluded": [
+    {
+      "line": 1,
+      "text": "69710,69710,132,146,1,0,0,0,1,1,0,0,0,0,0,3,69710",
+      "reason": "unanchored capture boundary"
+    }
+  ],
+  "physical_running_button_stop_validated": false,
+  "physical_report_required": "Separately record actual motion before the second press, observed stop, suspension, reset history, and battery off. No physical conclusion is automated.",
+  "timing_limit": "Software run-to-stop interval is NOT button response or physical braking latency; no button edge timestamp or independent physical timing is measured.",
+  "scope": "Closed-file software telemetry classification only; no hardware access and no firmware or parameter modification."
+}

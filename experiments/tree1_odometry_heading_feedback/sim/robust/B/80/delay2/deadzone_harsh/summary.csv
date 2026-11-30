@@ -1,0 +1,25 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step
+straight,false,false,false,300.00,23.715655,23.715655,0.000000,timeout,6000,true
+right_angle,false,false,false,300.00,10.626454,10.626454,0.000000,timeout,6000,true
+closed_square,false,false,true,16.35,20.068065,20.068065,0.000000,Reached endpoint,327,true
+s_curve,false,false,false,300.00,21.699650,21.699650,0.000000,timeout,6000,true
+crossing,false,false,false,300.00,24.615084,24.615084,0.000000,timeout,6000,true
+reverse,true,true,true,7.10,2.291533,2.291533,5.000000,Reached endpoint,142,true
+rotate_start,false,false,false,300.00,12.569377,12.569377,0.000000,timeout,6000,true
+duplicates,false,false,false,300.00,29.021228,29.021228,0.000000,timeout,6000,true
+cw_90,false,false,false,300.00,18.381936,18.381936,0.000000,timeout,6000,true
+cw_75,false,false,false,300.00,21.539630,21.539630,0.000000,timeout,6000,true
+ccw_75,false,false,false,300.00,25.198452,25.198452,0.000000,timeout,6000,true
+small_plus_5,false,false,false,300.00,18.207845,18.207845,0.000000,timeout,6000,true
+small_minus_5,false,false,false,300.00,13.005686,13.005686,0.000000,timeout,6000,true
+zigzag_turns,false,false,true,14.60,19.659490,19.659490,0.000000,Reached endpoint,292,true
+turn_then_straight,false,false,true,11.80,19.094900,19.094900,1.000000,Reached endpoint,236,true
+near_goal_offset,false,false,false,300.00,9.392891,9.392891,0.000000,timeout,6000,true
+rotate_start_90,false,false,false,300.00,12.446852,12.446852,0.000000,timeout,6000,true
+team_square,false,false,true,16.35,20.068065,20.068065,0.000000,Reached endpoint,327,true
+team_s_curve,false,false,false,300.00,14.369487,14.369487,0.000000,timeout,6000,true
+team_crossing,false,false,false,300.00,18.084484,18.084484,0.000000,timeout,6000,true
+team_straight,false,false,false,300.00,10.853987,10.853987,0.000000,timeout,6000,true
+team_reverse,true,true,true,7.15,1.331458,1.331458,4.210315,Reached endpoint,143,true
+team_rotate_start,false,false,false,300.00,14.765819,14.765819,0.000000,timeout,6000,true
+team_left_angle,true,true,true,7.20,4.585327,4.585327,0.000000,Reached endpoint,144,true

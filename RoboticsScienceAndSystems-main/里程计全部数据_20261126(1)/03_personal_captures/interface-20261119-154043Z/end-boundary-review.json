@@ -1,0 +1,44 @@
+{
+  "recorded_utc": "2026-11-19T15:45:23.711178+00:00",
+  "capture": "interface-20261119-154043Z",
+  "trial_id": "turn-fit-cw04",
+  "attempt": 1,
+  "status": "CHECK_REQUIRED_END_BOUNDARY",
+  "formal_analysis_status": "CHECK_REQUIRED",
+  "qualified_fit_input": false,
+  "first_two_seconds_encoder_constant": true,
+  "last_two_seconds_encoder_constant": false,
+  "last_two_seconds": {
+    "rows": 200,
+    "actual_window_span_seconds": 1.99101,
+    "net_counts": {
+      "left": 161,
+      "right": -141
+    },
+    "window_start_relative_first_encoder_begin_seconds": 57.989
+  },
+  "last_observed_encoder_change_relative_first_encoder_begin_seconds": 59.35,
+  "whole_observed_encoder_span_seconds": 59.98001,
+  "observed_count_constant_tail_after_final_change_seconds": 0.6300099999999986,
+  "whole_capture_delta_counts": {
+    "left": 244,
+    "right": -240
+  },
+  "baseline_encoder_yaw_deg": -91.04549260396317,
+  "fixed_bias_native_Z_integral_deg": -83.85284510085481,
+  "telemetry_accepted": true,
+  "integration_breaks": [],
+  "initial_completion_user_exact": "已完成",
+  "endpoint_user_exact": "约0°，基本平行，两轮正常滚动，纸和USB线都正常",
+  "exclusion_basis": "Existing preassigned requirement for constant encoder counts throughout last2seconds is not met. Original entire record is retained; do not relax window, crop motion, or select by angle residual.",
+  "interpretation": "The record contains a turn and a reported approximate0-degree endpoint, but insufficient final quiet margin under the preassigned gate. Sample timing is host encoder-transaction time, not exact physical stop time. No hardware fault or precise cause inferred; gyro is not independent truth.",
+  "input_sha256": {
+    "serial-raw.bin": "F68B6BD236884CC7A855D83F6515A73FD4FF2E48B8FE71F51AD7B958F8D5C366",
+    "capture-metadata.json": "84E9430E8AE4BE35D7EA241B59F710F998D439F771F3C7A7F4E74DD7C5E13557",
+    "trial-context-preassigned.json": "0669A51F49A3B18E2261E3DD0C7608CF2F4C24531034401A30994224066D58CE",
+    "manual-rotation-provisional-check.json": "66F7DFF191D7B8EF8485759831DCAABF2EA03DC01345EBF1D8D4203BF75C3329",
+    "manual-rotation-confirmed-check.json": "5B280444AED2FB948940FE9B7B090E68DE6CF0D5E51565C449725DB636BB383E",
+    "user-observation-confirmed.json": "DBDE1A12BCD0C83D46772978AA0874BBD85390464F04784FCCE3BFD2DB34F14E"
+  },
+  "raw_or_previous_outputs_modified": false
+}

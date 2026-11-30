@@ -1,0 +1,85 @@
+{
+  "interpretation": "Model-derived estimates only; no externally measured distance or angle is assumed.",
+  "sample_count": 7503,
+  "first_sample": {
+    "sample_time_ms": 1417032,
+    "left_encoder_count": 1036,
+    "right_encoder_count": 1069,
+    "odometry_x_mm": -39.614334,
+    "odometry_y_mm": -172.218399,
+    "odometry_theta_rad": -0.07551
+  },
+  "last_sample": {
+    "sample_time_ms": 1492089,
+    "left_encoder_count": 2381,
+    "right_encoder_count": 2431,
+    "odometry_x_mm": 360.236359,
+    "odometry_y_mm": -179.031586,
+    "odometry_theta_rad": -0.019697
+  },
+  "captured_sample_span_seconds": 75.057,
+  "selected_model_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "nominal_model_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "expected_code_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "code_id_verification": "Not available from numeric CSV; inspect the corresponding analysis.json. Expected ID is a caller declaration, not proof of observed firmware.",
+  "stationary_count_plateaus": {
+    "initial_duration_seconds": 9.975,
+    "initial_sample_count": 998,
+    "final_duration_seconds": 45.242,
+    "final_sample_count": 4523,
+    "counts_unchanged_throughout": false,
+    "definition": "Consecutive samples with both counts equal to the initial/final pair; durations overlap for an entirely stationary capture."
+  },
+  "wheel_count_changes": {
+    "left": {
+      "signed_count_change": 1345,
+      "positive_count_change_total": 1352,
+      "negative_count_change_total": -7,
+      "positive_change_intervals": 729,
+      "negative_change_intervals": 7,
+      "model_signed_wheel_travel_mm": 397.42506115807356
+    },
+    "right": {
+      "signed_count_change": 1362,
+      "positive_count_change_total": 1366,
+      "negative_count_change_total": -4,
+      "positive_change_intervals": 742,
+      "negative_change_intervals": 4,
+      "model_signed_wheel_travel_mm": 402.44827754445816
+    }
+  },
+  "model_motion": {
+    "signed_center_travel_mm": 399.9366693512659,
+    "absolute_integrated_center_distance_mm": 403.18698583657357,
+    "relative_initial_frame_x_mm": 399.22528316388497,
+    "relative_initial_frame_y_mm": 23.370269412076485,
+    "endpoint_chord_mm": 399.90873485043704,
+    "unwrapped_heading_change_rad": 0.055812999999999995,
+    "unwrapped_heading_change_deg": 3.1978493419636633
+  },
+  "limitations": [
+    "Caller must inspect analysis.json for health counters, dropped rows, restart evidence and other anomalies; this script does not certify capture validity.",
+    "Selected radius/CPR affect count-derived travel only. Logged pose differences are not recomputed with these parameters; they describe the captured firmware pose. Use matching analyzer parameters to verify consistency.",
+    "nominal_model_parameters is retained as a compatibility alias of selected_model_parameters; the key does not assert that supplied geometry is a default or physically calibrated.",
+    "Counts are differenced with signed 32-bit wrap handling; a hardware counter reset is not distinguishable from motion by this summary alone.",
+    "First and last captured samples define the trial; user must confirm that all intended motion, and no unrelated repositioning, lies between them.",
+    "Initial-frame coordinates rotate the pose difference by minus the initial logged heading; no firmware pose reset is assumed.",
+    "Absolute integrated center distance sums absolute signed center increments between captured samples. Unobserved reversals within an interval can make it underestimate total travel.",
+    "Unchanged encoder counts are an observation, not independent proof of no physical slip or movement.",
+    "Wheel travel, center travel, endpoint chord and forward displacement are distinct quantities; they are not external ground truth."
+  ],
+  "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261112-152243Z\\readings.csv",
+  "source_csv_sha256": "3fa4da12c5c582de4cd609bd03ea9d8552055b9e2a69c9248e52c9e82412b219"
+}

@@ -33,14 +33,17 @@ public final class AblationPolicy implements TwoTreeController.MotorPolicy {
     float difference=TreeModels.difference((float)a,signal,prevL,prevR);
     if(!Float.isFinite(difference))return false;
     double distance=clamp(Math.max(out.features[7],out.features[8])/TreeModels.LOOKAHEAD,0,1);
+    if(!Double.isFinite(out.tree1Speed))return false;
+    double demand=clamp(out.tree1Speed,0,1);
     double base=(signal>0?forwardPwm:-35)*(cos?clamp(Math.cos(a),0,1):1.0)*distance;
+    if(demand!=1.0) base*=demand;
     if(signal>0 && speedScale) base*=TreeModels.forwardSpeedScale((float)a,difference);
     double limit=2*(100-Math.abs(base)),diff=clamp(difference,-limit,limit);
     out.left=pwm(base-diff/2);out.right=pwm(base+diff/2);
     out.preLeft=out.left;out.preRight=out.right;out.base=base;out.difference=difference;
     MotorFeasibility.Result r=null;
-    if(feasibility && signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,forwardPwm*distance,fb,st,100,spin);
-    else if(reverse && signal<0) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,35*distance,fb,st,100,spin);
+    if(feasibility && signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,forwardPwm*distance*demand,fb,st,100,spin);
+    else if(reverse && signal<0) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,35*distance*demand,fb,st,100,spin);
     else if(st!=null) st.reset();
     if(r!=null){
       out.left=r.left;out.right=r.right;out.feasibility=r.status;lastStatus=r.status;

@@ -1,0 +1,25 @@
+{
+  "trial_id": "forward100-01",
+  "capture": "interface-20261115-163849Z",
+  "date_local": "2026-11-16",
+  "start_nominal_mm": 0,
+  "actual_endpoint_mm": 103,
+  "actual_endpoint_qualifier": "approximately; user said 103mm左右",
+  "user_observation": "103mm左右，纸没动，无明显偏转或打滑，线缆未拉紧",
+  "paper_movement_user_reported": false,
+  "visible_yaw_or_slip_user_reported": false,
+  "cable_taut_user_reported": false,
+  "physical_heading_measured": false,
+  "reference_point": "same central nose point, aligned from above",
+  "reference_geometry_limit": "No independent heading measurement; external reference-point displacement is not proven identical to axle-centre trajectory",
+  "surface": "paper on wooden table",
+  "battery_off_user_confirmed": true,
+  "reference_setup_reply": "已确认100 mm参照，车头参考点在0 mm，等待开始",
+  "trial_role": "validation of historical fixed geometry, not new fit",
+  "acquisition": "closed; host wrote zero application bytes; program remainedSTOPPED/BUTTON with zero requests and no newnonzeroattempt",
+  "quick_health_check": "6000complete rows, stableSTOPPED/reason1/nz35, ACKandencOK1, health/drop0, strictlyincreasingtimestamps",
+  "raw_count_deltas": {
+    "left": 333,
+    "right": 340
+  }
+}

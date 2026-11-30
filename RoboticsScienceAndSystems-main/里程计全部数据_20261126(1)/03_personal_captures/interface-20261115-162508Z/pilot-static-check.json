@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "program_banner_observed": false,
+  "complete_rows": 803,
+  "columns": 17,
+  "states_observed": [
+    1
+  ],
+  "sample_interval_ms": {
+    "min": 10,
+    "max": 11,
+    "mean": 10.00498753117207
+  },
+  "first_row": {
+    "sample_ms": 243867,
+    "command_ms": 243867,
+    "left_count": 0,
+    "right_count": 26,
+    "state": 1,
+    "reason": 0,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 243867
+  },
+  "last_row": {
+    "sample_ms": 251891,
+    "command_ms": 251891,
+    "left_count": 0,
+    "right_count": 26,
+    "state": 1,
+    "reason": 0,
+    "left_request": 0,
+    "right_request": 0,
+    "motor_ack": 1,
+    "encoder_ok": 1,
+    "motor_fail": 0,
+    "encoder_fail": 0,
+    "dropped_rows": 0,
+    "nz_seq": 0,
+    "nz_attempt_ms": 0,
+    "nz_result": 3,
+    "zero_attempt_ms": 251891
+  },
+  "boundary_fragments_preserved": [],
+  "errors": [],
+  "raw_sha256": "bf67d9bde72e4740403cf6ef8138404c2d3f8b477f4f4bed0bc9ac81a997c9e8",
+  "capture_application_bytes_written": 0,
+  "serial_closed_by_capture_finally": true,
+  "physical_motor_response_validated": false
+}

@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-10-29T14:10:58.3741508Z",
+  "port": "COM14",
+  "baud": 115200,
+  "duration_seconds": 12,
+  "dtr_asserted": false,
+  "rts_asserted": false,
+  "application_bytes_written": 0,
+  "bytes_received": 49971,
+  "nonempty_lines": 1210,
+  "first_lines": [
+    "0.000000,0.000000",
+    "# health_ms=36011,stop_fail=0,encoder_fail=0,model_fail=0,dropped_rows=0",
+    "36022,498,567,0.000000,0.000000,0.000000",
+    "36032,498,567,0.000000,0.000000,0.000000"
+  ],
+  "last_lines": [
+    "47957,498,567,0.000000,0.000000,0.000000",
+    "47967,498,567,0.000000,0.000000,0.000000",
+    "47977,498,567,0.000000,0.000000,0.000000",
+    "47987,498,567,0.000000,0.000000,0.000000"
+  ],
+  "output_directory": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-141058Z"
+}

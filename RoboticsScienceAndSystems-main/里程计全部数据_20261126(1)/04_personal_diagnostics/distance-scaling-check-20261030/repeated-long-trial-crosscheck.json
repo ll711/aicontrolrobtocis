@@ -1,0 +1,283 @@
+{
+  "method": "Independent computation from CSVs with signed 32-bit count differencing, initial-heading transform, and explicit count-based Euler replay. No trial-metrics values used.",
+  "trials": [
+    {
+      "capture": "interface-20261029-161433Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-161433Z\\readings.csv",
+      "source_csv_sha256": "6e026b6600196a0a4de874a51d38ef1ed145a7b205e9b6bc12987cd363d2b8dc",
+      "reference_mm": 400.0,
+      "reference_status": "nominal line spacing; visually aligned endpoint",
+      "reference_is_exact": false,
+      "sample_count": 7497,
+      "sample_span_seconds": 74.998,
+      "logged_relative_x_mm": 381.5421493136325,
+      "logged_relative_y_mm": -5.272174251410874,
+      "logged_heading_delta_deg": -1.0717748515717163,
+      "signed_center_travel_mm": 381.5855771259497,
+      "absolute_integrated_center_distance_mm": 381.8661547561894,
+      "stationary_initial_final_seconds": [
+        18.6,
+        42.992
+      ],
+      "first_sample": [
+        2063024,
+        3463,
+        3460,
+        964.667114,
+        -112.054832,
+        -0.202639
+      ],
+      "last_sample": [
+        2138022,
+        4826,
+        4817,
+        1337.341431,
+        -194.006409,
+        -0.221345
+      ],
+      "signed_count_changes_left_right": [
+        1363,
+        1357
+      ],
+      "negative_count_totals_left_right": [
+        0,
+        -1
+      ],
+      "independent_counts_euler": {
+        "x_mm": 381.53839816714856,
+        "y_mm": -5.273744130159583,
+        "heading_delta_deg": -1.071727602567681
+      },
+      "health_line_count": 75,
+      "health_counters": {
+        "stop_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "encoder_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "model_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "dropped_rows": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        }
+      },
+      "analysis_anomalies": [],
+      "euler_mismatches": 0,
+      "euler_skipped_pairs": [],
+      "indicative_logged_x_minus_reference_mm": -18.45785068636752
+    },
+    {
+      "capture": "interface-20261029-162150Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-162150Z\\readings.csv",
+      "source_csv_sha256": "909392fb28f81f06e95a40e669151de001376fea100c3186807285c7fffc521a",
+      "reference_mm": 400.0,
+      "reference_status": "nominal line spacing; visually aligned endpoint",
+      "reference_is_exact": false,
+      "sample_count": 7496,
+      "sample_span_seconds": 74.987,
+      "logged_relative_x_mm": 380.60782046261426,
+      "logged_relative_y_mm": 18.28262115586537,
+      "logged_heading_delta_deg": 0.1785909447422781,
+      "signed_center_travel_mm": 381.1647106805902,
+      "absolute_integrated_center_distance_mm": 387.05684091562324,
+      "stationary_initial_final_seconds": [
+        11.736,
+        19.75
+      ],
+      "first_sample": [
+        2499903,
+        4838,
+        4828,
+        1340.489624,
+        -194.711243,
+        -0.224462
+      ],
+      "last_sample": [
+        2574890,
+        6196,
+        6187,
+        1715.618896,
+        -261.603668,
+        -0.221345
+      ],
+      "signed_count_changes_left_right": [
+        1358,
+        1359
+      ],
+      "negative_count_totals_left_right": [
+        -11,
+        -10
+      ],
+      "independent_counts_euler": {
+        "x_mm": 380.6019196730755,
+        "y_mm": 18.281691839800022,
+        "heading_delta_deg": 0.17862126709461523
+      },
+      "health_line_count": 75,
+      "health_counters": {
+        "stop_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "encoder_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "model_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "dropped_rows": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        }
+      },
+      "analysis_anomalies": [],
+      "euler_mismatches": 0,
+      "euler_skipped_pairs": [],
+      "indicative_logged_x_minus_reference_mm": -19.392179537385744
+    },
+    {
+      "capture": "interface-20261029-162413Z",
+      "source_csv": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-162413Z\\readings.csv",
+      "source_csv_sha256": "0c02229382046d87b025332592314ed0427661a2aa82d07b3bc9233aca1bbf5a",
+      "reference_mm": 405.0,
+      "reference_status": "approximate: 400 mm lines plus about 5 mm overshoot",
+      "reference_is_exact": false,
+      "sample_count": 7495,
+      "sample_span_seconds": 74.978,
+      "logged_relative_x_mm": 382.94658525217545,
+      "logged_relative_y_mm": 4.266395709404165,
+      "logged_heading_delta_deg": -0.35723918526406934,
+      "signed_center_travel_mm": 382.98846527714807,
+      "absolute_integrated_center_distance_mm": 382.98846527714807,
+      "stationary_initial_final_seconds": [
+        26.834,
+        36.818
+      ],
+      "first_sample": [
+        2643304,
+        6196,
+        6192,
+        1716.304077,
+        -261.753784,
+        -0.205757
+      ],
+      "last_sample": [
+        2718282,
+        7562,
+        7556,
+        2092.044678,
+        -335.816528,
+        -0.211992
+      ],
+      "signed_count_changes_left_right": [
+        1366,
+        1364
+      ],
+      "negative_count_totals_left_right": [
+        0,
+        0
+      ],
+      "independent_counts_euler": {
+        "x_mm": 382.9417386828976,
+        "y_mm": 4.2638761174198,
+        "heading_delta_deg": -0.3572425341892263
+      },
+      "health_line_count": 75,
+      "health_counters": {
+        "stop_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "encoder_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "model_fail": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        },
+        "dropped_rows": {
+          "observed": true,
+          "first": 0,
+          "last": 0,
+          "max": 0,
+          "net_change": 0,
+          "decrease_lines": []
+        }
+      },
+      "analysis_anomalies": [],
+      "euler_mismatches": 0,
+      "euler_skipped_pairs": [],
+      "indicative_logged_x_minus_reference_mm": -22.053414747824547
+    }
+  ],
+  "aggregate": {
+    "n": 3,
+    "logged_forward_x_mean_mm": 381.69885167614075,
+    "logged_forward_x_sample_sd_mm": 1.1772306095385716,
+    "sample_sd_denominator": 2,
+    "logged_forward_x_min_mm": 380.60782046261426,
+    "logged_forward_x_max_mm": 382.94658525217545,
+    "logged_forward_x_range_mm": 2.3387647895611963
+  },
+  "limitations": [
+    "Third trial overshot the 400 mm line by approximately 5 mm; its reference is approximately405 mm, not exactly400 mm.",
+    "The first two references are nominal400 mm with unknown line-placement and visual targeting uncertainty.",
+    "Raw X mean and sample SD describe these three manual trials with unequal actual displacements; they are not intrinsic odometry repeatability or precise accuracy evidence.",
+    "The second long trial has substantial modeled lateral displacement and small reversals; it is retained with its limitations rather than excluded after seeing the result.",
+    "The front body marker differs from the axle-center model during rotation; external heading/marker offset were not measured.",
+    "All six trials used in the separate radius preview are fitting data, not held-out validation; no firmware/geometry was changed."
+  ]
+}

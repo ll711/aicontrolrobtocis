@@ -1,0 +1,244 @@
+{
+  "source": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-141058Z\\serial-raw.txt",
+  "source_sha256": "4f5aa575a8e7f666823bd035452a280f5a4cd9d83ad2066c2761175c8ac01298",
+  "bytes": 49971,
+  "total_lines": 1210,
+  "valid_rows": 1197,
+  "code_id_observations": [],
+  "header_line_numbers": [],
+  "metadata_absence_is_not_failure": "Capture may begin after the boot banner/header.",
+  "metadata": [],
+  "other_lines": [
+    {
+      "line": 1,
+      "kind": "invalid_or_partial_csv",
+      "reason": "expected six columns",
+      "text": "0.000000,0.000000",
+      "position": "leading"
+    }
+  ],
+  "other_line_counts": {
+    "leading": 1,
+    "interspersed": 0,
+    "trailing": 0,
+    "no_valid_rows": 0
+  },
+  "timestamps": {
+    "comparison_pairs": 1196,
+    "raw_strictly_increasing": true,
+    "forward_after_recognized_wraps": true,
+    "wrap_lines": [],
+    "regression_lines": [],
+    "duplicate_lines": [],
+    "positive_delta_ms": {
+      "n": 1196,
+      "min": 10,
+      "max": 11,
+      "mean": 10.00418060200669,
+      "median": 10.0,
+      "p95": 10.0
+    }
+  },
+  "encoder_counts": {
+    "left": {
+      "unique_count": 1,
+      "min": 498,
+      "max": 498,
+      "unique_values": [
+        498
+      ]
+    },
+    "right": {
+      "unique_count": 1,
+      "min": 567,
+      "max": 567,
+      "unique_values": [
+        567
+      ]
+    }
+  },
+  "pose_ranges": {
+    "x_mm": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "y_mm": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "theta_rad": {
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "health": {
+    "line_count": 12,
+    "records": [
+      {
+        "line": 2,
+        "health_ms": 36011,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 103,
+        "health_ms": 37012,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 204,
+        "health_ms": 38012,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 305,
+        "health_ms": 39013,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 406,
+        "health_ms": 40013,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 507,
+        "health_ms": 41014,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 608,
+        "health_ms": 42014,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 709,
+        "health_ms": 43015,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 810,
+        "health_ms": 44015,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 911,
+        "health_ms": 45016,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1012,
+        "health_ms": 46016,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1113,
+        "health_ms": 47017,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      }
+    ],
+    "counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    }
+  },
+  "euler_check": {
+    "method": "Independent Python formula recomputation; original C++ was not executed.",
+    "parameters": {
+      "left_radius_mm": 16,
+      "right_radius_mm": 16,
+      "wheel_separation_mm": 90,
+      "counts_per_revolution": 358.3
+    },
+    "pairs_checked": 1196,
+    "skipped_pairs": [],
+    "mismatch_count": 0,
+    "mismatches": [],
+    "max_absolute_residual_x_y_theta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_tolerance_x_y_theta": [
+      2.95367431640625e-06,
+      2.95367431640625e-06,
+      2.95367431640625e-06
+    ],
+    "tolerance_rule": "2e-6 + 8*2^-23*(abs(old_pose)+abs(increment)+1); x/y also add abs(distance)*0.5e-6.",
+    "limitation": "Adjacent captured rows may span unobserved updates. Dropped rows and curved motion can cause a mismatch even when firmware updates are correct."
+  },
+  "stationary_counts_observed": true,
+  "limitations": [
+    "This analyzes a saved text file only; it does not contact the robot.",
+    "Stationary counts cannot validate wheel identity, signs, motion accuracy, or geometry calibration.",
+    "A zero stop_fail counter reports acknowledgements, not independent proof that motors physically stopped.",
+    "An unterminated final line is excluded conservatively, even if it could parse as six fields.",
+    "The first captured line may start mid-transmission; structural parsing cannot prove its initial alignment.",
+    "Missing health reports leave failure/drop counters unknown; no observed error is not proof of a complete capture."
+  ],
+  "anomalies": []
+}

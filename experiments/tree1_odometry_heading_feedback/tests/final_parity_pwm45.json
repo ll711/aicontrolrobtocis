@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "cases": 11070,
+  "max_geometry_error": 1.7763568394002505e-15,
+  "discrete_mismatches": 0,
+  "coverage": "continuous progress, crossings, closed paths, forward/reverse/rotation, random previous PWM, endpoints"
+}

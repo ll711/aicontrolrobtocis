@@ -1,0 +1,3 @@
+platform,source_csv,active_start_ms,first_stop_ms,active_samples,equal_pwm_for_comparison,samples_at_equal_pwm,intervals_with_both_end_samples_at_equal_pwm,median_forward_speed_mm_s,speed_reference
+simulation,logs/run-straight.csv,35920,38970,305,80,270,266,100.0,simulation_pose
+physical,logs/physical-straight.csv,456411,458535,38,45,27,23,145.29913,onboard_encoder_scale

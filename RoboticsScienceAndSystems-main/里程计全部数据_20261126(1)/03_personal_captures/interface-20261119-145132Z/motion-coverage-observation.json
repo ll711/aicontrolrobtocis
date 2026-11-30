@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-11-19T14:56:56.656070+00:00",
+  "status": "MOTION_NOT_COVERED_BY_CAPTURE",
+  "trial_id": "turn-fit-cw03",
+  "attempt": 1,
+  "qualified_fit_input": false,
+  "completion_user_exact": "约0°，两轮都滚动，其余正常",
+  "timing_user_exact": "隔了一会儿才转，可能超过一分钟",
+  "capture_counts_constant": [
+    -254,
+    212
+  ],
+  "later_read_counts": [
+    -19,
+    -8
+  ],
+  "later_read_capture": "interface-20261119-145414Z",
+  "interpretation": "Zero encoder increments during requested window, later changed counts and delayed user action support motion outside recorded window. Retain all; do not splice gap counts/gyro or fit B=0."
+}

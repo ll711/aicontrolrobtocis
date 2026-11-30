@@ -1,0 +1,692 @@
+{
+  "status": "SELECTED_100MM_BIDIRECTIONAL_GROUP_COMPLETE",
+  "date_local": "2026-11-16",
+  "scope": "Five forward and five reverse manual trials on paper/wood, current group only. Historical groups retained separately. Not full Tutorial02 or all-personal-experiment completion.",
+  "role": "Independent validation of historical fixed geometries; no fit or radius update",
+  "direction_normalized_error_definition": "sign(reference)*(offline_x-reference); negative means underestimation of travel magnitude, positive means overestimation",
+  "pooled_raw_signed_mean_omitted": "Forward and reverse underestimation have opposite signed errors and would cancel misleadingly",
+  "geometry": {
+    "r_current_mm": 16.85,
+    "r_nominal_counterfactual_mm": 16,
+    "wheel_separation_mm": 90,
+    "counts_per_revolution": 358.3
+  },
+  "surface": "paper on wooden table",
+  "reference_limits": "All endpoints/displacements approximate; ruler absolute calibration, line/alignment/parallax and physical heading uncertainties unquantified. No confidence interval or absolute positioning accuracy claimed.",
+  "model_kind": "OFFLINE_DOUBLE_PRECISION_OLD_HEADING_EULER_REPLAY_NOT_ONBOARD_POSE_TELEMETRY",
+  "same_counts_used_for_both_models": true,
+  "fitted_parameters": null,
+  "condition_confirmation_pending_trial_ids": [],
+  "all_physical_conditions_confirmed": true,
+  "trials": [
+    {
+      "trial_id": "forward100-01",
+      "direction": "forward",
+      "capture": "interface-20261115-163849Z",
+      "start_nominal_mm": 0,
+      "endpoint_approx_mm": 103,
+      "signed_reference_approx_mm": 103,
+      "reference_qualifier": "approximately; user said 103mm左右",
+      "user_observation": "103mm左右，纸没动，无明显偏转或打滑，线缆未拉紧",
+      "condition_confirmation": null,
+      "conditions_confirmation_pending": false,
+      "complete_rows": 6000,
+      "counts": {
+        "left_count": {
+          "first": 258,
+          "last": 591,
+          "net_counts": 333,
+          "positive_counts": 339,
+          "negative_counts": -6,
+          "absolute_counts": 345,
+          "largest_abs_sample_increment": 3
+        },
+        "right_count": {
+          "first": 278,
+          "last": 618,
+          "net_counts": 340,
+          "positive_counts": 344,
+          "negative_counts": -4,
+          "absolute_counts": 348,
+          "largest_abs_sample_increment": 3
+        }
+      },
+      "offline_x_mm": {
+        "r16": 94.41119574300608,
+        "r16_85": 99.42642560978729
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": -8.588804256993924,
+        "r16_85": -3.5735743902127126
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -8.588804256993924,
+        "r16_85": -3.5735743902127126
+      },
+      "analysis_sha256": "4f34aacae40f40dc1d72925b0b316649355dde9523c0b4beea04384c07ee2781",
+      "context_sha256": "d20cdc0bcff88d25258e8a452de1379463da3caeec39ae71d8fc2467c4b67d99",
+      "raw_sha256": "4295d4b3f3d19fa681eb22d2be45cab050ad7e2a005a824cbb4693d63de7d297",
+      "analyzer_sha256": "54073231262540debdea86c2ee631dde24ef12194c71a02c3c6f92a6de52a24a",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": []
+    },
+    {
+      "trial_id": "forward100-02",
+      "direction": "forward",
+      "capture": "interface-20261115-164709Z",
+      "start_nominal_mm": 0,
+      "endpoint_approx_mm": 100,
+      "signed_reference_approx_mm": 100,
+      "reference_qualifier": "approximately; user said 100mm左右",
+      "user_observation": "100mm左右，无其他问题",
+      "condition_confirmation": "No other problems reported in reply to paper movement/yaw/slip/cable question; not an independent measurement of zero slip or heading",
+      "conditions_confirmation_pending": false,
+      "complete_rows": 5998,
+      "counts": {
+        "left_count": {
+          "first": 590,
+          "last": 940,
+          "net_counts": 350,
+          "positive_counts": 350,
+          "negative_counts": 0,
+          "absolute_counts": 350,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 636,
+          "last": 980,
+          "net_counts": 344,
+          "positive_counts": 345,
+          "negative_counts": -1,
+          "absolute_counts": 346,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "offline_x_mm": {
+        "r16": 97.34909142877129,
+        "r16_85": 102.51945866563055
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": -2.6509085712287117,
+        "r16_85": 2.5194586656305518
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -2.6509085712287117,
+        "r16_85": 2.5194586656305518
+      },
+      "analysis_sha256": "06e96e14f4e97bffa1c948761ccaabffe356b97142802b3a7f465caf2b6fabba",
+      "context_sha256": "3eb1ba93e8125de2e351057ea0e05fdf994b13358d02bdc9858e3c68cc0f29d6",
+      "raw_sha256": "04b8c23117727501e13b8bffa6c959a487d54a97e4c3552007b164caf08c2d03",
+      "analyzer_sha256": "54073231262540debdea86c2ee631dde24ef12194c71a02c3c6f92a6de52a24a",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": []
+    },
+    {
+      "trial_id": "forward100-03",
+      "direction": "forward",
+      "capture": "interface-20261115-164932Z",
+      "start_nominal_mm": 0,
+      "endpoint_approx_mm": 100,
+      "signed_reference_approx_mm": 100,
+      "reference_qualifier": "approximately; user said 100mm左右",
+      "user_observation": "100mm左右，无其他问题",
+      "condition_confirmation": "No other problems reported in reply to paper movement/yaw/slip/cable question; not an independent measurement of zero slip or heading",
+      "conditions_confirmation_pending": false,
+      "complete_rows": 5999,
+      "counts": {
+        "left_count": {
+          "first": 1069,
+          "last": 1416,
+          "net_counts": 347,
+          "positive_counts": 349,
+          "negative_counts": -2,
+          "absolute_counts": 351,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 1159,
+          "last": 1495,
+          "net_counts": 336,
+          "positive_counts": 339,
+          "negative_counts": -3,
+          "absolute_counts": 342,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "offline_x_mm": {
+        "r16": 95.80194042591576,
+        "r16_85": 100.88965884040779
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": -4.19805957408424,
+        "r16_85": 0.8896588404077903
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -4.19805957408424,
+        "r16_85": 0.8896588404077903
+      },
+      "analysis_sha256": "81e61d43c2d375b659ecb6bc8a738cc9857abcda7b9478d861d7ca5508f4274e",
+      "context_sha256": "7930a9749d5b2dfb9b5fc3069da5e69c74d78a568d7c425a4cd0878228d2b07c",
+      "raw_sha256": "fca295740b63dc775d9f000fd3fc1bd2198a785953069c4e0944edba2f5e5da7",
+      "analyzer_sha256": "54073231262540debdea86c2ee631dde24ef12194c71a02c3c6f92a6de52a24a",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": []
+    },
+    {
+      "trial_id": "forward100-04",
+      "direction": "forward",
+      "capture": "interface-20261115-165117Z",
+      "start_nominal_mm": 0,
+      "endpoint_approx_mm": 100,
+      "signed_reference_approx_mm": 100,
+      "reference_qualifier": "approximately; user said 依旧为100mm左右",
+      "user_observation": "依旧为100mm左右",
+      "condition_confirmation": "User confirmed the other conditions normal in reply to explicit paper-still/no-visible-yaw-or-slip/cable-slack question; not an independent measurement of zero slip or heading",
+      "conditions_confirmation_pending": false,
+      "complete_rows": 5998,
+      "counts": {
+        "left_count": {
+          "first": 1416,
+          "last": 1752,
+          "net_counts": 336,
+          "positive_counts": 338,
+          "negative_counts": -2,
+          "absolute_counts": 340,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 1495,
+          "last": 1837,
+          "net_counts": 342,
+          "positive_counts": 342,
+          "negative_counts": 0,
+          "absolute_counts": 342,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "offline_x_mm": {
+        "r16": 95.10394675669319,
+        "r16_85": 100.15498052759068
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": -4.89605324330681,
+        "r16_85": 0.1549805275906806
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -4.89605324330681,
+        "r16_85": 0.1549805275906806
+      },
+      "analysis_sha256": "71dddef7a45cef165b3700141dcebee2a26618375f9f6047491768e4f3176133",
+      "context_sha256": "6932a7b549c9957917e3d5dadbac9b37c757ffe0aa41ac98e3d24f79d77ad314",
+      "raw_sha256": "ecbe98528f122be7365be9b87e874f262455cad74b6f8c8e745e40fe2cd3c310",
+      "analyzer_sha256": "54073231262540debdea86c2ee631dde24ef12194c71a02c3c6f92a6de52a24a",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": []
+    },
+    {
+      "trial_id": "forward100-05",
+      "direction": "forward",
+      "capture": "interface-20261115-165303Z",
+      "start_nominal_mm": 0,
+      "endpoint_approx_mm": 100,
+      "signed_reference_approx_mm": 100,
+      "reference_qualifier": "approximately; user said 100mm左右",
+      "user_observation": "100mm左右，无其他异常",
+      "condition_confirmation": "No other abnormalities reported in reply to paper movement/yaw/slip/cable question; not an independent measurement of zero slip or heading",
+      "conditions_confirmation_pending": false,
+      "complete_rows": 5997,
+      "counts": {
+        "left_count": {
+          "first": 1752,
+          "last": 2096,
+          "net_counts": 344,
+          "positive_counts": 345,
+          "negative_counts": -1,
+          "absolute_counts": 346,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 1843,
+          "last": 2183,
+          "net_counts": 340,
+          "positive_counts": 340,
+          "negative_counts": 0,
+          "absolute_counts": 340,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "offline_x_mm": {
+        "r16": 95.94528570574614,
+        "r16_85": 101.04097037023762
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": -4.054714294253856,
+        "r16_85": 1.0409703702376163
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -4.054714294253856,
+        "r16_85": 1.0409703702376163
+      },
+      "analysis_sha256": "e298ca4e0a9ab4a8b943b0f95b4fd0a4eaa17c63bd755c44080dc052414e5d1b",
+      "context_sha256": "adb0cb9ed87660c86b623eeac0f9eba018c8d8707e3079608ba8556c050dce2e",
+      "raw_sha256": "b9194efc36d8c1eb0f912c63fd691cdbd16464201768754fe8b99a30cd7fe5cc",
+      "analyzer_sha256": "2e40423d55672414171d2bbad6a1eec9382ed187e46c48ee22c1d04d068a8ac7",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": []
+    },
+    {
+      "trial_id": "reverse100-01",
+      "direction": "reverse",
+      "capture": "interface-20261115-165529Z",
+      "start_nominal_mm": 100,
+      "endpoint_approx_mm": -2,
+      "signed_reference_approx_mm": -102,
+      "reference_qualifier": "approximately; clarified as about2 mm beyond zero",
+      "user_observation": "后退102mm左右",
+      "condition_confirmation": "Other conditions normal in reply to the paper/yaw/slip/cable question; no independent zero-slip or heading measurement",
+      "conditions_confirmation_pending": false,
+      "complete_rows": 5997,
+      "counts": {
+        "left_count": {
+          "first": 2094,
+          "last": 1744,
+          "net_counts": -350,
+          "positive_counts": 1,
+          "negative_counts": -351,
+          "absolute_counts": 352,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 2184,
+          "last": 1839,
+          "net_counts": -345,
+          "positive_counts": 2,
+          "negative_counts": -347,
+          "absolute_counts": 349,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "offline_x_mm": {
+        "r16": -97.49830160716617,
+        "r16_85": -102.67762034239512
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": 4.5016983928338306,
+        "r16_85": -0.6776203423951159
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -4.5016983928338306,
+        "r16_85": 0.6776203423951159
+      },
+      "analysis_sha256": "6a60624b2725324245525c98265fe2edbccd40ab63899c7a88245a68650e51a4",
+      "context_sha256": "ed18d0d6929c7a36bd22fa63abebc5148c075086825199cc2054f2de78b8d2a8",
+      "raw_sha256": "eaada2d3f93533a6e656ea79c40f1a3e052df7fb5cb9b229534f2d6dd6a3cf63",
+      "analyzer_sha256": "2e40423d55672414171d2bbad6a1eec9382ed187e46c48ee22c1d04d068a8ac7",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": [
+        "Less than 1 second observed unchanged counts at one endpoint; inspect placement/capture timing."
+      ]
+    },
+    {
+      "trial_id": "reverse100-02",
+      "direction": "reverse",
+      "capture": "interface-20261115-165756Z",
+      "start_nominal_mm": 100,
+      "endpoint_approx_mm": 0,
+      "signed_reference_approx_mm": -100,
+      "reference_qualifier": "approximately; endpoint near zero inferred from explicitly confirmed approximately100 mm backward travel",
+      "user_observation": "100mm左右",
+      "condition_confirmation": "Other conditions confirmed normal in the clarification; no independent zero-slip or heading measurement",
+      "conditions_confirmation_pending": false,
+      "complete_rows": 5996,
+      "counts": {
+        "left_count": {
+          "first": 1742,
+          "last": 1398,
+          "net_counts": -344,
+          "positive_counts": 2,
+          "negative_counts": -346,
+          "absolute_counts": 348,
+          "largest_abs_sample_increment": 3
+        },
+        "right_count": {
+          "first": 1837,
+          "last": 1502,
+          "net_counts": -335,
+          "positive_counts": 0,
+          "negative_counts": -335,
+          "absolute_counts": 335,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "offline_x_mm": {
+        "r16": -95.23147935159182,
+        "r16_85": -100.2878231592333
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": 4.768520648408185,
+        "r16_85": -0.28782315923329804
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -4.768520648408185,
+        "r16_85": 0.28782315923329804
+      },
+      "analysis_sha256": "d1dfac0079e24879923297359cd07cd0115727fd2ac1f4609217f3930a17dc2c",
+      "context_sha256": "7d5a838c325178ce0a9be3382a05cc2dfed8718f5146bce39bece6de645e4f24",
+      "raw_sha256": "eee4722a4d88ba65709d1a2581ba7421f59e3af426974c9ca3873189ff818a4a",
+      "analyzer_sha256": "2e40423d55672414171d2bbad6a1eec9382ed187e46c48ee22c1d04d068a8ac7",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": []
+    },
+    {
+      "trial_id": "reverse100-03",
+      "direction": "reverse",
+      "capture": "interface-20261115-170100Z",
+      "start_nominal_mm": 100,
+      "endpoint_approx_mm": 0,
+      "signed_reference_approx_mm": -100,
+      "reference_qualifier": "approximately; inferred from reported actual backward travel approximately100 mm",
+      "user_observation": "100mm左右",
+      "condition_confirmation": "Other conditions normal confirmed separately; no independent zero-slip or heading measurement",
+      "conditions_confirmation_pending": false,
+      "complete_rows": 5999,
+      "counts": {
+        "left_count": {
+          "first": 1379,
+          "last": 1044,
+          "net_counts": -335,
+          "positive_counts": 6,
+          "negative_counts": -341,
+          "absolute_counts": 347,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 1503,
+          "last": 1153,
+          "net_counts": -350,
+          "positive_counts": 2,
+          "negative_counts": -352,
+          "absolute_counts": 354,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "offline_x_mm": {
+        "r16": -96.09002927883776,
+        "r16_85": -101.19391510261357
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": 3.9099707211622388,
+        "r16_85": -1.1939151026135733
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -3.9099707211622388,
+        "r16_85": 1.1939151026135733
+      },
+      "analysis_sha256": "fd82c485ae3de0230e047994c6e1a9f72d4d3dd34fe5d21413ca6769a1002676",
+      "context_sha256": "fee5098649f3edb18fe0d224bbd07694f8ca356a893c0af634a93a53cb868ea9",
+      "raw_sha256": "111fb594a6aa999407c362c27a6ece5ada0f053a8c4179ec905d5538124b461a",
+      "analyzer_sha256": "2e40423d55672414171d2bbad6a1eec9382ed187e46c48ee22c1d04d068a8ac7",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": []
+    },
+    {
+      "trial_id": "reverse100-04",
+      "direction": "reverse",
+      "capture": "interface-20261115-170308Z",
+      "start_nominal_mm": 100,
+      "endpoint_approx_mm": 0,
+      "signed_reference_approx_mm": -100,
+      "reference_qualifier": "approximately; inferred from corrected reported backward travel approximately100 mm",
+      "user_observation": "100mm做偶遇",
+      "condition_confirmation": "Other conditions normal confirmed separately; no independent zero-slip or heading measurement",
+      "conditions_confirmation_pending": false,
+      "complete_rows": 6002,
+      "counts": {
+        "left_count": {
+          "first": 1044,
+          "last": 709,
+          "net_counts": -335,
+          "positive_counts": 0,
+          "negative_counts": -335,
+          "absolute_counts": 335,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 1153,
+          "last": 809,
+          "net_counts": -344,
+          "positive_counts": 0,
+          "negative_counts": -344,
+          "absolute_counts": 344,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "offline_x_mm": {
+        "r16": -95.2021982204786,
+        "r16_85": -100.25362373112705
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": 4.797801779521393,
+        "r16_85": -0.2536237311270497
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -4.797801779521393,
+        "r16_85": 0.2536237311270497
+      },
+      "analysis_sha256": "dcb4452f2890e953ed2d3c29d7d11612b834b80839a81ba6dec266f2242c8fed",
+      "context_sha256": "31ecdbe6dfe3215ae8f30ee52af5efa8c1508c0bf0d04d816b38a0f44fe7903a",
+      "raw_sha256": "3be754ef639abfd36665ed02375cbfc3496a656efdb766ec13abfb2b1760c764",
+      "analyzer_sha256": "2e40423d55672414171d2bbad6a1eec9382ed187e46c48ee22c1d04d068a8ac7",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": []
+    },
+    {
+      "trial_id": "reverse100-05",
+      "direction": "reverse",
+      "capture": "interface-20261115-170551Z",
+      "start_nominal_mm": 100,
+      "endpoint_approx_mm": 0,
+      "signed_reference_approx_mm": -100,
+      "reference_qualifier": "approximately; inferred from reported actual backward travel approximately100 mm",
+      "user_observation": "100mm左右",
+      "condition_confirmation": "User confirms final reverse trial other conditions normal in response to paper movement/visible yaw or slip/cable slack question; not a quantitative zero-slip or heading measurement",
+      "conditions_confirmation_pending": false,
+      "complete_rows": 5999,
+      "counts": {
+        "left_count": {
+          "first": 708,
+          "last": 369,
+          "net_counts": -339,
+          "positive_counts": 0,
+          "negative_counts": -339,
+          "absolute_counts": 339,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 806,
+          "last": 462,
+          "net_counts": -344,
+          "positive_counts": 1,
+          "negative_counts": -345,
+          "absolute_counts": 346,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "offline_x_mm": {
+        "r16": -95.80994041681497,
+        "r16_85": -100.899002658656
+      },
+      "signed_residual_x_minus_reference_mm": {
+        "r16": 4.1900595831850325,
+        "r16_85": -0.899002658656002
+      },
+      "direction_normalized_residual_mm": {
+        "r16": -4.1900595831850325,
+        "r16_85": 0.899002658656002
+      },
+      "analysis_sha256": "a130c13c0cec228856c618f55117c68fa33cb01dedc02b6f1cd54588f76fe66c",
+      "context_sha256": "9671713db61bbe8f62fa6b1de4bbe5c2ae23a9c945acc81c875c29ecbc759faa",
+      "raw_sha256": "1ee0bdb9c0093e97dbb59849adb97e2fe3df5baa960fb5d7b1fa3b624f8bc894",
+      "analyzer_sha256": "2e40423d55672414171d2bbad6a1eec9382ed187e46c48ee22c1d04d068a8ac7",
+      "telemetry_status": "PASS_PASSIVE_TELEMETRY",
+      "analyzer_notes": [],
+      "condition_confirmation_user_reply": "最后一次其余正常；角度图已铺平固定，小车电池关闭",
+      "context_supplement": "interface-20261115-170551Z/trial-context-supplement-20261116.json",
+      "context_supplement_sha256": "207e9330af7ecc5ddcca3362c7a16154abcc9e59a3f124a6f618ed76bfa7f799"
+    }
+  ],
+  "per_direction": {
+    "forward": {
+      "n": 5,
+      "signed_reference_approx_mm": [
+        103,
+        100,
+        100,
+        100,
+        100
+      ],
+      "models": {
+        "r16": {
+          "signed_residual_x_minus_reference": {
+            "n": 5,
+            "mean_mm": -4.877707987973508,
+            "median_mm": -4.19805957408424,
+            "sample_sd_mm": 2.2288140509669025,
+            "rmse_mm": 5.269357159556616,
+            "mae_mm": 4.877707987973508,
+            "min_mm": -8.588804256993924,
+            "max_mm": -2.6509085712287117
+          },
+          "direction_normalized_residual": {
+            "n": 5,
+            "mean_mm": -4.877707987973508,
+            "median_mm": -4.19805957408424,
+            "sample_sd_mm": 2.2288140509669025,
+            "rmse_mm": 5.269357159556616,
+            "mae_mm": 4.877707987973508,
+            "min_mm": -8.588804256993924,
+            "max_mm": -2.6509085712287117
+          }
+        },
+        "r16_85": {
+          "signed_residual_x_minus_reference": {
+            "n": 5,
+            "mean_mm": 0.20629880273078527,
+            "median_mm": 0.8896588404077903,
+            "sample_sd_mm": 2.280594277711674,
+            "rmse_mm": 2.050231061035107,
+            "mae_mm": 1.6357285588158703,
+            "min_mm": -3.5735743902127126,
+            "max_mm": 2.5194586656305518
+          },
+          "direction_normalized_residual": {
+            "n": 5,
+            "mean_mm": 0.20629880273078527,
+            "median_mm": 0.8896588404077903,
+            "sample_sd_mm": 2.280594277711674,
+            "rmse_mm": 2.050231061035107,
+            "mae_mm": 1.6357285588158703,
+            "min_mm": -3.5735743902127126,
+            "max_mm": 2.5194586656305518
+          }
+        }
+      }
+    },
+    "reverse": {
+      "n": 5,
+      "signed_reference_approx_mm": [
+        -102,
+        -100,
+        -100,
+        -100,
+        -100
+      ],
+      "models": {
+        "r16": {
+          "signed_residual_x_minus_reference": {
+            "n": 5,
+            "mean_mm": 4.433610225022136,
+            "median_mm": 4.5016983928338306,
+            "sample_sd_mm": 0.38175637643629,
+            "rmse_mm": 4.446739251651782,
+            "mae_mm": 4.433610225022136,
+            "min_mm": 3.9099707211622388,
+            "max_mm": 4.797801779521393
+          },
+          "direction_normalized_residual": {
+            "n": 5,
+            "mean_mm": -4.433610225022136,
+            "median_mm": -4.5016983928338306,
+            "sample_sd_mm": 0.38175637643629,
+            "rmse_mm": 4.446739251651782,
+            "mae_mm": 4.433610225022136,
+            "min_mm": -4.797801779521393,
+            "max_mm": -3.9099707211622388
+          }
+        },
+        "r16_85": {
+          "signed_residual_x_minus_reference": {
+            "n": 5,
+            "mean_mm": -0.6623969988050078,
+            "median_mm": -0.6776203423951159,
+            "sample_sd_mm": 0.40191001132077075,
+            "rmse_mm": 0.7536545029294067,
+            "mae_mm": 0.6623969988050078,
+            "min_mm": -1.1939151026135733,
+            "max_mm": -0.2536237311270497
+          },
+          "direction_normalized_residual": {
+            "n": 5,
+            "mean_mm": 0.6623969988050078,
+            "median_mm": 0.6776203423951159,
+            "sample_sd_mm": 0.40191001132077075,
+            "rmse_mm": 0.7536545029294067,
+            "mae_mm": 0.6623969988050078,
+            "min_mm": 0.2536237311270497,
+            "max_mm": 1.1939151026135733
+          }
+        }
+      }
+    }
+  },
+  "pooled_direction_normalized": {
+    "r16": {
+      "n": 10,
+      "mean_mm": -4.655659106497822,
+      "median_mm": -4.3498789834590355,
+      "sample_sd_mm": 1.5255766515064642,
+      "rmse_mm": 4.875428947649182,
+      "mae_mm": 4.655659106497822,
+      "min_mm": -8.588804256993924,
+      "max_mm": -2.6509085712287117
+    },
+    "r16_85": {
+      "n": 10,
+      "mean_mm": 0.43434790076789653,
+      "median_mm": 0.7836395914014531,
+      "sample_sd_mm": 1.5624280100066397,
+      "rmse_mm": 1.5445780189778229,
+      "mae_mm": 1.149062778810439,
+      "min_mm": -3.5735743902127126,
+      "max_mm": 2.5194586656305518
+    }
+  },
+  "all_ten_absolute_residuals_smaller_at_r16_85": true,
+  "total_complete_rows": 59985,
+  "new_distance_conditions_planned": false,
+  "cancelled_50mm_conditions_reinstated": false,
+  "interpretation": "Bias/RMSE comparison is conditional on approximate references. Do not infer physical tyre radius, unique discrepancy cause or improved repeatability from reduced residual magnitude.",
+  "plot": "bidirectional100-error-comparison.png",
+  "summary_script_sha256": "f210d5aa38d10d072f204d0a581706641117a6c7968b2faf0e8f6c2ee98e0b42",
+  "all_physical_conditions_confirmed_note": "Qualitative user observations confirmed for all10; no independent quantitative physical heading/slip measurement",
+  "finalization": {
+    "prior_summary": "bidirectional100-summary.json",
+    "prior_summary_sha256": "5c103cb3c08d27c701e35d5de9c406fe8c8e6ae48fc35fb5d7ac32e2d668601f",
+    "supplement": "interface-20261115-170551Z/trial-context-supplement-20261116.json",
+    "supplement_sha256": "207e9330af7ecc5ddcca3362c7a16154abcc9e59a3f124a6f618ed76bfa7f799",
+    "reason": "Late physical-condition confirmation only",
+    "numerical_results_changed": false,
+    "plot_regenerated": false,
+    "all_personal_experiments_complete": false
+  }
+}

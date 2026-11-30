@@ -53,6 +53,10 @@ add_executable(tree2_feasibility_tests tests/tree2_feasibility_tests.cpp)
 target_link_libraries(tree2_feasibility_tests PRIVATE tree_adapters)
 add_test(NAME tree2_feasibility COMMAND tree2_feasibility_tests)
 
+add_executable(tree1_feedback_tests tests/tree1_feedback_tests.cpp)
+target_link_libraries(tree1_feedback_tests PRIVATE tree_adapters)
+add_test(NAME tree1_heading_feedback COMMAND tree1_feedback_tests)
+
 add_executable(route_command_tests tests/route_command_tests.cpp)
 target_link_libraries(route_command_tests PRIVATE tree_adapters)
 add_test(NAME route_commands COMMAND route_command_tests)

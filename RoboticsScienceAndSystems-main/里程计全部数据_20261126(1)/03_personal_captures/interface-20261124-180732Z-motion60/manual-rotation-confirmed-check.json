@@ -1,0 +1,427 @@
+{
+  "telemetry_continuous": true,
+  "rows": 5997,
+  "sample_classes": {
+    "VALID": 5874,
+    "CLEAN_NOT_READY": 123,
+    "INVALID_HEALTH_OR_CONFIG": 0,
+    "INVALID_FLAGS": 0
+  },
+  "gyro_raw_XYZ_statistics": {
+    "x": {
+      "raw_LSB": {
+        "n": 5874,
+        "mean": 603.0491998638066,
+        "sd_sample": 19.913634319562924,
+        "min": 389,
+        "max": 771,
+        "median": 602.0
+      },
+      "uncorrected_dps": {
+        "n": 5874,
+        "mean": 5.276680498808308,
+        "sd_sample": 0.17424430029617557,
+        "min": 3.4037500000000005,
+        "max": 6.746250000000001,
+        "median": 5.2675
+      }
+    },
+    "y": {
+      "raw_LSB": {
+        "n": 5874,
+        "mean": -691.3586993530814,
+        "sd_sample": 515.2875714829391,
+        "min": -10749,
+        "max": 4544,
+        "median": -705.0
+      },
+      "uncorrected_dps": {
+        "n": 5874,
+        "mean": -6.049388619339463,
+        "sd_sample": 4.508766250475718,
+        "min": -94.05375000000001,
+        "max": 39.760000000000005,
+        "median": -6.16875
+      }
+    },
+    "z": {
+      "raw_LSB": {
+        "n": 5874,
+        "mean": -96.9952332311883,
+        "sd_sample": 833.2175184042529,
+        "min": -1707,
+        "max": 4454,
+        "median": -438.0
+      },
+      "uncorrected_dps": {
+        "n": 5874,
+        "mean": -0.8487082907728976,
+        "sd_sample": 7.290653286037214,
+        "min": -14.936250000000001,
+        "max": 38.972500000000004,
+        "median": -3.8325000000000005
+      }
+    }
+  },
+  "gyro_integrated_valid_span_us": 59989982,
+  "gyro_segments": [
+    {
+      "index": 0,
+      "epoch": 0,
+      "start_us": 2003449908,
+      "end_us": 2063439890,
+      "duration_us": 59989982,
+      "raw_integral_deg": -50.50887775500026,
+      "corrected_integral_deg": 195.35216940816608
+    }
+  ],
+  "integration_breaks": [],
+  "covered_clean_NOT_READY_gaps": 123,
+  "native_XYZ_uncorrected_integral_sum_deg": {
+    "x": 316.5570737262507,
+    "y": -362.74081473875106,
+    "z": -50.508877755000256
+  },
+  "native_XYZ_integrals_by_segment_deg": {
+    "0": {
+      "x": 316.5570737262507,
+      "y": -362.74081473875106,
+      "z": -50.508877755000256
+    }
+  },
+  "fixed_Z_bias_corrected_integral_sum_deg": 195.35216940816608,
+  "fixed_Z_bias_dps": -4.098368410298325,
+  "encoder_endpoints": {
+    "available": true,
+    "first_sequence": 200243,
+    "last_sequence": 206239,
+    "first_t0_us": 2003446329,
+    "last_t0_us": 2063436321,
+    "left": {
+      "first": -7,
+      "last": -462,
+      "endpoint_net_counts": -455,
+      "sum_modular_adjacent_deltas": -455,
+      "positive_counts": 1,
+      "negative_counts": -456,
+      "absolute_counts": 457,
+      "largest_abs_adjacent_step": 3
+    },
+    "right": {
+      "first": 51,
+      "last": 519,
+      "endpoint_net_counts": 468,
+      "sum_modular_adjacent_deltas": 468,
+      "positive_counts": 474,
+      "negative_counts": -6,
+      "absolute_counts": 480,
+      "largest_abs_adjacent_step": 2
+    },
+    "caution": "Cumulative endpoints assume no hidden bottom counter reset; endpoints can be descriptive despite missing intermediate rows. No source timestamp proves bottom freshness."
+  },
+  "fixed_geometry_comparison": {
+    "16.0": {
+      "radius_mm": 16.0,
+      "mm_per_count": 0.2805776302396689,
+      "left_distance_mm": -127.66282175904936,
+      "right_distance_mm": 131.31033095216506,
+      "right_minus_left_mm": 258.9731527112144,
+      "wheelbase_mm_fixed": 90.0,
+      "whole_capture_encoder_yaw_rad": 2.877479474569049,
+      "whole_capture_encoder_yaw_deg": 164.86742952832822,
+      "conditional_individual_B_mm": 82.43371476416411,
+      "B_reference_deg": 180
+    },
+    "16.85": {
+      "radius_mm": 16.85,
+      "mm_per_count": 0.29548331684615137,
+      "left_distance_mm": -134.44490916499888,
+      "right_distance_mm": 138.28619228399884,
+      "right_minus_left_mm": 272.7311014489977,
+      "wheelbase_mm_fixed": 90.0,
+      "whole_capture_encoder_yaw_rad": 3.03034557165553,
+      "whole_capture_encoder_yaw_deg": 173.62601172202065,
+      "conditional_individual_B_mm": 86.81300586101034,
+      "B_reference_deg": 180
+    }
+  },
+  "primary_comparison_radius_mm": 16.85,
+  "first_2_seconds": {
+    "requested_window_seconds": 2,
+    "rows": 200,
+    "gyro_valid_rows": 197,
+    "actual_host_span_us": 1991006,
+    "all_rows_healthy": true,
+    "encoder": {
+      "available": true,
+      "first_sequence": 200243,
+      "last_sequence": 200442,
+      "first_t0_us": 2003446329,
+      "last_t0_us": 2005437335,
+      "left": {
+        "first": -7,
+        "last": -7,
+        "endpoint_net_counts": 0,
+        "sum_modular_adjacent_deltas": 0,
+        "positive_counts": 0,
+        "negative_counts": 0,
+        "absolute_counts": 0,
+        "largest_abs_adjacent_step": 0
+      },
+      "right": {
+        "first": 51,
+        "last": 51,
+        "endpoint_net_counts": 0,
+        "sum_modular_adjacent_deltas": 0,
+        "positive_counts": 0,
+        "negative_counts": 0,
+        "absolute_counts": 0,
+        "largest_abs_adjacent_step": 0
+      },
+      "caution": "Cumulative endpoints assume no hidden bottom counter reset; endpoints can be descriptive despite missing intermediate rows. No source timestamp proves bottom freshness."
+    },
+    "encoder_counts_constant": true,
+    "raw_Z_LSB": {
+      "n": 197,
+      "mean": -454.994923857868,
+      "sd_sample": 83.32261480154486,
+      "min": -959,
+      "max": -176,
+      "median": -440
+    },
+    "raw_Z_dps": {
+      "n": 197,
+      "mean": -3.9812055837563456,
+      "sd_sample": 0.7290728795135175,
+      "min": -8.391250000000001,
+      "max": -1.54,
+      "median": -3.8500000000000005
+    },
+    "fixed_bias_corrected_Z_dps": {
+      "n": 197,
+      "mean": 0.11716282654197932,
+      "sd_sample": 0.7290728795135175,
+      "min": -4.292881589701676,
+      "max": 2.558368410298325,
+      "median": 0.24836841029832435
+    },
+    "meaning": "Observed encoder stability and gyro statistics; not independent proof of zero physical angular velocity."
+  },
+  "last_2_seconds": {
+    "requested_window_seconds": 2,
+    "rows": 200,
+    "gyro_valid_rows": 191,
+    "actual_host_span_us": 1990985,
+    "all_rows_healthy": true,
+    "encoder": {
+      "available": true,
+      "first_sequence": 206040,
+      "last_sequence": 206239,
+      "first_t0_us": 2061445336,
+      "last_t0_us": 2063436321,
+      "left": {
+        "first": -462,
+        "last": -462,
+        "endpoint_net_counts": 0,
+        "sum_modular_adjacent_deltas": 0,
+        "positive_counts": 0,
+        "negative_counts": 0,
+        "absolute_counts": 0,
+        "largest_abs_adjacent_step": 0
+      },
+      "right": {
+        "first": 519,
+        "last": 519,
+        "endpoint_net_counts": 0,
+        "sum_modular_adjacent_deltas": 0,
+        "positive_counts": 0,
+        "negative_counts": 0,
+        "absolute_counts": 0,
+        "largest_abs_adjacent_step": 0
+      },
+      "caution": "Cumulative endpoints assume no hidden bottom counter reset; endpoints can be descriptive despite missing intermediate rows. No source timestamp proves bottom freshness."
+    },
+    "encoder_counts_constant": true,
+    "raw_Z_LSB": {
+      "n": 191,
+      "mean": -441.5235602094241,
+      "sd_sample": 7.382641083207351,
+      "min": -458,
+      "max": -425,
+      "median": -441
+    },
+    "raw_Z_dps": {
+      "n": 191,
+      "mean": -3.863331151832461,
+      "sd_sample": 0.06459810947806433,
+      "min": -4.0075,
+      "max": -3.7187500000000004,
+      "median": -3.8587500000000006
+    },
+    "fixed_bias_corrected_Z_dps": {
+      "n": 191,
+      "mean": 0.2350372584658638,
+      "sd_sample": 0.06459810947806433,
+      "min": 0.0908684102983246,
+      "max": 0.37961841029832444,
+      "median": 0.2396184102983243
+    },
+    "meaning": "Observed encoder stability and gyro statistics; not independent proof of zero physical angular velocity."
+  },
+  "gyro_saturated_raw_axis_values": 0,
+  "integration_method": "Previous VALID Z rate times actual gyro-poll-end dt; bias held constant. Only clean fully accounted NOT_READY gaps <=30ms are bridged. No bridging across health/sequence/raw-line/epoch issues or a >15ms adjacent host-poll gap.",
+  "angle_convention": "Encoder yaw=(dR-dL)/B; all angles signed and unwrapped, no modulo/pi/absolute-value reduction. Gyro is native sensor frame; no per-trial sign flip.",
+  "trial_id": "turn-held_out-ccw01",
+  "role": "held_out",
+  "planned_reference_angle_deg": 180,
+  "reference_used_for_conditional_B_deg": 180,
+  "context": {
+    "trial_id": "turn-held_out-ccw01",
+    "role": "held_out",
+    "reference_angle_deg": 180,
+    "reference_start_heading_deg": 0,
+    "reference_end_heading_deg": 180,
+    "direction": "counterclockwise viewed from above",
+    "role_assigned_before_capture": true,
+    "assigned_utc": "2026-11-24T18:07:20.304093+00:00",
+    "boot_context": "RSS_LED_ZERO_20261125_postflash",
+    "bias_manifest": "../interface-20261124-173556Z/stationary-CAL01-bias.json",
+    "battery_off": true,
+    "physical_outcome": {
+      "status": "pending"
+    },
+    "geometry": {
+      "radius_mm": 16.85,
+      "cpr": 358.3,
+      "wheel_separation_mm": 90
+    },
+    "purpose": [
+      "held-out wheelbase validation",
+      "fixed-bias gyro comparison; no per-trial sign fitting"
+    ],
+    "independent_angle_reference": "Printed cardinal axes, two-point longitudinal chassis alignment; uncalibrated precision",
+    "gyro_yaw_relation": "First CCW turn supports native positive Z with positive CCW yaw; opposite turn consistent. This is not a quantified scale/absolute-accuracy verification.",
+    "attempt": 3,
+    "session_id": "heldout-20261125",
+    "bias_manifest_sha256": "6103631040248ABC0B2341FF4D7C016E40BBFEFDE7E537C452AD1AE24231B5A1",
+    "original_preassignment": {
+      "file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\individual-completion-20261116\\turn-held_out-ccw01-context.json",
+      "sha256": "6BA394B1615C11D80D92AD9B40C87F714F3EFE41321E1CC3CC695793A5228E0A",
+      "role_angle_geometry_preserved": true,
+      "assigned_utc": "2026-11-15T17:47:20.355467+00:00"
+    },
+    "candidate_manifest_sha256": "870F18F8E7350FA629510910051E1A36F9656365A56CC6AF24AC381DE37A7BD9",
+    "frozen_candidate_wheelbase_mm": 86.88825006977393,
+    "start_readiness_policy": "Requires prior record endpoint confirmation or separate readiness before capture; this preassigned file is not a readiness report.",
+    "current_surface": "Fixed printed paper; supporting surface for this session not independently recorded",
+    "timing_protocol": {
+      "multiple_turns": "flag for review; never recenter on a later event",
+      "no_event_timeout_s": 120,
+      "reference": "Start at approximate printed 0 degrees, pass upper 90-degree direction, end facing approximate 180 degrees; sign viewed from above.",
+      "name": "chat-first-encoder-motion-60-v1",
+      "earliest_event": "First healthy frame at least 4 counts from initial baseline on either wheel, no direction or angle selection",
+      "fixed_device_time_span_relative_to_event_s": [
+        -5,
+        55
+      ],
+      "parent_raw": "preserve all",
+      "initial_stationary_s": 5
+    },
+    "sequence_in_session": 1,
+    "prior_attempt": {
+      "capture": "interface-20261124-180600Z",
+      "reason": "No GO issued, no trial turn requested or reported; initial five-second stability gate failed.",
+      "qualified_held_out_input": false,
+      "context_sha256": "F46771719C77B45AA2D73D4BC2785231BA5ECEDB491D33E92BDFE1F0559967E1"
+    }
+  },
+  "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+  "preassigned_timestamp_verified": true,
+  "telemetry_accepted": true,
+  "physical_outcome": {
+    "status": "confirmed",
+    "actual_angle_deg": 180,
+    "reference_start_deg": 0,
+    "reference_end_deg": 180,
+    "reference_precision": "approximate printed axes, uncertainty unquantified",
+    "independent_alignment_confirmed": true,
+    "conditions_acceptable": true,
+    "no_reset_or_power_cycle": true,
+    "no_reset_basis": "No interruption reported; epoch and sequence checked independently",
+    "exact": "到约180°并已松手，两轮、纸和线正常",
+    "centre_translation_observed": null
+  },
+  "qualified_fit_input": false,
+  "qualified_held_out_input": true,
+  "cross_capture_context": {
+    "same_declared_boot_context": true,
+    "host_capture_after_CAL": true,
+    "start_after_CAL_seconds": 1896.072545,
+    "forward_row_sequence_mod32": true,
+    "sequence_delta_from_CAL_last": 194723,
+    "first_t0_raw_us": 2003446329,
+    "CAL_last_t0_unwrapped_us": 55242333,
+    "raw_t0_less_than_CAL_is_NOT_reset_test": true,
+    "risk": "No records between captures prove uninterrupted boot. UTC order plus modular sequence and operator boot context are consistency checks, not proof. micros wraps ~71.6min; first wrap count and exact gyro-init/thermal age are unknown."
+  },
+  "decoding": {
+    "rows": 5997,
+    "epochs": 1,
+    "metadata": [],
+    "events": [],
+    "rejected_fragments": [
+      {
+        "line": 1,
+        "reason": "unanchored_first_line",
+        "raw_hex": "30303033306533322c37373661303332612c303163322c303163332c306333382c66666666666666392c30303030303033332c303236342c666433312c666533642c33662c30362c303030302c303030302c303030302c303030300a"
+      }
+    ],
+    "sensor_updates_missed": "UNKNOWN: no FIFO, hardware sample sequence, or source timestamp",
+    "time_limitation": "Unwrapped only within continuous capture epochs; gaps >=2^31 us ambiguous; first wrap count unknown",
+    "physical_validation": false,
+    "invalid_raw_values_are_placeholders": true
+  },
+  "raw_sha256": "ED65E352C364882C0669A34F5F1D673E3AFCE0E7FCE072CE1AE35B321E9F715D",
+  "context_sha256": "125A0461AE363B41A906D610C5F099716054F715CB2BFE1AFD8C6ACA9405E044",
+  "frozen_bias_manifest_sha256": "6103631040248ABC0B2341FF4D7C016E40BBFEFDE7E537C452AD1AE24231B5A1",
+  "dependency_sha256": {
+    "analysis": "51140B0A4E59070A9B964519B2862C4D19606ADD8919364960503703433B81BD",
+    "decoder": "7C0D1F42748B8CA4888CEB6574995A40D5AD79310021B533FB38E16E8C451401",
+    "rotation_core": "A0E600F7747796E54BAC6DCD122A5300C518F8E15C7FC4CE250941F3F47CDAD8",
+    "calibration_entry": "AFF7004E7924B1B1E677E6AD51B28B5274D56D10E8CCEEE67F250415D32C0638",
+    "rotation_entry": "777145C8C0698AECB4258F54CB792574A19EF5CE81E6D52CF24EAC2E61EBB46D",
+    "source_inventory": "C01CA761E2F356BCB114E2E5A505CCE15F596A297152E5B2483EE557BE26C049",
+    "sketch/LoggerTransport.h": "8A19F23053401348A7AB488D6963B25EF4E400F03CD66F401F00C8C8D4238D68",
+    "sketch/Odometry_Encoder_Gyro_Logger_LED.ino": "683B219E19E069E6205F68E546FB382963EF37F807DB9E20D8D76F8FFC597FBE"
+  },
+  "firmware_source": {
+    "sketch_dir": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\Odometry_Encoder_Gyro_Logger_LED",
+    "main_ino": "Odometry_Encoder_Gyro_Logger_LED.ino",
+    "firmware_files": [
+      "LoggerTransport.h",
+      "Odometry_Encoder_Gyro_Logger_LED.ino"
+    ],
+    "scope": "Sketch sources and analysis dependencies on disk. Link deployment evidence and board identity separately."
+  },
+  "manual_rotation_analyzer_sha256": "777145C8C0698AECB4258F54CB792574A19EF5CE81E6D52CF24EAC2E61EBB46D",
+  "manual_rotation_core_sha256": "A0E600F7747796E54BAC6DCD122A5300C518F8E15C7FC4CE250941F3F47CDAD8",
+  "observation_sha256": "FEEB93FDE43D83E3D2893566609FFBD831724AD2F6E380F80485018108D54FD7",
+  "recorded_utc": "2026-11-24T18:09:56.835235+00:00",
+  "conditional_native_Z_sign_support": {
+    "eligible_first_positive_90_trial": false,
+    "native_corrected_Z_sign": 1,
+    "interpretation": "Pending first qualified positive-90 physical reference",
+    "mapping_applied": false,
+    "sign_is_not_refitted_per_record": true
+  },
+  "aggregate_B_fit_performed": false,
+  "aggregate_fit_policy": "Preassigned origin-constrained least squares S_R-S_L=B*theta_ref using accepted +/-90 fit observations only; freeze once before +/-180 held-out evaluation. This file supplies one conditional B_i, not an aggregate fit.",
+  "limitations": [
+    "Independent printed-reference alignment must be confirmed before accepting a B_i; angle precision remains unquantified.",
+    "Gyro is not ground truth for wheelbase. Native XYZ raw integrals include their biases; only frozen CAL01 Z bias is subtracted.",
+    "Whole-capture encoder endpoints and valid gyro endpoints may differ slightly in time; quiet margins are separately reported.",
+    "First/last2s count stability is not independent proof of zero true angular velocity.",
+    "A hidden bottom counter reset or gyro bias change cannot be excluded by clean host transport alone.",
+    "No gyro/encoder angle sign flipping, angle wrapping, parameter fitting or firmware write is performed."
+  ]
+}

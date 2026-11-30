@@ -1,0 +1,29 @@
+{
+  "assigned_utc": "2026-11-24T17:31:38.3337081Z",
+  "port": "COM14",
+  "boot_context": "RSS_ENCODER_GYRO_LOGGER_V1-session-20261125",
+  "user_ready": "顶部USB已接、电池关闭、小车放稳，可开始只读检查",
+  "preassignment": [
+    "CAL01 25s",
+    "VAL01 25s"
+  ],
+  "qc": "One clean segment, constant count, matching telemetry, user confirmation; independent validation flags abs fixed-bias integrated yaw greater than 1 degree over planned 25s. If ROM or nonlogger stream, do not fit that span.",
+  "geometry": [
+    16.85,
+    90,
+    358.3
+  ],
+  "previous_fit_qualified": 6,
+  "heldout": 0,
+  "firmware_written": false,
+  "pre_led_probe": {
+    "capture": "interface-20261124-173147Z",
+    "previous_binary_matches_11_16": true,
+    "classification": "STARTUP_ONLY_NO_BIAS",
+    "initial_zero_ack_failure_counter": 1,
+    "startup_header": "RSS_ENCODER_GYRO_LOGGER_V1; OFFLINE_ONLY",
+    "previous_binary_verify": "original-app-verify.log"
+  },
+  "led_request": "同时你是否能让我的小车顶上方片灯亮起",
+  "current_step": "Official M5StampC3 GPIO2 RGB verified; LED variant under separate offline build. Begin calibration after deployment under a new boot context."
+}

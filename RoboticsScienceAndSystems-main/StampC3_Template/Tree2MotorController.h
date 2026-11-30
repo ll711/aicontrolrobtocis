@@ -34,11 +34,23 @@ struct Command {
 
 // Signed integer PWM units in the robot middleware protocol.
 constexpr int PWM_LIMIT = 100;
-// 80/60: PWM set used by the team route reproduction (Path_Reproduction_方向修正).
-// Previous defaults were FORWARD 45 / ROTATE limit 35.
-constexpr double FORWARD_PWM = 80.0;
-constexpr double REVERSE_PWM = 35.0;
-constexpr double ROTATE_PWM_LIMIT = 60.0;
+// PWM set, selectable at build time (platformio env stampc3_pwm45 selects 45/35/35).
+// 80/60: set used by the team route reproduction (Path_Reproduction_方向修正).
+// 45/35 is the only set inside the measured motor range (controldata: 22-46 PWM) and the
+// set the Tree 1 heading-feedback supervisor is validated for; see
+// experiments/tree1_odometry_heading_feedback/FINAL_REPORT.md before a physical test.
+#ifndef TREE2_FORWARD_PWM
+#define TREE2_FORWARD_PWM 80.0
+#endif
+#ifndef TREE2_REVERSE_PWM
+#define TREE2_REVERSE_PWM 35.0
+#endif
+#ifndef TREE2_ROTATE_PWM_LIMIT
+#define TREE2_ROTATE_PWM_LIMIT 60.0
+#endif
+constexpr double FORWARD_PWM = TREE2_FORWARD_PWM;
+constexpr double REVERSE_PWM = TREE2_REVERSE_PWM;
+constexpr double ROTATE_PWM_LIMIT = TREE2_ROTATE_PWM_LIMIT;
 
 enum class Branch : std::uint8_t {
     Invalid = 0, Stop = 1, Rotate = 2, ForwardMeasured = 3, ForwardLegacy = 4, Reverse = 5
@@ -57,6 +69,7 @@ struct Diagnostics {
     float difference = 0;           // final Tree 2 prediction used for mixing
     float speedScale = 1;           // forwardSpeedScale
     double cosScale = 0, distanceScale = 0;
+    double demandScale = 1;         // Tree 1 speed demand (Output::speed_scale), clamped to [0, 1]
     double base = 0;                // average PWM before feasibility
     std::int16_t preLeft = 0, preRight = 0;  // before dead-zone compensation
     tree2_feasibility::Result feasibility{};

@@ -1,0 +1,22 @@
+Offline review, 2026-11-15 Asia/Shanghai
+
+Scope: separate Straight_Stop_Pilot_V1; no hardware accessed, no upload, no original/deployed code edits or geometry changes.
+Independent reviewer: straight_safety_review. Native tests are recorded separately; this is source review evidence only.
+
+Design choice
+Course Robot initialisation calls an LED driver with RMT_WAIT_FOR_EVER before the caller's zero command. Dedicated candidate instead initialises only GPIO/Wire, bounds Wire transaction and Stream timeouts, and sends zero before serial banners. Small transport preserves course register/packet definitions; compile-time packet sizes1/8/4 checked.
+The program has no serial/WiFi start, helpers, self-test or automatic restart. Complete debounced press/release starts a two-second delay. Raw press stops. Faults and normal completion lead to terminal STOPPED until reset.
+Direct PWM35 per wheel is a limited command, not a measured speed or straight-line guarantee. Count120 and1000ms bounds are software gates, not physical travel/stop guarantees.
+
+Findings and resolutions
+1. Nonzero motor request followed by immediate zero originally overwrote command evidence. Fixed by retaining nz_seq/nz_attempt_ms/nz_result plus zero_attempt_ms. ACK/error/veto remain distinguishable after zero. CSV remains per-cycle snapshots, not a full log of every zero transaction.
+2. Encoder select/request/read initially had no inter-transaction stop callback. Added continuation guard and ReadResult::VETO. A button/deadline detected during a read aborts further acquisition and returns for immediate zero; VETO does not inflate encoder IO failures, and cached counts are marked invalid for that row.
+3. Existing isButtonPressed can repeat on a held button; candidate uses independent raw GPIO3/debounced start state machine.
+
+Final targeted rereview: both identified issues resolved; no additional blocking code issue found in changed paths. This is not physical validation.
+
+Remaining limits
+Bottom encoder packets have no source timestamp. A valid read proves receipt, not new ISR activity. No progress triggers STALL_OR_FROZEN, not a diagnosis of missed counts.
+I2C ACK is not physical stopping evidence. Bottom disconnected-controller watchdog not verified. I2C timeouts do not provide a safety-rated or whole-system deadline guarantee.
+Positive PWM direction, actual speed, coast/brake behaviour, stop distance, ground straightness and mechanical safety remain untested on this candidate.
+First powered pilot is too short to establish the source of the earlier approximately5% scale discrepancy.

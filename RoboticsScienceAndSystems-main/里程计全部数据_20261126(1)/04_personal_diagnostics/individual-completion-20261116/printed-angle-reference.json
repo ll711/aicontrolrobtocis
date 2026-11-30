@@ -1,0 +1,27 @@
+{
+  "user_statement": "我有一个打印在背面的圆，有角度标记，但是不全，也不一定准确",
+  "image": "user-printed-angle-reference.jpg",
+  "visible_cardinal_directions": {
+    "right": "0deg",
+    "up": "90deg",
+    "left": "180deg",
+    "down": "270deg"
+  },
+  "visible_circle_center": true,
+  "paper_flatness_needs_check": true,
+  "physical_angle_accuracy_verified": false,
+  "cardinal_collinearity_and_perpendicularity_checked": "coarse visual check only; uncertainty unquantified",
+  "proposed_check": "Flatten and fix paper; verify opposite lines using straightedge and perpendicularity using independently folded paper right angle before calibration",
+  "role": "Candidate external angular reference, not yet accepted as calibrated ground truth",
+  "paper_fixed_and_battery_off_reply": "最后一次其余正常；角度图已铺平固定，小车电池关闭",
+  "coarse_axis_check_reply": "看起来能贴合，未见明显折弯或错位",
+  "coarse_method": "Previously reported square-ended ruler on axes/corner at centre, limited to ruler coverage",
+  "coarse_screen_passed": true,
+  "calibrated_degree_accuracy_established": false,
+  "current_selected_directions_deg": [
+    0,
+    90,
+    180,
+    270
+  ]
+}

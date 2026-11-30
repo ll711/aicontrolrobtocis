@@ -1,0 +1,93 @@
+{
+  "trial_type": "new held-out candidate-radius validation",
+  "validation_trial_number": 1,
+  "actual_firmware_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "selected_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "firmware_identity_evidence": "Reviewed image uploaded and all four flash segments verified; capture begins after banner",
+  "used_for_fitting": false,
+  "candidate_radius_frozen_before_capture_mm": 16.85,
+  "user_reports_in_order": [
+    "300 mm验证已准备好，等待开始",
+    "超过终点线（补充大约多少mm）",
+    "100mm",
+    "确认超出100 mm（10 cm），总位移约400 mm",
+    "纸没动，无明显偏转，线缆未拉紧"
+  ],
+  "external_reference": {
+    "actual_heading_change_deg": null,
+    "reference_status": "approximately400mm, explicitly confirmed after units clarification",
+    "requested_target_mm": 300,
+    "user_confirmed_approximate_overshoot_mm": 100,
+    "ruler_smallest_division_mm": 10,
+    "is_new_capture_excluded_from_training": true,
+    "is_new_distance_relative_to_training": false,
+    "reference_point": "same car-front point",
+    "measurement_uncertainty_mm": null,
+    "provisional_reference_mm": 400,
+    "exact_distance_mm": null
+  },
+  "conditions": {
+    "obvious_heading_deviation_user_report": "none",
+    "paper_movement_user_report": "none",
+    "battery_supply_off": true,
+    "usb_tension_user_report": "not taut",
+    "surface": "paper"
+  },
+  "quality": {
+    "code_id_check": {
+      "status": "not_observed",
+      "expected": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+      "unexpected_ids": [],
+      "absence_is_failure": false
+    },
+    "health_counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    },
+    "final_stationary_seconds": 46.603,
+    "valid_rows": 7496,
+    "initial_stationary_seconds": 18.599,
+    "anomalies": [],
+    "health_lines": 75
+  },
+  "paired_comparison": "Independent software replay at16.85 and16mm on the same new counts; not two physical runs",
+  "independent_check_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\candidate-validation-20261030\\validation-1-crosscheck.json",
+  "capture_complete_and_serial_closed": true,
+  "calibration_updated_using_this_trial": false
+}

@@ -1,0 +1,17 @@
+{
+  "trial_id": "forward100-04",
+  "capture": "interface-20261115-165117Z",
+  "date_local": "2026-11-16",
+  "start_nominal_mm": 0,
+  "actual_endpoint_mm": 100,
+  "actual_endpoint_qualifier": "approximately; user said 依旧为100mm左右",
+  "user_observation": "依旧为100mm左右",
+  "condition_followup_reply": "第5次已准备好；第4次其余情况也正常",
+  "condition_confirmation": "User confirmed the other conditions normal in reply to explicit paper-still/no-visible-yaw-or-slip/cable-slack question; not an independent measurement of zero slip or heading",
+  "readiness_reply": "第4次已准备好，等待开始",
+  "reference_point": "same central nose point aligned from above",
+  "surface": "paper on wooden table",
+  "battery_off": true,
+  "trial_role": "validation of historical fixed geometry, not refit",
+  "physical_heading_measured": false
+}

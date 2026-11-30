@@ -1,0 +1,631 @@
+{
+  "source": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\interface-20261029-165956Z\\serial-raw.txt",
+  "source_sha256": "24f2a1c893ad7ca65e7832969bf8db27d25fcf7deac5b59e271672cdcc70eabf",
+  "bytes": 235484,
+  "total_lines": 4543,
+  "valid_rows": 4497,
+  "code_id_observations": [],
+  "header_line_numbers": [],
+  "expected_code_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "selected_model_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "code_id_check": {
+    "status": "not_observed",
+    "expected": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+    "unexpected_ids": [],
+    "absence_is_failure": false
+  },
+  "metadata_absence_is_not_failure": "Capture may begin after the boot banner/header.",
+  "metadata": [],
+  "other_lines": [
+    {
+      "line": 1,
+      "kind": "invalid_or_partial_csv",
+      "reason": "expected six columns",
+      "text": ",-1.868109",
+      "position": "leading"
+    }
+  ],
+  "other_line_counts": {
+    "leading": 1,
+    "interspersed": 0,
+    "trailing": 0,
+    "no_valid_rows": 0
+  },
+  "timestamps": {
+    "comparison_pairs": 4496,
+    "raw_strictly_increasing": true,
+    "forward_after_recognized_wraps": true,
+    "wrap_lines": [],
+    "regression_lines": [],
+    "duplicate_lines": [],
+    "positive_delta_ms": {
+      "n": 4496,
+      "min": 10,
+      "max": 11,
+      "mean": 10.005115658362989,
+      "median": 10.0,
+      "p95": 10.0
+    }
+  },
+  "encoder_counts": {
+    "left": {
+      "unique_count": 1,
+      "min": 10568,
+      "max": 10568,
+      "unique_values": [
+        10568
+      ]
+    },
+    "right": {
+      "unique_count": 109,
+      "min": 9941,
+      "max": 10373,
+      "unique_values": [
+        9941,
+        9942,
+        9944,
+        9946,
+        9948,
+        9950,
+        9953,
+        9956,
+        9959,
+        9962,
+        9966,
+        9969,
+        9973,
+        9977,
+        9981,
+        9986,
+        9991,
+        9996,
+        10000,
+        10006,
+        10011,
+        10016,
+        10021,
+        10026,
+        10032,
+        10038,
+        10044,
+        10050,
+        10056,
+        10063,
+        10070,
+        10076,
+        10080,
+        10082,
+        10083,
+        10084,
+        10085,
+        10086,
+        10087,
+        10088,
+        10090,
+        10091,
+        10093,
+        10096,
+        10098,
+        10101,
+        10105,
+        10108,
+        10112,
+        10116,
+        10120,
+        10125,
+        10129,
+        10134,
+        10140,
+        10145,
+        10150,
+        10155,
+        10161,
+        10167,
+        10172,
+        10178,
+        10184,
+        10190,
+        10197,
+        10203,
+        10209,
+        10215,
+        10220,
+        10224,
+        10227,
+        10228,
+        10229,
+        10230,
+        10231,
+        10232,
+        10233,
+        10234,
+        10236,
+        10238,
+        10239,
+        10242,
+        10245,
+        10248,
+        10251,
+        10254,
+        10258,
+        10262,
+        10266,
+        10270,
+        10275,
+        10280,
+        10284,
+        10290,
+        10295,
+        10301,
+        10307,
+        10313,
+        10320,
+        10326,
+        10333,
+        10341,
+        10348,
+        10355,
+        10362,
+        10367,
+        10370,
+        10372,
+        10373
+      ]
+    }
+  },
+  "pose_ranges": {
+    "x_mm": {
+      "min": 744.28894,
+      "max": 769.389526
+    },
+    "y_mm": {
+      "min": -160.259018,
+      "max": -106.346581
+    },
+    "theta_rad": {
+      "min": -1.868109,
+      "max": -0.449791
+    }
+  },
+  "health": {
+    "line_count": 45,
+    "records": [
+      {
+        "line": 43,
+        "health_ms": 918453,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 144,
+        "health_ms": 919454,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 245,
+        "health_ms": 920454,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 346,
+        "health_ms": 921455,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 447,
+        "health_ms": 922455,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 548,
+        "health_ms": 923456,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 649,
+        "health_ms": 924456,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 750,
+        "health_ms": 925457,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 851,
+        "health_ms": 926457,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 952,
+        "health_ms": 927458,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1053,
+        "health_ms": 928458,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1154,
+        "health_ms": 929459,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1255,
+        "health_ms": 930459,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1356,
+        "health_ms": 931460,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1457,
+        "health_ms": 932460,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1558,
+        "health_ms": 933461,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1659,
+        "health_ms": 934461,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1760,
+        "health_ms": 935462,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1861,
+        "health_ms": 936462,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 1962,
+        "health_ms": 937463,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2063,
+        "health_ms": 938463,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2164,
+        "health_ms": 939464,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2265,
+        "health_ms": 940464,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2366,
+        "health_ms": 941465,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2467,
+        "health_ms": 942465,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2568,
+        "health_ms": 943466,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2669,
+        "health_ms": 944466,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2770,
+        "health_ms": 945467,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2871,
+        "health_ms": 946467,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 2972,
+        "health_ms": 947468,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3073,
+        "health_ms": 948468,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3174,
+        "health_ms": 949469,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3275,
+        "health_ms": 950469,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3376,
+        "health_ms": 951470,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3477,
+        "health_ms": 952470,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3578,
+        "health_ms": 953471,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3679,
+        "health_ms": 954471,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3780,
+        "health_ms": 955472,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3881,
+        "health_ms": 956472,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 3982,
+        "health_ms": 957473,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4083,
+        "health_ms": 958473,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4184,
+        "health_ms": 959474,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4285,
+        "health_ms": 960474,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4386,
+        "health_ms": 961475,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      },
+      {
+        "line": 4487,
+        "health_ms": 962475,
+        "stop_fail": 0,
+        "encoder_fail": 0,
+        "model_fail": 0,
+        "dropped_rows": 0
+      }
+    ],
+    "counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    }
+  },
+  "euler_check": {
+    "method": "Independent Python formula recomputation; original C++ was not executed.",
+    "parameters": {
+      "left_radius_mm": 16.85,
+      "right_radius_mm": 16.85,
+      "wheel_separation_mm": 90.0,
+      "counts_per_revolution": 358.3,
+      "mm_per_count": 0.29548331684615137
+    },
+    "pairs_checked": 4496,
+    "skipped_pairs": [],
+    "mismatch_count": 0,
+    "mismatches": [],
+    "max_absolute_residual_x_y_theta": [
+      3.080076885453309e-05,
+      7.825560231822237e-06,
+      8.87789743497791e-07
+    ],
+    "max_tolerance_x_y_theta": [
+      0.0007367745976978138,
+      0.00015587465027923104,
+      4.738373084955134e-06
+    ],
+    "tolerance_rule": "2e-6 + 8*2^-23*(abs(old_pose)+abs(increment)+1); x/y also add abs(distance)*0.5e-6.",
+    "limitation": "Adjacent captured rows may span unobserved updates. Dropped rows and curved motion can cause a mismatch even when firmware updates are correct."
+  },
+  "stationary_counts_observed": false,
+  "limitations": [
+    "This analyzes a saved text file only; it does not contact the robot.",
+    "Stationary counts cannot validate wheel identity, signs, motion accuracy, or geometry calibration.",
+    "A zero stop_fail counter reports acknowledgements, not independent proof that motors physically stopped.",
+    "An unterminated final line is excluded conservatively, even if it could parse as six fields.",
+    "The first captured line may start mid-transmission; structural parsing cannot prove its initial alignment.",
+    "Missing health reports leave failure/drop counters unknown; no observed error is not proof of a complete capture."
+  ],
+  "anomalies": []
+}

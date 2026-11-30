@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-11-19T14:35:55.7061788Z",
+  "exact": "两段都全程静止，未碰动、未复位或断电，电池关闭",
+  "confirmed_stationary": true,
+  "no_reset_or_power_cycle": true,
+  "battery_off": true,
+  "applies_to": [
+    "interface-20261119-143343Z",
+    "interface-20261119-143437Z"
+  ],
+  "source": "Joint post-capture user confirmation of both formal stationary windows",
+  "separate_from_telemetry": true
+}

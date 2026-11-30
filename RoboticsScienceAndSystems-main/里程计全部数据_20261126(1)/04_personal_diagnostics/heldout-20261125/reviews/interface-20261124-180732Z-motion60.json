@@ -1,0 +1,30 @@
+{
+  "capture": "interface-20261124-180732Z-motion60",
+  "review_utc": "2026-11-24T18:10:39.187440+00:00",
+  "trial_id": "turn-held_out-ccw01",
+  "formal_status": "QUALIFIED_HELD_OUT_OBSERVATION",
+  "parent_raw_sha256": "5F309E505D278140A88AA6FE45D461AD790E8F7F4CBC77CC20EBA42C1666B099",
+  "child_raw_sha256": "ED65E352C364882C0669A34F5F1D673E3AFCE0E7FCE072CE1AE35B321E9F715D",
+  "first_two_seconds_constant": true,
+  "last_two_seconds_constant": true,
+  "decision": "Eligible after physical and full-parent review. Before the fixed window there was one isolated right count, left unchanged, and none after. No second turn observed. Both within-window two-second boundaries are stable. Preserve fixed interval without adjustment.",
+  "pre_window_changes": [
+    {
+      "parent_sequence": 193790,
+      "parent_elapsed_s": 12.536015,
+      "wheel_order": [
+        "left",
+        "right"
+      ],
+      "before": [
+        -7,
+        50
+      ],
+      "after": [
+        -7,
+        51
+      ]
+    }
+  ],
+  "post_window_changes": []
+}

@@ -1,0 +1,248 @@
+{
+  "status": "FORWARD_GROUP_COMPLETE_REVERSE_PENDING",
+  "direction": "forward",
+  "n": 5,
+  "nominal_distance_mm": 100,
+  "role": "Validation of historical fixed geometry; no fitting on these records",
+  "model_kind": "Same raw encoder time series replayed offline twice with old-heading Euler; not two hardware runs and not onboard pose telemetry",
+  "geometry": {
+    "r_current_mm": 16.85,
+    "r_nominal_counterfactual_mm": 16,
+    "wheel_separation_mm": 90,
+    "counts_per_revolution": 358.3
+  },
+  "surface": "paper on wooden table",
+  "reference_limit": "All physical endpoints are approximate ruler reports. Reference uncertainty is unquantified; residual SD is not pure robot repeatability and no formal absolute-accuracy interval is claimed.",
+  "all_conditions_validation_of_historical_fit": true,
+  "fitted_parameters": null,
+  "trials": [
+    {
+      "trial_id": "forward100-01",
+      "capture": "interface-20261115-163849Z",
+      "reference_mm": 103,
+      "reference_qualifier": "approximately; user said 103mm左右",
+      "user_observation": "103mm左右，纸没动，无明显偏转或打滑，线缆未拉紧",
+      "complete_rows": 6000,
+      "counts": {
+        "left_count": {
+          "first": 258,
+          "last": 591,
+          "net_counts": 333,
+          "positive_counts": 339,
+          "negative_counts": -6,
+          "absolute_counts": 345,
+          "largest_abs_sample_increment": 3
+        },
+        "right_count": {
+          "first": 278,
+          "last": 618,
+          "net_counts": 340,
+          "positive_counts": 344,
+          "negative_counts": -4,
+          "absolute_counts": 348,
+          "largest_abs_sample_increment": 3
+        }
+      },
+      "x_mm": {
+        "r16": 94.41119574300608,
+        "r16_85": 99.42642560978729
+      },
+      "model_minus_approx_reference_mm": {
+        "r16": -8.588804256993924,
+        "r16_85": -3.5735743902127126
+      },
+      "analysis_sha256": "4f34aacae40f40dc1d72925b0b316649355dde9523c0b4beea04384c07ee2781",
+      "context_sha256": "d20cdc0bcff88d25258e8a452de1379463da3caeec39ae71d8fc2467c4b67d99",
+      "raw_sha256": "4295d4b3f3d19fa681eb22d2be45cab050ad7e2a005a824cbb4693d63de7d297",
+      "analysis_script_sha256": "54073231262540debdea86c2ee631dde24ef12194c71a02c3c6f92a6de52a24a"
+    },
+    {
+      "trial_id": "forward100-02",
+      "capture": "interface-20261115-164709Z",
+      "reference_mm": 100,
+      "reference_qualifier": "approximately; user said 100mm左右",
+      "user_observation": "100mm左右，无其他问题",
+      "complete_rows": 5998,
+      "counts": {
+        "left_count": {
+          "first": 590,
+          "last": 940,
+          "net_counts": 350,
+          "positive_counts": 350,
+          "negative_counts": 0,
+          "absolute_counts": 350,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 636,
+          "last": 980,
+          "net_counts": 344,
+          "positive_counts": 345,
+          "negative_counts": -1,
+          "absolute_counts": 346,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "x_mm": {
+        "r16": 97.34909142877129,
+        "r16_85": 102.51945866563055
+      },
+      "model_minus_approx_reference_mm": {
+        "r16": -2.6509085712287117,
+        "r16_85": 2.5194586656305518
+      },
+      "analysis_sha256": "06e96e14f4e97bffa1c948761ccaabffe356b97142802b3a7f465caf2b6fabba",
+      "context_sha256": "3eb1ba93e8125de2e351057ea0e05fdf994b13358d02bdc9858e3c68cc0f29d6",
+      "raw_sha256": "04b8c23117727501e13b8bffa6c959a487d54a97e4c3552007b164caf08c2d03",
+      "analysis_script_sha256": "54073231262540debdea86c2ee631dde24ef12194c71a02c3c6f92a6de52a24a"
+    },
+    {
+      "trial_id": "forward100-03",
+      "capture": "interface-20261115-164932Z",
+      "reference_mm": 100,
+      "reference_qualifier": "approximately; user said 100mm左右",
+      "user_observation": "100mm左右，无其他问题",
+      "complete_rows": 5999,
+      "counts": {
+        "left_count": {
+          "first": 1069,
+          "last": 1416,
+          "net_counts": 347,
+          "positive_counts": 349,
+          "negative_counts": -2,
+          "absolute_counts": 351,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 1159,
+          "last": 1495,
+          "net_counts": 336,
+          "positive_counts": 339,
+          "negative_counts": -3,
+          "absolute_counts": 342,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "x_mm": {
+        "r16": 95.80194042591576,
+        "r16_85": 100.88965884040779
+      },
+      "model_minus_approx_reference_mm": {
+        "r16": -4.19805957408424,
+        "r16_85": 0.8896588404077903
+      },
+      "analysis_sha256": "81e61d43c2d375b659ecb6bc8a738cc9857abcda7b9478d861d7ca5508f4274e",
+      "context_sha256": "7930a9749d5b2dfb9b5fc3069da5e69c74d78a568d7c425a4cd0878228d2b07c",
+      "raw_sha256": "fca295740b63dc775d9f000fd3fc1bd2198a785953069c4e0944edba2f5e5da7",
+      "analysis_script_sha256": "54073231262540debdea86c2ee631dde24ef12194c71a02c3c6f92a6de52a24a"
+    },
+    {
+      "trial_id": "forward100-04",
+      "capture": "interface-20261115-165117Z",
+      "reference_mm": 100,
+      "reference_qualifier": "approximately; user said 依旧为100mm左右",
+      "user_observation": "依旧为100mm左右",
+      "complete_rows": 5998,
+      "counts": {
+        "left_count": {
+          "first": 1416,
+          "last": 1752,
+          "net_counts": 336,
+          "positive_counts": 338,
+          "negative_counts": -2,
+          "absolute_counts": 340,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 1495,
+          "last": 1837,
+          "net_counts": 342,
+          "positive_counts": 342,
+          "negative_counts": 0,
+          "absolute_counts": 342,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "x_mm": {
+        "r16": 95.10394675669319,
+        "r16_85": 100.15498052759068
+      },
+      "model_minus_approx_reference_mm": {
+        "r16": -4.89605324330681,
+        "r16_85": 0.1549805275906806
+      },
+      "analysis_sha256": "71dddef7a45cef165b3700141dcebee2a26618375f9f6047491768e4f3176133",
+      "context_sha256": "6932a7b549c9957917e3d5dadbac9b37c757ffe0aa41ac98e3d24f79d77ad314",
+      "raw_sha256": "ecbe98528f122be7365be9b87e874f262455cad74b6f8c8e745e40fe2cd3c310",
+      "analysis_script_sha256": "54073231262540debdea86c2ee631dde24ef12194c71a02c3c6f92a6de52a24a"
+    },
+    {
+      "trial_id": "forward100-05",
+      "capture": "interface-20261115-165303Z",
+      "reference_mm": 100,
+      "reference_qualifier": "approximately; user said 100mm左右",
+      "user_observation": "100mm左右，无其他异常",
+      "complete_rows": 5997,
+      "counts": {
+        "left_count": {
+          "first": 1752,
+          "last": 2096,
+          "net_counts": 344,
+          "positive_counts": 345,
+          "negative_counts": -1,
+          "absolute_counts": 346,
+          "largest_abs_sample_increment": 2
+        },
+        "right_count": {
+          "first": 1843,
+          "last": 2183,
+          "net_counts": 340,
+          "positive_counts": 340,
+          "negative_counts": 0,
+          "absolute_counts": 340,
+          "largest_abs_sample_increment": 2
+        }
+      },
+      "x_mm": {
+        "r16": 95.94528570574614,
+        "r16_85": 101.04097037023762
+      },
+      "model_minus_approx_reference_mm": {
+        "r16": -4.054714294253856,
+        "r16_85": 1.0409703702376163
+      },
+      "analysis_sha256": "e298ca4e0a9ab4a8b943b0f95b4fd0a4eaa17c63bd755c44080dc052414e5d1b",
+      "context_sha256": "adb0cb9ed87660c86b623eeac0f9eba018c8d8707e3079608ba8556c050dce2e",
+      "raw_sha256": "b9194efc36d8c1eb0f912c63fd691cdbd16464201768754fe8b99a30cd7fe5cc",
+      "analysis_script_sha256": "2e40423d55672414171d2bbad6a1eec9382ed187e46c48ee22c1d04d068a8ac7"
+    }
+  ],
+  "statistics_against_approximate_references": {
+    "r16": {
+      "n": 5,
+      "mean_signed_residual_mm": -4.877707987973508,
+      "median_signed_residual_mm": -4.19805957408424,
+      "sample_sd_residual_mm": 2.2288140509669025,
+      "rmse_mm": 5.269357159556616,
+      "mae_mm": 4.877707987973508,
+      "min_residual_mm": -8.588804256993924,
+      "max_residual_mm": -2.6509085712287117
+    },
+    "r16_85": {
+      "n": 5,
+      "mean_signed_residual_mm": 0.20629880273078527,
+      "median_signed_residual_mm": 0.8896588404077903,
+      "sample_sd_residual_mm": 2.280594277711674,
+      "rmse_mm": 2.050231061035107,
+      "mae_mm": 1.6357285588158703,
+      "min_residual_mm": -3.5735743902127126,
+      "max_residual_mm": 2.5194586656305518
+    }
+  },
+  "all_five_absolute_residuals_smaller_at_r16_85": true,
+  "interpretation": "Compare bias and RMSE with reference limitations; do not infer physical wheel radius, a unique cause of the discrepancy, or improved repeatability solely from smaller residual magnitude.",
+  "reverse_trials_pooled": false,
+  "cancelled_50mm_conditions_reinstated": false,
+  "plot": "forward100-error-comparison.png",
+  "script_sha256": "0e06eacd93c3cc79219e477e5a8f7d3b37543ffa8f95994f3d28a759d9a67c7b"
+}

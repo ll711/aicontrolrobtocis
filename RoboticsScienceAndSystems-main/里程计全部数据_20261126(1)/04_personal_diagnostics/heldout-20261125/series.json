@@ -1,0 +1,212 @@
+{
+  "session_id": "heldout-20261125",
+  "candidate_manifest_sha256": "870F18F8E7350FA629510910051E1A36F9656365A56CC6AF24AC381DE37A7BD9",
+  "prepared_utc": "2026-11-24T18:01:55.969430+00:00",
+  "planned": [
+    {
+      "trial_id": "turn-held_out-ccw01",
+      "sequence": 1,
+      "context": "contexts/turn-held_out-ccw01-context.json",
+      "context_sha256": "4609E889FC53512A60B39F4BA487922A52FA60AA40609C8A0D6EC7CA25CD7F65"
+    },
+    {
+      "trial_id": "turn-held_out-cw01",
+      "sequence": 2,
+      "context": "contexts/turn-held_out-cw01-context.json",
+      "context_sha256": "3BACE7AD23F688BA74AD55F63F6C990C725CAE53441695B8757686A76AA6231E"
+    },
+    {
+      "trial_id": "turn-held_out-ccw02",
+      "sequence": 3,
+      "context": "contexts/turn-held_out-ccw02-context.json",
+      "context_sha256": "F44AB1259953B65CCE6CB7F380C7EBE67087DA7B216A7DE86BB86C548E0A3351"
+    },
+    {
+      "trial_id": "turn-held_out-cw02",
+      "sequence": 4,
+      "context": "contexts/turn-held_out-cw02-context.json",
+      "context_sha256": "4E58D58C13D7CDA59E1326D1E6CD13C4E1F5A8344A4C165E1E1B36CB882F0341"
+    },
+    {
+      "trial_id": "turn-held_out-ccw03",
+      "sequence": 5,
+      "context": "contexts/turn-held_out-ccw03-context.json",
+      "context_sha256": "73FB2F49B1DC9AF1B16C0C97ADB0917AFA945FBBB211F8D02DA61AF4F073D0D0"
+    },
+    {
+      "trial_id": "turn-held_out-cw03",
+      "sequence": 6,
+      "context": "contexts/turn-held_out-cw03-context.json",
+      "context_sha256": "1E6B956E1EA0037171D1A79B79A99ABF8ABF71D207F6F990D4281DECEEA692A5"
+    },
+    {
+      "trial_id": "turn-held_out-ccw04",
+      "sequence": 7,
+      "context": "contexts/turn-held_out-ccw04-context.json",
+      "context_sha256": "C5B9873C94C15D14AB2EC15E9E82DFEBA80CF37A15F290323ABADF20020915C6"
+    },
+    {
+      "trial_id": "turn-held_out-cw04",
+      "sequence": 8,
+      "context": "contexts/turn-held_out-cw04-context.json",
+      "context_sha256": "2A7D5DE6E80BA4080932F25DF5995D67EE1386442C212233B1E6C9E9CFE1027B"
+    },
+    {
+      "trial_id": "turn-held_out-ccw05",
+      "sequence": 9,
+      "context": "contexts/turn-held_out-ccw05-context.json",
+      "context_sha256": "BA14F02C5AA6ABD196BAF81B3B9B6120A133DDC8A1E90AA5FEE67266F25AF9FC"
+    },
+    {
+      "trial_id": "turn-held_out-cw05",
+      "sequence": 10,
+      "context": "contexts/turn-held_out-cw05-context.json",
+      "context_sha256": "03621963B645ED182B964FE039310C0BEB7663FB8C0E900508A07CA15911E60E"
+    }
+  ],
+  "records": [
+    {
+      "trial_id": "turn-held_out-ccw01",
+      "capture": "interface-20261124-180216Z-motion60",
+      "attempt": 1,
+      "parent_raw_sha256": "406CE90BF7ECC9A86DB023EE96CB02C6E6BFAF56A1463B2A39B531E360C629F0",
+      "context_sha256": "4609E889FC53512A60B39F4BA487922A52FA60AA40609C8A0D6EC7CA25CD7F65",
+      "recorded_utc": "2026-11-24T18:04:42.668683+00:00",
+      "status": "DIAGNOSTIC",
+      "reason": "First two-second strict endpoint gate failed: right encoder 65 to 64 (one count). Final two seconds stable, no encoder movement outside fixed 60-second window, telemetry_accepted true, external alignment and rolling confirmed. Formal status CHECK_REQUIRED. Retained for offline sensitivity; excluded from the ten primary validation trials.",
+      "acquisition_class": "excluded_acquisition"
+    },
+    {
+      "trial_id": "turn-held_out-cw01",
+      "capture": "interface-20261124-180423Z-motion60",
+      "attempt": 1,
+      "parent_raw_sha256": "15CB8B581E0851E2D51AAC6FFA4EFB329E0C1AC4D382A83E77FABC1E8AD75ADC",
+      "context_sha256": "3BACE7AD23F688BA74AD55F63F6C990C725CAE53441695B8757686A76AA6231E",
+      "recorded_utc": "2026-11-24T18:05:52.858575+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "formal_sha256": "D6B26B7F2FF55D0B3069A8ACC000F4EB1940234BEAE127F4D62A121338625ECD",
+      "acquisition_class": "qualified_physical_turn"
+    },
+    {
+      "trial_id": "turn-held_out-ccw01",
+      "capture": "interface-20261124-180600Z",
+      "attempt": 2,
+      "parent_raw_sha256": "2020FDA9B1E48FC6D8F33CFDE87C4A1CF29A02FD974572A9583ADADFFA6D89FD",
+      "context_sha256": "F46771719C77B45AA2D73D4BC2785231BA5ECEDB491D33E92BDFE1F0559967E1",
+      "recorded_utc": "2026-11-24T18:07:20.388610+00:00",
+      "status": "DIAGNOSTIC",
+      "reason": "NO_GO / acquisition-only. Initial 5-second baseline showed right-encoder movement before arming; no GO cue issued and no trial turn requested or reported. No formal held-out result or sensitivity replacement.",
+      "acquisition_class": "no_go_no_trial_turn"
+    },
+    {
+      "trial_id": "turn-held_out-ccw01",
+      "capture": "interface-20261124-180732Z-motion60",
+      "attempt": 3,
+      "parent_raw_sha256": "5F309E505D278140A88AA6FE45D461AD790E8F7F4CBC77CC20EBA42C1666B099",
+      "context_sha256": "125A0461AE363B41A906D610C5F099716054F715CB2BFE1AFD8C6ACA9405E044",
+      "recorded_utc": "2026-11-24T18:10:09.724390+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "acquisition_class": "qualified_physical_turn",
+      "formal_sha256": "EBF66EBD3495CB71390EA07BD41F96931AFD7989C3CC40486C1E1EED0B2B63AB"
+    },
+    {
+      "trial_id": "turn-held_out-cw02",
+      "capture": "interface-20261124-181008Z-motion60",
+      "attempt": 1,
+      "parent_raw_sha256": "B7C4F3143A22C393501386F27F42FD9E74DA0F0D6CA2F8E3FC07A3798C57E978",
+      "context_sha256": "4E58D58C13D7CDA59E1326D1E6CD13C4E1F5A8344A4C165E1E1B36CB882F0341",
+      "recorded_utc": "2026-11-24T18:11:44.960340+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "acquisition_class": "qualified_physical_turn",
+      "formal_sha256": "B4B083FA4779AFB6438DB25C0CDEBCFCA4A4EC892ED8B2D903860B12D794E1FE"
+    },
+    {
+      "trial_id": "turn-held_out-ccw02",
+      "capture": "interface-20261124-181154Z",
+      "attempt": 1,
+      "parent_raw_sha256": "F55E79A082E21DD1C2DA461C2488B9B80142D97A4C36FB4F1B09BDF617962CD1",
+      "context_sha256": "F44AB1259953B65CCE6CB7F380C7EBE67087DA7B216A7DE86BB86C548E0A3351",
+      "recorded_utc": "2026-11-24T18:14:14.681632+00:00",
+      "status": "DIAGNOSTIC",
+      "reason": "Physical half-turn reported: 起点约0°，经上方到约180°，两轮、纸和线正常，已松手。 Window triggered prematurely, selected delta left +5, right 0; this failed to cover the observed trial. No valid comparison or inference of missed encoder counts.",
+      "acquisition_class": "excluded_acquisition"
+    },
+    {
+      "trial_id": "turn-held_out-cw03",
+      "capture": "interface-20261124-181406Z-motion60",
+      "attempt": 1,
+      "parent_raw_sha256": "F7B8C1D92076F7F1F5BB0EB77318AEC80543D10010292AC96B6670A7560FE6F5",
+      "context_sha256": "1E6B956E1EA0037171D1A79B79A99ABF8ABF71D207F6F990D4281DECEEA692A5",
+      "recorded_utc": "2026-11-24T18:15:52.179339+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "acquisition_class": "qualified_physical_turn",
+      "formal_sha256": "D3D1E9EA16358F1939582BF7B9B227A760E5A038E5A1B0D13AC5A5EE09844541"
+    },
+    {
+      "trial_id": "turn-held_out-ccw02",
+      "capture": "interface-20261124-181557Z-motion60",
+      "attempt": 2,
+      "parent_raw_sha256": "BE461099C4AAD5B0593C880F5BEEB1A54BFC2524FCA9B2A385C1725203BDDE72",
+      "context_sha256": "5AD2D215C3598F40A71928D3BD605093890BB51A3FC304BE0CE577E84AACEAD2",
+      "recorded_utc": "2026-11-24T18:18:22.224539+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "acquisition_class": "qualified_physical_turn",
+      "formal_sha256": "9A085EC5D2CD4B58D5F96580D7FBEF741FC31D9B0F4DD56F7C2C96F496684876"
+    },
+    {
+      "trial_id": "turn-held_out-cw04",
+      "capture": "interface-20261124-181828Z-motion60",
+      "attempt": 1,
+      "parent_raw_sha256": "634B7BA2AE605CA0552244D91D6D59587C72B93F6C5A72C7B018680B58DD03AE",
+      "context_sha256": "2A7D5DE6E80BA4080932F25DF5995D67EE1386442C212233B1E6C9E9CFE1027B",
+      "recorded_utc": "2026-11-24T18:21:00.909484+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "acquisition_class": "qualified_physical_turn",
+      "formal_sha256": "559FBC43FD5AE6114B9FCAD119B54AA2043F13040766DC965F6B4AC10B37C4D7"
+    },
+    {
+      "trial_id": "turn-held_out-ccw03",
+      "capture": "interface-20261124-182059Z-motion60",
+      "attempt": 1,
+      "parent_raw_sha256": "23F6E9A4AC87E4C11AC1C5DEDFEDB9498087AFC62D9E72F91C20529CEA4F921C",
+      "context_sha256": "73FB2F49B1DC9AF1B16C0C97ADB0917AFA945FBBB211F8D02DA61AF4F073D0D0",
+      "recorded_utc": "2026-11-24T18:22:33.501111+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "acquisition_class": "qualified_physical_turn",
+      "formal_sha256": "B380C4A578336F46BF1F4AFA2C8102337F041AC844F02A3ED7D8BDB4C9A14458"
+    },
+    {
+      "trial_id": "turn-held_out-cw05",
+      "capture": "interface-20261124-182239Z-motion60",
+      "attempt": 1,
+      "parent_raw_sha256": "D803853E22283B22F5EA8D7613AFFB600520F905CDDF7D89EBE0DFC801A49DA0",
+      "context_sha256": "03621963B645ED182B964FE039310C0BEB7663FB8C0E900508A07CA15911E60E",
+      "recorded_utc": "2026-11-24T18:24:01.084789+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "acquisition_class": "qualified_physical_turn",
+      "formal_sha256": "88D63A4BAF84598BC1FC260FED532FC44538E4EE99E04153F4F8B26A589344B0"
+    },
+    {
+      "trial_id": "turn-held_out-ccw04",
+      "capture": "interface-20261124-182406Z-motion60",
+      "attempt": 1,
+      "parent_raw_sha256": "2B19B034CDB53C50E8DF49EFCE51BFA4C6F2F6AC96346F6B2E0ED5365C60CCD8",
+      "context_sha256": "C5B9873C94C15D14AB2EC15E9E82DFEBA80CF37A15F290323ABADF20020915C6",
+      "recorded_utc": "2026-11-24T18:25:40.001293+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "acquisition_class": "qualified_physical_turn",
+      "formal_sha256": "43EF2C35F5C90A5B53BD172DBAE84D3E332045AEBACD07AC402097FDAE1BB96B"
+    },
+    {
+      "trial_id": "turn-held_out-ccw05",
+      "capture": "interface-20261124-182630Z-motion60",
+      "attempt": 1,
+      "parent_raw_sha256": "9FF7E304B0F4B8014FE9BAB54DD58A4F8BBD212015E5593A18588EAD8581005C",
+      "context_sha256": "BA14F02C5AA6ABD196BAF81B3B9B6120A133DDC8A1E90AA5FEE67266F25AF9FC",
+      "recorded_utc": "2026-11-24T18:28:03.072591+00:00",
+      "status": "QUALIFIED_HELD_OUT_OBSERVATION",
+      "acquisition_class": "qualified_physical_turn",
+      "formal_sha256": "E967906683E7D1D22686214F63A4515D022E6F44CF463552387E00E62AC77658"
+    }
+  ]
+}

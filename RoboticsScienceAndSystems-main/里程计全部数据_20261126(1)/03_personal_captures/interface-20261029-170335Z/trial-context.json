@@ -1,0 +1,115 @@
+{
+  "trial_type": "grounded backward direction and approximate displacement check",
+  "firmware_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "model_parameters": {
+    "left_radius_mm": 16.85,
+    "right_radius_mm": 16.85,
+    "wheel_separation_mm": 90.0,
+    "counts_per_revolution": 358.3,
+    "mm_per_count": 0.29548331684615137
+  },
+  "candidate_radius_frozen_before_capture_mm": 16.85,
+  "used_for_fitting": false,
+  "held_out_direction_condition": "backward manual motion",
+  "user_reports_in_order": [
+    "已摆好，车头朝400方向，参考点在200线上",
+    "看起来对准0 mm线，车头方向不变，纸没动，线缆未拉紧"
+  ],
+  "external_reference": {
+    "nominal_start_mark_mm": 200,
+    "uncertainty_mm": null,
+    "nominal_signed_displacement_mm": -200,
+    "exact_displacement_mm": null,
+    "sign_convention": "local+x is forward along initial car heading; backward displacement is negative",
+    "reference_point": "same car-front point",
+    "actual_body_heading_change_deg": null,
+    "nominal_end_mark_mm": 0,
+    "ruler_smallest_division_mm": 10
+  },
+  "conditions": {
+    "paper_movement_user_report": "none",
+    "vehicle_not_turned_around_user_confirmed": true,
+    "body_facing": "toward400mm mark during backward movement",
+    "battery_supply_off": true,
+    "surface": "paper",
+    "grounded": true,
+    "usb_tension_user_report": "not taut"
+  },
+  "pose_handling": "Relative to this capture initial pose/heading; prior airborne model integration is not physical body heading and is removed as baseline.",
+  "data_quality": {
+    "stationary_count_plateaus": {
+      "initial_duration_seconds": 0.71,
+      "initial_sample_count": 72,
+      "final_duration_seconds": 44.403,
+      "final_sample_count": 4439,
+      "counts_unchanged_throughout": false,
+      "definition": "Consecutive samples with both counts equal to the initial/final pair; durations overlap for an entirely stationary capture."
+    },
+    "health_lines": 75,
+    "anomalies": [],
+    "valid_rows": 7496,
+    "other_line_counts": {
+      "leading": 1,
+      "interspersed": 0,
+      "trailing": 0,
+      "no_valid_rows": 0
+    },
+    "euler_pairs_checked": 7495,
+    "health_counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    }
+  },
+  "measured_count_changes": {
+    "left": {
+      "signed_count_change": -679,
+      "positive_count_change_total": 11,
+      "negative_count_change_total": -690,
+      "positive_change_intervals": 11,
+      "negative_change_intervals": 431,
+      "model_signed_wheel_travel_mm": -200.63317213853676
+    },
+    "right": {
+      "signed_count_change": -695,
+      "positive_count_change_total": 2,
+      "negative_count_change_total": -697,
+      "positive_change_intervals": 2,
+      "negative_change_intervals": 418,
+      "model_signed_wheel_travel_mm": -205.3609052080752
+    }
+  },
+  "independent_check_file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\wheel-mapping-and-reverse-20261030\\reverse-crosscheck.json",
+  "interpretation": "Both encoder net counts and relative forward displacement should be negative for confirmed backward ground motion. Approximate distance comparison is not exact accuracy or rotation calibration.",
+  "firmware_or_parameters_changed": false,
+  "capture_complete_and_serial_closed": true
+}

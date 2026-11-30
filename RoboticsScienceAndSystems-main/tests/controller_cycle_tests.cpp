@@ -224,6 +224,16 @@ void deployedTree2At75Degrees() {
         f.robot.right_pwm = 50 * side;
         f.cycle(60);
         const auto& d = f.controller.lastDecision();
+#if TREE1_HEADING_FEEDBACK
+        // 75 deg exceeds the heading-feedback gate: Tree 1 rotates in place instead
+        // of handing a counter-rotating FORWARD request to Tree 2 (see
+        // experiments/tree1_odometry_heading_feedback). Clockwise error -> left forward.
+        require(d.mode == tree1_model::Action::ROTATE, "supervisor rotates in place on the 75 degree fixture");
+        require(d.delta_theta * side > 0, "rotation request points towards the route heading");
+        require(f.robot.left_pwm * side > 0 && f.robot.right_pwm * side < 0,
+                "in-place rotation drives the wheels in opposite directions");
+        continue;
+#endif
         require(d.mode == tree1_model::Action::FORWARD, "Tree1 selects FORWARD on the 75 degree fixture");
         const float old = Tree2Model::predict(static_cast<float>(d.delta_theta), 1, -50*side, 50*side);
         const float measured = tree2_measured::predict(static_cast<float>(d.delta_theta), 1, -50*side, 50*side);

@@ -1,0 +1,37 @@
+{
+  "trial_id": "turn-fit-ccw02",
+  "role": "fit",
+  "reference_angle_deg": 90,
+  "reference_start_heading_deg": 0,
+  "reference_end_heading_deg": 90,
+  "direction": "counterclockwise viewed from above",
+  "role_assigned_before_capture": true,
+  "assigned_utc": "2026-11-19T14:37:22.275834+00:00",
+  "boot_context": "RSS_ENCODER_GYRO_LOGGER_V1-session-20261119",
+  "bias_manifest": "../interface-20261119-143343Z/stationary-CAL01-bias.json",
+  "battery_off": true,
+  "physical_outcome": {
+    "status": "pending"
+  },
+  "geometry": {
+    "radius_mm": 16.85,
+    "cpr": 358.3,
+    "wheel_separation_mm": 90
+  },
+  "purpose": [
+    "wheelbase calibration",
+    "fixed-bias gyro comparison; no per-trial sign fitting"
+  ],
+  "independent_angle_reference": "Printed cardinal axes, two-point longitudinal chassis alignment; uncalibrated precision",
+  "gyro_yaw_relation": "First CCW turn supports native positive Z with positive CCW yaw; opposite turn consistent. This is not a quantified scale/absolute-accuracy verification.",
+  "attempt": 2,
+  "session_id": "angle-resume-20261119",
+  "original_preassignment": {
+    "file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\individual-completion-20261116\\turn-fit-ccw02-context.json",
+    "sha256": "E1101A955D86A33D52104E2FF115B544D8C79926960808BA82E9EABA7D3256D9",
+    "role_and_reference_angle_preserved": true,
+    "geometry_preserved": true
+  },
+  "previous_interrupted_attempt": "interface-20261115-174729Z; preserved, not qualified",
+  "reference_limitations": "Approximate printed cardinal directions; use body-axis direction, not a single nose-point position. Surface/placement conditions recorded per session; relocation not assumed identical to prior session."
+}

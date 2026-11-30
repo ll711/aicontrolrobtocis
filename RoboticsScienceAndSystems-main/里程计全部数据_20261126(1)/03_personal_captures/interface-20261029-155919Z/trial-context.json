@@ -1,0 +1,46 @@
+{
+  "trial_type": "marked-line manual forward repeat",
+  "series_id": "repeat-lines-20261029-155919Z",
+  "series_trial_number": 1,
+  "capture_started_utc": "2026-10-29T15:59:19.6061311Z",
+  "capture_started_local": "2026-10-29T23:59:19.6061311+08:00",
+  "timezone": "Asia/Shanghai",
+  "user_reports_in_order": [
+    "准备好",
+    "车头对准，纸张未移动，这次误差3mm左右，无明显偏转",
+    "超过终点线约3 mm"
+  ],
+  "external_reference": {
+    "nominal_line_spacing_mm": 200,
+    "ruler_smallest_division_mm": 10,
+    "reference_point_user_description": "car front (车头)",
+    "precise_body_point_and_offset_from_axle_center": null,
+    "initial_alignment": "user ready response to start-line alignment instructions",
+    "end_alignment": "approximately 3 mm beyond end line",
+    "estimated_end_offset_from_line_mm": 3,
+    "estimated_forward_displacement_mm": 203,
+    "exact_distance_mm": null,
+    "line_placement_and_targeting_uncertainty_mm": null,
+    "actual_heading_change_deg": null
+  },
+  "motion_context": {
+    "surface": "paper",
+    "paper_movement_user_report": "none",
+    "obvious_heading_deviation_user_report": "none",
+    "negative_count_totals_left_right": [-7, -2],
+    "negative_increment_cause": "unknown; no hardware fault or physical reversal inferred"
+  },
+  "data_quality": {
+    "valid_rows": 5997,
+    "health_lines": 60,
+    "all_health_counters_zero": true,
+    "euler_pairs_checked": 5996,
+    "euler_mismatches": 0,
+    "anomalies": 0,
+    "initial_stationary_count_seconds": 2.211,
+    "final_stationary_count_seconds": 26.674
+  },
+  "interpretation": "Retain as one marked-line attempt with an approximately 3 mm endpoint overshoot. It is not an exact 200 mm trial. Model X about 191.3 mm versus estimated marker displacement about 203 mm; physical measurement uncertainty remains unquantified.",
+  "capture_complete_and_serial_closed_before_reposition": true,
+  "firmware_or_geometry_changed": false
+}

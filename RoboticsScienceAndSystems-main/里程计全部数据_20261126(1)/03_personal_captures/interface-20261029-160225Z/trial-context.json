@@ -1,0 +1,84 @@
+{
+  "trial_type": "marked-line manual forward repeat",
+  "series_id": "repeat-lines-20261029-155919Z",
+  "series_trial_number": 2,
+  "capture_started_utc": "2026-10-29T16:02:25.6772069Z",
+  "capture_started_local": "2026-10-30T00:02:25.6772069+08:00",
+  "timezone": "Asia/Shanghai",
+  "user_reports_in_order": [
+    "第2次已回到起点，准备好",
+    "看起来对准终点线，纸没动，无明显偏转"
+  ],
+  "external_reference": {
+    "nominal_reference_displacement_mm": 200,
+    "line_placement_and_targeting_uncertainty_mm": null,
+    "ruler_smallest_division_mm": 10,
+    "exact_distance_mm": null,
+    "actual_heading_change_deg": null,
+    "reference_point_user_description": "car front, same point requested",
+    "end_alignment": "looks aligned with end line",
+    "precise_body_point_and_offset_from_axle_center": null,
+    "nominal_line_spacing_mm": 200
+  },
+  "motion_context": {
+    "obvious_heading_deviation_user_report": "none",
+    "paper_movement_user_report": "none",
+    "negative_count_totals_left_right": [
+      0,
+      0
+    ],
+    "surface": "paper"
+  },
+  "data_quality": {
+    "valid_rows": 5997,
+    "health_lines": 60,
+    "health_counters": {
+      "stop_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "encoder_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "model_fail": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      },
+      "dropped_rows": {
+        "observed": true,
+        "first": 0,
+        "last": 0,
+        "max": 0,
+        "net_change": 0,
+        "decrease_lines": []
+      }
+    },
+    "euler_pairs_checked": 5996,
+    "euler_mismatches": 0,
+    "anomalies": [],
+    "initial_stationary_count_seconds": 16.118,
+    "final_stationary_count_seconds": 34.828,
+    "other_line_counts": {
+      "leading": 1,
+      "interspersed": 0,
+      "trailing": 0,
+      "no_valid_rows": 0
+    }
+  },
+  "interpretation": "One nominal200mm marked-line attempt; apparent alignment is not an exact external distance measurement.",
+  "capture_complete_and_serial_closed_before_reposition": true,
+  "firmware_or_geometry_changed": false
+}

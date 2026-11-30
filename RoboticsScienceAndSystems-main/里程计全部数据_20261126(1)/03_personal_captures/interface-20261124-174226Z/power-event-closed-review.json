@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-11-24T17:45:31.056825+00:00",
+  "trial_id": "turn-fit-ccw05",
+  "attempt": 1,
+  "status": "POWER_BUTTON_REPORTED_AND_PREASSIGNED_WINDOW_INCOMPLETE",
+  "raw_sha256": "D962D748BA37B67BCB55C50FA1E7F6504E3B276DC29AE00DA8D1FC707498C1B8",
+  "metadata_sha256": "31A7A0C4BCE35BE3D679CB01654C11898AED3090AE681C41DDC6115E1F6013C3",
+  "context_sha256": "F9B36CA484694485C0D1CD4DFEE4E1869316777EF64A1CE2A3B8615F98895492",
+  "context": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\angle-resume-20261125\\ccw05-attempt1-context.json",
+  "first_observation_file": "operator-power-event.json",
+  "first_observation_sha256": "BD2D5274B0C7DB43D4BA00F2F1D0514D42E9BFAABEE1BCE2BAC33342EFB21E4A",
+  "first_observation_exact": "不小心按了一下电源键，其余正常",
+  "followup_exact": "按了左侧 ON/OFF，底板蓝灯灭，两轮静止",
+  "parent_duration_host_s": 92.3006019,
+  "receipt_count": 9221,
+  "epochs": 1,
+  "stream_events": [],
+  "encoder_net": {
+    "left_raw_signed": -234,
+    "right_raw_signed": 221
+  },
+  "health_counter_max": {
+    "zero_fail": 0,
+    "encoder_fail": 0,
+    "gyro_fail": 0,
+    "dropped_rows": 0
+  },
+  "selector_from_original": {
+    "state": "WAITING_FOR_TAIL",
+    "event_sequence": 46547,
+    "event_parent_elapsed_sec": 45.431985,
+    "requested_device_interval_us": [
+      460717316,
+      520717316
+    ],
+    "tail_remaining_sec": 8.185986
+  },
+  "child_created": false,
+  "qualified_fit_input": false,
+  "note": "Button press and later lamp/wheel observation reported. Supply state at the instant of the press is unknown. Counters and one continuous observed epoch are reported without inferring hardware damage, loss of power or independent physical heading."
+}

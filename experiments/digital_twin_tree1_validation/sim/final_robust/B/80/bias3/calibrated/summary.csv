@@ -1,0 +1,25 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop
+straight,true,true,true,1.35,3.783775,3.891694,4.000000,Reached endpoint,27,true,110.437,1555.716,false
+right_angle,true,true,true,3.95,4.713744,4.808100,3.000000,Reached endpoint,79,true,63.339,3411.169,false
+closed_square,true,true,true,8.80,4.979069,4.926157,2.000000,Reached endpoint,176,true,25.035,2224.071,false
+s_curve,false,true,true,8.70,5.062841,4.850815,1.420185,Reached endpoint,174,true,5.379,27.342,false
+crossing,true,true,true,10.30,4.773370,4.736178,4.116882,Reached endpoint,206,true,8.521,613.121,false
+reverse,true,true,true,7.00,4.992445,4.887448,5.000000,Reached endpoint,140,true,2.596,38.402,false
+rotate_start,true,true,true,3.30,4.788600,4.680538,1.000000,Reached endpoint,66,true,2.331,24.436,false
+duplicates,true,true,true,3.75,4.458322,4.596527,2.000000,Reached endpoint,75,true,2.398,33.984,false
+cw_90,true,true,true,4.40,4.713105,4.852720,1.000000,Reached endpoint,88,true,3.095,60.595,false
+cw_75,true,true,true,4.15,4.538790,4.615679,1.000000,Reached endpoint,83,true,4.520,189.840,false
+ccw_75,true,true,true,3.65,4.197220,4.188436,4.000000,Reached endpoint,73,true,16.004,1013.119,false
+small_plus_5,true,true,true,2.10,4.160124,4.302491,4.000001,Reached endpoint,42,true,2.018,10.400,false
+small_minus_5,true,true,true,2.10,4.010461,4.146752,4.000001,Reached endpoint,42,true,2.259,10.911,false
+zigzag_turns,true,true,true,9.25,4.652197,4.810990,1.999997,Reached endpoint,185,true,5.644,509.134,false
+turn_then_straight,true,true,true,7.15,3.730241,3.912198,4.000000,Reached endpoint,143,true,2.887,136.669,false
+near_goal_offset,true,true,true,1.80,4.381917,4.518588,4.066648,Reached endpoint,36,true,1.843,8.746,false
+rotate_start_90,false,true,true,2.95,5.114402,4.965242,4.000000,Reached endpoint,59,true,30.383,1664.952,false
+team_square,true,true,true,8.80,4.979069,4.926157,2.000000,Reached endpoint,176,true,4.989,554.369,false
+team_s_curve,true,true,true,9.15,4.705890,4.806302,3.144493,Reached endpoint,183,true,2.385,22.954,false
+team_crossing,true,true,true,9.25,3.681179,3.896841,3.112887,Reached endpoint,185,true,1.857,11.742,false
+team_straight,true,true,true,1.30,3.245047,3.411326,2.698281,Reached endpoint,26,true,1.706,7.925,false
+team_reverse,true,true,true,7.00,4.841415,4.612887,4.210315,Reached endpoint,140,true,1.779,10.339,false
+team_rotate_start,true,true,true,2.80,4.674674,4.802255,2.000000,Reached endpoint,56,true,1.663,7.264,false
+team_left_angle,true,true,true,3.30,4.473224,4.526351,3.835095,Reached endpoint,66,true,2.098,15.609,false

@@ -1,0 +1,51 @@
+{
+  "trial_id": "turn-fit-ccw04",
+  "role": "fit",
+  "reference_angle_deg": 90,
+  "reference_start_heading_deg": 0,
+  "reference_end_heading_deg": 90,
+  "direction": "counterclockwise viewed from above",
+  "role_assigned_before_capture": true,
+  "assigned_utc": "2026-11-19T15:28:43.442437+00:00",
+  "boot_context": "RSS_ENCODER_GYRO_LOGGER_V1-session-20261119",
+  "bias_manifest": "../interface-20261119-143343Z/stationary-CAL01-bias.json",
+  "battery_off": true,
+  "physical_outcome": {
+    "status": "pending"
+  },
+  "geometry": {
+    "radius_mm": 16.85,
+    "cpr": 358.3,
+    "wheel_separation_mm": 90
+  },
+  "purpose": [
+    "wheelbase calibration",
+    "fixed-bias gyro comparison; no per-trial sign fitting"
+  ],
+  "independent_angle_reference": "Printed cardinal axes, two-point longitudinal chassis alignment; uncalibrated precision",
+  "gyro_yaw_relation": "First CCW turn supports native positive Z with positive CCW yaw; opposite turn consistent. This is not a quantified scale/absolute-accuracy verification.",
+  "attempt": 2,
+  "session_id": "angle-resume-20261119",
+  "original_preassignment": {
+    "file": "E:\\课程存储\\Robotics Science & Systems (TB-1)\\_checks\\individual-completion-20261116\\turn-fit-ccw04-context.json",
+    "sha256": "1C5862E1F32859BA483D68C2B13FFEB99F129DC761BA4E949DB59C4B5AA305E7",
+    "role_angle_geometry_preserved": true
+  },
+  "start_readiness_policy": "User must place chassis longitudinal axis at approximately 0 degrees, hands off and battery OFF before clicking local Start. Prior endpoint was approximately 90 degrees and must be repositioned outside capture. Context is not a readiness or completion report.",
+  "current_surface": "fixed paper on wooden table, to recheck if user changes conditions",
+  "host_capture_protocol": "LOCAL_USER_START_FIXED_60_V1",
+  "capture_timing": {
+    "user_requested_seconds": 60,
+    "pre_open_hands_off_seconds": 5,
+    "initial_recorded_quiet_seconds": 3,
+    "stop": "automatic at 60 seconds after serial open",
+    "trigger": "user clicks visible local Start button; no chat timing dependence",
+    "one_turn_only": true
+  },
+  "prior_attempt": {
+    "capture": "interface-20261119-151635Z",
+    "status": "EXPECTED_MOTION_NOT_OBSERVED_IN_CAPTURE",
+    "qualified_fit_input": false,
+    "data_and_physical_report_preserved": true
+  }
+}

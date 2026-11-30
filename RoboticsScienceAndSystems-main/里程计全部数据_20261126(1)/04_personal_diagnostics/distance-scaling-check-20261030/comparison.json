@@ -1,0 +1,37 @@
+{
+  "status": "one_longer_trial_completed_and_checked",
+  "prediction_record": "predictions-before-capture.json",
+  "independent_check_record": "independent-long-trial-check.json",
+  "capture_directory": "interface-20261029-161433Z",
+  "nominal_reference_mm": 400,
+  "reference_is_exact": false,
+  "model_motion": {
+    "signed_center_travel_mm": 381.5855771259497,
+    "absolute_integrated_center_distance_mm": 381.8661547561894,
+    "relative_initial_frame_x_mm": 381.5421493136325,
+    "relative_initial_frame_y_mm": -5.272174251410874,
+    "endpoint_chord_mm": 381.5785731985006,
+    "unwrapped_heading_change_rad": -0.018705999999999973,
+    "unwrapped_heading_change_deg": -1.0717748515717163
+  },
+  "nominal_forward_discrepancy_mm": -18.45785068636752,
+  "pre_observation_predictions_mm": {
+    "proportional": 378.9233930302967,
+    "constant_offset": 389.4138999767029
+  },
+  "observed_minus_prediction_mm": {
+    "proportional": 2.618756283335756,
+    "constant_offset": -7.871750663070429
+  },
+  "interpretation": "One nominal400mm trial is closer to the pre-observation proportional prediction than constant-offset prediction; preliminary support for a proportional component, not proof of wheel-radius error or calibrated accuracy.",
+  "calibration_applied": false,
+  "next_step": "Repeat nominal400mm trials under the same conditions before selecting a candidate calibration; keep later validation data separate.",
+  "limitations": [
+    "Only one longer-distance trial so far.",
+    "Reference placement and targeting uncertainty are unquantified.",
+    "Paper slip, alignment, wheel contact and marker-versus-axle geometry are not independently resolved.",
+    "The compared models are not exhaustive."
+  ],
+  "completed_utc": "2026-10-29T16:18:37.2794497Z",
+  "completed_local": "2026-10-30T00:18:37.2811088+08:00"
+}

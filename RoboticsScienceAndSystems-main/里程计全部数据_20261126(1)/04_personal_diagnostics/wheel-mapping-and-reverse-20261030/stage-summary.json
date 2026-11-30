@@ -1,0 +1,43 @@
+{
+  "status": "isolated_wheel_mapping_and_first_ground_reverse_check_completed",
+  "date_local": "2026-10-30",
+  "actual_firmware_id": "RSS_ODOMETRY_RADIUS_CANDIDATE_V2",
+  "actual_geometry": {
+    "wheel_separation_mm": 90,
+    "radius_mm": 16.85,
+    "counts_per_revolution": 358.3
+  },
+  "physical_mapping": {
+    "evidence": "airborne-crosscheck.json",
+    "forward_count_sign": "positive",
+    "interpretation": "Supported by user-confirmed isolated wheel motions with opposite count channel unchanged throughout",
+    "physical_left_channel": "encoders.count[0] / left",
+    "physical_right_channel": "encoders.count[1] / right"
+  },
+  "reverse_ground": {
+    "old_radius_counterfactual_relative_x_mm": -192.689321,
+    "counterfactual_is_second_physical_run": false,
+    "evidence": "reverse-crosscheck.json",
+    "nominal_signed_reference_mm": -200,
+    "interpretation": "Supports backward-negative signs and preliminary magnitude agreement; one approximate ground reference",
+    "logged_relative_x_mm": -202.918538349549,
+    "capture": "interface-20261029-170335Z",
+    "nominal_reference_exact": false,
+    "left_net_count": -679,
+    "right_net_count": -695
+  },
+  "airborne_records_excluded_from_physical_pose_calibration": true,
+  "reverse_record_used_to_refit": false,
+  "physical_rotation_sign_or_wheel_separation_calibration_complete": false,
+  "serial_closed": true,
+  "background_capture_scheduled": false,
+  "firmware_or_parameters_changed_this_stage": false,
+  "next_step": "Grounded controlled rotation with an independent angle reference; continue to distinguish arithmetic checks from measured physical angle accuracy",
+  "limitations": [
+    "User motion/marker reports are the external observations; angle and slip were not independently measured.",
+    "Small opposite-sign increments were retained, not silently trimmed.",
+    "Airborne model pose is not real body translation or heading.",
+    "Relative-baseline transform removes prior airborne accumulated pose from reverse analysis."
+  ],
+  "completed_local": "2026-10-30T01:09:41.8873709+08:00"
+}

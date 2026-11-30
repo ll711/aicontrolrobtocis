@@ -1,0 +1,47 @@
+{
+  "capture": "interface-20261124-181828Z-motion60",
+  "review_utc": "2026-11-24T18:21:00.830769+00:00",
+  "trial_id": "turn-held_out-cw04",
+  "formal_status": "QUALIFIED_HELD_OUT_OBSERVATION",
+  "parent_raw_sha256": "634B7BA2AE605CA0552244D91D6D59587C72B93F6C5A72C7B018680B58DD03AE",
+  "child_raw_sha256": "C80FC221A7AADC9F61C0B4A4FD1E34A538E73019AAF4E8647797E0C307CEA20D",
+  "first_two_seconds_constant": true,
+  "last_two_seconds_constant": true,
+  "decision": "Eligible after independent parent-byte review. Before the selected window right changed by -1 count, after the window left changed by +1 count, no further motion was observed. Within-window quiet endpoints both pass. The user reported a roughly 5 mm drift to the right, reference frame unspecified; external heading retained. No trimming or recentering.",
+  "pre_window_changes": [
+    {
+      "parent_sequence": 265102,
+      "parent_elapsed_s": 70.735,
+      "wheel_order": [
+        "left",
+        "right"
+      ],
+      "before": [
+        -463,
+        501
+      ],
+      "after": [
+        -463,
+        500
+      ]
+    }
+  ],
+  "post_window_changes": [
+    {
+      "parent_sequence": 271218,
+      "parent_elapsed_s": 131.926005,
+      "wheel_order": [
+        "left",
+        "right"
+      ],
+      "before": [
+        -20,
+        16
+      ],
+      "after": [
+        -19,
+        16
+      ]
+    }
+  ]
+}

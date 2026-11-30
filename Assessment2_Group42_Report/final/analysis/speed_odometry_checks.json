@@ -1,0 +1,104 @@
+{
+ "straight_26nov": {
+  "L": {
+   "n": 28,
+   "median_pwm": 45.0,
+   "measured_mm_s": 145.3,
+   "ideal": 56.2,
+   "deployed": 140.3,
+   "affine": 143.2
+  },
+  "R": {
+   "n": 28,
+   "median_pwm": 45.0,
+   "measured_mm_s": 145.3,
+   "ideal": 56.2,
+   "deployed": 136.2,
+   "affine": 138.5
+  }
+ },
+ "reverse_26nov": {
+  "L": {
+   "n": 45,
+   "median_pwm": -35,
+   "measured_mm_s": -100.2,
+   "ideal": -43.8,
+   "deployed": -43.8,
+   "affine": -164.1
+  },
+  "R": {
+   "n": 45,
+   "median_pwm": -35,
+   "measured_mm_s": -100.2,
+   "ideal": -43.8,
+   "deployed": -43.8,
+   "affine": -149.7
+  }
+ },
+ "stallA_approach_25nov": {
+  "L": {
+   "n": 10,
+   "median_pwm": 81.5,
+   "measured_mm_s": 277.8,
+   "ideal": 101.9,
+   "deployed": 254.2,
+   "affine": 283.4
+  },
+  "R": {
+   "n": 10,
+   "median_pwm": 78.0,
+   "measured_mm_s": 272.2,
+   "ideal": 97.5,
+   "deployed": 236.1,
+   "affine": 257.4
+  }
+ },
+ "stallB_approach_25nov": {
+  "L": {
+   "n": 9,
+   "median_pwm": 82,
+   "measured_mm_s": 275.0,
+   "ideal": 102.5,
+   "deployed": 255.7,
+   "affine": 285.4
+  },
+  "R": {
+   "n": 9,
+   "median_pwm": 78,
+   "measured_mm_s": 269.4,
+   "ideal": 97.5,
+   "deployed": 236.1,
+   "affine": 257.4
+  }
+ },
+ "odometry_geometry": {
+  "closed_square": {
+   "onboard_end": 252.57,
+   "recomputed_default": 252.57,
+   "recomputed_individual": 275.78,
+   "diff_onboard_vs_sim": 159.74,
+   "diff_individual_vs_sim": -177.04
+  },
+  "s_curve": {
+   "onboard_end": -38.4,
+   "recomputed_default": -38.4,
+   "recomputed_individual": -41.88,
+   "diff_onboard_vs_sim": 169.52,
+   "diff_individual_vs_sim": 166.05
+  },
+  "left_angle": {
+   "onboard_end": 49.3,
+   "recomputed_default": 49.3,
+   "recomputed_individual": 53.86,
+   "diff_onboard_vs_sim": -51.01,
+   "diff_individual_vs_sim": -46.45
+  },
+  "rotate_start": {
+   "onboard_end": 84.67,
+   "recomputed_default": 84.67,
+   "recomputed_individual": 92.21,
+   "diff_onboard_vs_sim": 39.03,
+   "diff_individual_vs_sim": 46.57
+  }
+ }
+}

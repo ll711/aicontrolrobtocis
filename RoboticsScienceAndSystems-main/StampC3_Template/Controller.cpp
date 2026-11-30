@@ -235,7 +235,8 @@ void Controller_c::runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsig
     tree2_motor::Command command;
     if (!tree2_motor::predict(decision, robot.getLeftMotorPWM(), robot.getRightMotorPWM(),
                               &feedback, &motion_state, command, &diagnostics)) {
-        stopWithError(robot, "invalid Tree 2 input or output");
+        stopWithError(robot, diagnostics.stallAbort ? "motor stall: no encoder motion while driven (safe stop)"
+                                                    : "invalid Tree 2 input or output");
         return;
     }
     const char* reason = decision.mode != last_action ? "TREE1_ACTION_CHANGE" :

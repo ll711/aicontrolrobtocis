@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.65,3.054770,3.611103,4.000000,Reached endpoint,13,true,155.966,1590.051,false,20.0,20.0
+team_dz_straight_300,true,true,true,1.65,2.886733,3.351629,3.000000,Reached endpoint,33,true,71.404,1410.691,false,20.0,20.0
+team_dz_turn90,true,true,true,2.95,3.774041,4.124600,4.000000,Reached endpoint,59,true,55.163,2049.992,false,300.0,110.0
+team_dz_uturn,true,true,true,4.80,4.493045,4.626161,5.000000,Reached endpoint,96,true,43.222,2358.736,false,580.0,320.0
+team_dz_hairpin,true,true,true,3.45,3.792944,3.978122,3.214627,Reached endpoint,69,true,8.060,34.536,false,160.0,260.0
+team_dz_rot_start_90,true,true,true,1.90,4.193210,4.472485,4.000000,Reached endpoint,38,true,6.670,19.086,false,40.0,40.0
+team_dz_reverse_start_135,true,true,true,2.05,4.303363,4.461450,4.421356,Reached endpoint,41,true,6.271,25.198,false,40.0,140.0
+team_dz_reverse_300,true,true,true,3.55,4.647196,4.594918,5.000000,Reached endpoint,71,true,26.219,1474.923,false,90.0,520.0
+team_dz_reverse_corner,true,true,true,4.25,4.003842,4.235254,4.000000,Reached endpoint,85,true,28.941,2025.726,false,40.0,410.0
+team_dz_final_corner_15,true,true,true,2.25,3.801900,4.101943,4.000000,Reached endpoint,45,true,5.986,18.705,false,140.0,190.0
+team_dz_final_corner_25,true,true,true,2.80,3.794754,3.959137,3.000000,Reached endpoint,56,true,7.282,86.193,false,310.0,240.0
+team_dz_final_corner_40,true,true,true,2.90,4.594161,4.781994,5.000000,Reached endpoint,58,true,4.915,21.200,false,310.0,240.0
+team_dz_final_corner_60,true,true,true,3.20,4.815088,4.746080,4.000000,Reached endpoint,64,true,4.898,16.972,false,260.0,40.0
+team_dz_final_corner_135,true,true,true,3.35,4.346029,4.470978,4.426407,Reached endpoint,67,true,6.880,60.605,false,380.0,510.0
+team_dz_final_corner_ccw_25,true,true,true,2.85,4.630968,4.870132,5.000000,Reached endpoint,57,true,4.097,45.636,false,190.0,460.0

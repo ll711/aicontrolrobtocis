@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.90,1.678588,2.344682,2.000000,Reached endpoint,18,true,163.027,1343.263,false,20.0,20.0
+team_dz_straight_300,true,true,true,2.90,3.095480,3.446317,3.000000,Reached endpoint,58,true,25.863,50.225,false,20.0,240.0
+team_dz_turn90,true,true,true,4.75,4.847314,4.999919,5.000000,Reached endpoint,95,true,22.519,245.685,false,720.0,550.0
+team_dz_uturn,true,true,true,6.30,3.048872,3.187848,3.000000,Reached endpoint,126,true,21.460,1675.323,false,990.0,720.0
+team_dz_hairpin,true,true,true,4.55,3.831215,3.961155,4.214627,Reached endpoint,91,true,5.056,18.666,false,380.0,480.0
+team_dz_rot_start_90,true,true,true,3.05,3.345186,3.558825,4.000000,Reached endpoint,61,true,4.776,18.976,false,160.0,430.0
+team_dz_reverse_start_135,true,true,true,2.05,4.303363,4.461450,4.421356,Reached endpoint,41,true,122.272,2742.193,false,40.0,140.0
+team_dz_reverse_300,true,true,true,3.55,4.647196,4.594918,5.000000,Reached endpoint,71,true,7.629,87.015,false,90.0,520.0
+team_dz_reverse_corner,true,true,true,4.45,4.535730,4.726755,4.000000,Reached endpoint,89,true,4.320,47.920,false,240.0,360.0
+team_dz_final_corner_15,true,true,true,3.05,4.041297,4.218008,4.000000,Reached endpoint,61,true,3.426,27.883,false,310.0,190.0
+team_dz_final_corner_25,true,true,true,3.20,4.453933,4.528054,4.000000,Reached endpoint,64,true,3.669,20.128,false,380.0,20.0
+team_dz_final_corner_40,true,true,true,3.75,4.634634,4.708402,5.000000,Reached endpoint,75,true,3.160,20.819,false,430.0,240.0
+team_dz_final_corner_60,true,true,true,4.45,4.459226,4.810600,5.000000,Reached endpoint,89,true,2.656,24.196,false,430.0,730.0
+team_dz_final_corner_135,false,false,false,3.90,9.138107,9.093458,0.426407,motor stall: no encoder motion while driven (safe stop),78,true,3.225,48.793,false,1090.0,240.0
+team_dz_final_corner_ccw_25,false,false,false,2.80,18.634180,18.641581,14.000000,motor stall: no encoder motion while driven (safe stop),56,true,2.507,12.664,false,20.0,1020.0

@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,1.65,3.781343,4.235865,4.000000,Reached endpoint,33,true,154.680,1918.142,false,840.0,400.0
+team_dz_straight_300,true,true,true,2.75,4.138080,4.581718,5.000000,Reached endpoint,55,true,50.145,1183.536,false,140.0,240.0
+team_dz_turn90,true,true,true,5.20,4.080100,4.238189,4.000000,Reached endpoint,104,true,21.196,92.345,false,1160.0,860.0
+team_dz_uturn,true,true,true,5.90,4.257806,4.324725,4.000000,Reached endpoint,118,true,7.271,66.867,false,770.0,690.0
+team_dz_hairpin,true,true,true,4.45,3.311518,3.782117,4.214627,Reached endpoint,89,true,5.155,21.741,false,780.0,480.0
+team_dz_rot_start_90,true,true,true,3.05,2.905020,3.138164,3.000000,Reached endpoint,61,true,5.235,20.750,false,630.0,450.0
+team_dz_reverse_start_135,true,true,true,2.25,3.641493,3.993957,4.421356,Reached endpoint,45,true,4.937,33.243,false,470.0,310.0
+team_dz_reverse_300,true,true,true,3.45,3.510618,3.587439,4.000000,Reached endpoint,69,true,4.573,64.011,false,360.0,320.0
+team_dz_reverse_corner,true,true,true,4.30,2.407987,2.733222,3.000000,Reached endpoint,86,true,27.987,2007.992,false,400.0,660.0
+team_dz_final_corner_15,true,true,true,3.30,3.547735,3.621519,4.000000,Reached endpoint,66,true,4.106,46.608,false,730.0,310.0
+team_dz_final_corner_25,true,true,true,3.60,4.162688,4.368879,4.000000,Reached endpoint,72,true,4.753,124.391,false,800.0,360.0
+team_dz_final_corner_40,true,true,true,3.65,4.406714,4.881682,5.000000,Reached endpoint,73,true,2.657,10.721,false,750.0,510.0
+team_dz_final_corner_60,true,true,true,4.20,0.975668,1.510169,1.000000,Reached endpoint,84,true,9.748,606.749,false,990.0,380.0
+team_dz_final_corner_135,true,true,true,3.90,3.700007,3.898999,3.426407,Reached endpoint,78,true,2.506,14.327,false,800.0,360.0
+team_dz_final_corner_ccw_25,true,true,true,3.90,4.171175,4.471061,4.000000,Reached endpoint,78,true,4.518,12.964,false,720.0,820.0

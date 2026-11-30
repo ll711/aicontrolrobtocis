@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.85,3.536685,4.068774,4.000000,Reached endpoint,17,true,279.935,2952.030,false,90.0,190.0
+team_dz_straight_300,true,true,true,1.80,3.551518,3.958424,4.000000,Reached endpoint,36,true,59.108,845.561,false,40.0,240.0
+team_dz_turn90,true,true,true,3.05,1.622386,2.050491,2.000000,Reached endpoint,61,true,22.336,40.246,false,100.0,350.0
+team_dz_uturn,true,true,true,4.85,4.704336,4.765282,5.000000,Reached endpoint,97,true,20.687,89.069,false,340.0,810.0
+team_dz_hairpin,true,true,true,3.45,3.334149,3.454707,3.214627,Reached endpoint,69,true,9.273,85.341,false,220.0,550.0
+team_dz_rot_start_90,true,true,true,2.40,2.807875,3.364732,3.000000,Reached endpoint,48,true,5.637,41.238,false,90.0,330.0
+team_dz_reverse_start_135,true,true,true,2.15,3.285015,3.768602,3.421356,Reached endpoint,43,true,80.191,3230.136,false,60.0,260.0
+team_dz_reverse_300,true,true,true,3.10,4.619471,4.854149,5.000000,Reached endpoint,62,true,5.525,20.469,false,20.0,340.0
+team_dz_reverse_corner,true,true,true,4.05,3.414153,3.538595,3.000000,Reached endpoint,81,true,41.761,3024.948,false,160.0,500.0
+team_dz_final_corner_15,true,true,true,2.40,3.718210,3.963058,4.000000,Reached endpoint,48,true,5.082,15.168,false,200.0,240.0
+team_dz_final_corner_25,true,true,true,2.65,4.615852,4.619888,4.000000,Reached endpoint,53,true,5.264,33.123,false,210.0,240.0
+team_dz_final_corner_40,true,true,true,2.85,1.669078,2.106561,2.000000,Reached endpoint,57,true,3.615,24.717,false,100.0,450.0
+team_dz_final_corner_60,true,true,true,3.00,3.140585,3.661209,4.000000,Reached endpoint,60,true,3.266,24.226,false,210.0,440.0
+team_dz_final_corner_135,true,true,true,3.35,2.455670,2.702352,2.426407,Reached endpoint,67,true,25.335,1445.547,false,200.0,350.0
+team_dz_final_corner_ccw_25,true,true,true,2.90,4.011711,4.179463,4.000000,Reached endpoint,58,true,4.773,113.074,false,20.0,520.0

@@ -69,10 +69,81 @@ struct Limits {
 // No value below 22/25 has ever been observed to move the robot on the ground.
 inline constexpr Limits FORWARD_LIMITS{{26, 22}, {27, 25}, 2, 10, 3};
 
-// REVERSE direction: UNVERIFIED. No reverse ground data exists; the forward
-// values are mirrored as a placeholder. Replace with the bench ladder results
-// (TREE2_PHYSICAL_FAILURE_ANALYSIS.md section 10, stage 1) before trusting them.
+// REVERSE direction: PARTLY BOUNDED by data, not calibrated. The seven team route logs
+// (127c76f, experiments/tree2_deadzone_compensation/data) show reverse break-away at
+// left 26 (2/2 events) and right 27 (5/5), and reverse turning sustained at left 22 and
+// right 25 (all samples): the mirrored values are therefore upper bounds that were
+// sufficient on the ground, but the true reverse thresholds below them are unknown.
+// Per-direction learning (Compensation below) adapts if the reverse dead zone is higher.
 inline constexpr Limits REVERSE_LIMITS{{26, 22}, {27, 25}, 2, 10, 3};
+
+// ---------------------------------------------------------------------------------
+// Dead-zone compensation (experiments/tree2_deadzone_compensation). Disabled by
+// TREE2_DZ_COMPENSATION=0, which restores the behaviour above bit for bit.
+//  * Break-away recovery: a wheel commanded at/above its floor that shows no encoder
+//    motion for `stallCycles` decisions gets +stallStep per decision, bounded by
+//    stallBoostMax (data: 85-93 % of starts move at 23/25 within 40 ms; the tail
+//    needed up to 34 (left) / 37 (right) PWM; one decision of latency is 40-57 ms).
+//  * Learned sustain floor (hysteresis): a wheel that was turning in a direction and
+//    stops while still commanded in that direction proves its sustain floor too low
+//    for this run: the floor for that wheel and direction rises by learnStep (bounded
+//    by learnMax) and decays by 1 after learnDecay decisions of uninterrupted motion.
+//    The start floor is never below the learned sustain floor.
+//  * Synchronised spin: in an in-place rotation, if one wheel turns and the other is
+//    stalled, the turning wheel is held at its own minimum and the stalled one is
+//    boosted at once, so the spin does not degenerate into a one-wheel pivot.
+//  * Stall abort: commanded motion with no encoder motion on either wheel for
+//    abortDecisions decisions, or one wheel driven at/above its floor without moving for
+//    wheelAbortDecisions decisions (its bounded boost exhausted: a blocked wheel or a dead
+//    zone beyond the recoverable range) -> Result::abort, the caller stops (safe stop).
+//    Without it a one-wheel spin orbits the goal instead of rotating in place.
+// ---------------------------------------------------------------------------------
+#ifndef TREE2_DZ_COMPENSATION
+#define TREE2_DZ_COMPENSATION 1
+#endif
+#ifndef TREE2_DZ_STALL_CYCLES
+#define TREE2_DZ_STALL_CYCLES 2
+#endif
+#ifndef TREE2_DZ_STALL_STEP
+#define TREE2_DZ_STALL_STEP 3
+#endif
+#ifndef TREE2_DZ_STALL_BOOST_MAX
+#define TREE2_DZ_STALL_BOOST_MAX 12
+#endif
+#ifndef TREE2_DZ_LEARN_STEP
+#define TREE2_DZ_LEARN_STEP 2
+#endif
+#ifndef TREE2_DZ_LEARN_MAX
+#define TREE2_DZ_LEARN_MAX 10
+#endif
+#ifndef TREE2_DZ_LEARN_DECAY
+#define TREE2_DZ_LEARN_DECAY 40
+#endif
+#ifndef TREE2_DZ_SYNC_SPIN
+#define TREE2_DZ_SYNC_SPIN 1
+#endif
+#ifndef TREE2_DZ_ABORT_DECISIONS
+#define TREE2_DZ_ABORT_DECISIONS 60
+#endif
+#ifndef TREE2_DZ_WHEEL_ABORT_DECISIONS
+#define TREE2_DZ_WHEEL_ABORT_DECISIONS 20
+#endif
+
+struct Compensation {
+    bool enabled;
+    std::uint8_t stallCycles;
+    std::int16_t stallStep, stallBoostMax;
+    std::int16_t learnStep, learnMax;
+    std::uint16_t learnDecay;
+    bool syncSpin;
+    std::uint16_t abortDecisions;
+    std::uint8_t wheelAbortDecisions;
+};
+inline constexpr Compensation NO_COMPENSATION{false, 0, 0, 0, 0, 0, 0, false, 0, 0};
+inline constexpr Compensation DEPLOYED_COMPENSATION{
+    TREE2_DZ_COMPENSATION != 0, TREE2_DZ_STALL_CYCLES, TREE2_DZ_STALL_STEP, TREE2_DZ_STALL_BOOST_MAX,
+    TREE2_DZ_LEARN_STEP, TREE2_DZ_LEARN_MAX, TREE2_DZ_LEARN_DECAY, TREE2_DZ_SYNC_SPIN != 0,
+    TREE2_DZ_ABORT_DECISIONS, TREE2_DZ_WHEEL_ABORT_DECISIONS};
 
 enum class Status : std::uint8_t {
     NotApplied = 0,  // STOP, or the layer is disabled for this branch
@@ -105,7 +176,17 @@ struct Feedback {
 struct MotionState {
     std::uint8_t stalled[2] = {0, 0};
     std::int16_t boost[2] = {0, 0};
-    void reset() { stalled[0] = stalled[1] = 0; boost[0] = boost[1] = 0; }
+    // Dead-zone compensation, per wheel and per direction set (0 forward limits, 1 reverse limits).
+    std::int16_t learned[2][2] = {{0, 0}, {0, 0}};
+    std::uint16_t smooth[2][2] = {{0, 0}, {0, 0}};
+    bool wasMoving[2][2] = {{false, false}, {false, false}};
+    std::uint16_t noMotion = 0;
+    void reset() {
+        stalled[0] = stalled[1] = 0; boost[0] = boost[1] = 0;
+        for (int i = 0; i < 2; ++i)
+            for (int d = 0; d < 2; ++d) { learned[i][d] = 0; smooth[i][d] = 0; wasMoving[i][d] = false; }
+        noMotion = 0;
+    }
 };
 
 struct Result {
@@ -116,6 +197,9 @@ struct Result {
     bool movingLeft = false, movingRight = false;
     double baseMin = 0, baseCap = 0;
     double curvatureRequested = 0, curvatureLift = 0;  // |d| / (2 base) proxies
+    std::int16_t learnedLeft = 0, learnedRight = 0;    // learned sustain offsets used this decision
+    bool synced = false;                                // synchronised-spin rule acted
+    bool abort = false;                                 // stall abort: the caller must stop
 };
 
 inline std::int16_t roundPwm(double value, int limit) {
@@ -129,11 +213,19 @@ inline std::int16_t roundPwm(double value, int limit) {
 // previous command). Updates the stall counter / boost of that wheel once.
 inline std::int16_t wheelMinimum(int i, int sign, std::int16_t previous, const Feedback* feedback,
                                  MotionState* state, const Limits& along, const Limits& against,
-                                 bool& moving) {
+                                 bool& moving, const Compensation& comp = NO_COMPENSATION) {
     const Limits& lim = sign > 0 ? along : against;
     const WheelLimit wheel = i == 0 ? lim.left : lim.right;
-    const std::int16_t start = wheel.start > wheel.sustain ? wheel.start : wheel.sustain;
+    const int d = &lim == &REVERSE_LIMITS ? 1 : 0;   // physical direction set of these limits
+    const bool dz = comp.enabled && state;
+    const std::int16_t learned = dz ? state->learned[i][d] : 0;
+    const std::int16_t sustain = static_cast<std::int16_t>(wheel.sustain + learned);
+    std::int16_t start = wheel.start > wheel.sustain ? wheel.start : wheel.sustain;
+    if (start < sustain) start = sustain;
     const int commanded = sign * previous;  // previous command in this direction
+    const std::uint8_t cycles = dz ? comp.stallCycles : lim.stallCycles;
+    const std::int16_t step = dz ? comp.stallStep : lim.stallStep;
+    const std::int16_t boostMax = dz ? comp.stallBoostMax : lim.stallBoostMax;
     if (feedback && feedback->valid) {
         const std::int32_t delta = sign * (i == 0 ? feedback->left : feedback->right);
         moving = delta >= 1;  // motion in this direction only; coasting the other way must restart
@@ -141,24 +233,63 @@ inline std::int16_t wheelMinimum(int i, int sign, std::int16_t previous, const F
             if (moving) {
                 state->stalled[i] = 0;
                 state->boost[i] = 0;
+                if (dz) {
+                    state->wasMoving[i][d] = true;
+                    if (++state->smooth[i][d] >= comp.learnDecay) {
+                        state->smooth[i][d] = 0;
+                        if (state->learned[i][d] > 0) --state->learned[i][d];
+                    }
+                }
             } else if (commanded >= wheel.sustain) {
+                if (dz && state->wasMoving[i][d]) {
+                    // Was turning this way and stopped while still driven: sustain floor too low.
+                    const int raised = state->learned[i][d] + comp.learnStep;
+                    state->learned[i][d] = static_cast<std::int16_t>(raised > comp.learnMax ? comp.learnMax : raised);
+                    state->smooth[i][d] = 0;
+                    state->wasMoving[i][d] = false;
+                }
                 // Commanded at/above a motion threshold, yet no encoder motion.
                 if (state->stalled[i] < 255) ++state->stalled[i];
-                if (state->stalled[i] >= lim.stallCycles) {
-                    const int boosted = state->boost[i] + lim.stallStep;
-                    state->boost[i] = static_cast<std::int16_t>(
-                        boosted > lim.stallBoostMax ? lim.stallBoostMax : boosted);
+                if (dz && comp.wheelAbortDecisions > 0 && state->stalled[i] >= comp.wheelAbortDecisions)
+                    state->noMotion = 65535;  // escalated to the stall abort by trackNoMotion's caller
+                if (state->stalled[i] >= cycles) {
+                    const int boosted = state->boost[i] + step;
+                    state->boost[i] = static_cast<std::int16_t>(boosted > boostMax ? boostMax : boosted);
                 }
             } else {
                 state->stalled[i] = 0;  // not commanded to move this way: nothing to diagnose
+                if (dz) state->wasMoving[i][d] = false;
             }
+        }
+        if (dz) {
+            const std::int16_t l = state->learned[i][d];
+            const std::int16_t s2 = static_cast<std::int16_t>(wheel.sustain + l);
+            std::int16_t st2 = wheel.start > wheel.sustain ? wheel.start : wheel.sustain;
+            if (st2 < s2) st2 = s2;
+            return static_cast<std::int16_t>((moving ? s2 : st2) + state->boost[i]);
         }
     } else {
         // Without encoders: the allocator only outputs 0 or a value >= its minimum,
         // so a previous command >= sustain implies the wheel was being driven.
         moving = commanded >= wheel.sustain;
     }
-    return static_cast<std::int16_t>((moving ? wheel.sustain : start) + (state ? state->boost[i] : 0));
+    return static_cast<std::int16_t>((moving ? sustain : start) + (state ? state->boost[i] : 0));
+}
+
+// Stall abort bookkeeping: commanded motion (a previous command on either wheel) with no
+// encoder motion on either wheel. Sets r.abort after comp.abortDecisions decisions.
+inline void trackNoMotion(std::int16_t previousLeft, std::int16_t previousRight, const Feedback* feedback,
+                          MotionState* state, const Compensation& comp, Result& r) {
+    if (!comp.enabled || !state || !feedback || !feedback->valid) return;
+    if ((previousLeft != 0 || previousRight != 0) && feedback->left == 0 && feedback->right == 0) {
+        if (state->noMotion < 65535) ++state->noMotion;
+    } else {
+        state->noMotion = 0;
+    }
+    if (comp.abortDecisions > 0 && state->noMotion >= comp.abortDecisions) r.abort = true;
+}
+inline void escalateWheelStall(const MotionState* state, const Compensation& comp, Result& r) {
+    if (comp.enabled && state && state->noMotion == 65535) r.abort = true;
 }
 
 // Opposite-sign wheel commands (in-place rotation): each wheel keeps its sign and
@@ -166,19 +297,42 @@ inline std::int16_t wheelMinimum(int i, int sign, std::int16_t previous, const F
 inline Result allocateRotation(std::int16_t left0, std::int16_t right0,
                                std::int16_t previousLeft, std::int16_t previousRight,
                                const Feedback* feedback, MotionState* state, int pwmLimit,
-                               const Limits& along = FORWARD_LIMITS, const Limits& against = REVERSE_LIMITS) {
+                               const Limits& along = FORWARD_LIMITS, const Limits& against = REVERSE_LIMITS,
+                               const Compensation& comp = DEPLOYED_COMPENSATION) {
     Result r;
     r.left = left0; r.right = right0;
+    trackNoMotion(previousLeft, previousRight, feedback, state, comp, r);
     if (left0 == 0 && right0 == 0) { r.status = Status::Idle; return r; }
     const int sl = left0 > 0 ? 1 : -1, sr = right0 > 0 ? 1 : -1;
     bool ml = false, mr = false;
-    r.minLeft = wheelMinimum(0, sl, previousLeft, feedback, state, along, against, ml);
-    r.minRight = wheelMinimum(1, sr, previousRight, feedback, state, along, against, mr);
+    r.minLeft = wheelMinimum(0, sl, previousLeft, feedback, state, along, against, ml, comp);
+    r.minRight = wheelMinimum(1, sr, previousRight, feedback, state, along, against, mr, comp);
     r.movingLeft = ml; r.movingRight = mr;
+    bool capLeft = false, capRight = false;
+    if (comp.enabled && comp.syncSpin && state && feedback && feedback->valid && sl != sr && ml != mr) {
+        // One wheel turns, its partner is stalled although driven: boost the stalled one
+        // now and hold the turning one at its own minimum (no one-wheel pivot drift).
+        const int stalledWheel = ml ? 1 : 0;
+        const int commandedStalled = stalledWheel == 0 ? sl * previousLeft : sr * previousRight;
+        if (commandedStalled >= 1) {
+            const int boosted = state->boost[stalledWheel] + comp.stallStep;
+            const std::int16_t add = static_cast<std::int16_t>(
+                (boosted > comp.stallBoostMax ? comp.stallBoostMax : boosted) - state->boost[stalledWheel]);
+            state->boost[stalledWheel] = static_cast<std::int16_t>(state->boost[stalledWheel] + add);
+            if (stalledWheel == 0) { r.minLeft = static_cast<std::int16_t>(r.minLeft + add); capRight = true; }
+            else { r.minRight = static_cast<std::int16_t>(r.minRight + add); capLeft = true; }
+            r.synced = true;
+        }
+    }
+    escalateWheelStall(state, comp, r);
     r.boostLeft = state ? state->boost[0] : 0; r.boostRight = state ? state->boost[1] : 0;
-    if (sl * left0 >= r.minLeft && sr * right0 >= r.minRight) { r.status = Status::Unchanged; return r; }
-    const int al = sl * left0 > r.minLeft ? sl * left0 : r.minLeft;
-    const int ar = sr * right0 > r.minRight ? sr * right0 : r.minRight;
+    if (state && comp.enabled) {
+        r.learnedLeft = state->learned[0][&(sl > 0 ? along : against) == &REVERSE_LIMITS ? 1 : 0];
+        r.learnedRight = state->learned[1][&(sr > 0 ? along : against) == &REVERSE_LIMITS ? 1 : 0];
+    }
+    if (!r.synced && sl * left0 >= r.minLeft && sr * right0 >= r.minRight) { r.status = Status::Unchanged; return r; }
+    const int al = capLeft ? r.minLeft : (sl * left0 > r.minLeft ? sl * left0 : r.minLeft);
+    const int ar = capRight ? r.minRight : (sr * right0 > r.minRight ? sr * right0 : r.minRight);
     r.left = roundPwm(sl * al, pwmLimit); r.right = roundPwm(sr * ar, pwmLimit);
     r.status = Status::Spin;
     return r;
@@ -194,7 +348,8 @@ inline Result allocateAlong(double base, double difference,
                             std::int16_t previousLeft, std::int16_t previousRight,
                             double straightCap, const Feedback* feedback,
                             MotionState* state, int pwmLimit, bool allowSpin,
-                            const Limits& along, const Limits& against) {
+                            const Limits& along, const Limits& against,
+                            const Compensation& comp = DEPLOYED_COMPENSATION) {
     const std::int16_t left0 = roundPwm(base - difference / 2.0, pwmLimit);
     const std::int16_t right0 = roundPwm(base + difference / 2.0, pwmLimit);
     const double magnitude = std::fabs(difference);
@@ -208,18 +363,24 @@ inline Result allocateAlong(double base, double difference,
         const std::int16_t rr = turn > 0 ? outerAbs : static_cast<std::int16_t>(-innerAbs);
         Result r = allocateRotation(l == 0 ? static_cast<std::int16_t>(turn > 0 ? -1 : 1) : l,
                                     rr == 0 ? static_cast<std::int16_t>(turn > 0 ? 1 : -1) : rr,
-                                    previousLeft, previousRight, feedback, state, pwmLimit, along, against);
+                                    previousLeft, previousRight, feedback, state, pwmLimit, along, against, comp);
         r.curvatureRequested = requested;
         if (r.status == Status::Unchanged && (r.left != left0 || r.right != right0)) r.status = Status::Spin;
         if (r.status == Status::Unchanged) { r.left = left0; r.right = right0; }
         return r;
     }
     Result r;
+    trackNoMotion(previousLeft, previousRight, feedback, state, comp, r);
     bool moving[2];
     std::int16_t minimum[2];
     const std::int16_t previous[2] = {previousLeft, previousRight};
     for (int i = 0; i < 2; ++i)
-        minimum[i] = wheelMinimum(i, 1, previous[i], feedback, state, along, against, moving[i]);
+        minimum[i] = wheelMinimum(i, 1, previous[i], feedback, state, along, against, moving[i], comp);
+    if (state && comp.enabled) {
+        const int d = &along == &REVERSE_LIMITS ? 1 : 0;
+        r.learnedLeft = state->learned[0][d]; r.learnedRight = state->learned[1][d];
+    }
+    escalateWheelStall(state, comp, r);
     r.movingLeft = moving[0]; r.movingRight = moving[1];
     r.minLeft = minimum[0]; r.minRight = minimum[1];
     r.boostLeft = state ? state->boost[0] : 0; r.boostRight = state ? state->boost[1] : 0;
@@ -259,22 +420,24 @@ inline Result allocateAlong(double base, double difference,
 inline Result allocateForward(double base, double difference,
                               std::int16_t previousLeft, std::int16_t previousRight,
                               double straightCap, const Feedback* feedback,
-                              MotionState* state, int pwmLimit, bool allowSpin = false) {
+                              MotionState* state, int pwmLimit, bool allowSpin = false,
+                              const Compensation& comp = DEPLOYED_COMPENSATION) {
     return allocateAlong(base, difference, previousLeft, previousRight, straightCap, feedback, state,
-                         pwmLimit, allowSpin, FORWARD_LIMITS, REVERSE_LIMITS);
+                         pwmLimit, allowSpin, FORWARD_LIMITS, REVERSE_LIMITS, comp);
 }
 
 // REVERSE request (base <= 0): mirror into the travel frame, allocate, mirror back.
 inline Result allocateReverse(double base, double difference,
                               std::int16_t previousLeft, std::int16_t previousRight,
                               double straightCap, const Feedback* feedback,
-                              MotionState* state, int pwmLimit, bool allowSpin = false) {
+                              MotionState* state, int pwmLimit, bool allowSpin = false,
+                              const Compensation& comp = DEPLOYED_COMPENSATION) {
     Feedback mirrored;
     if (feedback) { mirrored = *feedback; mirrored.left = -feedback->left; mirrored.right = -feedback->right; }
     Result r = allocateAlong(-base, -difference, static_cast<std::int16_t>(-previousLeft),
                              static_cast<std::int16_t>(-previousRight), straightCap,
                              feedback ? &mirrored : nullptr, state, pwmLimit, allowSpin,
-                             REVERSE_LIMITS, FORWARD_LIMITS);
+                             REVERSE_LIMITS, FORWARD_LIMITS, comp);
     r.left = static_cast<std::int16_t>(-r.left); r.right = static_cast<std::int16_t>(-r.right);
     return r;
 }

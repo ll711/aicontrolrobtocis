@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,1.85,1.671031,2.038685,4.000000,Reached endpoint,36,true,102.132,1312.976,false,610.0,510.0
+team_dz_straight_300,true,true,true,2.95,2.182483,1.613013,2.000000,Reached endpoint,58,true,54.134,1227.024,false,290.0,340.0
+team_dz_turn90,true,true,true,5.30,0.479202,0.706487,3.000000,Reached endpoint,105,true,36.537,1946.315,false,1830.0,850.0
+team_dz_uturn,false,false,false,3.35,139.326021,139.259253,203.000000,motor stall: no encoder motion while driven (safe stop),66,true,86.205,5040.906,false,240.0,2220.0
+team_dz_hairpin,true,true,true,5.25,1.305307,1.387748,3.214627,Reached endpoint,104,true,5.566,27.382,false,1360.0,750.0
+team_dz_rot_start_90,true,true,true,3.50,1.146208,1.386803,3.000000,Reached endpoint,69,true,18.995,1018.478,false,1240.0,650.0
+team_dz_reverse_start_135,true,true,true,4.15,2.442617,2.664697,4.421356,Reached endpoint,82,true,4.227,34.655,false,1640.0,820.0
+team_dz_reverse_300,true,true,true,7.05,0.667424,0.678055,3.000000,Reached endpoint,140,true,4.383,56.397,false,1610.0,1740.0
+team_dz_reverse_corner,true,true,true,6.85,2.468783,2.702299,5.000000,Reached endpoint,136,true,2.846,19.507,false,1710.0,1780.0
+team_dz_final_corner_15,true,true,true,4.30,0.706724,0.704716,1.000000,Reached endpoint,85,true,2.801,13.646,false,1170.0,760.0
+team_dz_final_corner_25,true,true,true,3.65,2.798687,2.708774,3.000000,Reached endpoint,72,true,3.346,18.736,false,1100.0,340.0
+team_dz_final_corner_40,true,true,true,4.45,2.651735,2.735514,5.000000,Reached endpoint,88,true,2.528,12.353,false,1610.0,510.0
+team_dz_final_corner_60,true,true,true,5.20,2.128031,2.407423,4.000000,Reached endpoint,103,true,31.462,3013.817,false,1740.0,680.0
+team_dz_final_corner_135,false,false,false,4.65,33.435418,33.308959,0.000000,motor stall: no encoder motion while driven (safe stop),92,true,2.332,29.657,false,2390.0,560.0
+team_dz_final_corner_ccw_25,true,true,true,4.15,2.089977,2.430353,5.000000,Reached endpoint,82,true,2.338,15.059,false,910.0,1340.0

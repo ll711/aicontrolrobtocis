@@ -71,6 +71,12 @@
 #endif
 // Final-approach watchdog: safe (non-terminal) STOP after this many decisions inside
 // near_goal_m without finishing (an orbit around the goal); 0 disables. 200 = 10 s.
+// Rotation-end settle band (dead-zone round): a held rotation that has almost stopped
+// (|heading rate| <= exit rate) with |error| <= this band hands over to FORWARD instead
+// of alternating coast (0 PWM) and dead-zone floor pulses. 0 disables.
+#ifndef TREE1_FB_SETTLE_RESIDUAL_DEG
+#define TREE1_FB_SETTLE_RESIDUAL_DEG 15.0
+#endif
 #ifndef TREE1_FB_FINAL_MAX_DECISIONS
 #define TREE1_FB_FINAL_MAX_DECISIONS 200
 #endif
@@ -98,6 +104,7 @@ struct HeadingFeedbackConfig {
     double end_zone_m = 0;             // Endpoint approach demand zone; 0 disables.
     double end_min_scale = 1;          // Lowest endpoint approach demand.
     unsigned final_max_decisions = 0;  // Final-approach watchdog (0: off).
+    double settle_residual_deg = 0;    // Rotation-end settle band when nearly stopped (0: off).
     static HeadingFeedbackConfig off() { return HeadingFeedbackConfig{}; }
     static HeadingFeedbackConfig deployed() {
         HeadingFeedbackConfig c;
@@ -109,6 +116,7 @@ struct HeadingFeedbackConfig {
         c.lookahead_time_s = TREE1_FB_LOOKAHEAD_TIME_S; c.lookahead_max_m = TREE1_FB_LOOKAHEAD_MAX_M;
         c.end_zone_m = TREE1_FB_END_ZONE_M; c.end_min_scale = TREE1_FB_END_MIN_SCALE;
         c.final_max_decisions = TREE1_FB_FINAL_MAX_DECISIONS;
+        c.settle_residual_deg = TREE1_FB_SETTLE_RESIDUAL_DEG;
         return c;
     }
 };

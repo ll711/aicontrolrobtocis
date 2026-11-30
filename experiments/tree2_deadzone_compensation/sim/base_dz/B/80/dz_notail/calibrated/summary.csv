@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.35,0.549037,0.955542,1.000000,Reached endpoint,7,true,128.197,568.517,false,20.0,20.0
+team_dz_straight_300,true,true,true,1.35,0.628399,0.801661,0.000000,Reached endpoint,27,true,150.495,2115.316,false,20.0,20.0
+team_dz_turn90,true,true,true,4.15,4.419195,4.547724,1.000000,Reached endpoint,83,true,91.534,2048.819,false,80.0,120.0
+team_dz_uturn,true,true,true,5.90,4.592835,4.700350,1.000000,Reached endpoint,118,true,43.035,2435.622,false,350.0,120.0
+team_dz_hairpin,true,true,true,4.30,3.793238,3.849748,1.214627,Reached endpoint,86,true,7.769,78.429,false,250.0,100.0
+team_dz_rot_start_90,true,true,true,3.30,4.766752,4.976961,1.000000,Reached endpoint,66,true,31.947,1812.362,false,110.0,100.0
+team_dz_rot_start_135,true,true,true,2.15,3.658585,3.723695,3.421356,Reached endpoint,43,true,6.034,38.153,false,40.0,40.0
+team_dz_reverse_300,true,true,true,3.00,3.742230,4.025936,4.000000,Reached endpoint,60,true,4.759,19.387,false,20.0,20.0
+team_dz_reverse_corner,true,true,true,3.55,4.449263,4.456452,3.000000,Reached endpoint,71,true,3.546,13.065,false,40.0,60.0
+team_dz_final_corner_15,true,true,true,2.35,4.927583,4.953523,3.000000,Reached endpoint,47,true,3.622,22.663,false,230.0,20.0
+team_dz_final_corner_25,true,true,true,3.40,4.882624,4.778833,0.000000,Reached endpoint,68,true,11.310,561.102,false,290.0,20.0
+team_dz_final_corner_40,false,true,true,3.65,5.142891,4.999101,0.000000,Reached endpoint,73,true,2.757,37.431,false,310.0,20.0
+team_dz_final_corner_60,false,true,true,3.85,5.073914,4.979474,0.000000,Reached endpoint,77,true,3.125,80.463,false,310.0,20.0
+team_dz_final_corner_135,true,true,true,4.30,4.732011,4.770052,0.000000,Reached endpoint,86,true,2.215,21.991,false,460.0,20.0
+team_dz_final_corner_ccw_25,true,true,true,3.55,4.734813,4.737263,1.000000,Reached endpoint,71,true,2.276,15.489,false,20.0,280.0

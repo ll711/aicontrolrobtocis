@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.65,3.054770,3.611103,4.000000,Reached endpoint,13,true,247.102,2330.423,false,20.0,20.0
+team_dz_straight_300,true,true,true,1.65,2.886733,3.351629,3.000000,Reached endpoint,33,true,161.214,2171.713,false,20.0,20.0
+team_dz_turn90,true,true,true,3.05,3.669722,3.886378,4.000000,Reached endpoint,61,true,89.381,2074.268,false,290.0,230.0
+team_dz_uturn,true,true,true,5.30,4.365640,4.658760,5.000000,Reached endpoint,106,true,113.941,6051.399,false,510.0,430.0
+team_dz_hairpin,true,true,true,3.30,4.340407,4.615544,4.214627,Reached endpoint,66,true,14.592,555.301,false,130.0,130.0
+team_dz_rot_start_90,true,true,true,2.00,4.484713,4.662111,4.000000,Reached endpoint,40,true,31.001,1030.191,false,110.0,160.0
+team_dz_rot_start_135,true,true,true,2.05,4.303363,4.461450,4.421356,Reached endpoint,41,true,4.302,13.916,false,40.0,140.0
+team_dz_reverse_300,true,true,true,3.20,2.862801,3.131584,3.000000,Reached endpoint,64,true,4.656,23.975,false,20.0,240.0
+team_dz_reverse_corner,true,true,true,4.35,2.988889,3.404939,3.000000,Reached endpoint,87,true,5.370,44.424,false,210.0,130.0
+team_dz_final_corner_15,true,true,true,2.30,3.297751,3.483841,3.000000,Reached endpoint,46,true,20.791,564.339,false,230.0,20.0
+team_dz_final_corner_25,true,true,true,2.95,3.170801,3.366625,3.000000,Reached endpoint,59,true,4.319,17.984,false,300.0,460.0
+team_dz_final_corner_40,true,true,true,3.05,3.635303,4.111212,4.000000,Reached endpoint,61,true,9.432,342.409,false,270.0,250.0
+team_dz_final_corner_60,true,true,true,3.45,4.732042,4.831628,3.000000,Reached endpoint,69,true,7.682,323.582,false,200.0,110.0
+team_dz_final_corner_135,true,true,true,3.15,3.522504,3.809092,3.426407,Reached endpoint,63,true,3.749,23.595,false,500.0,280.0
+team_dz_final_corner_ccw_25,true,true,true,3.05,3.956325,4.494491,4.000000,Reached endpoint,61,true,2.244,9.347,false,430.0,450.0

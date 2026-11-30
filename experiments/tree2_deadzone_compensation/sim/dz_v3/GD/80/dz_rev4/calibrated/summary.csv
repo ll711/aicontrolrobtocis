@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.65,3.054770,3.611103,4.000000,Reached endpoint,13,true,185.763,1044.909,false,20.0,20.0
+team_dz_straight_300,true,true,true,1.65,2.886733,3.351629,3.000000,Reached endpoint,33,true,103.676,1300.773,false,20.0,20.0
+team_dz_turn90,true,true,true,2.90,2.646293,3.098560,3.000000,Reached endpoint,58,true,46.942,1431.020,false,320.0,60.0
+team_dz_uturn,true,true,true,4.40,3.351903,3.691634,4.000000,Reached endpoint,88,true,19.910,79.531,false,400.0,120.0
+team_dz_hairpin,true,true,true,3.00,3.074394,3.341304,3.214627,Reached endpoint,60,true,7.956,60.455,false,470.0,40.0
+team_dz_rot_start_90,true,true,true,1.90,2.960564,3.245602,3.000000,Reached endpoint,38,true,58.916,2048.023,false,160.0,40.0
+team_dz_reverse_start_135,true,true,true,2.40,2.051880,2.583437,2.421356,Reached endpoint,48,true,4.568,23.364,false,360.0,330.0
+team_dz_reverse_300,true,true,true,3.50,4.690981,4.762986,5.000000,Reached endpoint,70,true,4.066,19.236,false,360.0,440.0
+team_dz_reverse_corner,true,true,true,4.40,4.991908,4.991331,5.000000,Reached endpoint,88,true,4.907,34.325,false,430.0,330.0
+team_dz_final_corner_15,true,true,true,2.35,3.529861,3.661400,4.000000,Reached endpoint,47,true,5.991,93.217,false,400.0,20.0
+team_dz_final_corner_25,true,true,true,2.55,4.275753,4.130437,4.000000,Reached endpoint,51,true,4.132,18.586,false,350.0,40.0
+team_dz_final_corner_40,true,true,true,2.75,4.103197,4.605106,5.000000,Reached endpoint,55,true,52.595,2655.809,false,300.0,40.0
+team_dz_final_corner_60,true,true,true,3.25,4.463406,4.524978,4.000000,Reached endpoint,65,true,5.245,119.767,false,250.0,140.0
+team_dz_final_corner_135,true,true,true,3.35,4.618841,4.550124,3.426407,Reached endpoint,67,true,3.057,14.597,false,620.0,40.0
+team_dz_final_corner_ccw_25,true,true,true,3.00,4.194941,4.333460,4.000000,Reached endpoint,60,true,2.799,14.778,false,20.0,710.0

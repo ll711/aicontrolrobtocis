@@ -12,6 +12,10 @@ public final class AblationPolicy implements TwoTreeController.MotorPolicy {
   public AblationPolicy(boolean c,boolean s,int level,double p,double q){
     cos=c;speedScale=s;feasibility=level>=1;spin=level>=2;reverse=level>=2;forwardPwm=p;rotateLimit=q;}
   static double clamp(double x,double lo,double hi){return Math.max(lo,Math.min(hi,x));}
+  /** Sets Decision.stallAbort when the controller build has it (the 127c76f build does not). */
+  static void stallAbort(TwoTreeController.Decision out){
+    try{out.getClass().getField("stallAbort").setBoolean(out,true);}catch(ReflectiveOperationException e){}
+  }
   static int pwm(double x){x=clamp(x,-100,100);return (int)Math.copySign(Math.floor(Math.abs(x)+0.5),x);}
   public boolean apply(TwoTreeController.Decision out,int prevL,int prevR){return apply(out,prevL,prevR,null,null);}
   public boolean apply(TwoTreeController.Decision out,int prevL,int prevR,MotorFeasibility.Feedback fb,MotorFeasibility.State st){
@@ -24,6 +28,7 @@ public final class AblationPolicy implements TwoTreeController.MotorPolicy {
       out.preLeft=out.left;out.preRight=out.right;
       if(spin){
         MotorFeasibility.Result r=MotorFeasibility.allocateRotation(out.left,out.right,prevL,prevR,fb,st,100);
+        if(r.abort){out.left=out.right=0;stallAbort(out);return false;}
         out.left=r.left;out.right=r.right;out.feasibility=r.status;lastStatus=r.status;
         out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
       } else if(st!=null) st.reset();
@@ -45,6 +50,7 @@ public final class AblationPolicy implements TwoTreeController.MotorPolicy {
     if(feasibility && signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,forwardPwm*distance*demand,fb,st,100,spin);
     else if(reverse && signal<0) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,35*distance*demand,fb,st,100,spin);
     else if(st!=null) st.reset();
+    if(r!=null && r.abort){out.left=out.right=0;stallAbort(out);return false;}
     if(r!=null){
       out.left=r.left;out.right=r.right;out.feasibility=r.status;lastStatus=r.status;
       out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;

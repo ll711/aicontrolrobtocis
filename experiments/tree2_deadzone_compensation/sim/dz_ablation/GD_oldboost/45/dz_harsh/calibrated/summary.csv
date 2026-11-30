@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,2.10,1.151375,1.568890,4.000000,Reached endpoint,41,true,190.208,4040.191,false,980.0,510.0
+team_dz_straight_300,true,true,true,3.05,2.070096,1.473205,2.000000,Reached endpoint,60,true,25.181,86.814,false,390.0,440.0
+team_dz_turn90,true,true,true,5.65,4.601075,4.475627,5.000000,Reached endpoint,112,true,123.066,7775.954,false,2480.0,1050.0
+team_dz_uturn,true,true,true,7.70,2.582272,2.449622,4.000000,Reached endpoint,153,true,15.194,1080.967,false,2100.0,2170.0
+team_dz_hairpin,true,true,true,5.55,2.726511,2.804473,4.214627,Reached endpoint,110,true,3.788,20.970,false,1590.0,1100.0
+team_dz_rot_start_90,true,true,true,4.10,2.628136,2.805723,5.000000,Reached endpoint,81,true,3.728,26.370,false,1740.0,1050.0
+team_dz_reverse_start_135,true,true,true,3.20,2.468295,2.665359,4.421356,Reached endpoint,63,true,3.423,20.268,false,1200.0,830.0
+team_dz_reverse_300,true,true,true,8.00,0.911261,1.007977,3.000000,Reached endpoint,159,true,2.998,26.790,false,2210.0,2040.0
+team_dz_reverse_corner,true,true,true,7.65,1.282100,1.505386,3.000000,Reached endpoint,152,true,18.787,2407.128,false,2260.0,2130.0
+team_dz_final_corner_15,false,false,false,5.00,14.008313,13.798345,0.000000,motor stall: no encoder motion while driven (safe stop),99,true,3.308,51.417,false,1250.0,1590.0
+team_dz_final_corner_25,true,true,true,4.30,2.291835,2.371428,3.000000,Reached endpoint,85,true,2.525,17.784,false,1600.0,760.0
+team_dz_final_corner_40,false,false,false,3.25,23.617665,23.535339,16.000000,motor stall: no encoder motion while driven (safe stop),64,true,2.419,20.769,false,1340.0,440.0
+team_dz_final_corner_60,true,true,true,5.60,1.539461,1.614259,4.000000,Reached endpoint,111,true,2.534,15.239,false,2040.0,880.0
+team_dz_final_corner_135,false,false,false,3.70,22.372681,22.183695,4.426407,motor stall: no encoder motion while driven (safe stop),73,true,3.007,29.205,false,1440.0,390.0
+team_dz_final_corner_ccw_25,false,false,false,2.55,33.093726,33.218313,46.000000,motor stall: no encoder motion while driven (safe stop),50,true,2.188,9.638,false,1170.0,440.0

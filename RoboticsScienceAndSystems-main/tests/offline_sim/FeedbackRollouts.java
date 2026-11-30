@@ -34,10 +34,53 @@ import java.util.*;
  *                                      the encoder still counts the commanded rotation
  *   pert.dropoutProb                   per decision: encoder read fails -> firmware safe stop
  *   pert.seed                          random seed (default 20261130)
+ *   dz.model=on                        SIM-ONLY extended wheel model (see WheelDZ): direction-specific
+ *                                      start / sustain thresholds, breakaway time, random break-away tail,
+ *                                      first-order speed lag (coast). Parameters dz.* (defaults = the
+ *                                      real-data medians of experiments/tree2_deadzone_compensation).
  *   routes = bench | team | all        team vertices from -Dteam.routes=<csv>
  */
 public class FeedbackRollouts {
   static double prop(String k, double d) { return Double.parseDouble(System.getProperty(k, String.valueOf(d))); }
+
+  /** SIM-ONLY wheel dead-zone model (a hypothesis with data-derived defaults, not a calibration).
+   * Forward speed map = DigitalTwin MotorCalibration; reverse = mirrored forward map x dz.reverseScale
+   * (route logs: reverse speed 0.9-1.0 x forward). A wheel at rest needs |PWM| >= its break-away threshold
+   * (start + random tail drawn once per rest period) held for dz.breakawayMs; a turning wheel keeps turning
+   * while |PWM| >= sustain in the same direction. Speed follows the map with time constant dz.tauMs
+   * (coast after a zero command). */
+  static final class WheelDZ {
+    final double startF, sustainF, startR, sustainR, tailProb, tailMax, breakMs, tauMs, revScale; final boolean left;
+    boolean moving = false; int sign = 0; double held = 0, v = 0, thrF, thrR, stuckMs = 0; final Random rng;
+    WheelDZ(String w, boolean left, Random rng) {
+      this.left = left; this.rng = rng;
+      startF = prop("dz." + w + ".fwd.start", left ? 23 : 25); sustainF = prop("dz." + w + ".fwd.sustain", left ? 20 : 23);
+      startR = prop("dz." + w + ".rev.start", startF); sustainR = prop("dz." + w + ".rev.sustain", sustainF);
+      tailProb = prop("dz." + w + ".tailProb", left ? 0.07 : 0.15); tailMax = prop("dz.tailMax", 11);
+      breakMs = prop("dz.breakawayMs", 30); tauMs = prop("dz.tauMs", 25); revScale = prop("dz.reverseScale", 1.0);
+      newRest();
+    }
+    void newRest() {
+      thrF = startF + (rng.nextDouble() < tailProb ? 1 + rng.nextDouble() * (tailMax - 1) : 0);
+      thrR = startR + (rng.nextDouble() < tailProb ? 1 + rng.nextDouble() * (tailMax - 1) : 0);
+      held = 0;
+    }
+    /** @return wheel travel in mm during dt ms */
+    double step(double pwm, double dt) {
+      int s = pwm > 0 ? 1 : pwm < 0 ? -1 : 0; double m = Math.abs(pwm);
+      if (moving && (s != sign || m < (sign > 0 ? sustainF : sustainR))) { moving = false; newRest(); }
+      if (!moving) {
+        if (s != 0 && m >= (s > 0 ? thrF : thrR)) { held += dt; if (held >= breakMs) { moving = true; sign = s; } }
+        else held = 0;
+        if (s != 0 && !moving) stuckMs += dt;
+      }
+      double target = 0;
+      if (moving) target = s > 0 ? MotorCalibration.speedMmS(m, left) : -revScale * MotorCalibration.speedMmS(m, left);
+      v += (target - v) * (1 - Math.exp(-dt / tauMs));
+      if (!moving && Math.abs(v) < 0.5) v = 0;
+      return v * dt / 1000.0;
+    }
+  }
 
   static final class Route { String name; double[][] pts; float yaw; Route(String n,double[][] p,float y){name=n;pts=p;yaw=y;} }
 
@@ -83,6 +126,7 @@ public class FeedbackRollouts {
     final double leftGain = prop("pert.leftGain", 1), reverseMirror = prop("pert.reverseMirror", 0);
     final double slipProb = prop("pert.slipProb", 0), slipMax = prop("pert.slipMax", 0);
     final double dropoutProb = prop("pert.dropoutProb", 0);
+    final boolean dzModel = System.getProperty("dz.model", "off").equals("on");
     final boolean slip = slipProb > 0 && slipMax > 0;
     final String variant = System.getProperty("variant", "");
     Method timedStep = null, setVariant = null;
@@ -96,7 +140,7 @@ public class FeedbackRollouts {
     try (PrintWriter summary = new PrintWriter(new File(folder, "summary.csv"));
          PrintWriter routesOut = new PrintWriter(new File(folder, "routes.csv"))) {
       routesOut.println("scenario,vertex,x_mm,y_mm,initial_yaw_rad");
-      summary.println("scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop");
+      summary.println("scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right");
       for (Route route : rs) {
         double[][] pts = route.pts;
         for (int j = 0; j < pts.length; j++)
@@ -118,7 +162,8 @@ public class FeedbackRollouts {
         if (!core.loadPath(m)) throw new AssertionError(core.error);
         core.reset();
         final float mmPerCount = (float) (2 * Math.PI * truthR / cpr);
-        float encL = 0, encR = 0;            // encoder accumulators when slip separates them from true travel
+        float encL = 0, encR = 0;
+        WheelDZ dzL = dzModel ? new WheelDZ("left", true, rng) : null, dzR = dzModel ? new WheelDZ("right", false, rng) : null;            // encoder accumulators when slip separates them from true travel
         double ex = r.odometry.pose.x, ey = r.odometry.pose.y, eth = r.odometry.pose.theta;
         long prevCL = 0, prevCR = 0;
         ArrayDeque<double[]> history = new ArrayDeque<>();
@@ -131,7 +176,7 @@ public class FeedbackRollouts {
         String status = "Running";
         double prevTx = r.odometry.pose.x, prevTy = r.odometry.pose.y, prevTth = r.odometry.pose.theta;
         try (PrintWriter trace = new PrintWriter(new File(folder, route.name + ".csv"))) {
-          trace.println("t_ms,x_mm,y_mm,yaw,est_x_mm,est_y_mm,est_yaw,target_heading_ccw,action,supervisor,angle_rad,predicted_rad,rate_cw_rad_s,rate_valid,tree1_speed,lookahead_mm,progress,target,target_x_mm,target_y_mm,goal_mm,remaining_mm,left_pwm,right_pwm,left_cmd,right_cmd,left_mm_s,right_mm_s,left_count,right_count,feasibility_status,v_true_mm_s,w_true_rad_s,step_us,running");
+          trace.println("t_ms,x_mm,y_mm,yaw,est_x_mm,est_y_mm,est_yaw,target_heading_ccw,action,supervisor,angle_rad,predicted_rad,rate_cw_rad_s,rate_valid,tree1_speed,lookahead_mm,progress,target,target_x_mm,target_y_mm,goal_mm,remaining_mm,left_pwm,right_pwm,left_cmd,right_cmd,left_mm_s,right_mm_s,left_count,right_count,feasibility_status,v_true_mm_s,w_true_rad_s,step_us,running,left_stuck,right_stuck");
           // With actuation delay, commands already sent (including the final STOP) still play out.
           while ((running || !pending.isEmpty()) && step < 30000) {
             r.advanceTime(10); step++;
@@ -186,12 +231,13 @@ public class FeedbackRollouts {
                 if (dx * Math.cos(th) + dy * Math.sin(th) < 0) v = -v;
                 double w = (th - prevTth) / 0.05;
                 prevTx = r.odometry.pose.x; prevTy = r.odometry.pose.y; prevTth = th;
-                trace.printf(Locale.US, "%d,%.6f,%.6f,%.9f,%.6f,%.6f,%.9f,%.9f,%s,%d,%.9f,%.9f,%.6f,%d,%.6f,%.3f,%d,%d,%.4f,%.4f,%.6f,%.6f,%d,%d,%d,%d,%.4f,%.4f,%d,%d,%d,%.3f,%.6f,%.2f,%d%n",
+                trace.printf(Locale.US, "%d,%.6f,%.6f,%.9f,%.6f,%.6f,%.9f,%.9f,%s,%d,%.9f,%.9f,%.6f,%d,%.6f,%.3f,%d,%d,%.4f,%.4f,%.6f,%.6f,%d,%d,%d,%d,%.4f,%.4f,%d,%d,%d,%.3f,%.6f,%.2f,%d,%d,%d%n",
                   now, r.odometry.pose.x, r.odometry.pose.y, r.odometry.pose.theta, sx, sy, sth, -fd(d, "targetHeading", Double.NaN), d.name(),
                   (int) fd(d, "supervisor", 0), d.angle, fd(d, "predicted", d.angle), fd(d, "headingRate", 0), fb(d, "rateValid") ? 1 : 0,
                   fd(d, "tree1Speed", 1), fd(d, "lookahead", 0.02) * 1000, d.progress, d.target, d.targetX * 1000, d.targetY * 1000,
                   d.features[7] * 1000, d.features[8] * 1000, (int) r.motors.left.pwm, (int) r.motors.right.pwm, outL, outR,
-                  r.motors.left.speedMmPerMs * 1000, r.motors.right.speedMmPerMs * 1000, cl, cr, d.feasibility, v, w, ns / 1000.0, running ? 1 : 0);
+                  r.motors.left.speedMmPerMs * 1000, r.motors.right.speedMmPerMs * 1000, cl, cr, d.feasibility, v, w, ns / 1000.0, running ? 1 : 0,
+                  dzL != null && !dzL.moving && r.motors.left.pwm != 0 ? 1 : 0, dzR != null && !dzR.moving && r.motors.right.pwm != 0 ? 1 : 0);
                 }
               }
             }
@@ -199,7 +245,11 @@ public class FeedbackRollouts {
             while (!pending.isEmpty() && pending.peekFirst()[0] <= now) { long[] c = pending.removeFirst(); r.setMotorPWM(c[1], c[2]); }
             // --- physics (mirror of RobotSimulation_c.updatePhysics, with true geometry) ---
             r.motors.update();
-            if (reverseMirror > 0 && !dynamics.equals("ideal")) {  // the ideal model is already symmetric
+            if (dzModel) {  // replace the wheel speeds by the extended dead-zone model
+              r.motors.left.speedMmPerMs = (float) (dzL.step(r.motors.left.pwm, 10) / 10.0);
+              r.motors.right.speedMmPerMs = (float) (dzR.step(r.motors.right.pwm, 10) / 10.0);
+            }
+            if (reverseMirror > 0 && !dynamics.equals("ideal") && !dzModel) {  // the ideal model is already symmetric
               if (r.motors.left.pwm < 0 && r.motors.left.speedMmPerMs != 0)
                 r.motors.left.speedMmPerMs = (float) (-reverseMirror * MotorCalibration.speedMmS(-r.motors.left.pwm, true) / 1000.0);
               if (r.motors.right.pwm < 0 && r.motors.right.speedMmPerMs != 0)
@@ -220,9 +270,10 @@ public class FeedbackRollouts {
         boolean stoppedAtEnd = !running && d.terminal && !safeStop;
         boolean success = stoppedAtEnd && err <= 5.0;
         if (success) passes++;
-        summary.printf(Locale.US, "%s,%b,%b,%b,%.2f,%.6f,%.6f,%.6f,%s,%d,%b,%.3f,%.3f,%b%n", route.name, success, stoppedAtEnd && errEst <= 5.0,
+        summary.printf(Locale.US, "%s,%b,%b,%b,%.2f,%.6f,%.6f,%.6f,%s,%d,%b,%.3f,%.3f,%b,%.1f,%.1f%n", route.name, success, stoppedAtEnd && errEst <= 5.0,
           d.terminal, step / 100.0, err, errEst, d.features[8] * 1000, running ? "timeout" : status, decisions, timedStep != null,
-          decisions > 0 ? stepNsSum / decisions / 1000.0 : 0, stepNsMax / 1000.0, safeStop);
+          decisions > 0 ? stepNsSum / decisions / 1000.0 : 0, stepNsMax / 1000.0, safeStop,
+          dzL != null ? dzL.stuckMs : 0.0, dzR != null ? dzR.stuckMs : 0.0);
       }
     }
     System.out.printf(Locale.US, "%s %s passes=%d/%d%n", spec, dynamics, passes, rs.size());

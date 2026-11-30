@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,1.25,4.323187,4.507698,4.000000,Reached endpoint,25,true,228.965,3045.146,false,90.0,680.0
+team_dz_straight_300,true,true,true,2.55,4.749662,4.901727,5.000000,Reached endpoint,51,true,194.351,2872.459,false,60.0,1030.0
+team_dz_turn90,true,true,true,5.60,4.241463,4.375793,4.000000,Reached endpoint,112,true,42.117,1887.224,false,290.0,2840.0
+team_dz_uturn,true,true,true,8.50,4.723122,4.916066,5.000000,Reached endpoint,170,true,7.019,53.732,false,620.0,5290.0
+team_dz_hairpin,false,true,true,5.35,5.056809,4.881090,4.214627,Reached endpoint,107,true,10.331,513.893,false,290.0,2690.0
+team_dz_rot_start_90,true,true,true,3.75,4.810965,4.834641,5.000000,Reached endpoint,75,true,12.220,366.344,false,180.0,1930.0
+team_dz_rot_start_135,true,true,true,3.45,4.850105,4.779285,4.421356,Reached endpoint,69,true,4.040,23.755,false,60.0,1760.0
+team_dz_reverse_300,true,true,true,3.10,4.619471,4.854149,5.000000,Reached endpoint,62,true,3.610,19.857,false,20.0,340.0
+team_dz_reverse_corner,true,true,true,6.30,4.903646,4.931304,4.000000,Reached endpoint,126,true,2.578,37.642,false,220.0,3250.0
+team_dz_final_corner_15,false,false,false,15.35,9.387345,9.456809,9.000000,Tree1 STOP before geometric endpoint,307,true,8.313,1765.202,false,440.0,13640.0
+team_dz_final_corner_25,false,false,false,300.00,30.196096,30.273018,36.000000,timeout,6000,true,2.891,1725.197,false,40.0,298990.0
+team_dz_final_corner_40,false,false,false,300.00,38.017055,38.027031,46.000000,timeout,6000,true,3.303,3082.266,false,130.0,298710.0
+team_dz_final_corner_60,false,false,false,300.00,30.294710,30.335937,30.000000,timeout,6000,true,1.174,421.669,false,290.0,298190.0
+team_dz_final_corner_135,false,false,false,300.00,30.761641,30.754297,30.426407,timeout,6000,true,2.556,2582.961,false,210.0,298130.0
+team_dz_final_corner_ccw_25,false,false,false,4.75,5.136946,5.010575,0.000000,Tree1 STOP before geometric endpoint,95,true,23.460,1889.397,false,20.0,2030.0

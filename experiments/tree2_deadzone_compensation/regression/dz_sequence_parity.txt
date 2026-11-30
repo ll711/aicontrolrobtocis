@@ -1,0 +1,5 @@
+# Java/C++ stateful dead-zone sequence parity (tests/dz_sequence_parity.cpp vs tests/DzSequenceParity.java)
+steps: 48000
+compensation on : IDENTICAL
+compensation off: IDENTICAL
+steps with stall abort 22 | synchronised spin 1801 | learned floor > 0 19766

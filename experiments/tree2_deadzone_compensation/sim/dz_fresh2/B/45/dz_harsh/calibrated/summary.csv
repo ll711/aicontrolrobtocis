@@ -1,0 +1,29 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_fresh_00,false,false,false,300.00,100.455831,100.360990,219.768687,timeout,6000,true,5.252,4039.869,false,299910.0,298590.0
+team_fresh_01,false,false,false,300.00,218.391479,218.543300,428.422260,timeout,6000,true,2.879,3802.961,false,299730.0,299750.0
+team_fresh_02,false,false,false,300.00,64.273860,64.183079,391.116515,timeout,6000,true,1.693,101.252,false,298140.0,2000.0
+team_fresh_03,true,true,true,5.70,1.612002,1.825604,3.501848,Reached endpoint,113,true,2.707,46.147,false,3400.0,590.0
+team_fresh_04,false,false,false,300.00,168.782096,168.839435,428.759671,timeout,6000,true,2.322,1133.556,false,297120.0,294840.0
+team_fresh_05,false,false,false,300.00,247.961183,247.981472,489.540659,timeout,6000,true,3.242,1370.535,false,299620.0,299380.0
+team_fresh_06,true,true,true,8.05,2.137429,2.462628,4.559098,Reached endpoint,160,true,3.249,32.291,false,4680.0,2210.0
+team_fresh_07,false,false,false,300.00,121.186918,121.019904,480.816389,timeout,6000,true,2.323,1013.599,false,299830.0,420.0
+team_fresh_08,false,false,false,300.00,604.802146,604.890979,730.643418,timeout,6000,true,4.331,8420.475,false,299590.0,0.0
+team_fresh_09,false,false,false,300.00,382.564042,382.519557,618.991848,timeout,6000,true,2.105,1992.463,false,297860.0,4100.0
+team_fresh_10,false,false,false,300.00,330.623874,330.636119,459.727445,timeout,6000,true,1.987,682.232,false,320.0,299670.0
+team_fresh_11,false,false,false,300.00,143.166073,143.082691,635.795277,timeout,6000,true,2.120,989.022,false,1330.0,299170.0
+team_fresh_12,false,false,false,300.00,232.701627,232.710965,515.282809,timeout,6000,true,3.449,1688.408,false,270.0,299750.0
+team_fresh_13,false,false,false,300.00,81.100670,80.960003,278.239658,timeout,6000,true,1.531,479.077,false,6110.0,295470.0
+team_fresh_14,false,false,false,300.00,193.864708,193.774100,372.799582,timeout,6000,true,0.881,1302.726,false,298480.0,1500.0
+team_fresh_15,false,false,false,300.00,286.229008,286.375245,300.787939,timeout,6000,true,0.592,27.843,false,5470.0,295280.0
+team_fresh_16,false,false,false,300.00,270.932410,271.014015,597.135266,timeout,6000,true,0.621,27.563,false,299830.0,0.0
+team_fresh_17,false,false,false,300.00,175.554331,175.748044,353.431800,timeout,6000,true,0.975,1940.334,false,297850.0,294830.0
+team_fresh_18,true,true,true,15.35,1.447499,1.691376,3.329878,Reached endpoint,306,true,0.766,22.563,false,6500.0,5890.0
+team_fresh_19,false,false,false,300.00,562.637812,562.661826,706.293015,timeout,6000,true,0.925,319.876,false,299830.0,299350.0
+team_fresh_20,false,false,false,300.00,187.003664,186.971045,189.303932,timeout,6000,true,0.892,273.328,false,14290.0,291450.0
+team_fresh_21,false,false,false,300.00,120.714334,120.777260,492.121502,timeout,6000,true,0.922,238.471,false,320.0,299350.0
+team_fresh_22,false,false,false,300.00,506.361487,506.204426,720.951932,timeout,6000,true,0.923,235.846,false,298720.0,1180.0
+team_fresh_23,false,false,false,300.00,95.795961,95.783563,419.937803,timeout,6000,true,0.913,55.315,false,299350.0,0.0
+team_fresh_rev_0,false,false,false,300.00,9.964008,9.871915,5.417945,timeout,6000,true,1.353,1036.152,false,295830.0,2810.0
+team_fresh_rev_1,true,true,true,6.25,2.593164,2.564400,3.077965,Reached endpoint,124,true,1.733,32.562,false,2930.0,1370.0
+team_fresh_rev_2,false,false,false,300.00,14.930352,14.834007,14.691287,timeout,6000,true,1.123,42.140,false,2400.0,295380.0
+team_fresh_rev_3,true,true,true,4.55,3.404515,3.311326,1.789779,Reached endpoint,90,true,2.728,39.134,false,1660.0,1300.0

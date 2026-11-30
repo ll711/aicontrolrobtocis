@@ -1,0 +1,5 @@
+controller,passed,runs,rmse_mean,rmse_med,maxlat,over_max,runtime,stall,early,osc,end,round
+fix_v2_path,340,340,6.119,6.602,32.819,68.308,2616.950,407.650,0,278,4.471,"DT round (G, no DZC)"
+fix_v2_path_fb,340,340,3.492,2.440,24.224,93.675,2331.100,220.600,0,305,3.954,"DT round (G, no DZC)"
+fix_v2_path,340,340,5.995,6.517,32.819,179.945,2367.050,20.950,0,369,4.524,this round (with DZC)
+fix_v2_path_fb,340,340,3.545,2.528,25.933,90.173,2065.700,25.100,0,257,3.799,this round (with DZC)

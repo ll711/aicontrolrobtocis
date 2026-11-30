@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,1.80,3.460442,3.815717,4.000000,Reached endpoint,36,true,172.443,2556.992,false,460.0,490.0
+team_dz_straight_300,true,true,true,2.90,4.618879,4.988991,5.000000,Reached endpoint,58,true,113.197,5056.795,false,20.0,290.0
+team_dz_turn90,true,true,true,4.30,3.656495,3.826265,4.000000,Reached endpoint,86,true,21.890,478.586,false,530.0,580.0
+team_dz_uturn,true,true,true,5.60,3.557133,3.770251,4.000000,Reached endpoint,112,true,12.055,584.287,false,920.0,600.0
+team_dz_hairpin,true,true,true,4.65,3.189407,3.309792,3.214627,Reached endpoint,93,true,55.679,4653.587,false,480.0,530.0
+team_dz_rot_start_90,true,true,true,3.10,3.855989,4.065449,4.000000,Reached endpoint,62,true,6.796,55.495,false,310.0,530.0
+team_dz_reverse_start_135,true,true,true,2.15,4.086031,4.287376,4.421356,Reached endpoint,43,true,5.024,18.565,false,240.0,40.0
+team_dz_reverse_300,true,true,true,3.15,3.984701,4.110616,4.000000,Reached endpoint,63,true,5.814,21.561,false,20.0,220.0
+team_dz_reverse_corner,true,true,true,4.35,3.162535,3.327386,3.000000,Reached endpoint,87,true,32.510,2249.139,false,290.0,460.0
+team_dz_final_corner_15,true,true,true,3.15,4.711452,4.974898,5.000000,Reached endpoint,63,true,4.521,48.342,false,240.0,240.0
+team_dz_final_corner_25,true,true,true,3.35,3.382482,3.584258,3.000000,Reached endpoint,67,true,3.183,12.754,false,610.0,240.0
+team_dz_final_corner_40,true,true,true,3.85,3.581064,3.854860,4.000000,Reached endpoint,77,true,2.721,13.025,false,510.0,560.0
+team_dz_final_corner_60,true,true,true,4.55,2.855254,3.196555,3.000000,Reached endpoint,91,true,2.117,9.779,false,730.0,780.0
+team_dz_final_corner_135,true,true,true,3.90,4.431670,4.525291,4.426407,Reached endpoint,78,true,2.409,10.740,false,310.0,240.0
+team_dz_final_corner_ccw_25,true,true,true,3.65,4.170746,4.391615,4.000000,Reached endpoint,73,true,2.496,13.786,false,290.0,460.0

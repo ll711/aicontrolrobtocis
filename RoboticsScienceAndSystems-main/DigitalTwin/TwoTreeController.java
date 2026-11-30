@@ -34,6 +34,8 @@ public final class TwoTreeController {
     public double endZoneM=0, endMinScale=1;
     /** Final-approach watchdog: safe STOP after this many decisions inside nearGoalM (0 = off). */
     public int finalMaxDecisions=0;
+    /** Rotation-end settle band when nearly stopped (TREE1_FB_SETTLE_RESIDUAL_DEG; 0 = off). */
+    public double settleResidualDeg=0;
     public static HeadingFeedback off() { return new HeadingFeedback(); }
     private static double p(String k,double d) { return Double.parseDouble(System.getProperty("tree1.fb."+k,String.valueOf(d))); }
     public static HeadingFeedback fromProperties() {
@@ -50,6 +52,7 @@ public final class TwoTreeController {
       c.lookaheadTimeS=p("lookaheadTimeS",0.2); c.lookaheadMaxM=p("lookaheadMaxM",0.04);
       c.endZoneM=p("endZoneM",0.08); c.endMinScale=p("endMinScale",0.35);
       c.finalMaxDecisions=(int)p("finalMaxDecisions",200);
+      c.settleResidualDeg=p("settleResidualDeg",15);
       return c;
     }
   }
@@ -109,6 +112,8 @@ public final class TwoTreeController {
     public double targetHeading=0;
     public boolean rateValid=false;
     public int supervisor=SUP_NONE;
+    /** Dead-zone compensation stall abort (no encoder motion while driven): the run must stop. */
+    public boolean stallAbort=false;
     public String name() { return new String[]{"FORWARD","REVERSE","ROTATE","STOP"}[action]; }
   }
   private static double clamp(double x,double lo,double hi) { return Math.max(lo,Math.min(hi,x)); }
@@ -291,7 +296,9 @@ public final class TwoTreeController {
         if(rotate) rotating=true;
         if(rotating) {
           boolean rateOk=!rateValid || fb.exitRateDegS<=0 || Math.abs(rateCw)<=fb.exitRateDegS*Math.PI/180.0;
-          if(out.action!=TreeModels.ROTATE && Math.abs(predicted)<=exitBand && rateOk) {
+          boolean residual=fb.settleResidualDeg>0 && fb.exitRateDegS>0 && rateValid &&
+            Math.abs(rateCw)<=fb.exitRateDegS*Math.PI/180.0 && Math.abs(delta)<=fb.settleResidualDeg*Math.PI/180.0;
+          if(out.action!=TreeModels.ROTATE && (Math.abs(predicted)<=exitBand || residual) && rateOk) {
             rotating=false; rotateDecisions=0; rotate=false; supervisor=SUP_SETTLED;
           } else if(fb.maxRotateDecisions>0 && ++rotateDecisions>fb.maxRotateDecisions) {
             rotating=false; rotateDecisions=0; rotate=out.action==TreeModels.ROTATE; supervisor=SUP_RELEASED;
@@ -342,7 +349,8 @@ public final class TwoTreeController {
     else credit=clamp(allowance-(arc[nextProgress]-arc[progress]),0,fb.hysteresis?Math.min(4*limit,length):limit);
     previousX=x;previousY=y;havePrevious=true;progress=nextProgress;
     previousYaw=yaw; previousTimeMs=tMs; havePreviousTime=haveTime;
-    out.valid=motors(out,prevL,prevR,feedback); error=out.valid?"":"invalid motor input";
+    out.valid=motors(out,prevL,prevR,feedback);
+    error=out.valid?"":(out.stallAbort?"motor stall: no encoder motion while driven (safe stop)":"invalid motor input");
     return out;
   }
   private boolean motors(Decision out,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
@@ -355,6 +363,7 @@ public final class TwoTreeController {
       out.preLeft=out.left;out.preRight=out.right;
       if(SPIN) {
         MotorFeasibility.Result r=MotorFeasibility.allocateRotation(out.left,out.right,prevL,prevR,feedback,motionState,100);
+        if(r.abort){out.left=out.right=0;out.stallAbort=true;return false;}
         out.left=r.left;out.right=r.right;out.feasibility=r.status;
         out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
       } else motionState.reset();
@@ -378,6 +387,7 @@ public final class TwoTreeController {
       if(signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,FORWARD_PWM*distance*demand,feedback,motionState,100,SPIN);
       else if(REVERSE_FEASIBILITY) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,REVERSE_PWM*distance*demand,feedback,motionState,100,SPIN);
       else motionState.reset();
+      if(r!=null && r.abort){out.left=out.right=0;out.stallAbort=true;return false;}
       if(r!=null) {
         out.left=r.left;out.right=r.right;out.feasibility=r.status;
         out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;

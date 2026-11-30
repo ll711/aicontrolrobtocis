@@ -1,0 +1,7 @@
+source,wheel,direction,pwm_min,pwm_max,points,gain_mm_s_per_pwm,intercept_mm_s,zero_speed_pwm
+controldata_20ms,left,forward,22,48,24,4.0903,-31.7064,7.7516
+controldata_20ms,right,forward,25,49,23,3.8429,-24.1154,6.2752
+routes_56ms,left,forward,22,46,6,4.4082,-45.1915,10.2518
+routes_56ms,left,reverse,22,36,3,4.6261,-55.5535,12.0086
+routes_56ms,right,forward,25,46,6,4.4881,-48.8730,10.8895
+routes_56ms,right,reverse,25,35,3,4.8773,-64.7460,13.2749

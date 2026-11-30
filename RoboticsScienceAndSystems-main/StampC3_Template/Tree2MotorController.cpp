@@ -75,6 +75,7 @@ bool predict(const tree1_embedded::Output& decision,
         diag.feasibility = tree2_feasibility::allocateRotation(
             command.left, command.right, previousLeft, previousRight, feedback, state, PWM_LIMIT);
         command = {diag.feasibility.left, diag.feasibility.right};
+        if (diag.feasibility.abort) { command = {}; diag.stallAbort = true; return false; }
 #else
         if (state) state->reset();
 #endif
@@ -140,6 +141,7 @@ bool predict(const tree1_embedded::Output& decision,
             base, differential, previousLeft, previousRight,
             FORWARD_PWM * diag.distanceScale * diag.demandScale, feedback, state, PWM_LIMIT, allowSpin);
         command = {diag.feasibility.left, diag.feasibility.right};
+        if (diag.feasibility.abort) { command = {}; diag.stallAbort = true; return false; }
     } else {
 #if TREE2_FEASIBILITY_REVERSE
         // Mirrored rules: reverse creep near the goal, lift, pivot, spin, stall recovery.
@@ -147,6 +149,7 @@ bool predict(const tree1_embedded::Output& decision,
             base, differential, previousLeft, previousRight,
             REVERSE_PWM * diag.distanceScale * diag.demandScale, feedback, state, PWM_LIMIT, allowSpin);
         command = {diag.feasibility.left, diag.feasibility.right};
+        if (diag.feasibility.abort) { command = {}; diag.stallAbort = true; return false; }
 #else
         if (state) state->reset();  // REVERSE unconstrained in this build
 #endif

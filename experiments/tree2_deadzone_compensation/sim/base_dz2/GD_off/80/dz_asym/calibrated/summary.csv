@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,1.25,4.323187,4.507698,4.000000,Reached endpoint,25,true,318.731,2709.361,false,90.0,680.0
+team_dz_straight_300,true,true,true,2.55,4.749662,4.901727,5.000000,Reached endpoint,51,true,114.484,1811.570,false,60.0,1030.0
+team_dz_turn90,true,true,true,5.60,4.241463,4.375793,4.000000,Reached endpoint,112,true,57.411,3206.942,false,290.0,2840.0
+team_dz_uturn,true,true,true,8.50,4.723122,4.916066,5.000000,Reached endpoint,170,true,25.725,2002.312,false,620.0,5290.0
+team_dz_hairpin,false,true,true,5.35,5.056809,4.881090,4.214627,Reached endpoint,107,true,15.415,1116.404,false,290.0,2690.0
+team_dz_rot_start_90,true,true,true,3.75,4.810965,4.834641,5.000000,Reached endpoint,75,true,12.374,484.187,false,180.0,1930.0
+team_dz_reverse_start_135,true,true,true,2.40,4.708855,4.785541,4.421356,Reached endpoint,48,true,4.686,31.129,false,160.0,610.0
+team_dz_reverse_300,true,true,true,3.10,4.619471,4.854149,5.000000,Reached endpoint,62,true,4.566,17.713,false,20.0,340.0
+team_dz_reverse_corner,true,true,true,6.30,4.903646,4.931304,4.000000,Reached endpoint,126,true,4.959,76.545,false,220.0,3250.0
+team_dz_final_corner_15,false,false,false,15.35,9.387345,9.456809,9.000000,Tree1 STOP before geometric endpoint,307,true,3.188,218.203,false,440.0,13640.0
+team_dz_final_corner_25,false,false,false,300.00,30.196096,30.273018,36.000000,timeout,6000,true,3.378,5024.004,false,40.0,298990.0
+team_dz_final_corner_40,false,false,false,300.00,38.017055,38.027031,46.000000,timeout,6000,true,2.049,2015.477,false,130.0,298710.0
+team_dz_final_corner_60,false,false,false,300.00,30.294710,30.335937,30.000000,timeout,6000,true,1.952,1329.352,false,290.0,298190.0
+team_dz_final_corner_135,false,false,false,300.00,30.761641,30.754297,30.426407,timeout,6000,true,1.893,383.777,false,210.0,298130.0
+team_dz_final_corner_ccw_25,false,false,false,4.75,5.136946,5.010575,0.000000,Tree1 STOP before geometric endpoint,95,true,3.155,20.639,false,20.0,2030.0

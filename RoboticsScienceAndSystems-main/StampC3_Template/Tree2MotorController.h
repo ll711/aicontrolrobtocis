@@ -73,6 +73,7 @@ struct Diagnostics {
     double base = 0;                // average PWM before feasibility
     std::int16_t preLeft = 0, preRight = 0;  // before dead-zone compensation
     tree2_feasibility::Result feasibility{};
+    bool stallAbort = false;        // dead-zone compensation: no encoder motion for too long
     std::int16_t finalLeft = 0, finalRight = 0;
 };
 

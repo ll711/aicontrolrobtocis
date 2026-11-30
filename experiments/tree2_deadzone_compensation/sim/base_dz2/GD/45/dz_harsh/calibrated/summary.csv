@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,1.85,1.671031,2.038685,4.000000,Reached endpoint,36,true,205.627,3094.109,false,610.0,510.0
+team_dz_straight_300,true,true,true,2.95,2.182483,1.613013,2.000000,Reached endpoint,58,true,95.018,4060.498,false,290.0,340.0
+team_dz_turn90,true,true,true,5.30,0.479202,0.706487,3.000000,Reached endpoint,105,true,86.823,4049.208,false,1830.0,850.0
+team_dz_uturn,false,false,false,4.50,139.326021,139.259253,203.000000,motor stall: no encoder motion while driven (safe stop),89,true,9.575,52.479,false,240.0,3370.0
+team_dz_hairpin,true,true,true,5.45,3.677413,3.489602,4.214627,Reached endpoint,108,true,5.196,30.818,false,1680.0,920.0
+team_dz_rot_start_90,true,true,true,3.50,1.146208,1.386803,3.000000,Reached endpoint,69,true,5.418,63.701,false,1240.0,650.0
+team_dz_reverse_start_135,true,true,true,4.15,2.442617,2.664697,4.421356,Reached endpoint,82,true,8.013,200.250,false,1640.0,820.0
+team_dz_reverse_300,true,true,true,7.05,0.667424,0.678055,3.000000,Reached endpoint,140,true,3.372,57.469,false,1610.0,1740.0
+team_dz_reverse_corner,true,true,true,7.35,3.774328,3.617809,3.000000,Reached endpoint,146,true,3.983,207.543,false,1950.0,1870.0
+team_dz_final_corner_15,true,true,true,4.30,0.706724,0.704716,1.000000,Reached endpoint,85,true,2.963,15.810,false,1170.0,760.0
+team_dz_final_corner_25,true,true,true,3.65,2.798687,2.708774,3.000000,Reached endpoint,72,true,37.564,2479.826,false,1100.0,340.0
+team_dz_final_corner_40,true,true,true,4.45,2.651735,2.735514,5.000000,Reached endpoint,88,true,2.617,19.276,false,1610.0,510.0
+team_dz_final_corner_60,false,false,false,8.20,5.854810,5.734574,6.000000,motor stall: no encoder motion while driven (safe stop),163,true,2.812,48.231,false,4760.0,930.0
+team_dz_final_corner_135,false,false,false,21.15,43.594743,43.743229,0.000000,Tree1 STOP before geometric endpoint,422,true,1.492,9.909,false,18890.0,1620.0
+team_dz_final_corner_ccw_25,true,true,true,4.15,2.089977,2.430353,5.000000,Reached endpoint,82,true,1.841,6.953,false,910.0,1340.0

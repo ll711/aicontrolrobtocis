@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,false,false,true,0.45,12.480996,11.567951,0.000000,Reached endpoint,8,true,429.557,3123.043,false,20.0,20.0
+team_dz_straight_300,false,false,true,1.40,9.020205,7.619268,3.000000,Reached endpoint,27,true,130.965,2880.875,false,20.0,20.0
+team_dz_turn90,false,false,false,300.00,147.963137,147.958193,148.000000,timeout,6000,true,4.340,5159.480,false,140.0,298900.0
+team_dz_uturn,false,false,false,300.00,148.963461,148.873473,149.000000,timeout,6000,true,1.821,918.198,false,880.0,297730.0
+team_dz_hairpin,false,false,false,300.00,136.099295,135.910437,135.214627,timeout,6000,true,4.269,9984.346,false,360.0,298380.0
+team_dz_rot_start_90,false,false,false,300.00,118.601839,118.657962,118.000000,timeout,6000,true,1.120,568.065,false,440.0,298980.0
+team_dz_reverse_start_135,true,true,true,4.90,4.428799,4.378508,4.421356,Reached endpoint,97,true,9.608,102.173,false,1280.0,2290.0
+team_dz_reverse_300,false,false,false,300.00,191.668411,191.517541,191.000000,timeout,6000,true,1.516,356.645,false,1280.0,298360.0
+team_dz_reverse_corner,true,true,true,7.40,3.507503,3.602596,0.000000,Reached endpoint,147,true,1.554,16.310,false,2570.0,2410.0
+team_dz_final_corner_15,false,false,false,300.00,15.543497,15.521710,11.000000,timeout,6000,true,1.724,1595.291,false,460.0,298570.0
+team_dz_final_corner_25,false,false,false,300.00,23.989026,23.922461,21.000000,timeout,6000,true,1.618,739.710,false,460.0,298620.0
+team_dz_final_corner_40,false,false,false,300.00,12.442289,12.258854,1.000000,timeout,6000,true,1.082,46.759,false,1270.0,297990.0
+team_dz_final_corner_60,false,false,false,300.00,64.000996,63.988579,60.000000,timeout,6000,true,1.573,1694.478,false,460.0,298780.0
+team_dz_final_corner_135,false,false,false,300.00,33.595855,33.526446,30.426407,timeout,6000,true,1.521,428.211,false,140.0,298230.0
+team_dz_final_corner_ccw_25,true,true,true,8.50,4.600308,4.501370,0.000000,Reached endpoint,169,true,2.126,25.799,false,5990.0,2610.0

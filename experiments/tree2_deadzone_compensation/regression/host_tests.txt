@@ -1,0 +1,31 @@
+# Host C++ test binaries (g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic), 2026-11-30T17:56:12Z
+## full
+PASS: 317 controller cycle checks using actual Controller.cpp and odometry
+PASS: 1284 Tree 1 heading-feedback checks
+PASS: 402 route protocol checks
+PASS: 42658 Tree2 feasibility checks
+## fboff
+PASS: 327 controller cycle checks using actual Controller.cpp and odometry
+PASS: 1284 Tree 1 heading-feedback checks
+PASS: 402 route protocol checks
+PASS: 42658 Tree2 feasibility checks
+## keep0
+PASS: 263 controller cycle checks using actual Controller.cpp and odometry
+SKIP: heading-feedback supervisor requires the direction-lock build
+PASS: 402 route protocol checks
+PASS: 42658 Tree2 feasibility checks
+## pwm45
+PASS: 317 controller cycle checks using actual Controller.cpp and odometry
+PASS: 1284 Tree 1 heading-feedback checks
+PASS: 402 route protocol checks
+PASS: 41947 Tree2 feasibility checks
+## dzoff
+PASS: 317 controller cycle checks using actual Controller.cpp and odometry
+PASS: 1284 Tree 1 heading-feedback checks
+PASS: 402 route protocol checks
+PASS: 40519 Tree2 feasibility checks
+## legacy_env
+FAIL: selected Tree2 reaches the left/right hardware boundary in Controller.cpp
+SKIP: heading-feedback supervisor requires the direction-lock build
+PASS: 402 route protocol checks
+SKIP: feasibility layer disabled in this build

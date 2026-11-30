@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.55,2.939477,3.486648,3.000000,Reached endpoint,11,true,91.520,688.885,false,20.0,20.0
+team_dz_straight_300,true,true,true,2.30,2.112612,2.753733,3.000000,Reached endpoint,46,true,174.382,3040.447,false,20.0,20.0
+team_dz_turn90,true,true,true,4.85,4.563690,4.812528,2.000000,Reached endpoint,97,true,40.176,1094.212,false,1580.0,260.0
+team_dz_uturn,true,true,true,6.90,4.660290,4.839995,5.000000,Reached endpoint,138,true,31.554,2102.621,false,3370.0,40.0
+team_dz_hairpin,true,true,true,4.90,4.144087,4.441004,4.214627,Reached endpoint,98,true,33.943,1745.786,false,1430.0,290.0
+team_dz_rot_start_90,true,true,true,3.65,4.637663,4.880343,2.000000,Reached endpoint,73,true,4.841,16.100,false,1390.0,260.0
+team_dz_rot_start_135,true,true,true,5.35,4.698640,4.635734,4.421356,Reached endpoint,107,true,27.074,1864.982,false,1140.0,2550.0
+team_dz_reverse_300,true,true,true,3.80,2.966010,3.252150,3.000000,Reached endpoint,76,true,2.353,15.740,false,630.0,460.0
+team_dz_reverse_corner,true,true,true,5.05,4.426057,4.605226,4.000000,Reached endpoint,101,true,6.002,351.395,false,380.0,1360.0
+team_dz_final_corner_15,false,false,false,5.30,5.014564,5.023983,0.000000,Tree1 STOP before geometric endpoint,106,true,6.129,373.677,false,1730.0,20.0
+team_dz_final_corner_25,false,true,true,10.50,5.120144,4.999259,0.000000,Reached endpoint,210,true,6.013,906.747,false,4670.0,20.0
+team_dz_final_corner_40,false,false,false,300.00,61.363269,59.505584,0.000000,timeout,6000,true,2.192,2300.426,false,295750.0,20.0
+team_dz_final_corner_60,true,true,true,5.80,4.725902,4.929534,0.000000,Reached endpoint,116,true,1.855,17.483,false,2430.0,20.0
+team_dz_final_corner_135,false,false,false,300.00,38.753444,39.693790,0.000000,timeout,6000,true,1.635,1763.860,false,298350.0,20.0
+team_dz_final_corner_ccw_25,false,false,false,300.00,66.720764,64.647503,0.000000,timeout,6000,true,0.988,256.215,false,20.0,298530.0

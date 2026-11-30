@@ -1,0 +1,29 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_fresh_00,false,false,false,1.10,66.124970,65.901368,255.768687,motor stall: no encoder motion while driven (safe stop),21,true,254.861,1746.818,false,1000.0,240.0
+team_fresh_01,false,false,false,6.05,140.086366,140.342786,226.901949,motor stall: no encoder motion while driven (safe stop),120,true,84.439,3307.303,false,1410.0,2040.0
+team_fresh_02,true,true,true,10.45,1.110346,1.302133,3.128576,Reached endpoint,208,true,79.120,8150.353,false,1010.0,2530.0
+team_fresh_03,true,true,true,4.65,1.017852,1.361587,3.501848,Reached endpoint,92,true,5.955,39.495,false,970.0,1500.0
+team_fresh_04,true,true,true,11.25,0.337653,0.618312,2.525403,Reached endpoint,224,true,4.914,78.208,false,1680.0,1760.0
+team_fresh_05,true,true,true,11.40,0.397622,0.608229,2.099307,Reached endpoint,227,true,2.792,22.363,false,2330.0,2200.0
+team_fresh_06,false,false,false,2.35,138.739190,138.630620,137.559098,motor stall: no encoder motion while driven (safe stop),46,true,3.326,26.991,false,550.0,1290.0
+team_fresh_07,false,false,false,8.85,106.200079,106.083302,130.290154,motor stall: no encoder motion while driven (safe stop),176,true,2.456,24.437,false,1440.0,2700.0
+team_fresh_08,true,true,true,12.10,1.833322,2.123693,3.988713,Reached endpoint,241,true,2.115,9.067,false,2170.0,2100.0
+team_fresh_09,false,false,false,1.10,316.634224,316.527705,686.991848,motor stall: no encoder motion while driven (safe stop),21,true,1.870,6.663,false,460.0,1000.0
+team_fresh_10,true,true,true,9.60,0.603283,0.720310,3.379640,Reached endpoint,191,true,3.526,33.202,false,2340.0,1440.0
+team_fresh_11,true,true,true,12.95,2.359494,2.852959,4.773250,Reached endpoint,258,true,8.504,1032.565,false,2370.0,2040.0
+team_fresh_12,true,true,true,10.50,1.200180,1.347984,2.901600,Reached endpoint,209,true,5.554,15.719,false,1860.0,1440.0
+team_fresh_13,true,true,true,9.65,1.097523,1.372501,2.795642,Reached endpoint,192,true,5.436,27.652,false,1630.0,2270.0
+team_fresh_14,true,true,true,10.05,1.060645,0.813513,1.777077,Reached endpoint,200,true,4.521,16.100,false,1430.0,1910.0
+team_fresh_15,true,true,true,7.45,3.180019,3.253140,3.829824,Reached endpoint,148,true,4.816,16.512,false,1620.0,1090.0
+team_fresh_16,true,true,true,11.45,1.544951,1.793683,3.693791,Reached endpoint,228,true,6.020,117.172,false,2610.0,1570.0
+team_fresh_17,true,true,true,9.55,0.486148,0.840242,2.508306,Reached endpoint,190,true,5.423,31.680,false,1470.0,1830.0
+team_fresh_18,true,true,true,8.35,3.879239,4.012577,4.329878,Reached endpoint,166,true,10.490,1038.156,false,1830.0,1650.0
+team_fresh_19,false,false,false,8.50,234.730439,234.859324,319.750593,motor stall: no encoder motion while driven (safe stop),169,true,4.549,18.244,false,2850.0,1480.0
+team_fresh_20,true,true,true,11.80,1.039099,0.812646,2.357478,Reached endpoint,235,true,4.487,20.670,false,1590.0,1900.0
+team_fresh_21,true,true,true,8.65,4.145744,4.245926,4.872088,Reached endpoint,172,true,7.289,208.144,false,2290.0,790.0
+team_fresh_22,false,false,false,6.05,388.717687,388.616823,526.451770,motor stall: no encoder motion while driven (safe stop),120,true,5.303,26.761,false,800.0,2070.0
+team_fresh_23,false,false,false,4.60,165.241153,165.116099,298.560383,motor stall: no encoder motion while driven (safe stop),91,true,4.941,24.175,false,830.0,1660.0
+team_fresh_rev_0,false,false,false,2.15,261.869350,261.805627,261.417945,motor stall: no encoder motion while driven (safe stop),42,true,5.779,22.863,false,1610.0,1490.0
+team_fresh_rev_1,true,true,true,4.80,1.607395,1.680678,3.077965,Reached endpoint,95,true,6.297,49.754,false,1050.0,800.0
+team_fresh_rev_2,true,true,true,3.90,1.074241,1.549519,4.691287,Reached endpoint,77,true,5.678,20.860,false,580.0,780.0
+team_fresh_rev_3,true,true,true,3.65,4.024297,4.011682,4.789779,Reached endpoint,72,true,9.547,234.655,false,710.0,880.0

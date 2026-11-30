@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,false,false,true,0.45,12.480996,11.567951,0.000000,Reached endpoint,8,true,843.287,6370.693,false,20.0,20.0
+team_dz_straight_300,false,false,true,1.40,9.020205,7.619268,3.000000,Reached endpoint,27,true,481.698,6743.039,false,20.0,20.0
+team_dz_turn90,true,true,true,4.15,3.616120,3.752375,0.000000,Reached endpoint,82,true,25.739,391.711,false,60.0,100.0
+team_dz_uturn,true,true,true,5.75,3.523296,3.589203,0.000000,Reached endpoint,114,true,20.326,504.966,false,330.0,100.0
+team_dz_hairpin,true,true,true,4.80,3.601677,3.882704,0.000000,Reached endpoint,95,true,13.279,495.248,false,60.0,80.0
+team_dz_rot_start_90,true,true,true,4.05,3.650291,3.757947,0.000000,Reached endpoint,80,true,4.875,16.821,false,40.0,80.0
+team_dz_reverse_start_135,true,true,true,2.30,3.555779,3.720596,2.421356,Reached endpoint,45,true,94.265,4024.591,false,60.0,40.0
+team_dz_reverse_300,true,true,true,3.10,1.543280,1.165815,2.000000,Reached endpoint,61,true,4.392,32.692,false,20.0,20.0
+team_dz_reverse_corner,true,true,true,3.55,4.491123,4.393321,1.000000,Reached endpoint,70,true,3.453,33.674,false,40.0,60.0
+team_dz_final_corner_15,true,true,true,2.95,4.752840,4.597807,0.000000,Reached endpoint,58,true,3.095,19.577,false,130.0,20.0
+team_dz_final_corner_25,true,true,true,3.35,4.667057,4.574759,0.000000,Reached endpoint,66,true,2.960,26.681,false,100.0,20.0
+team_dz_final_corner_40,true,true,true,3.20,3.733074,3.712084,0.000000,Reached endpoint,63,true,2.435,18.736,false,150.0,20.0
+team_dz_final_corner_60,true,true,true,3.15,4.827138,4.720842,0.000000,Reached endpoint,62,true,2.113,17.053,false,80.0,20.0
+team_dz_final_corner_135,true,true,true,3.80,4.562734,4.579896,0.000000,Reached endpoint,75,true,30.380,2067.014,false,150.0,20.0
+team_dz_final_corner_ccw_25,true,true,true,3.35,3.805395,3.627980,0.000000,Reached endpoint,66,true,2.987,11.942,false,20.0,120.0

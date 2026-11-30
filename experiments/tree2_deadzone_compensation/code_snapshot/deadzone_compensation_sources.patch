@@ -1,0 +1,808 @@
+--- before/Tree2MotorFeasibility.h	2026-11-30 17:28:57.055310200 +0000
++++ after/Tree2MotorFeasibility.h	2026-11-30 17:58:20.324410400 +0000
+@@ -69,11 +69,82 @@
+ // No value below 22/25 has ever been observed to move the robot on the ground.
+ inline constexpr Limits FORWARD_LIMITS{{26, 22}, {27, 25}, 2, 10, 3};
+ 
+-// REVERSE direction: UNVERIFIED. No reverse ground data exists; the forward
+-// values are mirrored as a placeholder. Replace with the bench ladder results
+-// (TREE2_PHYSICAL_FAILURE_ANALYSIS.md section 10, stage 1) before trusting them.
++// REVERSE direction: PARTLY BOUNDED by data, not calibrated. The seven team route logs
++// (127c76f, experiments/tree2_deadzone_compensation/data) show reverse break-away at
++// left 26 (2/2 events) and right 27 (5/5), and reverse turning sustained at left 22 and
++// right 25 (all samples): the mirrored values are therefore upper bounds that were
++// sufficient on the ground, but the true reverse thresholds below them are unknown.
++// Per-direction learning (Compensation below) adapts if the reverse dead zone is higher.
+ inline constexpr Limits REVERSE_LIMITS{{26, 22}, {27, 25}, 2, 10, 3};
+ 
++// ---------------------------------------------------------------------------------
++// Dead-zone compensation (experiments/tree2_deadzone_compensation). Disabled by
++// TREE2_DZ_COMPENSATION=0, which restores the behaviour above bit for bit.
++//  * Break-away recovery: a wheel commanded at/above its floor that shows no encoder
++//    motion for `stallCycles` decisions gets +stallStep per decision, bounded by
++//    stallBoostMax (data: 85-93 % of starts move at 23/25 within 40 ms; the tail
++//    needed up to 34 (left) / 37 (right) PWM; one decision of latency is 40-57 ms).
++//  * Learned sustain floor (hysteresis): a wheel that was turning in a direction and
++//    stops while still commanded in that direction proves its sustain floor too low
++//    for this run: the floor for that wheel and direction rises by learnStep (bounded
++//    by learnMax) and decays by 1 after learnDecay decisions of uninterrupted motion.
++//    The start floor is never below the learned sustain floor.
++//  * Synchronised spin: in an in-place rotation, if one wheel turns and the other is
++//    stalled, the turning wheel is held at its own minimum and the stalled one is
++//    boosted at once, so the spin does not degenerate into a one-wheel pivot.
++//  * Stall abort: commanded motion with no encoder motion on either wheel for
++//    abortDecisions decisions, or one wheel driven at/above its floor without moving for
++//    wheelAbortDecisions decisions (its bounded boost exhausted: a blocked wheel or a dead
++//    zone beyond the recoverable range) -> Result::abort, the caller stops (safe stop).
++//    Without it a one-wheel spin orbits the goal instead of rotating in place.
++// ---------------------------------------------------------------------------------
++#ifndef TREE2_DZ_COMPENSATION
++#define TREE2_DZ_COMPENSATION 1
++#endif
++#ifndef TREE2_DZ_STALL_CYCLES
++#define TREE2_DZ_STALL_CYCLES 2
++#endif
++#ifndef TREE2_DZ_STALL_STEP
++#define TREE2_DZ_STALL_STEP 3
++#endif
++#ifndef TREE2_DZ_STALL_BOOST_MAX
++#define TREE2_DZ_STALL_BOOST_MAX 12
++#endif
++#ifndef TREE2_DZ_LEARN_STEP
++#define TREE2_DZ_LEARN_STEP 2
++#endif
++#ifndef TREE2_DZ_LEARN_MAX
++#define TREE2_DZ_LEARN_MAX 10
++#endif
++#ifndef TREE2_DZ_LEARN_DECAY
++#define TREE2_DZ_LEARN_DECAY 40
++#endif
++#ifndef TREE2_DZ_SYNC_SPIN
++#define TREE2_DZ_SYNC_SPIN 1
++#endif
++#ifndef TREE2_DZ_ABORT_DECISIONS
++#define TREE2_DZ_ABORT_DECISIONS 60
++#endif
++#ifndef TREE2_DZ_WHEEL_ABORT_DECISIONS
++#define TREE2_DZ_WHEEL_ABORT_DECISIONS 20
++#endif
++
++struct Compensation {
++    bool enabled;
++    std::uint8_t stallCycles;
++    std::int16_t stallStep, stallBoostMax;
++    std::int16_t learnStep, learnMax;
++    std::uint16_t learnDecay;
++    bool syncSpin;
++    std::uint16_t abortDecisions;
++    std::uint8_t wheelAbortDecisions;
++};
++inline constexpr Compensation NO_COMPENSATION{false, 0, 0, 0, 0, 0, 0, false, 0, 0};
++inline constexpr Compensation DEPLOYED_COMPENSATION{
++    TREE2_DZ_COMPENSATION != 0, TREE2_DZ_STALL_CYCLES, TREE2_DZ_STALL_STEP, TREE2_DZ_STALL_BOOST_MAX,
++    TREE2_DZ_LEARN_STEP, TREE2_DZ_LEARN_MAX, TREE2_DZ_LEARN_DECAY, TREE2_DZ_SYNC_SPIN != 0,
++    TREE2_DZ_ABORT_DECISIONS, TREE2_DZ_WHEEL_ABORT_DECISIONS};
++
+ enum class Status : std::uint8_t {
+     NotApplied = 0,  // STOP, or the layer is disabled for this branch
+     Unchanged = 1,   // request already physically feasible
+@@ -105,7 +176,17 @@
+ struct MotionState {
+     std::uint8_t stalled[2] = {0, 0};
+     std::int16_t boost[2] = {0, 0};
+-    void reset() { stalled[0] = stalled[1] = 0; boost[0] = boost[1] = 0; }
++    // Dead-zone compensation, per wheel and per direction set (0 forward limits, 1 reverse limits).
++    std::int16_t learned[2][2] = {{0, 0}, {0, 0}};
++    std::uint16_t smooth[2][2] = {{0, 0}, {0, 0}};
++    bool wasMoving[2][2] = {{false, false}, {false, false}};
++    std::uint16_t noMotion = 0;
++    void reset() {
++        stalled[0] = stalled[1] = 0; boost[0] = boost[1] = 0;
++        for (int i = 0; i < 2; ++i)
++            for (int d = 0; d < 2; ++d) { learned[i][d] = 0; smooth[i][d] = 0; wasMoving[i][d] = false; }
++        noMotion = 0;
++    }
+ };
+ 
+ struct Result {
+@@ -116,6 +197,9 @@
+     bool movingLeft = false, movingRight = false;
+     double baseMin = 0, baseCap = 0;
+     double curvatureRequested = 0, curvatureLift = 0;  // |d| / (2 base) proxies
++    std::int16_t learnedLeft = 0, learnedRight = 0;    // learned sustain offsets used this decision
++    bool synced = false;                                // synchronised-spin rule acted
++    bool abort = false;                                 // stall abort: the caller must stop
+ };
+ 
+ inline std::int16_t roundPwm(double value, int limit) {
+@@ -129,11 +213,19 @@
+ // previous command). Updates the stall counter / boost of that wheel once.
+ inline std::int16_t wheelMinimum(int i, int sign, std::int16_t previous, const Feedback* feedback,
+                                  MotionState* state, const Limits& along, const Limits& against,
+-                                 bool& moving) {
++                                 bool& moving, const Compensation& comp = NO_COMPENSATION) {
+     const Limits& lim = sign > 0 ? along : against;
+     const WheelLimit wheel = i == 0 ? lim.left : lim.right;
+-    const std::int16_t start = wheel.start > wheel.sustain ? wheel.start : wheel.sustain;
++    const int d = &lim == &REVERSE_LIMITS ? 1 : 0;   // physical direction set of these limits
++    const bool dz = comp.enabled && state;
++    const std::int16_t learned = dz ? state->learned[i][d] : 0;
++    const std::int16_t sustain = static_cast<std::int16_t>(wheel.sustain + learned);
++    std::int16_t start = wheel.start > wheel.sustain ? wheel.start : wheel.sustain;
++    if (start < sustain) start = sustain;
+     const int commanded = sign * previous;  // previous command in this direction
++    const std::uint8_t cycles = dz ? comp.stallCycles : lim.stallCycles;
++    const std::int16_t step = dz ? comp.stallStep : lim.stallStep;
++    const std::int16_t boostMax = dz ? comp.stallBoostMax : lim.stallBoostMax;
+     if (feedback && feedback->valid) {
+         const std::int32_t delta = sign * (i == 0 ? feedback->left : feedback->right);
+         moving = delta >= 1;  // motion in this direction only; coasting the other way must restart
+@@ -141,24 +233,63 @@
+             if (moving) {
+                 state->stalled[i] = 0;
+                 state->boost[i] = 0;
++                if (dz) {
++                    state->wasMoving[i][d] = true;
++                    if (++state->smooth[i][d] >= comp.learnDecay) {
++                        state->smooth[i][d] = 0;
++                        if (state->learned[i][d] > 0) --state->learned[i][d];
++                    }
++                }
+             } else if (commanded >= wheel.sustain) {
++                if (dz && state->wasMoving[i][d]) {
++                    // Was turning this way and stopped while still driven: sustain floor too low.
++                    const int raised = state->learned[i][d] + comp.learnStep;
++                    state->learned[i][d] = static_cast<std::int16_t>(raised > comp.learnMax ? comp.learnMax : raised);
++                    state->smooth[i][d] = 0;
++                    state->wasMoving[i][d] = false;
++                }
+                 // Commanded at/above a motion threshold, yet no encoder motion.
+                 if (state->stalled[i] < 255) ++state->stalled[i];
+-                if (state->stalled[i] >= lim.stallCycles) {
+-                    const int boosted = state->boost[i] + lim.stallStep;
+-                    state->boost[i] = static_cast<std::int16_t>(
+-                        boosted > lim.stallBoostMax ? lim.stallBoostMax : boosted);
++                if (dz && comp.wheelAbortDecisions > 0 && state->stalled[i] >= comp.wheelAbortDecisions)
++                    state->noMotion = 65535;  // escalated to the stall abort by trackNoMotion's caller
++                if (state->stalled[i] >= cycles) {
++                    const int boosted = state->boost[i] + step;
++                    state->boost[i] = static_cast<std::int16_t>(boosted > boostMax ? boostMax : boosted);
+                 }
+             } else {
+                 state->stalled[i] = 0;  // not commanded to move this way: nothing to diagnose
++                if (dz) state->wasMoving[i][d] = false;
+             }
+         }
++        if (dz) {
++            const std::int16_t l = state->learned[i][d];
++            const std::int16_t s2 = static_cast<std::int16_t>(wheel.sustain + l);
++            std::int16_t st2 = wheel.start > wheel.sustain ? wheel.start : wheel.sustain;
++            if (st2 < s2) st2 = s2;
++            return static_cast<std::int16_t>((moving ? s2 : st2) + state->boost[i]);
++        }
+     } else {
+         // Without encoders: the allocator only outputs 0 or a value >= its minimum,
+         // so a previous command >= sustain implies the wheel was being driven.
+         moving = commanded >= wheel.sustain;
+     }
+-    return static_cast<std::int16_t>((moving ? wheel.sustain : start) + (state ? state->boost[i] : 0));
++    return static_cast<std::int16_t>((moving ? sustain : start) + (state ? state->boost[i] : 0));
++}
++
++// Stall abort bookkeeping: commanded motion (a previous command on either wheel) with no
++// encoder motion on either wheel. Sets r.abort after comp.abortDecisions decisions.
++inline void trackNoMotion(std::int16_t previousLeft, std::int16_t previousRight, const Feedback* feedback,
++                          MotionState* state, const Compensation& comp, Result& r) {
++    if (!comp.enabled || !state || !feedback || !feedback->valid) return;
++    if ((previousLeft != 0 || previousRight != 0) && feedback->left == 0 && feedback->right == 0) {
++        if (state->noMotion < 65535) ++state->noMotion;
++    } else {
++        state->noMotion = 0;
++    }
++    if (comp.abortDecisions > 0 && state->noMotion >= comp.abortDecisions) r.abort = true;
++}
++inline void escalateWheelStall(const MotionState* state, const Compensation& comp, Result& r) {
++    if (comp.enabled && state && state->noMotion == 65535) r.abort = true;
+ }
+ 
+ // Opposite-sign wheel commands (in-place rotation): each wheel keeps its sign and
+@@ -166,19 +297,42 @@
+ inline Result allocateRotation(std::int16_t left0, std::int16_t right0,
+                                std::int16_t previousLeft, std::int16_t previousRight,
+                                const Feedback* feedback, MotionState* state, int pwmLimit,
+-                               const Limits& along = FORWARD_LIMITS, const Limits& against = REVERSE_LIMITS) {
++                               const Limits& along = FORWARD_LIMITS, const Limits& against = REVERSE_LIMITS,
++                               const Compensation& comp = DEPLOYED_COMPENSATION) {
+     Result r;
+     r.left = left0; r.right = right0;
++    trackNoMotion(previousLeft, previousRight, feedback, state, comp, r);
+     if (left0 == 0 && right0 == 0) { r.status = Status::Idle; return r; }
+     const int sl = left0 > 0 ? 1 : -1, sr = right0 > 0 ? 1 : -1;
+     bool ml = false, mr = false;
+-    r.minLeft = wheelMinimum(0, sl, previousLeft, feedback, state, along, against, ml);
+-    r.minRight = wheelMinimum(1, sr, previousRight, feedback, state, along, against, mr);
++    r.minLeft = wheelMinimum(0, sl, previousLeft, feedback, state, along, against, ml, comp);
++    r.minRight = wheelMinimum(1, sr, previousRight, feedback, state, along, against, mr, comp);
+     r.movingLeft = ml; r.movingRight = mr;
++    bool capLeft = false, capRight = false;
++    if (comp.enabled && comp.syncSpin && state && feedback && feedback->valid && sl != sr && ml != mr) {
++        // One wheel turns, its partner is stalled although driven: boost the stalled one
++        // now and hold the turning one at its own minimum (no one-wheel pivot drift).
++        const int stalledWheel = ml ? 1 : 0;
++        const int commandedStalled = stalledWheel == 0 ? sl * previousLeft : sr * previousRight;
++        if (commandedStalled >= 1) {
++            const int boosted = state->boost[stalledWheel] + comp.stallStep;
++            const std::int16_t add = static_cast<std::int16_t>(
++                (boosted > comp.stallBoostMax ? comp.stallBoostMax : boosted) - state->boost[stalledWheel]);
++            state->boost[stalledWheel] = static_cast<std::int16_t>(state->boost[stalledWheel] + add);
++            if (stalledWheel == 0) { r.minLeft = static_cast<std::int16_t>(r.minLeft + add); capRight = true; }
++            else { r.minRight = static_cast<std::int16_t>(r.minRight + add); capLeft = true; }
++            r.synced = true;
++        }
++    }
++    escalateWheelStall(state, comp, r);
+     r.boostLeft = state ? state->boost[0] : 0; r.boostRight = state ? state->boost[1] : 0;
+-    if (sl * left0 >= r.minLeft && sr * right0 >= r.minRight) { r.status = Status::Unchanged; return r; }
+-    const int al = sl * left0 > r.minLeft ? sl * left0 : r.minLeft;
+-    const int ar = sr * right0 > r.minRight ? sr * right0 : r.minRight;
++    if (state && comp.enabled) {
++        r.learnedLeft = state->learned[0][&(sl > 0 ? along : against) == &REVERSE_LIMITS ? 1 : 0];
++        r.learnedRight = state->learned[1][&(sr > 0 ? along : against) == &REVERSE_LIMITS ? 1 : 0];
++    }
++    if (!r.synced && sl * left0 >= r.minLeft && sr * right0 >= r.minRight) { r.status = Status::Unchanged; return r; }
++    const int al = capLeft ? r.minLeft : (sl * left0 > r.minLeft ? sl * left0 : r.minLeft);
++    const int ar = capRight ? r.minRight : (sr * right0 > r.minRight ? sr * right0 : r.minRight);
+     r.left = roundPwm(sl * al, pwmLimit); r.right = roundPwm(sr * ar, pwmLimit);
+     r.status = Status::Spin;
+     return r;
+@@ -194,7 +348,8 @@
+                             std::int16_t previousLeft, std::int16_t previousRight,
+                             double straightCap, const Feedback* feedback,
+                             MotionState* state, int pwmLimit, bool allowSpin,
+-                            const Limits& along, const Limits& against) {
++                            const Limits& along, const Limits& against,
++                            const Compensation& comp = DEPLOYED_COMPENSATION) {
+     const std::int16_t left0 = roundPwm(base - difference / 2.0, pwmLimit);
+     const std::int16_t right0 = roundPwm(base + difference / 2.0, pwmLimit);
+     const double magnitude = std::fabs(difference);
+@@ -208,18 +363,24 @@
+         const std::int16_t rr = turn > 0 ? outerAbs : static_cast<std::int16_t>(-innerAbs);
+         Result r = allocateRotation(l == 0 ? static_cast<std::int16_t>(turn > 0 ? -1 : 1) : l,
+                                     rr == 0 ? static_cast<std::int16_t>(turn > 0 ? 1 : -1) : rr,
+-                                    previousLeft, previousRight, feedback, state, pwmLimit, along, against);
++                                    previousLeft, previousRight, feedback, state, pwmLimit, along, against, comp);
+         r.curvatureRequested = requested;
+         if (r.status == Status::Unchanged && (r.left != left0 || r.right != right0)) r.status = Status::Spin;
+         if (r.status == Status::Unchanged) { r.left = left0; r.right = right0; }
+         return r;
+     }
+     Result r;
++    trackNoMotion(previousLeft, previousRight, feedback, state, comp, r);
+     bool moving[2];
+     std::int16_t minimum[2];
+     const std::int16_t previous[2] = {previousLeft, previousRight};
+     for (int i = 0; i < 2; ++i)
+-        minimum[i] = wheelMinimum(i, 1, previous[i], feedback, state, along, against, moving[i]);
++        minimum[i] = wheelMinimum(i, 1, previous[i], feedback, state, along, against, moving[i], comp);
++    if (state && comp.enabled) {
++        const int d = &along == &REVERSE_LIMITS ? 1 : 0;
++        r.learnedLeft = state->learned[0][d]; r.learnedRight = state->learned[1][d];
++    }
++    escalateWheelStall(state, comp, r);
+     r.movingLeft = moving[0]; r.movingRight = moving[1];
+     r.minLeft = minimum[0]; r.minRight = minimum[1];
+     r.boostLeft = state ? state->boost[0] : 0; r.boostRight = state ? state->boost[1] : 0;
+@@ -259,22 +420,24 @@
+ inline Result allocateForward(double base, double difference,
+                               std::int16_t previousLeft, std::int16_t previousRight,
+                               double straightCap, const Feedback* feedback,
+-                              MotionState* state, int pwmLimit, bool allowSpin = false) {
++                              MotionState* state, int pwmLimit, bool allowSpin = false,
++                              const Compensation& comp = DEPLOYED_COMPENSATION) {
+     return allocateAlong(base, difference, previousLeft, previousRight, straightCap, feedback, state,
+-                         pwmLimit, allowSpin, FORWARD_LIMITS, REVERSE_LIMITS);
++                         pwmLimit, allowSpin, FORWARD_LIMITS, REVERSE_LIMITS, comp);
+ }
+ 
+ // REVERSE request (base <= 0): mirror into the travel frame, allocate, mirror back.
+ inline Result allocateReverse(double base, double difference,
+                               std::int16_t previousLeft, std::int16_t previousRight,
+                               double straightCap, const Feedback* feedback,
+-                              MotionState* state, int pwmLimit, bool allowSpin = false) {
++                              MotionState* state, int pwmLimit, bool allowSpin = false,
++                              const Compensation& comp = DEPLOYED_COMPENSATION) {
+     Feedback mirrored;
+     if (feedback) { mirrored = *feedback; mirrored.left = -feedback->left; mirrored.right = -feedback->right; }
+     Result r = allocateAlong(-base, -difference, static_cast<std::int16_t>(-previousLeft),
+                              static_cast<std::int16_t>(-previousRight), straightCap,
+                              feedback ? &mirrored : nullptr, state, pwmLimit, allowSpin,
+-                             REVERSE_LIMITS, FORWARD_LIMITS);
++                             REVERSE_LIMITS, FORWARD_LIMITS, comp);
+     r.left = static_cast<std::int16_t>(-r.left); r.right = static_cast<std::int16_t>(-r.right);
+     return r;
+ }
+--- before/Tree1PathController.h	2026-11-30 17:28:56.977566600 +0000
++++ after/Tree1PathController.h	2026-11-30 17:56:21.194494900 +0000
+@@ -71,6 +71,12 @@
+ #endif
+ // Final-approach watchdog: safe (non-terminal) STOP after this many decisions inside
+ // near_goal_m without finishing (an orbit around the goal); 0 disables. 200 = 10 s.
++// Rotation-end settle band (dead-zone round): a held rotation that has almost stopped
++// (|heading rate| <= exit rate) with |error| <= this band hands over to FORWARD instead
++// of alternating coast (0 PWM) and dead-zone floor pulses. 0 disables.
++#ifndef TREE1_FB_SETTLE_RESIDUAL_DEG
++#define TREE1_FB_SETTLE_RESIDUAL_DEG 15.0
++#endif
+ #ifndef TREE1_FB_FINAL_MAX_DECISIONS
+ #define TREE1_FB_FINAL_MAX_DECISIONS 200
+ #endif
+@@ -98,6 +104,7 @@
+     double end_zone_m = 0;             // Endpoint approach demand zone; 0 disables.
+     double end_min_scale = 1;          // Lowest endpoint approach demand.
+     unsigned final_max_decisions = 0;  // Final-approach watchdog (0: off).
++    double settle_residual_deg = 0;    // Rotation-end settle band when nearly stopped (0: off).
+     static HeadingFeedbackConfig off() { return HeadingFeedbackConfig{}; }
+     static HeadingFeedbackConfig deployed() {
+         HeadingFeedbackConfig c;
+@@ -109,6 +116,7 @@
+         c.lookahead_time_s = TREE1_FB_LOOKAHEAD_TIME_S; c.lookahead_max_m = TREE1_FB_LOOKAHEAD_MAX_M;
+         c.end_zone_m = TREE1_FB_END_ZONE_M; c.end_min_scale = TREE1_FB_END_MIN_SCALE;
+         c.final_max_decisions = TREE1_FB_FINAL_MAX_DECISIONS;
++        c.settle_residual_deg = TREE1_FB_SETTLE_RESIDUAL_DEG;
+         return c;
+     }
+ };
+--- before/Tree1PathController.cpp	2026-11-30 17:28:56.997487300 +0000
++++ after/Tree1PathController.cpp	2026-11-30 17:56:21.208936500 +0000
+@@ -370,7 +370,12 @@
+             if (rotating_) {
+                 const bool rate_ok = !rate_valid || feedback_.exit_rate_deg_s <= 0 ||
+                     std::abs(rate_cw) <= feedback_.exit_rate_deg_s * kPi / 180.0;
+-                if (mode != tree1_model::Action::ROTATE && std::abs(predicted) <= exit_band && rate_ok) {
++                // Nearly stopped inside the residual band: the remaining error is left to the
++                // FORWARD steering; another floor pulse would only chatter (coast / pulse / coast).
++                const bool residual = feedback_.settle_residual_deg > 0 && feedback_.exit_rate_deg_s > 0 &&
++                    rate_valid && std::abs(rate_cw) <= feedback_.exit_rate_deg_s * kPi / 180.0 &&
++                    std::abs(delta) <= feedback_.settle_residual_deg * kPi / 180.0;
++                if (mode != tree1_model::Action::ROTATE && (std::abs(predicted) <= exit_band || residual) && rate_ok) {
+                     rotating_ = false;
+                     rotate_decisions_ = 0;
+                     rotate = false;
+--- before/Tree2MotorController.h	2026-11-30 17:28:57.016841700 +0000
++++ after/Tree2MotorController.h	2026-11-30 17:56:21.225197900 +0000
+@@ -73,6 +73,7 @@
+     double base = 0;                // average PWM before feasibility
+     std::int16_t preLeft = 0, preRight = 0;  // before dead-zone compensation
+     tree2_feasibility::Result feasibility{};
++    bool stallAbort = false;        // dead-zone compensation: no encoder motion for too long
+     std::int16_t finalLeft = 0, finalRight = 0;
+ };
+ 
+--- before/Tree2MotorController.cpp	2026-11-30 17:28:57.036094900 +0000
++++ after/Tree2MotorController.cpp	2026-11-30 17:56:21.238413200 +0000
+@@ -75,6 +75,7 @@
+         diag.feasibility = tree2_feasibility::allocateRotation(
+             command.left, command.right, previousLeft, previousRight, feedback, state, PWM_LIMIT);
+         command = {diag.feasibility.left, diag.feasibility.right};
++        if (diag.feasibility.abort) { command = {}; diag.stallAbort = true; return false; }
+ #else
+         if (state) state->reset();
+ #endif
+@@ -140,6 +141,7 @@
+             base, differential, previousLeft, previousRight,
+             FORWARD_PWM * diag.distanceScale * diag.demandScale, feedback, state, PWM_LIMIT, allowSpin);
+         command = {diag.feasibility.left, diag.feasibility.right};
++        if (diag.feasibility.abort) { command = {}; diag.stallAbort = true; return false; }
+     } else {
+ #if TREE2_FEASIBILITY_REVERSE
+         // Mirrored rules: reverse creep near the goal, lift, pivot, spin, stall recovery.
+@@ -147,6 +149,7 @@
+             base, differential, previousLeft, previousRight,
+             REVERSE_PWM * diag.distanceScale * diag.demandScale, feedback, state, PWM_LIMIT, allowSpin);
+         command = {diag.feasibility.left, diag.feasibility.right};
++        if (diag.feasibility.abort) { command = {}; diag.stallAbort = true; return false; }
+ #else
+         if (state) state->reset();  // REVERSE unconstrained in this build
+ #endif
+--- before/Controller.cpp	2026-11-30 17:28:57.100621700 +0000
++++ after/Controller.cpp	2026-11-30 17:56:21.275707700 +0000
+@@ -235,7 +235,8 @@
+     tree2_motor::Command command;
+     if (!tree2_motor::predict(decision, robot.getLeftMotorPWM(), robot.getRightMotorPWM(),
+                               &feedback, &motion_state, command, &diagnostics)) {
+-        stopWithError(robot, "invalid Tree 2 input or output");
++        stopWithError(robot, diagnostics.stallAbort ? "motor stall: no encoder motion while driven (safe stop)"
++                                                    : "invalid Tree 2 input or output");
+         return;
+     }
+     const char* reason = decision.mode != last_action ? "TREE1_ACTION_CHANGE" :
+--- before/TwoTreeController.java	2026-11-30 17:28:57.140314800 +0000
++++ after/TwoTreeController.java	2026-11-30 17:56:21.305611000 +0000
+@@ -34,6 +34,8 @@
+     public double endZoneM=0, endMinScale=1;
+     /** Final-approach watchdog: safe STOP after this many decisions inside nearGoalM (0 = off). */
+     public int finalMaxDecisions=0;
++    /** Rotation-end settle band when nearly stopped (TREE1_FB_SETTLE_RESIDUAL_DEG; 0 = off). */
++    public double settleResidualDeg=0;
+     public static HeadingFeedback off() { return new HeadingFeedback(); }
+     private static double p(String k,double d) { return Double.parseDouble(System.getProperty("tree1.fb."+k,String.valueOf(d))); }
+     public static HeadingFeedback fromProperties() {
+@@ -50,6 +52,7 @@
+       c.lookaheadTimeS=p("lookaheadTimeS",0.2); c.lookaheadMaxM=p("lookaheadMaxM",0.04);
+       c.endZoneM=p("endZoneM",0.08); c.endMinScale=p("endMinScale",0.35);
+       c.finalMaxDecisions=(int)p("finalMaxDecisions",200);
++      c.settleResidualDeg=p("settleResidualDeg",15);
+       return c;
+     }
+   }
+@@ -109,6 +112,8 @@
+     public double targetHeading=0;
+     public boolean rateValid=false;
+     public int supervisor=SUP_NONE;
++    /** Dead-zone compensation stall abort (no encoder motion while driven): the run must stop. */
++    public boolean stallAbort=false;
+     public String name() { return new String[]{"FORWARD","REVERSE","ROTATE","STOP"}[action]; }
+   }
+   private static double clamp(double x,double lo,double hi) { return Math.max(lo,Math.min(hi,x)); }
+@@ -291,7 +296,9 @@
+         if(rotate) rotating=true;
+         if(rotating) {
+           boolean rateOk=!rateValid || fb.exitRateDegS<=0 || Math.abs(rateCw)<=fb.exitRateDegS*Math.PI/180.0;
+-          if(out.action!=TreeModels.ROTATE && Math.abs(predicted)<=exitBand && rateOk) {
++          boolean residual=fb.settleResidualDeg>0 && fb.exitRateDegS>0 && rateValid &&
++            Math.abs(rateCw)<=fb.exitRateDegS*Math.PI/180.0 && Math.abs(delta)<=fb.settleResidualDeg*Math.PI/180.0;
++          if(out.action!=TreeModels.ROTATE && (Math.abs(predicted)<=exitBand || residual) && rateOk) {
+             rotating=false; rotateDecisions=0; rotate=false; supervisor=SUP_SETTLED;
+           } else if(fb.maxRotateDecisions>0 && ++rotateDecisions>fb.maxRotateDecisions) {
+             rotating=false; rotateDecisions=0; rotate=out.action==TreeModels.ROTATE; supervisor=SUP_RELEASED;
+@@ -342,7 +349,8 @@
+     else credit=clamp(allowance-(arc[nextProgress]-arc[progress]),0,fb.hysteresis?Math.min(4*limit,length):limit);
+     previousX=x;previousY=y;havePrevious=true;progress=nextProgress;
+     previousYaw=yaw; previousTimeMs=tMs; havePreviousTime=haveTime;
+-    out.valid=motors(out,prevL,prevR,feedback); error=out.valid?"":"invalid motor input";
++    out.valid=motors(out,prevL,prevR,feedback);
++    error=out.valid?"":(out.stallAbort?"motor stall: no encoder motion while driven (safe stop)":"invalid motor input");
+     return out;
+   }
+   private boolean motors(Decision out,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
+@@ -355,6 +363,7 @@
+       out.preLeft=out.left;out.preRight=out.right;
+       if(SPIN) {
+         MotorFeasibility.Result r=MotorFeasibility.allocateRotation(out.left,out.right,prevL,prevR,feedback,motionState,100);
++        if(r.abort){out.left=out.right=0;out.stallAbort=true;return false;}
+         out.left=r.left;out.right=r.right;out.feasibility=r.status;
+         out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
+       } else motionState.reset();
+@@ -378,6 +387,7 @@
+       if(signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,FORWARD_PWM*distance*demand,feedback,motionState,100,SPIN);
+       else if(REVERSE_FEASIBILITY) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,REVERSE_PWM*distance*demand,feedback,motionState,100,SPIN);
+       else motionState.reset();
++      if(r!=null && r.abort){out.left=out.right=0;out.stallAbort=true;return false;}
+       if(r!=null) {
+         out.left=r.left;out.right=r.right;out.feasibility=r.status;
+         out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
+--- before/MotorFeasibility.java	2026-11-30 17:28:57.159984300 +0000
++++ after/MotorFeasibility.java	2026-11-30 17:56:21.320283100 +0000
+@@ -7,9 +7,23 @@
+  * Constants and provenance: see the C++ header. Must stay numerically identical. */
+ public final class MotorFeasibility {
+   public static final int LEFT_START=26, LEFT_SUSTAIN=22, RIGHT_START=27, RIGHT_SUSTAIN=25;
+-  // UNVERIFIED reverse limits (mirrored forward values; no reverse ground data).
++  // Reverse limits: mirrored forward values, bounded (not calibrated) by the route logs; see the C++ header.
+   public static final int REV_LEFT_START=26, REV_LEFT_SUSTAIN=22, REV_RIGHT_START=27, REV_RIGHT_SUSTAIN=25;
+   public static final int STALL_STEP=2, STALL_BOOST_MAX=10, STALL_CYCLES=3;
++  /** Dead-zone compensation (mirror of tree2_feasibility::Compensation). -Dtree2.dz=false disables it;
++   * -Dtree2.dz.* override single parameters (ablation). Defaults = TREE2_DZ_* macros. */
++  public static final class Comp {
++    public final boolean enabled, syncSpin; public final int stallCycles, stallStep, stallBoostMax, learnStep, learnMax, learnDecay, abortDecisions, wheelAbortDecisions;
++    Comp(boolean e,int c,int s,int m,int ls,int lm,int ld,boolean sy,int ab,int wa){enabled=e;stallCycles=c;stallStep=s;stallBoostMax=m;learnStep=ls;learnMax=lm;learnDecay=ld;syncSpin=sy;abortDecisions=ab;wheelAbortDecisions=wa;}
++    static int p(String k,int d){return Integer.parseInt(System.getProperty("tree2.dz."+k,String.valueOf(d)));}
++    static Comp fromProperties(){
++      if(!Boolean.parseBoolean(System.getProperty("tree2.dz","true"))) return NONE;
++      return new Comp(true,p("stallCycles",2),p("stallStep",3),p("stallBoostMax",12),p("learnStep",2),p("learnMax",10),
++                      p("learnDecay",40),Boolean.parseBoolean(System.getProperty("tree2.dz.syncSpin","true")),p("abortDecisions",60),p("wheelAbortDecisions",20));
++    }
++  }
++  public static final Comp NONE=new Comp(false,0,0,0,0,0,0,false,0,0);
++  public static final Comp DEPLOYED=Comp.fromProperties();
+   public static final int NOT_APPLIED=0, UNCHANGED=1, LIFTED=2, PIVOT=3, IDLE=4, SPIN=5;
+   public static final String[] NAMES={"NOT_APPLIED","UNCHANGED","LIFT_DEADZONE","PIVOT_INFEASIBLE_CURVATURE","IDLE_ZERO_REQUEST","SPIN_IN_PLACE"};
+   /** Encoder counts since the previous decision; forward positive. */
+@@ -19,52 +33,85 @@
+   }
+   public static final class State {
+     public final int[] stalled=new int[2], boost=new int[2];
+-    public void reset(){stalled[0]=stalled[1]=0;boost[0]=boost[1]=0;}
++    public final int[][] learned=new int[2][2], smooth=new int[2][2]; public final boolean[][] wasMoving=new boolean[2][2];
++    public int noMotion=0;
++    public void reset(){stalled[0]=stalled[1]=0;boost[0]=boost[1]=0;
++      for(int i=0;i<2;i++)for(int d=0;d<2;d++){learned[i][d]=0;smooth[i][d]=0;wasMoving[i][d]=false;} noMotion=0;}
+   }
+   public static final class Result {
+     public int left,right,status=NOT_APPLIED,minLeft,minRight,boostLeft,boostRight;
+     public boolean movingLeft,movingRight; public double baseMin,baseCap,curvatureRequested,curvatureLift;
++    public int learnedLeft,learnedRight; public boolean synced,abort;
+   }
+   /** [start, sustain] per wheel; frame "along" = travel direction. */
+   static final int[][] FWD={{LEFT_START,LEFT_SUSTAIN},{RIGHT_START,RIGHT_SUSTAIN}};
+   static final int[][] REV={{REV_LEFT_START,REV_LEFT_SUSTAIN},{REV_RIGHT_START,REV_RIGHT_SUSTAIN}};
+   static int round(double v,int limit){ v=Math.max(-limit,Math.min(limit,v)); return (int)Math.copySign(Math.floor(Math.abs(v)+0.5),v); }
+ 
+-  static int wheelMinimum(int i,int sign,int previous,Feedback fb,State st,int[][] along,int[][] against,boolean[] moving){
+-    int[] w=(sign>0?along:against)[i]; int start=Math.max(w[0],w[1]), sustain=w[1];
++  static int wheelMinimum(int i,int sign,int previous,Feedback fb,State st,int[][] along,int[][] against,boolean[] moving,Comp c){
++    int[][] lim=sign>0?along:against; int[] w=lim[i]; int d=lim==REV?1:0; boolean dz=c.enabled && st!=null;
++    int start=Math.max(w[0],w[1]), sustain=w[1];
+     int commanded=sign*previous;
++    int cycles=dz?c.stallCycles:STALL_CYCLES, step=dz?c.stallStep:STALL_STEP, boostMax=dz?c.stallBoostMax:STALL_BOOST_MAX;
+     if(fb!=null && fb.valid){
+       int delta=sign*(i==0?fb.left:fb.right); moving[i]=delta>=1;
+       if(st!=null){
+-        if(moving[i]){st.stalled[i]=0;st.boost[i]=0;}
++        if(moving[i]){st.stalled[i]=0;st.boost[i]=0;
++          if(dz){st.wasMoving[i][d]=true; if(++st.smooth[i][d]>=c.learnDecay){st.smooth[i][d]=0; if(st.learned[i][d]>0)st.learned[i][d]--;}}}
+         else if(commanded>=sustain){
++          if(dz && st.wasMoving[i][d]){st.learned[i][d]=Math.min(c.learnMax,st.learned[i][d]+c.learnStep);st.smooth[i][d]=0;st.wasMoving[i][d]=false;}
+           if(st.stalled[i]<255)st.stalled[i]++;
+-          if(st.stalled[i]>=STALL_CYCLES)st.boost[i]=Math.min(STALL_BOOST_MAX,st.boost[i]+STALL_STEP);
+-        } else st.stalled[i]=0;
++          if(dz && c.wheelAbortDecisions>0 && st.stalled[i]>=c.wheelAbortDecisions) st.noMotion=65535;
++          if(st.stalled[i]>=cycles)st.boost[i]=Math.min(boostMax,st.boost[i]+step);
++        } else {st.stalled[i]=0; if(dz)st.wasMoving[i][d]=false;}
+       }
++      if(dz){int s2=sustain+st.learned[i][d], st2=Math.max(start,s2); return (moving[i]?s2:st2)+st.boost[i];}
+     } else moving[i]=commanded>=sustain;
+-    return (moving[i]?sustain:start)+(st!=null?st.boost[i]:0);
++    int learnedNow=dz?st.learned[i][d]:0;   // without valid feedback the learned floor still applies (as in C++)
++    return (moving[i]?sustain+learnedNow:Math.max(start,sustain+learnedNow))+(st!=null?st.boost[i]:0);
+   }
++  static void trackNoMotion(int prevL,int prevR,Feedback fb,State st,Comp c,Result r){
++    if(!c.enabled || st==null || fb==null || !fb.valid) return;
++    if((prevL!=0 || prevR!=0) && fb.left==0 && fb.right==0){ if(st.noMotion<65535) st.noMotion++; } else st.noMotion=0;
++    if(c.abortDecisions>0 && st.noMotion>=c.abortDecisions) r.abort=true;
++  }
++  static void escalateWheelStall(State st,Comp c,Result r){ if(c.enabled && st!=null && st.noMotion==65535) r.abort=true; }
+ 
+-  static Result rotation(int l0,int r0,int prevL,int prevR,Feedback fb,State st,int limit,int[][] along,int[][] against){
++  static Result rotation(int l0,int r0,int prevL,int prevR,Feedback fb,State st,int limit,int[][] along,int[][] against,Comp c){
+     Result r=new Result(); r.left=l0; r.right=r0;
++    trackNoMotion(prevL,prevR,fb,st,c,r);
+     if(l0==0 && r0==0){r.status=IDLE;return r;}
+     int sl=l0>0?1:-1, sr=r0>0?1:-1; boolean[] mv=new boolean[2];
+-    r.minLeft=wheelMinimum(0,sl,prevL,fb,st,along,against,mv);
+-    r.minRight=wheelMinimum(1,sr,prevR,fb,st,along,against,mv);
++    r.minLeft=wheelMinimum(0,sl,prevL,fb,st,along,against,mv,c);
++    r.minRight=wheelMinimum(1,sr,prevR,fb,st,along,against,mv,c);
+     r.movingLeft=mv[0];r.movingRight=mv[1];
++    boolean capL=false,capR=false;
++    if(c.enabled && c.syncSpin && st!=null && fb!=null && fb.valid && sl!=sr && mv[0]!=mv[1]){
++      int j=mv[0]?1:0; int cmd=j==0?sl*prevL:sr*prevR;
++      if(cmd>=1){
++        int add=Math.min(c.stallBoostMax,st.boost[j]+c.stallStep)-st.boost[j]; st.boost[j]+=add;
++        if(j==0){r.minLeft+=add;capR=true;} else {r.minRight+=add;capL=true;}
++        r.synced=true;
++      }
++    }
++    escalateWheelStall(st,c,r);
+     r.boostLeft=st!=null?st.boost[0]:0;r.boostRight=st!=null?st.boost[1]:0;
+-    if(sl*l0>=r.minLeft && sr*r0>=r.minRight){r.status=UNCHANGED;return r;}
+-    r.left=round(sl*Math.max(sl*l0,r.minLeft),limit); r.right=round(sr*Math.max(sr*r0,r.minRight),limit);
++    if(st!=null && c.enabled){r.learnedLeft=st.learned[0][(sl>0?along:against)==REV?1:0];r.learnedRight=st.learned[1][(sr>0?along:against)==REV?1:0];}
++    if(!r.synced && sl*l0>=r.minLeft && sr*r0>=r.minRight){r.status=UNCHANGED;return r;}
++    int al=capL?r.minLeft:Math.max(sl*l0,r.minLeft), ar=capR?r.minRight:Math.max(sr*r0,r.minRight);
++    r.left=round(sl*al,limit); r.right=round(sr*ar,limit);
+     r.status=SPIN; return r;
+   }
+   /** ROTATE commands: per-wheel floor in each wheel's own direction. */
+   public static Result allocateRotation(int l0,int r0,int prevL,int prevR,Feedback fb,State st,int limit){
+-    return rotation(l0,r0,prevL,prevR,fb,st,limit,FWD,REV);
++    return rotation(l0,r0,prevL,prevR,fb,st,limit,FWD,REV,DEPLOYED);
++  }
++  public static Result allocateRotation(int l0,int r0,int prevL,int prevR,Feedback fb,State st,int limit,Comp c){
++    return rotation(l0,r0,prevL,prevR,fb,st,limit,FWD,REV,c);
+   }
+ 
+   static Result along(double base,double difference,int prevL,int prevR,double straightCap,Feedback fb,State st,int limit,
+-                      boolean allowSpin,int[][] along,int[][] against){
++                      boolean allowSpin,int[][] along,int[][] against,Comp c){
+     int l0=round(base-difference/2.0,limit), r0=round(base+difference/2.0,limit);
+     double magnitude=Math.abs(difference);
+     double requested=base>1e-9?magnitude/(2.0*base):(magnitude>0?1e9:0.0);
+@@ -72,14 +119,17 @@
+       int turn=difference>0?1:-1;
+       int innerAbs=Math.abs(turn>0?l0:r0), outerAbs=Math.abs(turn>0?r0:l0);
+       int l=turn>0?-innerAbs:outerAbs, rr=turn>0?outerAbs:-innerAbs;
+-      Result r=rotation(l==0?(turn>0?-1:1):l, rr==0?(turn>0?1:-1):rr, prevL,prevR,fb,st,limit,along,against);
++      Result r=rotation(l==0?(turn>0?-1:1):l, rr==0?(turn>0?1:-1):rr, prevL,prevR,fb,st,limit,along,against,c);
+       r.curvatureRequested=requested;
+       if(r.status==UNCHANGED && (r.left!=l0 || r.right!=r0)) r.status=SPIN;
+       if(r.status==UNCHANGED){r.left=l0;r.right=r0;}
+       return r;
+     }
+     Result r=new Result(); boolean[] mv=new boolean[2]; int[] min=new int[2]; int[] prev={prevL,prevR};
+-    for(int i=0;i<2;i++) min[i]=wheelMinimum(i,1,prev[i],fb,st,along,against,mv);
++    trackNoMotion(prevL,prevR,fb,st,c,r);
++    for(int i=0;i<2;i++) min[i]=wheelMinimum(i,1,prev[i],fb,st,along,against,mv,c);
++    if(st!=null && c.enabled){int d=along==REV?1:0; r.learnedLeft=st.learned[0][d]; r.learnedRight=st.learned[1][d];}
++    escalateWheelStall(st,c,r);
+     r.movingLeft=mv[0];r.movingRight=mv[1];r.minLeft=min[0];r.minRight=min[1];
+     r.boostLeft=st!=null?st.boost[0]:0;r.boostRight=st!=null?st.boost[1]:0;
+     r.left=l0;r.right=r0;
+@@ -107,13 +157,17 @@
+   }
+   public static Result allocateForward(double base,double difference,int prevL,int prevR,double straightCap,
+                                        Feedback fb,State st,int limit,boolean allowSpin) {
+-    return along(base,difference,prevL,prevR,straightCap,fb,st,limit,allowSpin,FWD,REV);
++    return along(base,difference,prevL,prevR,straightCap,fb,st,limit,allowSpin,FWD,REV,DEPLOYED);
++  }
++  public static Result allocateForward(double base,double difference,int prevL,int prevR,double straightCap,
++                                       Feedback fb,State st,int limit,boolean allowSpin,Comp c) {
++    return along(base,difference,prevL,prevR,straightCap,fb,st,limit,allowSpin,FWD,REV,c);
+   }
+   /** REVERSE request (base <= 0): mirror, allocate with reverse limits, mirror back. */
+   public static Result allocateReverse(double base,double difference,int prevL,int prevR,double straightCap,
+                                        Feedback fb,State st,int limit,boolean allowSpin) {
+     Feedback m=fb==null?null:new Feedback(fb.valid,-fb.left,-fb.right);
+-    Result r=along(-base,-difference,-prevL,-prevR,straightCap,m,st,limit,allowSpin,REV,FWD);
++    Result r=along(-base,-difference,-prevL,-prevR,straightCap,m,st,limit,allowSpin,REV,FWD,DEPLOYED);
+     r.left=-r.left;r.right=-r.right;return r;
+   }
+ }
+--- /sessions/rcw-01gunqzhgcyhsjjbbxmvhpfo/work/dz/tree2_feasibility_tests.cpp.bak	2026-11-30 17:35:55.651761774 +0000
++++ after/tests/tree2_feasibility_tests.cpp	2026-11-30 17:56:21.354945800 +0000
+@@ -103,7 +103,7 @@
+     std::int16_t left = 26, right = 40;
+     int boosts[8] = {};
+     for (int cycle = 0; cycle < 8; ++cycle) {
+-        const Result r = allocateForward(30, 14, left, right, 45, &stopped, &state, 100);
++        const Result r = allocateForward(30, 14, left, right, 45, &stopped, &state, 100, false, NO_COMPENSATION);
+         boosts[cycle] = r.boostLeft;
+         require(r.status == Status::Lifted || r.status == Status::Unchanged, "gentle arc stays an arc");
+         require(r.right - r.left >= 13 && r.right - r.left <= 15, "boost keeps the difference");
+@@ -113,13 +113,13 @@
+     require(boosts[7] == FORWARD_LIMITS.stallBoostMax, "boost is bounded");
+     require(left <= FORWARD_LIMITS.left.start + FORWARD_LIMITS.stallBoostMax, "boosted wheel stays bounded");
+     Feedback moving; moving.valid = true; moving.left = 4; moving.right = 9;
+-    const Result r = allocateForward(30, 14, left, right, 45, &moving, &state, 100);
++    const Result r = allocateForward(30, 14, left, right, 45, &moving, &state, 100, false, NO_COMPENSATION);
+     require(r.boostLeft == 0 && r.boostRight == 0 && state.stalled[0] == 0, "motion clears the stall boost");
+     require(r.left == 23 && r.right == 37, "moving wheels return to the unconstrained arc");
+     // Pivot outer wheel stuck: its minimum is raised the same way.
+     MotionState pivot; std::int16_t pl = 0, pr = 27;
+     for (int cycle = 0; cycle < 6; ++cycle) {
+-        const Result q = allocateForward(5.87, 19.55, pl, pr, 80, &stopped, &pivot, 100);
++        const Result q = allocateForward(5.87, 19.55, pl, pr, 80, &stopped, &pivot, 100, false, NO_COMPENSATION);
+         require(q.status == Status::Pivot && q.left == 0, "pivot keeps the inner wheel stopped");
+         pl = q.left; pr = q.right;
+     }
+@@ -205,10 +205,10 @@
+     require(r.right - r.left < 0 && r.left <= -22 && r.right <= -25, "reverse lift keeps turn direction");
+     // Reverse stall recovery: boost grows while the encoders do not move backwards.
+     MotionState st; std::int16_t l = -27, rr = -27;
+-    for (int k = 0; k < 6; ++k) { const Result q = allocateReverse(-19, 0, l, rr, 19, &stopped, &st, 100); l = q.left; rr = q.right; }
++    for (int k = 0; k < 6; ++k) { const Result q = allocateReverse(-19, 0, l, rr, 19, &stopped, &st, 100, false, NO_COMPENSATION); l = q.left; rr = q.right; }
+     require(l <= -(26 + 6) && st.boost[0] == 8, "reverse stall boost");
+     Feedback back; back.valid = true; back.left = -5; back.right = -5;
+-    const Result m = allocateReverse(-19, 0, l, rr, 19, &back, &st, 100);
++    const Result m = allocateReverse(-19, 0, l, rr, 19, &back, &st, 100, false, NO_COMPENSATION);
+     require(st.boost[0] == 0 && m.left == -25 && m.right == -25, "backward motion clears the boost (sustain 22/25)");
+ #endif
+     // Spin: (-4,16) style request, stopped wheels -> (-26, 27); both directions out of the dead zone.
+@@ -225,13 +225,106 @@
+     require(s.status != Status::Spin && s.left >= 0 && s.right > 0, "c_req <= 1 keeps a forward arc or pivot");
+     // Spin stall recovery on both wheels.
+     MotionState st2; std::int16_t a = -26, b = 27;
+-    for (int k = 0; k < 5; ++k) { const Result q = allocateForward(5.87, 19.55, a, b, 45, &stopped2, &st2, 100, true); a = q.left; b = q.right; }
++    for (int k = 0; k < 5; ++k) { const Result q = allocateForward(5.87, 19.55, a, b, 45, &stopped2, &st2, 100, true, NO_COMPENSATION); a = q.left; b = q.right; }
+     require(a == -(26 + 6) && b == 27 + 6, "spinning wheels boosted symmetrically when stuck");
+     // Rotation floor directly.
+     const Result rot = allocateRotation(10, -10, 0, 0, nullptr, nullptr, 100);
+     require(rot.status == Status::Spin && rot.left == 26 && rot.right == -27, "rotation floor");
+ }
+ 
++
++// Dead-zone compensation (experiments/tree2_deadzone_compensation).
++void deadZoneCompensation() {
++    const Compensation& C = DEPLOYED_COMPENSATION;
++    if (!C.enabled) { std::printf("SKIP: dead-zone compensation disabled in this build\n"); return; }
++    Feedback stopped; stopped.valid = true;
++    // 1. Faster, bounded break-away recovery.
++    {
++        MotionState st; std::int16_t l = 26, r = 40; int boosts[8] = {};
++        for (int k = 0; k < 8; ++k) { const Result q = allocateForward(30, 14, l, r, 45, &stopped, &st, 100); boosts[k] = q.boostLeft; l = q.left; r = q.right; }
++        require(boosts[0] == 0 && boosts[1] == C.stallStep && boosts[2] == 2 * C.stallStep, "break-away boost after stallCycles decisions");
++        require(boosts[7] == C.stallBoostMax && l <= FORWARD_LIMITS.left.start + C.stallBoostMax, "break-away boost bounded");
++    }
++    // 2. Learned sustain floor: moving -> stopped while driven raises the floor; motion keeps it; it decays.
++    {
++        MotionState st;
++        Feedback mv; mv.valid = true; mv.left = 3; mv.right = 3;
++        Result q = allocateForward(18, 0, 25, 25, 45, &mv, &st, 100);
++        require(q.left == 25 && q.right == 25 && q.learnedLeft == 0, "moving creep at the sustain floor (22/25, lifted to 25)");
++        q = allocateForward(18, 0, q.left, q.right, 45, &stopped, &st, 100);   // both stopped although driven
++        require(st.learned[0][0] == C.learnStep && st.learned[1][0] == C.learnStep, "sustain stall raises the learned floor");
++        require(q.minLeft >= FORWARD_LIMITS.left.start && q.minRight >= FORWARD_LIMITS.right.start, "stopped wheels need the start floor again");
++        q = allocateForward(18, 0, q.left, q.right, 45, &mv, &st, 100);
++        require(q.minLeft == FORWARD_LIMITS.left.sustain + C.learnStep && q.minRight == FORWARD_LIMITS.right.sustain + C.learnStep,
++                "moving again: sustain floor = nominal + learned (hysteresis)");
++        for (int k = 0; k < C.learnDecay; ++k) q = allocateForward(18, 0, q.left, q.right, 45, &mv, &st, 100);
++        require(st.learned[0][0] == C.learnStep - 1, "learned floor decays by 1 after learnDecay decisions of motion");
++        for (int k = 0; k < 30; ++k) {  // repeated sustain stalls: bounded
++            q = allocateForward(18, 0, q.left, q.right, 45, &mv, &st, 100);
++            q = allocateForward(18, 0, q.left, q.right, 45, &stopped, &st, 100);
++        }
++        require(st.learned[0][0] == C.learnMax && st.learned[1][0] == C.learnMax, "learned floor bounded by learnMax");
++        require(st.learned[0][1] == 0 && st.learned[1][1] == 0, "forward learning does not touch the reverse floors");
++        tree2_motor::Command c; tree2_motor::Diagnostics d;
++        tree1_embedded::Output o{}; o.mode = tree1_model::Action::STOP;
++        require(tree2_motor::predict(o, 30, 30, nullptr, &st, c, &d) && st.learned[0][0] == 0 && st.noMotion == 0, "STOP clears the learned state");
++        // Stopping on purpose (zero request) is not a stall.
++        MotionState s2; q = allocateForward(18, 0, 25, 25, 45, &mv, &s2, 100);
++        q = allocateForward(0, 0, 25, 25, 45, &mv, &s2, 100);
++        q = allocateForward(18, 0, 0, 0, 45, &stopped, &s2, 100);
++        require(s2.learned[0][0] == 0 && s2.learned[1][0] == 0, "an idle decision is not a sustain stall");
++    }
++    // 3. Reverse learning is separate (mirrored frame).
++    {
++        MotionState st; Feedback back; back.valid = true; back.left = -3; back.right = -3;
++        Result q = allocateReverse(-18, 0, -25, -25, 35, &back, &st, 100);
++        q = allocateReverse(-18, 0, q.left, q.right, 35, &stopped, &st, 100);
++        require(st.learned[0][1] == C.learnStep && st.learned[0][0] == 0, "reverse sustain stall learned on the reverse floor only");
++    }
++    // 4. Synchronised spin: right wheel turns, left stalled although driven.
++    {
++        MotionState st; Feedback half; half.valid = true; half.left = 0; half.right = 4;
++        const Result q = allocateRotation(-35, 35, -26, 35, &half, &st, 100);
++        require(q.synced && q.status == Status::Spin, "one-wheel spin detected");
++        require(q.right == FORWARD_LIMITS.right.sustain && q.left <= -(REVERSE_LIMITS.left.start + C.stallStep),
++                "turning wheel held at its minimum, stalled wheel boosted at once");
++        Feedback both; both.valid = true; both.left = -4; both.right = 4;
++        const Result u = allocateRotation(-35, 35, q.left, q.right, &both, &st, 100);
++        require(!u.synced && u.status == Status::Unchanged && u.left == -35 && u.right == 35, "both turning: request kept");
++        const Result n = allocateRotation(-35, 35, -26, 35, &half, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, NO_COMPENSATION);
++        require(!n.synced, "no synchronisation without compensation");
++    }
++    // 5. Stall abort after abortDecisions decisions without any encoder motion.
++    {
++        MotionState st; std::int16_t l = 26, r = 27; bool aborted = false; int k = 0;
++        for (; k < C.abortDecisions + 5 && !aborted; ++k) {
++            const Result q = allocateForward(30, 0, l, r, 45, &stopped, &st, 100);
++            aborted = q.abort; l = q.left; r = q.right;
++        }
++        require(aborted && k == C.wheelAbortDecisions, "wheel stall abort after wheelAbortDecisions driven decisions without motion");
++        tree2_motor::Command c; tree2_motor::Diagnostics d; MotionState st2;
++        tree1_embedded::Output o{}; o.mode = tree1_model::Action::ROTATE; o.delta_theta = 1.0;
++        bool ok = true; int m = 0;
++        for (; m < C.abortDecisions + 5 && ok; ++m) ok = tree2_motor::predict(o, 30, -30, &stopped, &st2, c, &d);
++        require(!ok && d.stallAbort && c.left == 0 && c.right == 0, "predict refuses (safe stop) after a stall abort");
++        // One wheel turning, its partner stalled beyond the bounded boost: abort instead of a one-wheel orbit.
++        MotionState st4; Feedback half; half.valid = true; half.left = 0; half.right = 4;
++        std::int16_t a4 = -26, b4 = 30; bool ab4 = false; int k4 = 0;
++        for (; k4 < 40 && !ab4; ++k4) { const Result q = allocateRotation(-35, 35, a4, b4, &half, &st4, 100); ab4 = q.abort; a4 = q.left; b4 = q.right; }
++        require(ab4 && k4 == C.wheelAbortDecisions && -a4 <= REVERSE_LIMITS.left.start + C.stallBoostMax, "one-wheel spin with an unrecoverable partner aborts, boost bounded");
++        MotionState st3; Feedback mv; mv.valid = true; mv.left = 1; mv.right = 1;
++        for (int j = 0; j < 2 * C.abortDecisions; ++j) require(!allocateForward(30, 0, 30, 30, 45, &mv, &st3, 100).abort, "wheels that move never trigger the abort");
++    }
++    // 6. Stateless calls (parity tests) are unaffected by compensation.
++    for (int k = 0; k < 2000; ++k) {
++        const double base = (k % 97) * 0.7, diff = ((k * 37) % 81) - 40.0;
++        const std::int16_t pl = static_cast<std::int16_t>((k * 13) % 91 - 45), pr = static_cast<std::int16_t>((k * 29) % 91 - 45);
++        const Result a = allocateForward(base, diff, pl, pr, 45, &stopped, nullptr, 100, true);
++        const Result b = allocateForward(base, diff, pl, pr, 45, &stopped, nullptr, 100, true, NO_COMPENSATION);
++        require(a.left == b.left && a.right == b.right && a.status == b.status, "stateless result independent of compensation");
++    }
++}
++
+ void sweep() {
+     // Grid over angle, distance and previous commands: no forward wheel is ever left
+     // strictly inside (0, minimum), never reversed, never with inverted turn sense,
+@@ -274,7 +367,8 @@
+     return 0;
+ #else
+     physicalStallInputs(); anomalyTable(); feasibleRequestsUntouched(); startVersusSustain();
+-    stallRecovery(); nearGoal(); adapterBranches(); reverseAndSpin(); sweep();
++    stallRecovery(); nearGoal(); adapterBranches(); reverseAndSpin(); deadZoneCompensation();
++    sweep();
+     std::printf("PASS: %d Tree2 feasibility checks\n", checks);
+     return 0;
+ #endif

@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.70,0.279724,0.479755,2.000000,Reached endpoint,13,true,105.328,949.629,false,20.0,20.0
+team_dz_straight_300,true,true,true,1.65,0.530895,0.725338,3.000000,Reached endpoint,32,true,152.919,2299.054,false,20.0,20.0
+team_dz_turn90,true,true,true,3.35,2.439726,2.790089,4.000000,Reached endpoint,66,true,74.082,2035.655,false,60.0,90.0
+team_dz_uturn,true,true,true,5.25,2.656943,2.693447,4.000000,Reached endpoint,104,true,18.681,118.635,false,280.0,140.0
+team_dz_hairpin,true,true,true,3.30,0.695369,1.096388,4.214627,Reached endpoint,65,true,8.257,60.815,false,200.0,80.0
+team_dz_rot_start_90,true,true,true,1.95,2.938566,3.145668,4.000000,Reached endpoint,38,true,162.930,6028.565,false,40.0,40.0
+team_dz_reverse_start_135,true,true,true,2.10,1.029870,1.341528,3.421356,Reached endpoint,41,true,5.270,16.772,false,40.0,60.0
+team_dz_reverse_300,true,true,true,3.10,1.380340,1.487966,3.000000,Reached endpoint,61,true,4.917,14.587,false,20.0,20.0
+team_dz_reverse_corner,true,true,true,4.20,1.042961,0.792153,3.000000,Reached endpoint,83,true,7.312,81.014,false,40.0,100.0
+team_dz_final_corner_15,true,true,true,2.25,2.427407,2.627219,4.000000,Reached endpoint,44,true,7.054,48.763,false,40.0,40.0
+team_dz_final_corner_25,true,true,true,2.70,2.650226,2.858029,4.000000,Reached endpoint,53,true,9.514,247.689,false,100.0,20.0
+team_dz_final_corner_40,true,true,true,2.65,3.970205,3.829724,4.000000,Reached endpoint,52,true,8.323,218.895,false,100.0,40.0
+team_dz_final_corner_60,true,true,true,3.05,2.676926,2.592793,2.000000,Reached endpoint,60,true,120.541,7026.556,false,100.0,40.0
+team_dz_final_corner_135,true,true,true,2.95,3.059536,3.116905,4.426407,Reached endpoint,58,true,2.658,15.730,false,100.0,40.0
+team_dz_final_corner_ccw_25,true,true,true,2.75,3.435413,3.445989,4.000000,Reached endpoint,54,true,51.783,2623.878,false,20.0,200.0

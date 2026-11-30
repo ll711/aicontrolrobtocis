@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.55,2.939477,3.486648,3.000000,Reached endpoint,11,true,86.403,551.234,false,20.0,20.0
+team_dz_straight_300,true,true,true,2.30,2.112612,2.753733,3.000000,Reached endpoint,46,true,76.005,1243.915,false,20.0,20.0
+team_dz_turn90,true,true,true,3.95,4.250928,4.442401,4.000000,Reached endpoint,79,true,78.106,2046.374,false,150.0,20.0
+team_dz_uturn,true,true,true,5.60,4.677882,4.805031,5.000000,Reached endpoint,112,true,13.643,536.035,false,300.0,20.0
+team_dz_hairpin,true,true,true,4.50,4.733215,4.706105,4.214627,Reached endpoint,90,true,25.183,1742.680,false,80.0,40.0
+team_dz_rot_start_90,true,true,true,2.70,4.614482,4.853249,5.000000,Reached endpoint,54,true,5.831,33.012,false,40.0,20.0
+team_dz_rot_start_135,true,true,true,2.10,3.703351,3.932561,3.421356,Reached endpoint,42,true,5.151,37.701,false,40.0,90.0
+team_dz_reverse_300,true,true,true,3.20,2.966784,3.300452,3.000000,Reached endpoint,64,true,3.898,41.138,false,20.0,240.0
+team_dz_reverse_corner,true,true,true,3.55,4.449263,4.456452,3.000000,Reached endpoint,71,true,5.708,160.344,false,40.0,60.0
+team_dz_final_corner_15,true,true,true,2.85,4.982282,4.841047,4.000000,Reached endpoint,57,true,7.825,217.261,false,180.0,20.0
+team_dz_final_corner_25,true,true,true,3.40,4.272160,4.339285,3.000000,Reached endpoint,68,true,13.098,607.790,false,240.0,20.0
+team_dz_final_corner_40,true,true,true,3.90,4.279811,4.361312,1.000000,Reached endpoint,78,true,2.090,8.335,false,240.0,20.0
+team_dz_final_corner_60,false,true,true,3.95,5.023081,4.940165,2.000000,Reached endpoint,79,true,2.032,17.102,false,190.0,20.0
+team_dz_final_corner_135,false,true,true,4.15,5.042836,4.967483,1.426407,Reached endpoint,83,true,3.282,33.544,false,670.0,20.0
+team_dz_final_corner_ccw_25,true,true,true,3.80,4.722553,4.687123,2.000000,Reached endpoint,76,true,2.786,76.284,false,20.0,640.0

@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.90,1.678588,2.344682,2.000000,Reached endpoint,18,true,319.021,3478.607,false,20.0,20.0
+team_dz_straight_300,true,true,true,2.70,3.673621,4.004425,4.000000,Reached endpoint,54,true,23.596,40.296,false,20.0,40.0
+team_dz_turn90,true,true,true,4.25,3.645355,3.826434,4.000000,Reached endpoint,85,true,49.440,1930.686,false,80.0,60.0
+team_dz_uturn,true,true,true,5.95,3.809547,3.825989,4.000000,Reached endpoint,119,true,66.407,3758.397,false,260.0,80.0
+team_dz_hairpin,true,true,true,4.30,3.691554,3.781745,4.214627,Reached endpoint,86,true,53.059,4038.357,false,60.0,80.0
+team_dz_rot_start_90,true,true,true,2.50,3.764823,3.993839,4.000000,Reached endpoint,50,true,7.818,71.635,false,40.0,60.0
+team_dz_reverse_start_135,true,true,true,2.05,2.144735,2.496924,2.421356,Reached endpoint,41,true,5.169,26.089,false,40.0,60.0
+team_dz_reverse_300,true,true,true,3.00,3.779549,4.048487,4.000000,Reached endpoint,60,true,5.037,32.261,false,20.0,20.0
+team_dz_reverse_corner,true,true,true,4.05,4.534133,4.742407,5.000000,Reached endpoint,81,true,4.692,39.375,false,90.0,60.0
+team_dz_final_corner_15,true,true,true,2.90,3.204989,3.439005,3.000000,Reached endpoint,58,true,5.616,147.690,false,150.0,40.0
+team_dz_final_corner_25,true,true,true,3.15,4.499999,4.685381,5.000000,Reached endpoint,63,true,3.241,12.003,false,150.0,20.0
+team_dz_final_corner_40,true,true,true,3.45,3.480168,3.544803,4.000000,Reached endpoint,69,true,24.085,1442.722,false,150.0,20.0
+team_dz_final_corner_60,true,true,true,3.75,3.652852,3.780780,4.000000,Reached endpoint,75,true,2.839,15.549,false,170.0,60.0
+team_dz_final_corner_135,true,true,true,4.00,3.526726,3.658650,3.426407,Reached endpoint,80,true,3.242,31.250,false,170.0,80.0
+team_dz_final_corner_ccw_25,true,true,true,3.55,4.295231,4.405585,4.000000,Reached endpoint,71,true,3.048,32.772,false,20.0,180.0

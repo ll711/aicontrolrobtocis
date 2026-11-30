@@ -263,6 +263,31 @@ void latchedTarget() {
             "2 mm from the committed point: preview extended (>= 10 mm), no premature STOP");
 }
 
+
+void settleResidual() {
+    // Held rotation that has nearly stopped 12 deg short: residual band 15 settles it.
+    for (int band : {0, 15}) {
+        static Tree1PathController p;
+        require(p.loadPath(kStraight, 2), "straight loads");
+        HeadingFeedbackConfig c = reference(); c.settle_residual_deg = band;
+        p.setHeadingFeedback(c);
+        Output o = at(p, 60, 0);
+        require(o.mode == Action::ROTATE && o.supervisor == Supervisor::Gate, "60 deg error gated");
+        o = at(p, 12.5, 50);   // fast turn: rate too high to settle
+        require(o.mode == Action::ROTATE, "still turning");
+        o = at(p, 12, 100);    // 10 deg/s: nearly stopped, 12 deg error
+        if (band == 0) o = at(p, 12, 150);   // stopped
+        if (band == 0) require(o.mode == Action::ROTATE, "without the band the hold continues (floor pulses)");
+        else require(o.mode == Action::FORWARD && o.supervisor == Supervisor::Settled, "nearly stopped within 15 deg: settled to FORWARD");
+    }
+    static Tree1PathController q;
+    require(q.loadPath(kStraight, 2), "straight loads");
+    HeadingFeedbackConfig c = reference(); c.settle_residual_deg = 15;
+    q.setHeadingFeedback(c);
+    Output o = at(q, 60, 0); o = at(q, 20, 50); o = at(q, 20, 100); o = at(q, 20, 150);
+    require(o.mode == Action::ROTATE, "20 deg (outside the band) keeps rotating");
+}
+
 void endApproachDemand() {
     static Tree1PathController p;
     require(p.loadPath(kStraight, 2), "straight loads");
@@ -349,6 +374,7 @@ int main() {
     reverseRoute();
     cornerSpeedAndLookahead();
     latchedTarget();
+    settleResidual();
     endApproachDemand();
     finalApproachWatchdog();
     offIsNeutral();

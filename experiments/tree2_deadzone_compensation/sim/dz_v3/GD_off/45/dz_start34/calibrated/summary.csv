@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,2.00,4.263768,4.554687,5.000000,Reached endpoint,40,true,203.953,2172.924,false,610.0,390.0
+team_dz_straight_300,true,true,true,3.05,3.144090,3.586595,4.000000,Reached endpoint,61,true,26.425,52.229,false,20.0,390.0
+team_dz_turn90,true,true,true,5.10,4.714953,4.936254,5.000000,Reached endpoint,102,true,75.604,3046.308,false,770.0,1000.0
+team_dz_uturn,true,true,true,7.00,4.515978,4.667755,5.000000,Reached endpoint,140,true,17.998,1036.492,false,1280.0,1390.0
+team_dz_hairpin,true,true,true,5.50,3.585745,3.718300,3.214627,Reached endpoint,110,true,6.073,28.925,false,820.0,1150.0
+team_dz_rot_start_90,true,true,true,3.90,4.578823,4.790861,5.000000,Reached endpoint,78,true,5.946,53.311,false,730.0,1100.0
+team_dz_reverse_start_135,true,true,true,2.15,4.086031,4.287376,4.421356,Reached endpoint,43,true,4.557,20.899,false,240.0,40.0
+team_dz_reverse_300,true,true,true,3.15,3.984701,4.110616,4.000000,Reached endpoint,63,true,8.317,171.665,false,20.0,220.0
+team_dz_reverse_corner,true,true,true,4.80,4.211025,4.631181,5.000000,Reached endpoint,96,true,4.536,37.771,false,710.0,580.0
+team_dz_final_corner_15,true,true,true,3.10,4.297247,4.504835,5.000000,Reached endpoint,62,true,3.948,21.310,false,440.0,340.0
+team_dz_final_corner_25,true,true,true,4.55,4.253366,4.491128,4.000000,Reached endpoint,91,true,2.978,11.121,false,1350.0,1080.0
+team_dz_final_corner_40,true,true,true,4.40,4.304790,4.444888,4.000000,Reached endpoint,88,true,14.066,953.826,false,650.0,1030.0
+team_dz_final_corner_60,true,true,true,5.20,4.034336,4.173534,4.000000,Reached endpoint,104,true,8.504,614.604,false,1000.0,1350.0
+team_dz_final_corner_135,true,true,true,5.10,3.474903,3.610997,3.426407,Reached endpoint,102,true,2.549,10.159,false,850.0,1400.0
+team_dz_final_corner_ccw_25,true,true,true,3.80,4.058478,4.307297,4.000000,Reached endpoint,76,true,2.930,20.058,false,410.0,780.0

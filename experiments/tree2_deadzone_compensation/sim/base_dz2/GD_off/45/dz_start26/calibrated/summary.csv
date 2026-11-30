@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.90,1.678588,2.344682,2.000000,Reached endpoint,18,true,159.646,1288.921,false,20.0,20.0
+team_dz_straight_300,true,true,true,2.80,3.573319,4.007327,4.000000,Reached endpoint,56,true,154.109,3484.608,false,20.0,140.0
+team_dz_turn90,true,true,true,4.20,4.229129,4.403680,4.000000,Reached endpoint,84,true,21.221,68.499,false,300.0,300.0
+team_dz_uturn,true,true,true,6.05,2.986657,3.067229,3.000000,Reached endpoint,121,true,14.016,424.835,false,600.0,460.0
+team_dz_hairpin,true,true,true,4.30,3.350827,3.343269,3.214627,Reached endpoint,86,true,5.320,18.435,false,180.0,160.0
+team_dz_rot_start_90,true,true,true,3.00,3.842127,4.003687,4.000000,Reached endpoint,60,true,5.480,18.225,false,230.0,430.0
+team_dz_reverse_start_135,true,true,true,2.05,3.549978,3.901601,3.421356,Reached endpoint,41,true,4.339,21.070,false,40.0,110.0
+team_dz_reverse_300,true,true,true,3.20,2.862801,3.131584,3.000000,Reached endpoint,64,true,4.924,32.681,false,20.0,240.0
+team_dz_reverse_corner,true,true,true,4.35,2.988889,3.404939,3.000000,Reached endpoint,87,true,6.038,128.358,false,210.0,130.0
+team_dz_final_corner_15,true,true,true,2.95,4.003500,4.215440,4.000000,Reached endpoint,59,true,4.006,20.228,false,230.0,90.0
+team_dz_final_corner_25,true,true,true,3.15,4.571663,4.699354,5.000000,Reached endpoint,63,true,3.223,14.227,false,150.0,20.0
+team_dz_final_corner_40,true,true,true,3.45,3.990923,4.101662,4.000000,Reached endpoint,69,true,5.546,174.090,false,110.0,20.0
+team_dz_final_corner_60,true,true,true,4.60,3.978204,4.374869,4.000000,Reached endpoint,92,true,2.568,16.371,false,340.0,850.0
+team_dz_final_corner_135,true,true,true,4.15,3.307768,3.453967,3.426407,Reached endpoint,83,true,2.499,9.908,false,550.0,330.0
+team_dz_final_corner_ccw_25,true,true,true,3.50,2.649300,2.920220,3.000000,Reached endpoint,70,true,11.590,629.402,false,140.0,530.0

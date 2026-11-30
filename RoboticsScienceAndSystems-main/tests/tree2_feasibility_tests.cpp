@@ -103,7 +103,7 @@ void stallRecovery() {
     std::int16_t left = 26, right = 40;
     int boosts[8] = {};
     for (int cycle = 0; cycle < 8; ++cycle) {
-        const Result r = allocateForward(30, 14, left, right, 45, &stopped, &state, 100);
+        const Result r = allocateForward(30, 14, left, right, 45, &stopped, &state, 100, false, NO_COMPENSATION);
         boosts[cycle] = r.boostLeft;
         require(r.status == Status::Lifted || r.status == Status::Unchanged, "gentle arc stays an arc");
         require(r.right - r.left >= 13 && r.right - r.left <= 15, "boost keeps the difference");
@@ -113,13 +113,13 @@ void stallRecovery() {
     require(boosts[7] == FORWARD_LIMITS.stallBoostMax, "boost is bounded");
     require(left <= FORWARD_LIMITS.left.start + FORWARD_LIMITS.stallBoostMax, "boosted wheel stays bounded");
     Feedback moving; moving.valid = true; moving.left = 4; moving.right = 9;
-    const Result r = allocateForward(30, 14, left, right, 45, &moving, &state, 100);
+    const Result r = allocateForward(30, 14, left, right, 45, &moving, &state, 100, false, NO_COMPENSATION);
     require(r.boostLeft == 0 && r.boostRight == 0 && state.stalled[0] == 0, "motion clears the stall boost");
     require(r.left == 23 && r.right == 37, "moving wheels return to the unconstrained arc");
     // Pivot outer wheel stuck: its minimum is raised the same way.
     MotionState pivot; std::int16_t pl = 0, pr = 27;
     for (int cycle = 0; cycle < 6; ++cycle) {
-        const Result q = allocateForward(5.87, 19.55, pl, pr, 80, &stopped, &pivot, 100);
+        const Result q = allocateForward(5.87, 19.55, pl, pr, 80, &stopped, &pivot, 100, false, NO_COMPENSATION);
         require(q.status == Status::Pivot && q.left == 0, "pivot keeps the inner wheel stopped");
         pl = q.left; pr = q.right;
     }
@@ -205,10 +205,10 @@ void reverseAndSpin() {
     require(r.right - r.left < 0 && r.left <= -22 && r.right <= -25, "reverse lift keeps turn direction");
     // Reverse stall recovery: boost grows while the encoders do not move backwards.
     MotionState st; std::int16_t l = -27, rr = -27;
-    for (int k = 0; k < 6; ++k) { const Result q = allocateReverse(-19, 0, l, rr, 19, &stopped, &st, 100); l = q.left; rr = q.right; }
+    for (int k = 0; k < 6; ++k) { const Result q = allocateReverse(-19, 0, l, rr, 19, &stopped, &st, 100, false, NO_COMPENSATION); l = q.left; rr = q.right; }
     require(l <= -(26 + 6) && st.boost[0] == 8, "reverse stall boost");
     Feedback back; back.valid = true; back.left = -5; back.right = -5;
-    const Result m = allocateReverse(-19, 0, l, rr, 19, &back, &st, 100);
+    const Result m = allocateReverse(-19, 0, l, rr, 19, &back, &st, 100, false, NO_COMPENSATION);
     require(st.boost[0] == 0 && m.left == -25 && m.right == -25, "backward motion clears the boost (sustain 22/25)");
 #endif
     // Spin: (-4,16) style request, stopped wheels -> (-26, 27); both directions out of the dead zone.
@@ -225,11 +225,104 @@ void reverseAndSpin() {
     require(s.status != Status::Spin && s.left >= 0 && s.right > 0, "c_req <= 1 keeps a forward arc or pivot");
     // Spin stall recovery on both wheels.
     MotionState st2; std::int16_t a = -26, b = 27;
-    for (int k = 0; k < 5; ++k) { const Result q = allocateForward(5.87, 19.55, a, b, 45, &stopped2, &st2, 100, true); a = q.left; b = q.right; }
+    for (int k = 0; k < 5; ++k) { const Result q = allocateForward(5.87, 19.55, a, b, 45, &stopped2, &st2, 100, true, NO_COMPENSATION); a = q.left; b = q.right; }
     require(a == -(26 + 6) && b == 27 + 6, "spinning wheels boosted symmetrically when stuck");
     // Rotation floor directly.
     const Result rot = allocateRotation(10, -10, 0, 0, nullptr, nullptr, 100);
     require(rot.status == Status::Spin && rot.left == 26 && rot.right == -27, "rotation floor");
+}
+
+
+// Dead-zone compensation (experiments/tree2_deadzone_compensation).
+void deadZoneCompensation() {
+    const Compensation& C = DEPLOYED_COMPENSATION;
+    if (!C.enabled) { std::printf("SKIP: dead-zone compensation disabled in this build\n"); return; }
+    Feedback stopped; stopped.valid = true;
+    // 1. Faster, bounded break-away recovery.
+    {
+        MotionState st; std::int16_t l = 26, r = 40; int boosts[8] = {};
+        for (int k = 0; k < 8; ++k) { const Result q = allocateForward(30, 14, l, r, 45, &stopped, &st, 100); boosts[k] = q.boostLeft; l = q.left; r = q.right; }
+        require(boosts[0] == 0 && boosts[1] == C.stallStep && boosts[2] == 2 * C.stallStep, "break-away boost after stallCycles decisions");
+        require(boosts[7] == C.stallBoostMax && l <= FORWARD_LIMITS.left.start + C.stallBoostMax, "break-away boost bounded");
+    }
+    // 2. Learned sustain floor: moving -> stopped while driven raises the floor; motion keeps it; it decays.
+    {
+        MotionState st;
+        Feedback mv; mv.valid = true; mv.left = 3; mv.right = 3;
+        Result q = allocateForward(18, 0, 25, 25, 45, &mv, &st, 100);
+        require(q.left == 25 && q.right == 25 && q.learnedLeft == 0, "moving creep at the sustain floor (22/25, lifted to 25)");
+        q = allocateForward(18, 0, q.left, q.right, 45, &stopped, &st, 100);   // both stopped although driven
+        require(st.learned[0][0] == C.learnStep && st.learned[1][0] == C.learnStep, "sustain stall raises the learned floor");
+        require(q.minLeft >= FORWARD_LIMITS.left.start && q.minRight >= FORWARD_LIMITS.right.start, "stopped wheels need the start floor again");
+        q = allocateForward(18, 0, q.left, q.right, 45, &mv, &st, 100);
+        require(q.minLeft == FORWARD_LIMITS.left.sustain + C.learnStep && q.minRight == FORWARD_LIMITS.right.sustain + C.learnStep,
+                "moving again: sustain floor = nominal + learned (hysteresis)");
+        for (int k = 0; k < C.learnDecay; ++k) q = allocateForward(18, 0, q.left, q.right, 45, &mv, &st, 100);
+        require(st.learned[0][0] == C.learnStep - 1, "learned floor decays by 1 after learnDecay decisions of motion");
+        for (int k = 0; k < 30; ++k) {  // repeated sustain stalls: bounded
+            q = allocateForward(18, 0, q.left, q.right, 45, &mv, &st, 100);
+            q = allocateForward(18, 0, q.left, q.right, 45, &stopped, &st, 100);
+        }
+        require(st.learned[0][0] == C.learnMax && st.learned[1][0] == C.learnMax, "learned floor bounded by learnMax");
+        require(st.learned[0][1] == 0 && st.learned[1][1] == 0, "forward learning does not touch the reverse floors");
+        tree2_motor::Command c; tree2_motor::Diagnostics d;
+        tree1_embedded::Output o{}; o.mode = tree1_model::Action::STOP;
+        require(tree2_motor::predict(o, 30, 30, nullptr, &st, c, &d) && st.learned[0][0] == 0 && st.noMotion == 0, "STOP clears the learned state");
+        // Stopping on purpose (zero request) is not a stall.
+        MotionState s2; q = allocateForward(18, 0, 25, 25, 45, &mv, &s2, 100);
+        q = allocateForward(0, 0, 25, 25, 45, &mv, &s2, 100);
+        q = allocateForward(18, 0, 0, 0, 45, &stopped, &s2, 100);
+        require(s2.learned[0][0] == 0 && s2.learned[1][0] == 0, "an idle decision is not a sustain stall");
+    }
+    // 3. Reverse learning is separate (mirrored frame).
+    {
+        MotionState st; Feedback back; back.valid = true; back.left = -3; back.right = -3;
+        Result q = allocateReverse(-18, 0, -25, -25, 35, &back, &st, 100);
+        q = allocateReverse(-18, 0, q.left, q.right, 35, &stopped, &st, 100);
+        require(st.learned[0][1] == C.learnStep && st.learned[0][0] == 0, "reverse sustain stall learned on the reverse floor only");
+    }
+    // 4. Synchronised spin: right wheel turns, left stalled although driven.
+    {
+        MotionState st; Feedback half; half.valid = true; half.left = 0; half.right = 4;
+        const Result q = allocateRotation(-35, 35, -26, 35, &half, &st, 100);
+        require(q.synced && q.status == Status::Spin, "one-wheel spin detected");
+        require(q.right == FORWARD_LIMITS.right.sustain && q.left <= -(REVERSE_LIMITS.left.start + C.stallStep),
+                "turning wheel held at its minimum, stalled wheel boosted at once");
+        Feedback both; both.valid = true; both.left = -4; both.right = 4;
+        const Result u = allocateRotation(-35, 35, q.left, q.right, &both, &st, 100);
+        require(!u.synced && u.status == Status::Unchanged && u.left == -35 && u.right == 35, "both turning: request kept");
+        const Result n = allocateRotation(-35, 35, -26, 35, &half, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, NO_COMPENSATION);
+        require(!n.synced, "no synchronisation without compensation");
+    }
+    // 5. Stall abort after abortDecisions decisions without any encoder motion.
+    {
+        MotionState st; std::int16_t l = 26, r = 27; bool aborted = false; int k = 0;
+        for (; k < C.abortDecisions + 5 && !aborted; ++k) {
+            const Result q = allocateForward(30, 0, l, r, 45, &stopped, &st, 100);
+            aborted = q.abort; l = q.left; r = q.right;
+        }
+        require(aborted && k == C.wheelAbortDecisions, "wheel stall abort after wheelAbortDecisions driven decisions without motion");
+        tree2_motor::Command c; tree2_motor::Diagnostics d; MotionState st2;
+        tree1_embedded::Output o{}; o.mode = tree1_model::Action::ROTATE; o.delta_theta = 1.0;
+        bool ok = true; int m = 0;
+        for (; m < C.abortDecisions + 5 && ok; ++m) ok = tree2_motor::predict(o, 30, -30, &stopped, &st2, c, &d);
+        require(!ok && d.stallAbort && c.left == 0 && c.right == 0, "predict refuses (safe stop) after a stall abort");
+        // One wheel turning, its partner stalled beyond the bounded boost: abort instead of a one-wheel orbit.
+        MotionState st4; Feedback half; half.valid = true; half.left = 0; half.right = 4;
+        std::int16_t a4 = -26, b4 = 30; bool ab4 = false; int k4 = 0;
+        for (; k4 < 40 && !ab4; ++k4) { const Result q = allocateRotation(-35, 35, a4, b4, &half, &st4, 100); ab4 = q.abort; a4 = q.left; b4 = q.right; }
+        require(ab4 && k4 == C.wheelAbortDecisions && -a4 <= REVERSE_LIMITS.left.start + C.stallBoostMax, "one-wheel spin with an unrecoverable partner aborts, boost bounded");
+        MotionState st3; Feedback mv; mv.valid = true; mv.left = 1; mv.right = 1;
+        for (int j = 0; j < 2 * C.abortDecisions; ++j) require(!allocateForward(30, 0, 30, 30, 45, &mv, &st3, 100).abort, "wheels that move never trigger the abort");
+    }
+    // 6. Stateless calls (parity tests) are unaffected by compensation.
+    for (int k = 0; k < 2000; ++k) {
+        const double base = (k % 97) * 0.7, diff = ((k * 37) % 81) - 40.0;
+        const std::int16_t pl = static_cast<std::int16_t>((k * 13) % 91 - 45), pr = static_cast<std::int16_t>((k * 29) % 91 - 45);
+        const Result a = allocateForward(base, diff, pl, pr, 45, &stopped, nullptr, 100, true);
+        const Result b = allocateForward(base, diff, pl, pr, 45, &stopped, nullptr, 100, true, NO_COMPENSATION);
+        require(a.left == b.left && a.right == b.right && a.status == b.status, "stateless result independent of compensation");
+    }
 }
 
 void sweep() {
@@ -274,7 +367,8 @@ int main() {
     return 0;
 #else
     physicalStallInputs(); anomalyTable(); feasibleRequestsUntouched(); startVersusSustain();
-    stallRecovery(); nearGoal(); adapterBranches(); reverseAndSpin(); sweep();
+    stallRecovery(); nearGoal(); adapterBranches(); reverseAndSpin(); deadZoneCompensation();
+    sweep();
     std::printf("PASS: %d Tree2 feasibility checks\n", checks);
     return 0;
 #endif

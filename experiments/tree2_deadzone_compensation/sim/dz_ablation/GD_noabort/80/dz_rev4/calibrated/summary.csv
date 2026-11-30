@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.65,3.054770,3.611103,4.000000,Reached endpoint,13,true,122.802,1059.757,false,20.0,20.0
+team_dz_straight_300,true,true,true,1.65,2.886733,3.351629,3.000000,Reached endpoint,33,true,105.507,2523.268,false,20.0,20.0
+team_dz_turn90,true,true,true,2.90,2.646293,3.098560,3.000000,Reached endpoint,58,true,23.755,46.628,false,320.0,60.0
+team_dz_uturn,true,true,true,4.40,3.351903,3.691634,4.000000,Reached endpoint,88,true,20.759,84.450,false,400.0,120.0
+team_dz_hairpin,true,true,true,3.00,3.074394,3.341304,3.214627,Reached endpoint,60,true,48.705,2501.637,false,470.0,40.0
+team_dz_rot_start_90,true,true,true,1.90,2.960564,3.245602,3.000000,Reached endpoint,38,true,5.907,14.697,false,160.0,40.0
+team_dz_reverse_start_135,true,true,true,2.40,2.051880,2.583437,2.421356,Reached endpoint,48,true,5.743,38.623,false,360.0,330.0
+team_dz_reverse_300,true,true,true,3.50,4.690981,4.762986,5.000000,Reached endpoint,70,true,69.487,4488.224,false,360.0,440.0
+team_dz_reverse_corner,true,true,true,4.40,4.991908,4.991331,5.000000,Reached endpoint,88,true,5.481,39.946,false,430.0,330.0
+team_dz_final_corner_15,true,true,true,2.35,3.529861,3.661400,4.000000,Reached endpoint,47,true,7.222,67.287,false,400.0,20.0
+team_dz_final_corner_25,true,true,true,2.55,4.275753,4.130437,4.000000,Reached endpoint,51,true,3.897,15.589,false,350.0,40.0
+team_dz_final_corner_40,true,true,true,2.75,4.103197,4.605106,5.000000,Reached endpoint,55,true,4.231,24.446,false,300.0,40.0
+team_dz_final_corner_60,true,true,true,3.25,4.463406,4.524978,4.000000,Reached endpoint,65,true,3.258,12.233,false,250.0,140.0
+team_dz_final_corner_135,true,true,true,3.35,4.618841,4.550124,3.426407,Reached endpoint,67,true,5.668,159.032,false,620.0,40.0
+team_dz_final_corner_ccw_25,true,true,true,3.00,4.194941,4.333460,4.000000,Reached endpoint,60,true,44.902,2511.866,false,20.0,710.0

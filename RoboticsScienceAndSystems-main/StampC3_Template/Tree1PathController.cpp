@@ -370,7 +370,12 @@ bool Tree1PathController::stepImpl(Pose pose, bool have_time, unsigned long now_
             if (rotating_) {
                 const bool rate_ok = !rate_valid || feedback_.exit_rate_deg_s <= 0 ||
                     std::abs(rate_cw) <= feedback_.exit_rate_deg_s * kPi / 180.0;
-                if (mode != tree1_model::Action::ROTATE && std::abs(predicted) <= exit_band && rate_ok) {
+                // Nearly stopped inside the residual band: the remaining error is left to the
+                // FORWARD steering; another floor pulse would only chatter (coast / pulse / coast).
+                const bool residual = feedback_.settle_residual_deg > 0 && feedback_.exit_rate_deg_s > 0 &&
+                    rate_valid && std::abs(rate_cw) <= feedback_.exit_rate_deg_s * kPi / 180.0 &&
+                    std::abs(delta) <= feedback_.settle_residual_deg * kPi / 180.0;
+                if (mode != tree1_model::Action::ROTATE && (std::abs(predicted) <= exit_band || residual) && rate_ok) {
                     rotating_ = false;
                     rotate_decisions_ = 0;
                     rotate = false;

@@ -1,0 +1,1 @@
+base_dz: superseded (generated with an earlier dz_routes.csv whose 135-degree start route had the wrong name); use base_dz2. dz_v2: intermediate GD (before the wheel-stall abort / settle band). dz_v3: final GD.

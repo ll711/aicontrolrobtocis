@@ -1,0 +1,5 @@
+﻿host_ms,raw_message
+34813,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=351 error=none
+35052,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=351 error=none
+35069,ACK PING
+35069,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=351 error=none

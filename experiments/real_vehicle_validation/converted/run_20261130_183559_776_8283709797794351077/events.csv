@@ -1,0 +1,25 @@
+﻿host_ms,raw_message
+105985,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+105985,ACK PING
+105985,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+106230,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+106472,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+106488,ACK PING
+106514,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+106734,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+106975,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+106996,ACK PING
+106996,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+107240,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+107485,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+107506,ACK PING
+107506,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=237 error=none
+107527,ACK START
+107548,STATUS mode=RUNNING route_ready=1 action=STOP progress=0 points=237 error=none
+107788,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=0 points=237 error=none
+108016,ACK PING
+108016,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=0 points=237 error=none
+108276,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=13 points=237 error=none
+108513,ACK PING
+108513,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=38 points=237 error=none
+108778,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=64 points=237 error=none

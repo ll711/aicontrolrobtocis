@@ -508,6 +508,7 @@ class Simulator {
       String line = telemetryClient.readStringUntil('\n');
       if (line == null) break;
       lastTcpLine = trim(line);
+      recordPhysicalTcpLine(line);
       if (!routeEditor.handleLine(lastTcpLine, now) && tcpTelemetry.parse(lastTcpLine, now)) {
         routeEditor.onTelemetry(tcpTelemetry);
         handleTcpSample(tcpTelemetry);

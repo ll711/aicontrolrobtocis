@@ -1,0 +1,624 @@
+﻿host_ms,raw_message
+151265,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+151265,ACK PING
+151265,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+151506,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+151758,ACK PING
+151758,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+151996,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+152250,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+152280,ACK PING
+152280,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+152518,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+152767,ACK PING
+152767,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+153035,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+153291,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+153291,ACK PING
+153291,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+153544,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+153797,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+153797,ACK PING
+153797,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+154038,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+154281,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+154281,ACK STOP
+154298,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+154298,ACK ROUTE_BEGIN 2
+154298,ACK PING
+154298,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+154323,ACK ROUTE_POINT 1
+154323,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+154338,ACK ROUTE_POINT 2
+154338,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+154362,ACK ROUTE_END 2
+154362,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+154600,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+154798,ACK PING
+154798,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+155053,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+155298,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+155314,ACK PING
+155314,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+155563,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+155800,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+155815,ACK PING
+155815,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+156071,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+156319,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+156340,ACK PING
+156340,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+156585,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+156816,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+156864,ACK PING
+156864,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+157113,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+157362,ACK PING
+157362,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+157607,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+157859,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+157859,ACK PING
+157859,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+157929,ACK RESET_POSE
+157929,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+158160,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+158369,ACK PING
+158369,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+158605,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+158865,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+158887,ACK PING
+158887,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+159124,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+159379,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+159396,ACK PING
+159396,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+159655,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+159916,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+159916,ACK PING
+159916,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+160153,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+160411,ACK PING
+160411,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+160650,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+160909,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+160930,ACK PING
+160930,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+161185,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+161424,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+161444,ACK PING
+161444,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+161683,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+161941,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+161961,ACK PING
+161961,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+162198,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+162458,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+162464,ACK PING
+162464,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+162736,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+162973,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+162990,ACK PING
+162990,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+163231,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+163495,ACK PING
+163495,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+163732,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+163992,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+164013,ACK PING
+164013,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+164260,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+164523,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+164523,ACK PING
+164523,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+164761,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+165020,ACK PING
+165020,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+165252,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+165514,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+165538,ACK PING
+165538,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+165772,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+166029,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+166059,ACK PING
+166059,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+166300,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+166547,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+166567,ACK PING
+166567,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+166810,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+167052,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+167073,ACK PING
+167073,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+167318,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+167566,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+167578,ACK PING
+167578,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+167850,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+168067,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+168090,ACK PING
+168090,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+168330,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+168592,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+168592,ACK PING
+168592,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+168831,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+169090,ACK PING
+169090,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+169332,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+169594,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+169594,ACK PING
+169594,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+169838,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+170083,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+170106,ACK PING
+170106,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+170350,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+170588,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+170608,ACK PING
+170608,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+170857,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+171108,ACK PING
+171108,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+171355,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+171600,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+171618,ACK PING
+171618,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+171860,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+172107,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+172126,ACK PING
+172126,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+172365,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+172631,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+172631,ACK PING
+172631,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+172883,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+173131,ACK PING
+173131,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+173372,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+173631,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+173631,ACK PING
+173631,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+173870,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+174115,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+174149,ACK PING
+174149,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+174386,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+174634,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+174656,ACK PING
+174656,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+174906,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+175148,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+175173,ACK PING
+175173,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+175413,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+175663,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+175683,ACK PING
+175683,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+175926,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+176170,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+176190,ACK STOP
+176190,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+176190,ACK PING
+176190,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=153 error=none
+176210,ACK ROUTE_BEGIN 3
+176210,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+176229,ACK ROUTE_POINT 1
+176229,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+176249,ACK ROUTE_POINT 2
+176249,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+176271,ACK ROUTE_POINT 3
+176271,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=153 error=none
+176310,ACK ROUTE_END 3
+176310,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=373 error=none
+176537,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=373 error=none
+176695,ACK PING
+176695,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=373 error=none
+176944,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=373 error=none
+177188,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=373 error=none
+177207,ACK PING
+177207,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=373 error=none
+177443,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=373 error=none
+177563,ACK START
+177563,STATUS mode=RUNNING route_ready=1 action=STOP progress=0 points=373 error=none
+177712,ACK PING
+177712,STATUS mode=RUNNING route_ready=1 action=ROTATE progress=5 points=373 error=none
+177951,STATUS mode=RUNNING route_ready=1 action=ROTATE progress=5 points=373 error=none
+178212,ACK PING
+178212,STATUS mode=RUNNING route_ready=1 action=ROTATE progress=5 points=373 error=none
+178450,STATUS mode=RUNNING route_ready=1 action=ROTATE progress=5 points=373 error=none
+178712,ACK PING
+178712,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+178956,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+179198,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+179214,ACK PING
+179214,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+179481,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+179714,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+179714,ACK PING
+179714,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+179969,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+180204,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+180248,ACK PING
+180248,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+180507,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+180746,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+180763,ACK PING
+180763,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+181000,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+181248,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+181262,ACK PING
+181262,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+181501,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+181755,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+181783,ACK PING
+181783,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+182027,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+182274,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+182293,ACK PING
+182293,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+182536,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+182769,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+182821,ACK PING
+182821,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+183067,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+183312,ACK PING
+183312,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+183557,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+183816,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+183816,ACK PING
+183816,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+184056,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+184300,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+184324,ACK PING
+184324,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+184561,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=373 error=motor stall: no encoder motion while driven (safe stop)
+184578,ACK STOP
+184578,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+184819,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+184838,ACK PING
+184838,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+185071,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+185312,ACK STOP
+185312,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+185352,ACK PING
+185352,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+185588,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+185847,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+185858,ACK PING
+185858,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+186114,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+186356,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+186378,ACK PING
+186378,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+186615,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+186873,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+186893,ACK PING
+186893,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+187137,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+187395,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+187414,ACK PING
+187414,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+187658,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+187902,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+187924,ACK PING
+187924,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+188171,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+188412,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+188428,ACK PING
+188428,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+188676,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+188921,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+188939,ACK PING
+188942,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+189178,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+189438,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+189458,ACK PING
+189458,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+189694,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+189954,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+189975,ACK PING
+189975,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+190211,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+190458,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+190474,ACK PING
+190474,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+190721,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+190981,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+190981,ACK PING
+190981,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+191227,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+191472,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+191494,ACK PING
+191494,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+191731,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+191977,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+191999,ACK PING
+191999,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+192238,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+192478,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+192498,ACK PING
+192498,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+192738,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+192983,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+193004,ACK PING
+193004,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+193248,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+193498,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+193519,ACK PING
+193519,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+193756,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+194017,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+194036,ACK PING
+194036,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+194275,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+194527,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+194527,ACK PING
+194527,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+194790,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+195027,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+195041,ACK PING
+195041,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+195300,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+195538,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+195554,ACK PING
+195554,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+195813,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+196052,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+196057,ACK PING
+196057,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+196305,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+196565,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+196575,ACK PING
+196575,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+196819,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+197073,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+197099,ACK PING
+197099,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+197322,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+197591,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+197607,ACK PING
+197607,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+197844,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+198107,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+198127,ACK PING
+198127,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+198364,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+198614,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+198641,ACK PING
+198641,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+198879,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+199140,ACK PING
+199140,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+199394,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+199670,ACK PING
+199670,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+199876,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+200154,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+200173,ACK PING
+200173,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+200413,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+200637,ACK PING
+200637,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+200877,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+201136,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+201154,ACK PING
+201154,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+201388,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+201653,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+201658,ACK PING
+201658,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+201910,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+202167,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+202189,ACK PING
+202189,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+202427,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+202676,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+202704,ACK PING
+202704,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+202938,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+203198,ACK PING
+203198,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+203427,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+203692,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+203708,ACK PING
+203708,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+203955,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+204207,ACK PING
+204207,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+204448,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+204707,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+204724,ACK PING
+204724,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+204962,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+205226,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+205244,ACK PING
+205244,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+205484,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+205741,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+205756,ACK PING
+205756,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+206005,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+206252,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+206268,ACK PING
+206268,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+206526,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+206759,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+206790,ACK PING
+206790,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+207026,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+207286,ACK PING
+207286,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+207513,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+207771,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+207802,ACK PING
+207802,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+208038,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+208292,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+208312,ACK PING
+208312,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+208550,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+208814,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+208828,ACK PING
+208828,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+209060,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+209332,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+209351,ACK PING
+209351,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+209586,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+209844,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+209864,ACK PING
+209864,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+210099,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+210356,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+210376,ACK PING
+210376,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+210632,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+210870,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+210890,ACK PING
+210890,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+211126,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+211384,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+211404,ACK PING
+211404,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+211637,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+211897,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+211915,ACK PING
+211917,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+212154,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+212407,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+212423,ACK PING
+212423,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+212665,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+212919,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+212943,ACK PING
+212943,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+213174,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+213438,ACK PING
+213438,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+213673,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+213929,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+213945,ACK PING
+213945,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+214188,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+214450,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+214471,ACK PING
+214471,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+214703,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+214953,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+214968,ACK PING
+214968,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+215216,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+215457,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+215480,ACK PING
+215480,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+215726,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+215921,ACK STOP
+215921,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+215948,ACK ROUTE_BEGIN 5
+215948,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+215964,ACK ROUTE_POINT 1
+215964,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+215989,ACK ROUTE_POINT 2
+215989,ACK PING
+215989,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+216007,ACK ROUTE_POINT 3
+216012,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+216027,ACK ROUTE_POINT 4
+216027,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+216044,ACK ROUTE_POINT 5
+216044,STATUS mode=WAITING route_ready=0 action=STOP progress=0 points=373 error=none
+216060,ACK ROUTE_END 5
+216088,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+216310,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+216505,ACK PING
+216505,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+216743,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+217006,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+217027,ACK PING
+217027,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+217262,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+217505,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+217553,ACK PING
+217553,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+217791,STATUS mode=WAITING route_ready=1 action=STOP progress=0 points=721 error=none
+217949,ACK START
+217949,STATUS mode=RUNNING route_ready=1 action=STOP progress=0 points=721 error=none
+218055,ACK PING
+218055,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=1 points=721 error=none
+218312,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=14 points=721 error=none
+218566,ACK PING
+218566,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=36 points=721 error=none
+218828,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=66 points=721 error=none
+219062,ACK PING
+219062,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=91 points=721 error=none
+219299,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=116 points=721 error=none
+219577,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=147 points=721 error=none
+219577,ACK PING
+219577,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=147 points=721 error=none
+219815,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=171 points=721 error=none
+220088,ACK PING
+220088,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=185 points=721 error=none
+220350,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=185 points=721 error=none
+220603,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=188 points=721 error=none
+220603,ACK PING
+220624,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=188 points=721 error=none
+220866,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=188 points=721 error=none
+221107,ACK PING
+221107,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=188 points=721 error=none
+221368,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=188 points=721 error=none
+221603,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=188 points=721 error=none
+221619,ACK PING
+221619,STATUS mode=RUNNING route_ready=1 action=FORWARD progress=188 points=721 error=none
+221887,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+222120,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+222147,ACK PING
+222147,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+222389,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+222649,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+222649,ACK PING
+222649,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+222893,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+223134,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+223153,ACK PING
+223153,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+223395,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+223635,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+223656,ACK PING
+223656,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+223899,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+224158,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+224175,ACK PING
+224175,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+224419,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+224670,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+224696,ACK PING
+224696,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+224956,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+225198,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+225198,ACK PING
+225198,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+225442,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+225703,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+225703,ACK PING
+225703,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+225938,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+226191,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+226207,ACK PING
+226207,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+226452,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+226713,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+226713,ACK PING
+226713,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+226953,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+227211,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+227211,ACK PING
+227211,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+227458,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+227700,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+227721,ACK PING
+227721,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+227971,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+228218,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+228238,ACK PING
+228238,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)
+228475,STATUS mode=STOPPED route_ready=0 action=STOP progress=0 points=721 error=motor stall: no encoder motion while driven (safe stop)

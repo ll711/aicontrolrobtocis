@@ -1,0 +1,5 @@
+round,controller,passed,runs,rmse_mean,rmse_median,max_lateral,overshoot_max,runtime_s,stall_s,oscillations,end_err_mean,max_boost
+"previous round (G-DZ, 04a9f5a4a sources)",fix_v2_path,340,340,5.995,6.517,32.819,179.945,2367.050,20.950,369,4.236,9
+"previous round (G-DZ, 04a9f5a4a sources)",fix_v2_path_fb,340,340,3.545,2.528,25.933,90.173,2065.700,25.100,257,3.738,9
+this round (G-DZ-V2),fix_v2_path,339,340,6.031,6.591,33.083,132.282,2333.300,15.850,362,4.212,9
+this round (G-DZ-V2),fix_v2_path_fb,340,340,3.563,2.609,25.933,90.173,2060.400,22.200,260,3.712,9

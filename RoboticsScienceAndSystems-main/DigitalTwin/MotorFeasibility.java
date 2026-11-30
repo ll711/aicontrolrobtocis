@@ -14,18 +14,23 @@ public final class MotorFeasibility {
    * -Dtree2.dz.* override single parameters (ablation). Defaults = TREE2_DZ_* macros. */
   public static final class Comp {
     public final boolean enabled, syncSpin; public final int stallCycles, stallStep, stallBoostMax, learnStep, learnMax, learnDecay, abortDecisions, wheelAbortDecisions;
-    Comp(boolean e,int c,int s,int m,int ls,int lm,int ld,boolean sy,int ab,int wa){enabled=e;stallCycles=c;stallStep=s;stallBoostMax=m;learnStep=ls;learnMax=lm;learnDecay=ld;syncSpin=sy;abortDecisions=ab;wheelAbortDecisions=wa;}
+    /** Real-vehicle feedback round (see C++ header): moving evidence, pivot fallback, compensation ceiling. */
+    public final int movingCounts, pivotFallbackDecisions, pivotFallbackHold, compCeiling;
+    Comp(boolean e,int c,int s,int m,int ls,int lm,int ld,boolean sy,int ab,int wa){this(e,c,s,m,ls,lm,ld,sy,ab,wa,1,0,0,0);}
+    Comp(boolean e,int c,int s,int m,int ls,int lm,int ld,boolean sy,int ab,int wa,int mc,int pf,int ph,int cc){enabled=e;stallCycles=c;stallStep=s;stallBoostMax=m;learnStep=ls;learnMax=lm;learnDecay=ld;syncSpin=sy;abortDecisions=ab;wheelAbortDecisions=wa;
+      movingCounts=mc;pivotFallbackDecisions=pf;pivotFallbackHold=ph;compCeiling=cc;}
     static int p(String k,int d){return Integer.parseInt(System.getProperty("tree2.dz."+k,String.valueOf(d)));}
     static Comp fromProperties(){
       if(!Boolean.parseBoolean(System.getProperty("tree2.dz","true"))) return NONE;
       return new Comp(true,p("stallCycles",2),p("stallStep",3),p("stallBoostMax",12),p("learnStep",2),p("learnMax",10),
-                      p("learnDecay",40),Boolean.parseBoolean(System.getProperty("tree2.dz.syncSpin","true")),p("abortDecisions",60),p("wheelAbortDecisions",20));
+                      p("learnDecay",40),Boolean.parseBoolean(System.getProperty("tree2.dz.syncSpin","true")),p("abortDecisions",60),p("wheelAbortDecisions",20),
+                      p("movingCounts",2),p("pivotFallbackDecisions",2),p("pivotFallbackHold",10),p("compCeiling",45));
     }
   }
   public static final Comp NONE=new Comp(false,0,0,0,0,0,0,false,0,0);
   public static final Comp DEPLOYED=Comp.fromProperties();
-  public static final int NOT_APPLIED=0, UNCHANGED=1, LIFTED=2, PIVOT=3, IDLE=4, SPIN=5;
-  public static final String[] NAMES={"NOT_APPLIED","UNCHANGED","LIFT_DEADZONE","PIVOT_INFEASIBLE_CURVATURE","IDLE_ZERO_REQUEST","SPIN_IN_PLACE"};
+  public static final int NOT_APPLIED=0, UNCHANGED=1, LIFTED=2, PIVOT=3, IDLE=4, SPIN=5, LIFT_FALLBACK=6;
+  public static final String[] NAMES={"NOT_APPLIED","UNCHANGED","LIFT_DEADZONE","PIVOT_INFEASIBLE_CURVATURE","IDLE_ZERO_REQUEST","SPIN_IN_PLACE","LIFT_PIVOT_FALLBACK"};
   /** Encoder counts since the previous decision; forward positive. */
   public static final class Feedback {
     public final boolean valid; public final int left, right;
@@ -35,7 +40,8 @@ public final class MotorFeasibility {
     public final int[] stalled=new int[2], boost=new int[2];
     public final int[][] learned=new int[2][2], smooth=new int[2][2]; public final boolean[][] wasMoving=new boolean[2][2];
     public int noMotion=0;
-    public void reset(){stalled[0]=stalled[1]=0;boost[0]=boost[1]=0;
+    public int pivotStall=0, pivotHold=0, lastPivotOuter=-1, infeasible=0;
+    public void reset(){stalled[0]=stalled[1]=0;boost[0]=boost[1]=0; pivotStall=0;pivotHold=0;lastPivotOuter=-1;infeasible=0;
       for(int i=0;i<2;i++)for(int d=0;d<2;d++){learned[i][d]=0;smooth[i][d]=0;wasMoving[i][d]=false;} noMotion=0;}
   }
   public static final class Result {
@@ -54,7 +60,8 @@ public final class MotorFeasibility {
     int commanded=sign*previous;
     int cycles=dz?c.stallCycles:STALL_CYCLES, step=dz?c.stallStep:STALL_STEP, boostMax=dz?c.stallBoostMax:STALL_BOOST_MAX;
     if(fb!=null && fb.valid){
-      int delta=sign*(i==0?fb.left:fb.right); moving[i]=delta>=1;
+      int movingMin=dz && c.movingCounts>1?c.movingCounts:1;
+      int delta=sign*(i==0?fb.left:fb.right); moving[i]=delta>=movingMin;
       if(st!=null){
         if(moving[i]){st.stalled[i]=0;st.boost[i]=0;
           if(dz){st.wasMoving[i][d]=true; if(++st.smooth[i][d]>=c.learnDecay){st.smooth[i][d]=0; if(st.learned[i][d]>0)st.learned[i][d]--;}}}
@@ -76,10 +83,18 @@ public final class MotorFeasibility {
     if(c.abortDecisions>0 && st.noMotion>=c.abortDecisions) r.abort=true;
   }
   static void escalateWheelStall(State st,Comp c,Result r){ if(c.enabled && st!=null && st.noMotion==65535) r.abort=true; }
+  /** Compensation ceiling: a raised wheel never exceeds max(|nominal|, compCeiling). */
+  static int ceiling(int out,int nominal,Comp c){
+    if(!c.enabled || c.compCeiling<=0) return out;
+    int a=Math.abs(out), n=Math.abs(nominal);
+    if(a<=n || a<=c.compCeiling) return out;
+    int lim=Math.max(n,c.compCeiling); return out<0?-lim:lim;
+  }
 
   static Result rotation(int l0,int r0,int prevL,int prevR,Feedback fb,State st,int limit,int[][] along,int[][] against,Comp c){
     Result r=new Result(); r.left=l0; r.right=r0;
     trackNoMotion(prevL,prevR,fb,st,c,r);
+    if(st!=null && c.enabled){st.infeasible=0;st.pivotStall=0;st.pivotHold=0;st.lastPivotOuter=-1;}
     if(l0==0 && r0==0){r.status=IDLE;return r;}
     int sl=l0>0?1:-1, sr=r0>0?1:-1; boolean[] mv=new boolean[2];
     r.minLeft=wheelMinimum(0,sl,prevL,fb,st,along,against,mv,c);
@@ -100,6 +115,7 @@ public final class MotorFeasibility {
     if(!r.synced && sl*l0>=r.minLeft && sr*r0>=r.minRight){r.status=UNCHANGED;return r;}
     int al=capL?r.minLeft:Math.max(sl*l0,r.minLeft), ar=capR?r.minRight:Math.max(sr*r0,r.minRight);
     r.left=round(sl*al,limit); r.right=round(sr*ar,limit);
+    if(st!=null){r.left=ceiling(r.left,l0,c); r.right=ceiling(r.right,r0,c);}
     r.status=SPIN; return r;
   }
   /** ROTATE commands: per-wheel floor in each wheel's own direction. */
@@ -133,8 +149,14 @@ public final class MotorFeasibility {
     r.movingLeft=mv[0];r.movingRight=mv[1];r.minLeft=min[0];r.minRight=min[1];
     r.boostLeft=st!=null?st.boost[0]:0;r.boostRight=st!=null?st.boost[1]:0;
     r.left=l0;r.right=r0;
-    if(l0==0 && r0==0){r.status=IDLE;return r;}
-    if(l0>=min[0] && r0>=min[1]){r.status=UNCHANGED;return r;}
+    boolean track=st!=null && c.enabled;
+    if(track && c.pivotFallbackDecisions>0){
+      int o=st.lastPivotOuter;
+      if(o>=0 && fb!=null && fb.valid && prev[o]>=1 && !mv[o]){ if(st.pivotStall<255) st.pivotStall++; }
+      else if(o>=0) st.pivotStall=0;
+    }
+    if(l0==0 && r0==0) return finish(r,st,track,IDLE,-1);
+    if(l0>=min[0] && r0>=min[1]) return finish(r,st,track,UNCHANGED,-1);
     double creep=Math.max(min[0],min[1]);
     r.baseMin=Math.max(min[0]+difference/2.0,min[1]-difference/2.0);
     r.baseCap=Math.max(straightCap,creep);
@@ -143,13 +165,35 @@ public final class MotorFeasibility {
     boolean liftWithinCap=r.baseMin<=r.baseCap+1e-9;
     boolean liftCloser=r.curvatureRequested<=1.0 && r.curvatureRequested*r.curvatureRequested<=r.curvatureLift+1e-12;
     if(liftWithinCap && (liftCloser || magnitude<0.5)){
-      r.left=Math.max(round(r.baseMin-difference/2.0,limit),min[0]);
-      r.right=Math.max(round(r.baseMin+difference/2.0,limit),min[1]);
-      r.status=LIFTED;return r;
+      lift(r,difference,limit,min,l0,r0,track,c);
+      return finish(r,st,track,LIFTED,-1);
     }
-    if(difference>0){r.left=0;r.right=Math.max(round(difference,limit),min[1]);}
-    else{r.right=0;r.left=Math.max(round(-difference,limit),min[0]);}
-    r.status=PIVOT;return r;
+    if(track && c.pivotFallbackDecisions>0 && (st.pivotHold>0 || st.pivotStall>=c.pivotFallbackDecisions)){
+      if(st.pivotHold==0){st.pivotHold=c.pivotFallbackHold; st.pivotStall=0;}
+      st.pivotHold--;
+      lift(r,difference,limit,min,l0,r0,track,c);
+      return finish(r,st,track,LIFT_FALLBACK,-1);
+    }
+    int outer;
+    if(difference>0){r.left=0;r.right=Math.max(round(difference,limit),min[1]); if(track) r.right=ceiling(r.right,r0,c); outer=1;}
+    else{r.right=0;r.left=Math.max(round(-difference,limit),min[0]); if(track) r.left=ceiling(r.left,l0,c); outer=0;}
+    return finish(r,st,track,PIVOT,outer);
+  }
+  static void lift(Result r,double difference,int limit,int[] min,int l0,int r0,boolean track,Comp c){
+    int left=Math.max(round(r.baseMin-difference/2.0,limit),min[0]);
+    int right=Math.max(round(r.baseMin+difference/2.0,limit),min[1]);
+    if(track){left=ceiling(left,l0,c); right=ceiling(right,r0,c);}
+    r.left=left; r.right=right;
+  }
+  static Result finish(Result r,State st,boolean track,int status,int pivotOuter){
+    r.status=status;
+    if(track){
+      boolean inf=status==PIVOT || status==LIFT_FALLBACK;
+      st.infeasible=inf?Math.min(65535,st.infeasible+1):0;
+      st.lastPivotOuter=pivotOuter;
+      if(!inf){st.pivotStall=0; st.pivotHold=0;}
+    }
+    return r;
   }
   public static Result allocateForward(double base,double difference,int prevL,int prevR,double straightCap,
                                        Feedback fb,State st,int limit) {

@@ -1,0 +1,14 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_rv_A_rec,false,false,false,1.05,189.081993,189.081993,272.000000,motor stall: no encoder motion while driven (safe stop),21,true,754.047,7139.384,false,1000.0,1000.0
+team_rv_B_square180,false,false,false,2.65,187.739509,187.314161,535.000000,motor stall: no encoder motion while driven (safe stop),53,true,104.873,4059.617,false,1220.0,780.0
+team_rv_B_square180_cw,false,false,false,2.45,165.070496,164.820916,555.000000,motor stall: no encoder motion while driven (safe stop),49,true,27.300,99.318,false,1170.0,820.0
+team_rv_start_heading_100,false,false,false,1.05,200.000506,200.000506,200.000511,motor stall: no encoder motion while driven (safe stop),21,true,19.826,69.411,false,1000.0,1000.0
+team_rv_start_heading_60,false,false,false,1.05,199.999930,199.999930,199.999932,motor stall: no encoder motion while driven (safe stop),21,true,13.645,23.324,false,1000.0,1000.0
+team_rv_corner45,false,false,false,3.50,88.392744,88.550324,88.999984,motor stall: no encoder motion while driven (safe stop),70,true,15.743,71.696,false,1790.0,990.0
+team_rv_corner135,false,false,false,2.45,149.368248,149.288330,145.999978,motor stall: no encoder motion while driven (safe stop),49,true,8.156,23.625,false,1370.0,780.0
+team_rv_last_corner90_short,false,false,false,2.95,23.228502,23.292919,22.000000,motor stall: no encoder motion while driven (safe stop),59,true,6.567,31.640,false,1270.0,780.0
+team_rv_S,false,false,false,2.70,204.986447,205.171077,260.692367,motor stall: no encoder motion while driven (safe stop),54,true,6.804,30.988,false,1620.0,1090.0
+team_rv_crossing,false,false,false,2.50,81.689311,81.590667,479.000000,motor stall: no encoder motion while driven (safe stop),50,true,4.995,17.303,false,1420.0,780.0
+team_rv_hairpin,false,false,false,2.80,211.164374,210.817976,235.000000,motor stall: no encoder motion while driven (safe stop),56,true,4.152,13.796,false,1220.0,780.0
+team_rv_reverse_line,false,false,false,1.05,200.000000,200.000000,200.000000,motor stall: no encoder motion while driven (safe stop),21,true,5.268,20.189,false,1000.0,1000.0
+team_rv_reverse_corner,false,false,false,1.05,192.093727,192.093727,270.000000,motor stall: no encoder motion while driven (safe stop),21,true,4.363,13.746,false,1000.0,1000.0

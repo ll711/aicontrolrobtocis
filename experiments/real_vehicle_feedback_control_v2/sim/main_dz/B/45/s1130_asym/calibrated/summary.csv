@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,false,false,false,300.00,9.316236,9.377875,9.000000,timeout,6000,true,6.885,6309.818,false,299630.0,170.0
+team_dz_straight_300,false,false,false,300.00,5.193683,5.347615,5.000000,timeout,6000,true,2.898,1729.245,false,370.0,297770.0
+team_dz_turn90,false,false,false,300.00,152.629895,152.709584,160.000000,timeout,6000,true,3.962,2659.967,false,298930.0,298880.0
+team_dz_uturn,false,false,false,300.00,146.425992,146.234414,200.000000,timeout,6000,true,2.681,1642.520,false,298930.0,298880.0
+team_dz_hairpin,false,false,false,300.00,150.724610,150.724034,124.214627,timeout,6000,true,2.589,1382.808,false,298980.0,296280.0
+team_dz_rot_start_90,false,false,false,300.00,150.000000,150.000000,150.000000,timeout,6000,true,1.866,1654.112,false,299960.0,299960.0
+team_dz_reverse_start_135,false,false,false,300.00,98.579170,98.514413,97.421356,timeout,6000,true,2.201,1093.240,false,400.0,299380.0
+team_dz_reverse_300,false,false,false,300.00,300.000000,300.000000,300.000000,timeout,6000,true,1.572,753.286,false,299960.0,299960.0
+team_dz_reverse_corner,false,false,false,300.00,215.406592,215.406592,280.000000,timeout,6000,true,1.280,210.108,false,299960.0,299960.0
+team_dz_final_corner_15,false,false,false,300.00,17.247976,17.368010,23.000000,timeout,6000,true,2.539,1756.065,false,298580.0,298530.0
+team_dz_final_corner_25,false,false,false,300.00,26.564948,26.666340,33.000000,timeout,6000,true,1.605,873.554,false,298580.0,298530.0
+team_dz_final_corner_40,false,false,false,300.00,41.146108,41.234240,48.000000,timeout,6000,true,2.470,2125.605,false,298580.0,298530.0
+team_dz_final_corner_60,false,false,false,300.00,60.904924,60.984870,68.000000,timeout,6000,true,1.609,752.314,false,298580.0,298530.0
+team_dz_final_corner_135,false,false,false,300.00,66.260530,66.175944,0.000000,timeout,6000,true,1.942,1831.218,false,298630.0,296030.0
+team_dz_final_corner_ccw_25,false,false,false,300.00,25.610058,25.607933,33.000000,timeout,6000,true,1.321,242.149,false,298630.0,298480.0

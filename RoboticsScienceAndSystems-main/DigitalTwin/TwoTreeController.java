@@ -36,6 +36,9 @@ public final class TwoTreeController {
     public int finalMaxDecisions=0;
     /** Rotation-end settle band when nearly stopped (TREE1_FB_SETTLE_RESIDUAL_DEG; 0 = off). */
     public double settleResidualDeg=0;
+    /** Tree 2 -> Tree 1 feasibility feedback (TREE1_FB_FEAS_*; feasDecisions 0 = off). */
+    public int feasDecisions=0, feasSlowDecisions=0, feasMinHold=0, feasCooldown=0;
+    public double feasSpeedMps=0;
     public static HeadingFeedback off() { return new HeadingFeedback(); }
     private static double p(String k,double d) { return Double.parseDouble(System.getProperty("tree1.fb."+k,String.valueOf(d))); }
     public static HeadingFeedback fromProperties() {
@@ -53,14 +56,18 @@ public final class TwoTreeController {
       c.endZoneM=p("endZoneM",0.08); c.endMinScale=p("endMinScale",0.35);
       c.finalMaxDecisions=(int)p("finalMaxDecisions",200);
       c.settleResidualDeg=p("settleResidualDeg",15);
+      c.feasDecisions=(int)p("feasDecisions",6); c.feasSpeedMps=p("feasSpeedMps",0.010);
+      c.feasSlowDecisions=(int)p("feasSlowDecisions",4); c.feasMinHold=(int)p("feasMinHold",4);
+      c.feasCooldown=(int)p("feasCooldown",20);
       return c;
     }
   }
-  public static final int SUP_NONE=0, SUP_GATE=1, SUP_HOLD=2, SUP_SETTLED=3, SUP_RELEASED=4, SUP_COAST=5, SUP_FINAL_TIMEOUT=6;
+  public static final int SUP_NONE=0, SUP_GATE=1, SUP_HOLD=2, SUP_SETTLED=3, SUP_RELEASED=4, SUP_COAST=5, SUP_FINAL_TIMEOUT=6, SUP_FEASIBILITY=7;
   public HeadingFeedback headingFeedback=HeadingFeedback.fromProperties();
   private double previousYaw=0; private long previousTimeMs=0;
   private boolean havePreviousTime=false, rotating=false;
   private int rotateDecisions=0;
+  private int slowDecisions=0, feasHold=0, feasCooldownLeft=0; private boolean feasRotation=false;
   /** Committed preview target: with hysteresis the target index never moves back along the route. */
   private int latchedTarget=0;
   private boolean haveLatch=false;
@@ -112,6 +119,8 @@ public final class TwoTreeController {
     public double targetHeading=0;
     public boolean rateValid=false;
     public int supervisor=SUP_NONE;
+    /** Feasibility feedback diagnostics (mirror of tree1_embedded::Output). */
+    public double speedMps=0; public boolean feasibilityRotation=false; public int feasibilityCooldown=0;
     /** Dead-zone compensation stall abort (no encoder motion while driven): the run must stop. */
     public boolean stallAbort=false;
     public String name() { return new String[]{"FORWARD","REVERSE","ROTATE","STOP"}[action]; }
@@ -132,6 +141,7 @@ public final class TwoTreeController {
   public void reset() {
     progress=0; havePrevious=false; credit=0; finishDecisions=0; motionState.reset();
     previousYaw=0; havePreviousTime=false; rotating=false; rotateDecisions=0; haveLatch=false; finalDecisions=0;
+    slowDecisions=0; feasHold=0; feasCooldownLeft=0; feasRotation=false;
   }
   public boolean ready() { return count>=2; }
   public int sampleCount() { return count; }
@@ -287,21 +297,35 @@ public final class TwoTreeController {
       // ends in a safe, non-terminal STOP instead of running until the route timeout.
       out.action=TreeModels.STOP; out.angle=0; out.targetHeading=heading; supervise=false; finalTimeout=true;
     }
-    if(!supervise) { rotating=false; rotateDecisions=0; }
+    boolean feasOn=fb.feasDecisions>0 && fb.hysteresis;
+    if(feasOn) {
+      if(rateValid && speed<fb.feasSpeedMps) { if(slowDecisions<65535) slowDecisions++; } else slowDecisions=0;
+      if(feasCooldownLeft>0) feasCooldownLeft--;
+    }
+    if(!supervise) { rotating=false; rotateDecisions=0; feasRotation=false; feasHold=0; }
     else {
       boolean travelMode=out.action==TreeModels.FORWARD || out.action==TreeModels.REVERSE;
       boolean rotate=out.action==TreeModels.ROTATE;
       if(gate>0 && travelMode && Math.abs(delta)>gate) { rotate=true; supervisor=SUP_GATE; }
+      else if(feasOn && travelMode && !rotating && feasCooldownLeft==0 && motionState.infeasible>=fb.feasDecisions &&
+              slowDecisions>=fb.feasSlowDecisions && Math.abs(delta)>exitBand) {
+        // Tree 2 cannot execute the requested curvature and the robot is not moving.
+        rotate=true; supervisor=SUP_FEASIBILITY; feasRotation=true; feasHold=fb.feasMinHold;
+      }
       if(fb.hysteresis) {
         if(rotate) rotating=true;
         if(rotating) {
+          boolean holding=feasRotation && feasHold>0;
+          if(holding) feasHold--;
           boolean rateOk=!rateValid || fb.exitRateDegS<=0 || Math.abs(rateCw)<=fb.exitRateDegS*Math.PI/180.0;
           boolean residual=fb.settleResidualDeg>0 && fb.exitRateDegS>0 && rateValid &&
             Math.abs(rateCw)<=fb.exitRateDegS*Math.PI/180.0 && Math.abs(delta)<=fb.settleResidualDeg*Math.PI/180.0;
-          if(out.action!=TreeModels.ROTATE && (Math.abs(predicted)<=exitBand || residual) && rateOk) {
+          if(out.action!=TreeModels.ROTATE && (Math.abs(predicted)<=exitBand || (residual && !holding)) && rateOk) {
             rotating=false; rotateDecisions=0; rotate=false; supervisor=SUP_SETTLED;
+            if(feasRotation) { feasRotation=false; feasHold=0; feasCooldownLeft=fb.feasCooldown; }
           } else if(fb.maxRotateDecisions>0 && ++rotateDecisions>fb.maxRotateDecisions) {
             rotating=false; rotateDecisions=0; rotate=out.action==TreeModels.ROTATE; supervisor=SUP_RELEASED;
+            if(feasRotation) { feasRotation=false; feasHold=0; feasCooldownLeft=fb.feasCooldown; }
           } else {
             rotate=true; if(supervisor==SUP_NONE) supervisor=SUP_HOLD;
           }
@@ -341,6 +365,7 @@ public final class TwoTreeController {
     else if(out.action==TreeModels.STOP) haveLatch=false;
     out.tree1Speed=tree1Speed; out.headingRate=rateCw; out.rateValid=rateValid;
     out.predicted=predicted; out.lookahead=preview; out.supervisor=supervisor;
+    out.speedMps=speed; out.feasibilityRotation=feasRotation; out.feasibilityCooldown=feasCooldownLeft;
     out.progress=nextProgress;out.target=target;out.targetX=px[target];out.targetY=py[target];
     if(!havePrevious) credit=limit;
     // With hysteresis, unused credit (earned only by movement) may build up to 4 x the
@@ -356,6 +381,9 @@ public final class TwoTreeController {
   private boolean motors(Decision out,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
     if(experimentalMotorPolicy!=null) return experimentalMotorPolicy.apply(out,prevL,prevR,feedback,motionState);
     if(out.action==TreeModels.STOP) { motionState.reset(); return true; }
+    // Mirror of tree2_motor::predict(decision, left, right, command): a call without encoder
+    // feedback has no per-run motion state either (stateless allocation, as in C++).
+    final MotorFeasibility.State motionState=feedback==null?null:this.motionState;
     double a=out.angle%(2*Math.PI);
     if(a<=-Math.PI) a+=2*Math.PI; if(a>Math.PI) a-=2*Math.PI;
     if(out.action==TreeModels.ROTATE) {
@@ -366,7 +394,7 @@ public final class TwoTreeController {
         if(r.abort){out.left=out.right=0;out.stallAbort=true;return false;}
         out.left=r.left;out.right=r.right;out.feasibility=r.status;
         out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
-      } else motionState.reset();
+      } else if(motionState!=null) motionState.reset();
       return true;
     }
     if(Math.abs(prevL)>100 || Math.abs(prevR)>100) return false;
@@ -386,7 +414,7 @@ public final class TwoTreeController {
       MotorFeasibility.Result r=null;
       if(signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,FORWARD_PWM*distance*demand,feedback,motionState,100,SPIN);
       else if(REVERSE_FEASIBILITY) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,REVERSE_PWM*distance*demand,feedback,motionState,100,SPIN);
-      else motionState.reset();
+      else if(motionState!=null) motionState.reset();
       if(r!=null && r.abort){out.left=out.right=0;out.stallAbort=true;return false;}
       if(r!=null) {
         out.left=r.left;out.right=r.right;out.feasibility=r.status;

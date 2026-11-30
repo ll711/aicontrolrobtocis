@@ -1,0 +1,14 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_rv_A_rec,false,false,false,1.05,189.864877,189.789466,272.000000,motor stall: no encoder motion while driven (safe stop),21,true,162.549,1363.432,false,1000.0,940.0
+team_rv_B_square180,false,false,false,2.45,165.070496,164.820916,555.000000,motor stall: no encoder motion while driven (safe stop),49,true,34.388,283.577,false,120.0,1070.0
+team_rv_B_square180_cw,false,false,false,3.00,167.402455,167.204905,553.000000,motor stall: no encoder motion while driven (safe stop),60,true,69.978,1732.170,false,1690.0,270.0
+team_rv_start_heading_100,false,false,false,1.05,200.517481,200.466788,200.000511,motor stall: no encoder motion while driven (safe stop),21,true,16.743,29.135,false,1000.0,940.0
+team_rv_start_heading_60,false,false,false,1.05,198.162491,198.393716,197.999932,motor stall: no encoder motion while driven (safe stop),21,true,18.644,98.847,false,1000.0,940.0
+team_rv_corner45,false,false,false,2.35,153.647744,153.791772,153.999984,motor stall: no encoder motion while driven (safe stop),47,true,10.913,69.872,false,120.0,1120.0
+team_rv_corner135,false,false,false,3.00,149.977867,149.922487,145.999978,motor stall: no encoder motion while driven (safe stop),60,true,6.846,19.958,false,1320.0,1180.0
+team_rv_last_corner90_short,false,false,false,3.20,33.959799,34.060352,45.000000,motor stall: no encoder motion while driven (safe stop),64,true,5.964,27.021,false,270.0,1540.0
+team_rv_S,false,false,false,1.85,241.992844,242.182945,307.692367,motor stall: no encoder motion while driven (safe stop),37,true,9.219,29.015,false,120.0,1120.0
+team_rv_crossing,false,false,false,3.20,81.105733,81.164046,486.000000,motor stall: no encoder motion while driven (safe stop),64,true,4.627,15.971,false,1320.0,1650.0
+team_rv_hairpin,false,false,false,2.65,190.359778,190.283109,254.000000,motor stall: no encoder motion while driven (safe stop),53,true,4.243,36.509,false,120.0,1120.0
+team_rv_reverse_line,true,true,true,7.40,4.405747,4.632311,2.000000,Reached endpoint,148,true,3.374,19.417,false,3610.0,2940.0
+team_rv_reverse_corner,true,true,true,10.60,3.906690,4.427608,2.000000,Reached endpoint,212,true,3.152,70.995,false,4770.0,4440.0

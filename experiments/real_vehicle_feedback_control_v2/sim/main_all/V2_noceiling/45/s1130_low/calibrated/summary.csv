@@ -1,0 +1,25 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+straight,false,false,false,3.15,41.197908,41.355337,41.000000,motor stall: no encoder motion while driven (safe stop),63,true,178.534,6118.406,false,1170.0,770.0
+right_angle,false,false,false,2.80,174.564521,174.752073,175.000000,motor stall: no encoder motion while driven (safe stop),56,true,51.128,666.191,false,1220.0,780.0
+closed_square,false,false,false,2.80,208.425560,208.035043,515.000000,motor stall: no encoder motion while driven (safe stop),56,true,49.925,488.956,false,1220.0,780.0
+s_curve,false,false,false,4.45,152.284335,152.773533,192.405009,motor stall: no encoder motion while driven (safe stop),89,true,79.972,2269.056,false,2010.0,1800.0
+crossing,false,false,false,1.05,300.000000,300.000000,807.881433,motor stall: no encoder motion while driven (safe stop),21,true,8.124,32.381,false,1000.0,1000.0
+reverse,false,false,false,1.05,300.000000,300.000000,300.000000,motor stall: no encoder motion while driven (safe stop),21,true,39.829,620.755,false,1000.0,1000.0
+rotate_start,false,false,false,1.05,300.000000,300.000000,300.000000,motor stall: no encoder motion while driven (safe stop),21,true,6.432,27.192,false,1000.0,1000.0
+duplicates,false,false,false,2.50,138.164667,138.423274,138.000000,motor stall: no encoder motion while driven (safe stop),50,true,8.652,35.027,false,1420.0,780.0
+cw_90,false,false,false,2.60,199.076238,199.043753,214.000000,motor stall: no encoder motion while driven (safe stop),52,true,17.337,479.818,false,1170.0,920.0
+cw_75,false,false,false,2.60,202.265106,202.302619,213.000000,motor stall: no encoder motion while driven (safe stop),52,true,8.363,31.159,false,1170.0,920.0
+ccw_75,false,false,false,2.80,191.868685,192.134157,192.000000,motor stall: no encoder motion while driven (safe stop),56,true,44.275,2039.152,false,1220.0,780.0
+small_plus_5,false,false,false,4.75,31.578350,31.719099,32.000001,motor stall: no encoder motion while driven (safe stop),95,true,33.052,642.005,false,1170.0,770.0
+small_minus_5,true,true,true,4.15,2.741486,3.205965,3.000001,Reached endpoint,83,true,18.082,610.796,false,120.0,20.0
+zigzag_turns,false,false,false,2.45,287.178237,287.577584,438.999992,motor stall: no encoder motion while driven (safe stop),49,true,10.166,201.561,false,1220.0,780.0
+turn_then_straight,false,false,false,2.65,290.795560,291.232034,415.000000,motor stall: no encoder motion while driven (safe stop),53,true,7.798,89.048,false,1220.0,780.0
+near_goal_offset,false,false,false,4.25,26.156203,26.352017,26.066648,motor stall: no encoder motion while driven (safe stop),85,true,6.369,114.176,false,1170.0,770.0
+rotate_start_90,false,false,false,1.05,250.000000,250.000000,250.000000,motor stall: no encoder motion while driven (safe stop),21,true,7.108,30.467,false,1000.0,1000.0
+team_square,false,false,false,2.80,208.425560,208.035043,515.000000,motor stall: no encoder motion while driven (safe stop),56,true,3.064,19.456,false,1220.0,780.0
+team_s_curve,false,false,false,2.30,256.653717,256.739528,367.332293,motor stall: no encoder motion while driven (safe stop),46,true,3.240,12.574,false,1570.0,1140.0
+team_crossing,false,false,false,3.40,166.362803,166.344617,495.378500,motor stall: no encoder motion while driven (safe stop),68,true,7.589,149.864,false,1820.0,930.0
+team_straight,false,false,false,3.25,34.572733,34.699643,34.698281,motor stall: no encoder motion while driven (safe stop),65,true,178.099,11364.148,false,1170.0,770.0
+team_reverse,false,false,false,1.05,300.000000,300.000000,300.210315,motor stall: no encoder motion while driven (safe stop),21,true,3.148,17.152,false,1000.0,1000.0
+team_rotate_start,false,false,false,1.05,175.000000,175.000000,175.000000,motor stall: no encoder motion while driven (safe stop),21,true,2.793,10.670,false,1000.0,1000.0
+team_left_angle,false,false,false,2.80,117.839823,118.001333,117.835095,motor stall: no encoder motion while driven (safe stop),56,true,58.234,2505.344,false,1270.0,780.0

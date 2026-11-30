@@ -128,6 +128,39 @@ inline constexpr Limits REVERSE_LIMITS{{26, 22}, {27, 25}, 2, 10, 3};
 #ifndef TREE2_DZ_WHEEL_ABORT_DECISIONS
 #define TREE2_DZ_WHEEL_ABORT_DECISIONS 20
 #endif
+// ---------------------------------------------------------------------------------
+// Real-vehicle feedback round (experiments/real_vehicle_feedback_control_v2), from the
+// 2026-11-30 ground runs on firmware 04a9f5a4a / stampc3_pwm45:
+//  * Moving evidence: a wheel counts as turning in a direction only with >= movingCounts
+//    encoder counts in one decision. In the ROTATE stall a single count of jitter (-1 on
+//    the right wheel) cleared that wheel's boost and let the synchronised-spin rule cap it
+//    from -39 to -25 while it was not turning. At the 22/25 sustain floors a turning wheel
+//    gives about 9 counts per decision, so 2 counts cannot hide real motion.
+//  * Pivot fallback: a one-wheel pivot whose outer wheel stays still for
+//    pivotFallbackDecisions decisions is replaced, for pivotFallbackHold decisions, by the
+//    two-wheel LIFT arc (both wheels at their minimums, Tree 2 difference kept). On the
+//    ground the pivot outer wheel did not move at 27-41 PWM, while two-wheel forward
+//    motion at 26-29 PWM did, moments earlier on the same run.
+//  * Compensation ceiling: dead-zone compensation never raises a wheel above
+//    max(|nominal Tree 2 command|, compCeiling). Default 45 = the nominal forward PWM of
+//    stampc3_pwm45 and the highest PWM in the ground calibration logs; it is NOT a
+//    calibrated break-away value. The hardware command range (PWM_LIMIT 100) is unchanged.
+//  * infeasible: consecutive FORWARD/REVERSE decisions in which the requested curvature
+//    was not executable by a two-wheel arc (PIVOT, or its fallback). Reported to the
+//    Tree 1 supervisor (Tree1PathController::setMotionReport).
+// ---------------------------------------------------------------------------------
+#ifndef TREE2_DZ_MOVING_COUNTS
+#define TREE2_DZ_MOVING_COUNTS 2
+#endif
+#ifndef TREE2_DZ_PIVOT_FALLBACK_DECISIONS
+#define TREE2_DZ_PIVOT_FALLBACK_DECISIONS 2
+#endif
+#ifndef TREE2_DZ_PIVOT_FALLBACK_HOLD
+#define TREE2_DZ_PIVOT_FALLBACK_HOLD 10
+#endif
+#ifndef TREE2_DZ_COMP_CEILING
+#define TREE2_DZ_COMP_CEILING 45
+#endif
 
 struct Compensation {
     bool enabled;
@@ -138,12 +171,17 @@ struct Compensation {
     bool syncSpin;
     std::uint16_t abortDecisions;
     std::uint8_t wheelAbortDecisions;
+    std::uint8_t movingCounts;            // counts per decision that prove motion (1 = previous round)
+    std::uint8_t pivotFallbackDecisions;  // 0 disables the pivot fallback
+    std::uint8_t pivotFallbackHold;
+    std::int16_t compCeiling;             // 0 disables the compensation ceiling
 };
-inline constexpr Compensation NO_COMPENSATION{false, 0, 0, 0, 0, 0, 0, false, 0, 0};
+inline constexpr Compensation NO_COMPENSATION{false, 0, 0, 0, 0, 0, 0, false, 0, 0, 1, 0, 0, 0};
 inline constexpr Compensation DEPLOYED_COMPENSATION{
     TREE2_DZ_COMPENSATION != 0, TREE2_DZ_STALL_CYCLES, TREE2_DZ_STALL_STEP, TREE2_DZ_STALL_BOOST_MAX,
     TREE2_DZ_LEARN_STEP, TREE2_DZ_LEARN_MAX, TREE2_DZ_LEARN_DECAY, TREE2_DZ_SYNC_SPIN != 0,
-    TREE2_DZ_ABORT_DECISIONS, TREE2_DZ_WHEEL_ABORT_DECISIONS};
+    TREE2_DZ_ABORT_DECISIONS, TREE2_DZ_WHEEL_ABORT_DECISIONS, TREE2_DZ_MOVING_COUNTS,
+    TREE2_DZ_PIVOT_FALLBACK_DECISIONS, TREE2_DZ_PIVOT_FALLBACK_HOLD, TREE2_DZ_COMP_CEILING};
 
 enum class Status : std::uint8_t {
     NotApplied = 0,  // STOP, or the layer is disabled for this branch
@@ -151,7 +189,8 @@ enum class Status : std::uint8_t {
     Lifted = 2,      // base raised to base_min, difference kept
     Pivot = 3,       // curvature unreachable with both wheels moving along: inner wheel stopped
     Idle = 4,        // the policy asked for (0,0): never create motion
-    Spin = 5         // in-place rotation, both wheels opposite and above their minimum
+    Spin = 5,        // in-place rotation, both wheels opposite and above their minimum
+    LiftFallback = 6 // pivot outer wheel did not move: two-wheel LIFT arc instead
 };
 
 inline const char* statusName(Status s) {
@@ -161,6 +200,7 @@ inline const char* statusName(Status s) {
         case Status::Pivot: return "PIVOT_INFEASIBLE_CURVATURE";
         case Status::Idle: return "IDLE_ZERO_REQUEST";
         case Status::Spin: return "SPIN_IN_PLACE";
+        case Status::LiftFallback: return "LIFT_PIVOT_FALLBACK";
         default: return "NOT_APPLIED";
     }
 }
@@ -181,7 +221,12 @@ struct MotionState {
     std::uint16_t smooth[2][2] = {{0, 0}, {0, 0}};
     bool wasMoving[2][2] = {{false, false}, {false, false}};
     std::uint16_t noMotion = 0;
+    std::uint8_t pivotStall = 0;    // pivot decisions whose outer wheel did not move
+    std::uint8_t pivotHold = 0;     // remaining pivot-fallback decisions
+    std::int8_t lastPivotOuter = -1; // outer wheel of the previous decision's pivot (-1: none)
+    std::uint16_t infeasible = 0;   // consecutive curvature-infeasible travel decisions
     void reset() {
+        pivotStall = 0; pivotHold = 0; lastPivotOuter = -1; infeasible = 0;
         stalled[0] = stalled[1] = 0; boost[0] = boost[1] = 0;
         for (int i = 0; i < 2; ++i)
             for (int d = 0; d < 2; ++d) { learned[i][d] = 0; smooth[i][d] = 0; wasMoving[i][d] = false; }
@@ -218,6 +263,7 @@ inline std::int16_t wheelMinimum(int i, int sign, std::int16_t previous, const F
     const WheelLimit wheel = i == 0 ? lim.left : lim.right;
     const int d = &lim == &REVERSE_LIMITS ? 1 : 0;   // physical direction set of these limits
     const bool dz = comp.enabled && state;
+    const int movingMin = dz && comp.movingCounts > 1 ? comp.movingCounts : 1;
     const std::int16_t learned = dz ? state->learned[i][d] : 0;
     const std::int16_t sustain = static_cast<std::int16_t>(wheel.sustain + learned);
     std::int16_t start = wheel.start > wheel.sustain ? wheel.start : wheel.sustain;
@@ -228,7 +274,7 @@ inline std::int16_t wheelMinimum(int i, int sign, std::int16_t previous, const F
     const std::int16_t boostMax = dz ? comp.stallBoostMax : lim.stallBoostMax;
     if (feedback && feedback->valid) {
         const std::int32_t delta = sign * (i == 0 ? feedback->left : feedback->right);
-        moving = delta >= 1;  // motion in this direction only; coasting the other way must restart
+        moving = delta >= movingMin;  // motion in this direction only; coasting the other way must restart
         if (state) {
             if (moving) {
                 state->stalled[i] = 0;
@@ -291,6 +337,17 @@ inline void trackNoMotion(std::int16_t previousLeft, std::int16_t previousRight,
 inline void escalateWheelStall(const MotionState* state, const Compensation& comp, Result& r) {
     if (comp.enabled && state && state->noMotion == 65535) r.abort = true;
 }
+// Compensation ceiling: a wheel raised above its nominal Tree 2 command never exceeds
+// max(|nominal|, compCeiling). Returns true if it acted. Applied only with a motion state
+// (the firmware path); stateless calls (parity tests) are unchanged.
+inline bool applyCeiling(std::int16_t& out, std::int16_t nominal, const Compensation& comp) {
+    if (!comp.enabled || comp.compCeiling <= 0) return false;
+    const int a = out < 0 ? -out : out, n = nominal < 0 ? -nominal : nominal;
+    if (a <= n || a <= comp.compCeiling) return false;
+    const int lim = n > comp.compCeiling ? n : comp.compCeiling;
+    out = static_cast<std::int16_t>(out < 0 ? -lim : lim);
+    return true;
+}
 
 // Opposite-sign wheel commands (in-place rotation): each wheel keeps its sign and
 // is raised to max(|request|, its minimum for that direction).
@@ -302,6 +359,7 @@ inline Result allocateRotation(std::int16_t left0, std::int16_t right0,
     Result r;
     r.left = left0; r.right = right0;
     trackNoMotion(previousLeft, previousRight, feedback, state, comp, r);
+    if (state && comp.enabled) { state->infeasible = 0; state->pivotStall = 0; state->pivotHold = 0; state->lastPivotOuter = -1; }
     if (left0 == 0 && right0 == 0) { r.status = Status::Idle; return r; }
     const int sl = left0 > 0 ? 1 : -1, sr = right0 > 0 ? 1 : -1;
     bool ml = false, mr = false;
@@ -334,6 +392,7 @@ inline Result allocateRotation(std::int16_t left0, std::int16_t right0,
     const int al = capLeft ? r.minLeft : (sl * left0 > r.minLeft ? sl * left0 : r.minLeft);
     const int ar = capRight ? r.minRight : (sr * right0 > r.minRight ? sr * right0 : r.minRight);
     r.left = roundPwm(sl * al, pwmLimit); r.right = roundPwm(sr * ar, pwmLimit);
+    if (state) { applyCeiling(r.left, left0, comp); applyCeiling(r.right, right0, comp); }
     r.status = Status::Spin;
     return r;
 }
@@ -385,8 +444,29 @@ inline Result allocateAlong(double base, double difference,
     r.minLeft = minimum[0]; r.minRight = minimum[1];
     r.boostLeft = state ? state->boost[0] : 0; r.boostRight = state ? state->boost[1] : 0;
     r.left = left0; r.right = right0;
-    if (left0 == 0 && right0 == 0) { r.status = Status::Idle; return r; }
-    if (left0 >= minimum[0] && right0 >= minimum[1]) { r.status = Status::Unchanged; return r; }
+    const bool track = state && comp.enabled;
+    if (track && comp.pivotFallbackDecisions > 0) {
+        // Did the previous decision's pivot move its outer wheel?
+        const int o = state->lastPivotOuter;
+        if (o >= 0 && feedback && feedback->valid && previous[o] >= 1 && !moving[o]) {
+            if (state->pivotStall < 255) ++state->pivotStall;
+        } else if (o >= 0) {
+            state->pivotStall = 0;
+        }
+    }
+    // Bookkeeping shared by every exit: curvature-infeasible counter and pivot memory.
+    auto finish = [&](Status status, int pivotOuter) {
+        r.status = status;
+        if (track) {
+            const bool infeasible = status == Status::Pivot || status == Status::LiftFallback;
+            state->infeasible = infeasible ? static_cast<std::uint16_t>(state->infeasible < 65535 ? state->infeasible + 1 : 65535) : 0;
+            state->lastPivotOuter = static_cast<std::int8_t>(pivotOuter);
+            if (status != Status::Pivot && status != Status::LiftFallback) { state->pivotStall = 0; state->pivotHold = 0; }
+        }
+        return r;
+    };
+    if (left0 == 0 && right0 == 0) return finish(Status::Idle, -1);
+    if (left0 >= minimum[0] && right0 >= minimum[1]) return finish(Status::Unchanged, -1);
 
     const double creep = minimum[0] > minimum[1] ? minimum[0] : minimum[1];
     r.baseMin = std::fmax(minimum[0] + difference / 2.0, minimum[1] - difference / 2.0);
@@ -396,24 +476,40 @@ inline Result allocateAlong(double base, double difference,
     const bool liftWithinCap = r.baseMin <= r.baseCap + 1e-9;
     const bool liftCloser = r.curvatureRequested <= 1.0 &&
         r.curvatureRequested * r.curvatureRequested <= r.curvatureLift + 1e-12;
-    if (liftWithinCap && (liftCloser || magnitude < 0.5)) {
+    auto lift = [&]() {
         std::int16_t left = roundPwm(r.baseMin - difference / 2.0, pwmLimit);
         std::int16_t right = roundPwm(r.baseMin + difference / 2.0, pwmLimit);
         if (left < minimum[0]) left = minimum[0];
         if (right < minimum[1]) right = minimum[1];
-        r.left = left; r.right = right; r.status = Status::Lifted;
-        return r;
+        if (track) { applyCeiling(left, left0, comp); applyCeiling(right, right0, comp); }
+        r.left = left; r.right = right;
+    };
+    if (liftWithinCap && (liftCloser || magnitude < 0.5)) {
+        lift();
+        return finish(Status::Lifted, -1);
     }
     // Curvature not reachable with both wheels moving along inside the speed cap.
+    if (track && comp.pivotFallbackDecisions > 0 &&
+        (state->pivotHold > 0 || state->pivotStall >= comp.pivotFallbackDecisions)) {
+        // The pivot outer wheel did not move on the ground: two-wheel arc instead.
+        if (state->pivotHold == 0) { state->pivotHold = comp.pivotFallbackHold; state->pivotStall = 0; }
+        --state->pivotHold;
+        lift();
+        return finish(Status::LiftFallback, -1);
+    }
+    int outerWheel;
     if (difference > 0) {
         const std::int16_t outer = roundPwm(difference, pwmLimit);
         r.left = 0; r.right = outer > minimum[1] ? outer : minimum[1];
+        if (track) applyCeiling(r.right, right0, comp);
+        outerWheel = 1;
     } else {
         const std::int16_t outer = roundPwm(-difference, pwmLimit);
         r.right = 0; r.left = outer > minimum[0] ? outer : minimum[0];
+        if (track) applyCeiling(r.left, left0, comp);
+        outerWheel = 0;
     }
-    r.status = Status::Pivot;
-    return r;
+    return finish(Status::Pivot, outerWheel);
 }
 
 // FORWARD request (base >= 0).

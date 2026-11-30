@@ -1,0 +1,3 @@
+host_ms,line,mode,route_ready,action,progress,points,error
+338024,3,WAITING,0,STOP,0,721,none
+338040,5,WAITING,0,STOP,0,721,none

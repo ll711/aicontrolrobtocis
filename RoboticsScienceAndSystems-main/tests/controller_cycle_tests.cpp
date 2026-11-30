@@ -378,6 +378,42 @@ void remoteUploadStartStopAndReset() {
     require(telemetryCount(f.server) == 2, "command/status records preserve CSV telemetry cadence");
 }
 
+// Real-vehicle feedback round: CFG after START, DBX after DBG, unchanged 36-field DBG,
+// every line inside the firmware's 384-byte printf buffer.
+void diagnosticLines() {
+    Fixture f;
+    f.controller.odometry.reset(100, 0, 0);
+    f.robot.left_count = f.robot.right_count = 16000;
+    f.wire(uploaded_route, 5);
+    f.wire("START\n", 6);
+    f.cycle(10);
+    for (unsigned long t = 60; t <= 400; t += 50) f.cycle(t);
+    std::size_t dbg = 0, dbx = 0, cfg = 0, longest = 0;
+    bool dbx_follows_dbg = true;
+    for (std::size_t i = 0; i < f.server.records.size(); ++i) {
+        const std::string& r = f.server.records[i];
+        longest = std::max(longest, r.size());
+        if (r.rfind("CFG,fw=", 0) == 0) {
+            ++cfg;
+            require(i > 0 && f.server.records[i - 1].rfind("ACK START", 0) == 0, "CFG directly follows ACK START");
+        }
+        if (r.rfind("DBG,", 0) == 0) {
+            ++dbg;
+            require(std::count(r.begin(), r.end(), ',') == 35, "DBG keeps its 35 fields (36 tokens with the prefix)");
+            dbx_follows_dbg = dbx_follows_dbg && i + 1 < f.server.records.size() &&
+                              f.server.records[i + 1].rfind("DBX,", 0) == 0;
+        }
+        if (r.rfind("DBX,", 0) == 0) {
+            ++dbx;
+            require(std::count(r.begin(), r.end(), ',') == 24, "DBX has 24 fields (25 tokens with the prefix)");
+        }
+    }
+    require(cfg == 1, "one CFG line per START");
+    require(dbg > 0 && dbg == dbx && dbx_follows_dbg, "one DBX line after every DBG line");
+    require(longest < 384, "all records fit the 384-byte firmware printf buffer");
+    require(telemetryCount(f.server) > 0, "telemetry unchanged");
+}
+
 void remoteOwnershipAndReconnect() {
     Fixture f;
     f.start();
@@ -722,6 +758,9 @@ int main() {
     motorAngleAndSaturationRegressions();
     remoteSendFailures();
     tree2ZeroErrorAndMirrorRegressions();
+#if TREE2_DEBUG_TELEMETRY && TREE2_DEBUG_EXTENDED
+    diagnosticLines();
+#endif
 #if !defined(TREE1_KEEP_ROUTE_DIRECTION) || TREE1_KEEP_ROUTE_DIRECTION
     routeTravelDirectionRegression();
     approachingEndpointRegression();

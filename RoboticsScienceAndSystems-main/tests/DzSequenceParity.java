@@ -19,7 +19,8 @@ public class DzSequenceParity {
         else { double b=-rnd(350)/10.0, d=(rnd(801)-400)/10.0, cap=rnd(350)/10.0; r=MotorFeasibility.allocateReverse(b,d,pl,pr,cap,fb,st,100,true); }
         sb.append(run).append(' ').append(k).append(' ').append(r.left).append(' ').append(r.right).append(' ').append(r.status).append(' ')
           .append(r.boostLeft).append(' ').append(r.boostRight).append(' ').append(r.learnedLeft).append(' ').append(r.learnedRight).append(' ')
-          .append(r.synced?1:0).append(' ').append(r.abort?1:0).append('\n');
+          .append(r.synced?1:0).append(' ').append(r.abort?1:0).append(' ')
+          .append(st.infeasible).append(' ').append(st.pivotStall).append(' ').append(st.pivotHold).append('\n');
         if(r.abort || rnd(40)==0){ st.reset(); pl=pr=0; continue; }
         pl=r.left; pr=r.right;
       }

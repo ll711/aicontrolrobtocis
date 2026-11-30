@@ -41,6 +41,11 @@ void Tree1PathController::reset() {
     rotate_decisions_ = 0;
     have_latch_ = false;
     final_decisions_ = 0;
+    infeasible_report_ = 0;
+    slow_decisions_ = 0;
+    feas_rotation_ = false;
+    feas_hold_ = 0;
+    feas_cooldown_ = 0;
     error_ = ready() ? "" : "no path loaded";
 }
 
@@ -355,19 +360,38 @@ bool Tree1PathController::stepImpl(Pose pose, bool have_time, unsigned long now_
         supervise = false;
         final_timeout = true;
     }
+    // Tree 2 feasibility feedback: slow-decision counter and cooldown.
+    const bool feas_on = continuous && feedback_.feas_decisions > 0 && feedback_.hysteresis;
+    if (feas_on) {
+        if (rate_valid && speed < feedback_.feas_speed_mps) { if (slow_decisions_ < 65535) ++slow_decisions_; }
+        else slow_decisions_ = 0;
+        if (feas_cooldown_ > 0) --feas_cooldown_;
+    }
     if (!supervise) {
         rotating_ = false;
         rotate_decisions_ = 0;
+        feas_rotation_ = false;
+        feas_hold_ = 0;
     } else {
         const bool travel_mode = mode == tree1_model::Action::FORWARD || mode == tree1_model::Action::REVERSE;
         bool rotate = mode == tree1_model::Action::ROTATE;
         if (gate > 0 && travel_mode && std::abs(delta) > gate) {
             rotate = true;
             supervisor = Supervisor::Gate;
+        } else if (feas_on && travel_mode && !rotating_ && feas_cooldown_ == 0 &&
+                   infeasible_report_ >= feedback_.feas_decisions &&
+                   slow_decisions_ >= feedback_.feas_slow_decisions && std::abs(delta) > exit_band) {
+            // Tree 2 cannot execute the requested curvature and the robot is not moving.
+            rotate = true;
+            supervisor = Supervisor::Feasibility;
+            feas_rotation_ = true;
+            feas_hold_ = feedback_.feas_min_hold;
         }
         if (feedback_.hysteresis) {
             if (rotate) rotating_ = true;
             if (rotating_) {
+                const bool holding = feas_rotation_ && feas_hold_ > 0;
+                if (holding) --feas_hold_;
                 const bool rate_ok = !rate_valid || feedback_.exit_rate_deg_s <= 0 ||
                     std::abs(rate_cw) <= feedback_.exit_rate_deg_s * kPi / 180.0;
                 // Nearly stopped inside the residual band: the remaining error is left to the
@@ -375,11 +399,13 @@ bool Tree1PathController::stepImpl(Pose pose, bool have_time, unsigned long now_
                 const bool residual = feedback_.settle_residual_deg > 0 && feedback_.exit_rate_deg_s > 0 &&
                     rate_valid && std::abs(rate_cw) <= feedback_.exit_rate_deg_s * kPi / 180.0 &&
                     std::abs(delta) <= feedback_.settle_residual_deg * kPi / 180.0;
-                if (mode != tree1_model::Action::ROTATE && (std::abs(predicted) <= exit_band || residual) && rate_ok) {
+                if (mode != tree1_model::Action::ROTATE &&
+                    (std::abs(predicted) <= exit_band || (residual && !holding)) && rate_ok) {
                     rotating_ = false;
                     rotate_decisions_ = 0;
                     rotate = false;
                     supervisor = Supervisor::Settled;
+                    if (feas_rotation_) { feas_rotation_ = false; feas_hold_ = 0; feas_cooldown_ = feedback_.feas_cooldown; }
                 } else if (feedback_.max_rotate_decisions > 0 &&
                            ++rotate_decisions_ > feedback_.max_rotate_decisions) {
                     // Safety release: hand control back to the tree's own choice.
@@ -387,6 +413,7 @@ bool Tree1PathController::stepImpl(Pose pose, bool have_time, unsigned long now_
                     rotate_decisions_ = 0;
                     rotate = mode == tree1_model::Action::ROTATE;
                     supervisor = Supervisor::Released;
+                    if (feas_rotation_) { feas_rotation_ = false; feas_hold_ = 0; feas_cooldown_ = feedback_.feas_cooldown; }
                 } else {
                     rotate = true;
                     if (supervisor == Supervisor::None) supervisor = Supervisor::Hold;
@@ -451,6 +478,9 @@ bool Tree1PathController::stepImpl(Pose pose, bool have_time, unsigned long now_
     output.predicted_delta = predicted;
     output.lookahead_m = preview;
     output.supervisor = supervisor;
+    output.speed_mps = speed;
+    output.feasibility_rotation = feas_rotation_;
+    output.feasibility_cooldown = feas_cooldown_;
     output.mode = mode;
     output.signal = tree1_model::signal(mode);
     output.delta_theta = delta;

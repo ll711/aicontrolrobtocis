@@ -1,0 +1,25 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+straight,false,false,false,300.00,41.197908,41.355337,41.000000,timeout,6000,true,10.040,9050.307,false,298030.0,370.0
+right_angle,false,false,false,300.00,181.986227,182.031763,194.000000,timeout,6000,true,4.343,2291.148,false,120.0,298480.0
+closed_square,false,false,false,300.00,185.801929,185.715016,534.000000,timeout,6000,true,7.150,3034.787,false,120.0,298480.0
+s_curve,false,false,false,300.00,255.580669,255.656602,328.124740,timeout,6000,true,2.647,1691.653,false,299280.0,20.0
+crossing,false,false,false,300.00,300.000000,300.000000,807.881433,timeout,6000,true,8.180,3074.862,false,299960.0,299960.0
+reverse,false,false,false,300.00,300.000000,300.000000,300.000000,timeout,6000,true,3.549,1376.667,false,299960.0,299960.0
+rotate_start,false,false,false,300.00,300.000000,300.000000,300.000000,timeout,6000,true,2.498,2474.044,false,299960.0,299960.0
+duplicates,false,false,false,300.00,152.238987,152.302419,168.000000,timeout,6000,true,3.371,2038.630,false,620.0,298890.0
+cw_90,false,false,false,300.00,199.076238,199.043753,214.000000,timeout,6000,true,3.861,1678.047,false,298580.0,20.0
+cw_75,false,false,false,300.00,202.265106,202.302619,213.000000,timeout,6000,true,4.677,2099.165,false,298580.0,20.0
+ccw_75,false,false,false,300.00,204.871781,204.962801,213.000000,timeout,6000,true,3.937,3285.942,false,120.0,298480.0
+small_plus_5,false,false,false,300.00,31.578350,31.719099,32.000001,timeout,6000,true,2.647,1590.882,false,296430.0,370.0
+small_minus_5,true,true,true,4.15,2.741486,3.205965,3.000001,Reached endpoint,83,true,2.029,8.506,false,120.0,20.0
+zigzag_turns,false,false,false,300.00,309.619050,309.735669,459.999992,timeout,6000,true,2.475,1882.735,false,120.0,298830.0
+turn_then_straight,false,false,false,300.00,313.104276,313.334689,435.000000,timeout,6000,true,2.587,1679.200,false,120.0,298630.0
+near_goal_offset,false,false,false,300.00,26.156203,26.352017,26.066648,timeout,6000,true,1.879,509.866,false,296930.0,370.0
+rotate_start_90,false,false,false,300.00,250.000000,250.000000,250.000000,timeout,6000,true,1.294,82.527,false,299960.0,299960.0
+team_square,false,false,false,300.00,185.801929,185.715016,534.000000,timeout,6000,true,1.452,47.330,false,120.0,298480.0
+team_s_curve,false,false,false,300.00,255.151611,255.235370,366.332293,timeout,6000,true,1.353,1010.994,false,299430.0,20.0
+team_crossing,false,false,false,300.00,300.000000,300.000000,701.657395,timeout,6000,true,0.940,31.800,false,0.0,299960.0
+team_straight,false,false,false,300.00,34.572733,34.699643,34.698281,timeout,6000,true,0.721,192.990,false,297930.0,370.0
+team_reverse,false,false,false,300.00,300.000000,300.000000,300.210315,timeout,6000,true,0.650,56.036,false,299960.0,299960.0
+team_rotate_start,false,false,false,300.00,175.000000,175.000000,175.000000,timeout,6000,true,0.522,35.958,false,299960.0,299960.0
+team_left_angle,false,false,false,300.00,127.147624,127.185609,139.714824,timeout,6000,true,0.684,30.358,false,170.0,298500.0

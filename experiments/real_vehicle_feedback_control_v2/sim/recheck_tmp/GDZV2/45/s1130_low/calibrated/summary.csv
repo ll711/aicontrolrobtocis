@@ -1,0 +1,25 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+straight,false,false,false,3.15,27.586792,27.665602,28.000000,motor stall: no encoder motion while driven (safe stop),63,true,233.698,8193.986,false,1170.0,460.0
+right_angle,false,false,false,2.80,174.564521,174.752073,175.000000,motor stall: no encoder motion while driven (safe stop),56,true,90.929,3624.122,false,1220.0,780.0
+closed_square,false,false,false,2.80,208.425560,208.035043,515.000000,motor stall: no encoder motion while driven (safe stop),56,true,80.625,3044.215,false,1220.0,780.0
+s_curve,false,false,false,2.25,260.561865,260.723679,332.124740,motor stall: no encoder motion while driven (safe stop),45,true,65.476,2044.642,false,1520.0,780.0
+crossing,false,false,false,1.05,300.000000,300.000000,807.881433,motor stall: no encoder motion while driven (safe stop),21,true,14.433,53.511,false,1000.0,1000.0
+reverse,true,true,true,3.60,3.981035,4.152937,4.000000,Reached endpoint,72,true,24.442,1068.513,false,670.0,310.0
+rotate_start,false,false,false,1.05,300.000000,300.000000,300.000000,motor stall: no encoder motion while driven (safe stop),21,true,4.558,28.104,false,1000.0,1000.0
+duplicates,false,false,false,2.50,139.133597,139.406393,139.000000,motor stall: no encoder motion while driven (safe stop),50,true,46.913,2016.518,false,1420.0,780.0
+cw_90,false,false,false,2.60,199.100282,199.063083,211.000000,motor stall: no encoder motion while driven (safe stop),52,true,11.125,35.136,false,1170.0,840.0
+cw_75,false,false,false,2.60,201.531972,201.563853,210.000000,motor stall: no encoder motion while driven (safe stop),52,true,78.314,3538.691,false,1170.0,840.0
+ccw_75,false,false,false,2.80,191.868685,192.134157,192.000000,motor stall: no encoder motion while driven (safe stop),56,true,95.220,4676.575,false,1220.0,780.0
+small_plus_5,false,false,false,4.75,19.558230,19.633803,20.000001,motor stall: no encoder motion while driven (safe stop),95,true,16.261,408.513,false,1170.0,510.0
+small_minus_5,true,true,true,4.15,2.741486,3.205965,3.000001,Reached endpoint,83,true,69.040,5066.543,false,120.0,20.0
+zigzag_turns,false,false,false,2.45,287.178237,287.577584,438.999992,motor stall: no encoder motion while driven (safe stop),49,true,8.612,60.755,false,1220.0,780.0
+turn_then_straight,false,false,false,2.65,290.795560,291.232034,415.000000,motor stall: no encoder motion while driven (safe stop),53,true,161.366,8051.546,false,1220.0,780.0
+near_goal_offset,false,false,false,4.25,15.701513,15.858870,16.066648,motor stall: no encoder motion while driven (safe stop),85,true,45.843,3293.537,false,1170.0,560.0
+rotate_start_90,false,false,false,1.05,250.000000,250.000000,250.000000,motor stall: no encoder motion while driven (safe stop),21,true,7.955,29.646,false,1000.0,1000.0
+team_square,false,false,false,2.80,208.425560,208.035043,515.000000,motor stall: no encoder motion while driven (safe stop),56,true,5.572,29.836,false,1220.0,780.0
+team_s_curve,false,false,false,2.15,261.476778,261.637086,372.332293,motor stall: no encoder motion while driven (safe stop),43,true,8.228,253.240,false,1620.0,810.0
+team_crossing,false,false,false,2.00,250.176953,250.249846,637.657395,motor stall: no encoder motion while driven (safe stop),40,true,2.676,18.465,false,1670.0,790.0
+team_straight,false,false,false,3.25,22.515660,22.725782,22.698281,motor stall: no encoder motion while driven (safe stop),65,true,3.346,17.253,false,1170.0,510.0
+team_reverse,true,true,true,3.60,3.889604,4.092442,4.210315,Reached endpoint,72,true,2.640,18.825,false,670.0,310.0
+team_rotate_start,false,false,false,1.05,175.000000,175.000000,175.000000,motor stall: no encoder motion while driven (safe stop),21,true,2.485,12.434,false,1000.0,1000.0
+team_left_angle,false,false,false,2.80,119.103735,119.237093,118.835095,motor stall: no encoder motion while driven (safe stop),56,true,3.952,14.868,false,1270.0,830.0

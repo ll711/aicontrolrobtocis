@@ -80,6 +80,32 @@
 #ifndef TREE1_FB_FINAL_MAX_DECISIONS
 #define TREE1_FB_FINAL_MAX_DECISIONS 200
 #endif
+// Tree 2 -> Tree 1 feasibility feedback (real-vehicle feedback round, 2026-11-30 logs).
+// On the ground a FORWARD corner with |heading error| 9-27 deg (below the 40 deg gate)
+// was answered by Tree 2 with a one-wheel pivot that never moved; Tree 1 kept FORWARD
+// until the motor-stall safe stop. With this feedback, Tree 1 switches FORWARD/REVERSE
+// to a supervised in-place rotation when ALL hold:
+//   * Tree 2 reported >= FEAS_DECISIONS consecutive curvature-infeasible decisions,
+//   * the encoder-odometry speed stayed < FEAS_SPEED_MPS for >= FEAS_SLOW_DECISIONS,
+//   * |heading error| > exit band, outside the final approach, no cooldown pending.
+// The rotation is held at least FEAS_MIN_HOLD decisions (no residual settle in that
+// time) and is followed by FEAS_COOLDOWN decisions in which it cannot re-trigger.
+// The 40 deg gate itself is unchanged. FEAS_DECISIONS 0 disables the feedback.
+#ifndef TREE1_FB_FEAS_DECISIONS
+#define TREE1_FB_FEAS_DECISIONS 6
+#endif
+#ifndef TREE1_FB_FEAS_SPEED_MPS
+#define TREE1_FB_FEAS_SPEED_MPS 0.010
+#endif
+#ifndef TREE1_FB_FEAS_SLOW_DECISIONS
+#define TREE1_FB_FEAS_SLOW_DECISIONS 4
+#endif
+#ifndef TREE1_FB_FEAS_MIN_HOLD
+#define TREE1_FB_FEAS_MIN_HOLD 4
+#endif
+#ifndef TREE1_FB_FEAS_COOLDOWN
+#define TREE1_FB_FEAS_COOLDOWN 20
+#endif
 
 namespace tree1_embedded {
 
@@ -105,6 +131,11 @@ struct HeadingFeedbackConfig {
     double end_min_scale = 1;          // Lowest endpoint approach demand.
     unsigned final_max_decisions = 0;  // Final-approach watchdog (0: off).
     double settle_residual_deg = 0;    // Rotation-end settle band when nearly stopped (0: off).
+    unsigned feas_decisions = 0;       // Tree 2 infeasible decisions that arm the switch (0: off).
+    double feas_speed_mps = 0;         // "Not moving" speed bound from encoder odometry.
+    unsigned feas_slow_decisions = 0;  // Consecutive slow decisions required.
+    unsigned feas_min_hold = 0;        // Minimum supervised rotation length.
+    unsigned feas_cooldown = 0;        // Decisions without re-trigger after the rotation.
     static HeadingFeedbackConfig off() { return HeadingFeedbackConfig{}; }
     static HeadingFeedbackConfig deployed() {
         HeadingFeedbackConfig c;
@@ -117,12 +148,16 @@ struct HeadingFeedbackConfig {
         c.end_zone_m = TREE1_FB_END_ZONE_M; c.end_min_scale = TREE1_FB_END_MIN_SCALE;
         c.final_max_decisions = TREE1_FB_FINAL_MAX_DECISIONS;
         c.settle_residual_deg = TREE1_FB_SETTLE_RESIDUAL_DEG;
+        c.feas_decisions = TREE1_FB_FEAS_DECISIONS; c.feas_speed_mps = TREE1_FB_FEAS_SPEED_MPS;
+        c.feas_slow_decisions = TREE1_FB_FEAS_SLOW_DECISIONS; c.feas_min_hold = TREE1_FB_FEAS_MIN_HOLD;
+        c.feas_cooldown = TREE1_FB_FEAS_COOLDOWN;
         return c;
     }
 };
 
 // Supervisor action recorded in Output::supervisor (telemetry/debug only).
-enum class Supervisor : std::uint8_t { None = 0, Gate = 1, Hold = 2, Settled = 3, Released = 4, Coast = 5, FinalTimeout = 6 };
+enum class Supervisor : std::uint8_t { None = 0, Gate = 1, Hold = 2, Settled = 3, Released = 4, Coast = 5, FinalTimeout = 6,
+                                       Feasibility = 7 };
 
 struct Point {
     double x = 0;
@@ -162,6 +197,9 @@ struct Output {
     double predicted_delta = 0;        // delta - heading_rate * tau (clockwise radians).
     double lookahead_m = 0;
     Supervisor supervisor = Supervisor::None;
+    double speed_mps = 0;              // encoder-odometry speed used by the feasibility feedback
+    bool feasibility_rotation = false; // current rotation was started by Tree 2 feasibility feedback
+    unsigned feasibility_cooldown = 0;
 };
 
 enum class ProgressMode {
@@ -194,6 +232,9 @@ public:
     bool step(Pose pose, Output& output);
     bool stepAt(Pose pose, unsigned long now_ms, Output& output);
     void setHeadingFeedback(const HeadingFeedbackConfig& config) { feedback_ = config; }
+    // Tree 2 feasibility report for the next decision: consecutive curvature-infeasible
+    // travel decisions (tree2_feasibility::MotionState::infeasible).
+    void setMotionReport(unsigned infeasible_decisions) { infeasible_report_ = infeasible_decisions; }
     const HeadingFeedbackConfig& headingFeedback() const { return feedback_; }
     bool ready() const { return count_ >= 2; }
     std::size_t sampleCount() const { return count_; }
@@ -222,6 +263,11 @@ private:
     std::size_t latched_target_ = 0;
     bool have_latch_ = false;
     unsigned final_decisions_ = 0;
+    unsigned infeasible_report_ = 0;
+    unsigned slow_decisions_ = 0;
+    bool feas_rotation_ = false;
+    unsigned feas_hold_ = 0;
+    unsigned feas_cooldown_ = 0;
     const char* error_ = "no path loaded";
 
     bool stepImpl(Pose pose, bool have_time, unsigned long now_ms, Output& output);

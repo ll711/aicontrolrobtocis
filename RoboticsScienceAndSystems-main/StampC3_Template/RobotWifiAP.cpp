@@ -129,7 +129,10 @@ bool RobotWifiAP_c::printf(const char* format, ...) {
     return false;
   }
 
-  char buffer[256];
+  // 384 bytes: the 36-field DBG line reaches 282 characters with long reason and
+  // status names and large numbers (worst case measured in the real-vehicle feedback
+  // round); with 256 bytes such a line returned false and dropped the remote session.
+  char buffer[384];
   va_list args;
   va_start(args, format);
   int len = vsnprintf(buffer, sizeof(buffer), format, args);

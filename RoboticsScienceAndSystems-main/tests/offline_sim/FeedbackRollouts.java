@@ -38,6 +38,12 @@ import java.util.*;
  *                                      start / sustain thresholds, breakaway time, random break-away tail,
  *                                      first-order speed lag (coast). Parameters dz.* (defaults = the
  *                                      real-data medians of experiments/tree2_deadzone_compensation).
+ *   dz.<wheel>.pivot.start/.sustain    LOAD-DEPENDENT thresholds (real-vehicle feedback round): used while
+ *   dz.<wheel>.spin.start/.sustain     the OTHER wheel is commanded 0 (one-wheel pivot) or the opposite
+ *                                      sign (spin in place). Defaults = the straight thresholds, so the
+ *                                      model is unchanged unless they are set. Interval values from the
+ *                                      2026-11-30 ground logs: experiments/real_vehicle_feedback_control_v2.
+ *   start.x_mm / start.y_mm            robot start position (default 0, 0) for reconstructed ground routes
  *   routes = bench | team | all        team vertices from -Dteam.routes=<csv>
  */
 public class FeedbackRollouts {
@@ -51,6 +57,8 @@ public class FeedbackRollouts {
    * (coast after a zero command). */
   static final class WheelDZ {
     final double startF, sustainF, startR, sustainR, tailProb, tailMax, breakMs, tauMs, revScale; final boolean left;
+    final double startP, sustainP, startS, sustainS;  // one-wheel pivot / spin-in-place (load-dependent)
+    double tail;
     boolean moving = false; int sign = 0; double held = 0, v = 0, thrF, thrR, stuckMs = 0; final Random rng;
     WheelDZ(String w, boolean left, Random rng) {
       this.left = left; this.rng = rng;
@@ -58,19 +66,40 @@ public class FeedbackRollouts {
       startR = prop("dz." + w + ".rev.start", startF); sustainR = prop("dz." + w + ".rev.sustain", sustainF);
       tailProb = prop("dz." + w + ".tailProb", left ? 0.07 : 0.15); tailMax = prop("dz.tailMax", 11);
       breakMs = prop("dz.breakawayMs", 30); tauMs = prop("dz.tauMs", 25); revScale = prop("dz.reverseScale", 1.0);
+      startP = prop("dz." + w + ".pivot.start", Double.NaN); sustainP = prop("dz." + w + ".pivot.sustain", Double.NaN);
+      startS = prop("dz." + w + ".spin.start", Double.NaN); sustainS = prop("dz." + w + ".spin.sustain", Double.NaN);
       newRest();
     }
     void newRest() {
       thrF = startF + (rng.nextDouble() < tailProb ? 1 + rng.nextDouble() * (tailMax - 1) : 0);
       thrR = startR + (rng.nextDouble() < tailProb ? 1 + rng.nextDouble() * (tailMax - 1) : 0);
+      tail = (thrF - startF);
       held = 0;
     }
+    /** Load case from the pair of commands: 0 straight/arc, 1 one-wheel pivot (other wheel at 0), 2 spin. */
+    static int loadCase(double pwm, double other) {
+      if (pwm == 0) return 0;
+      if (other == 0) return 1;
+      return (pwm > 0) != (other > 0) ? 2 : 0;
+    }
+    double startFor(int s, int lc) {
+      if (lc == 1 && !Double.isNaN(startP)) return startP + tail;
+      if (lc == 2 && !Double.isNaN(startS)) return startS + tail;
+      return s > 0 ? thrF : thrR;
+    }
+    double sustainFor(int s, int lc) {
+      if (lc == 1 && !Double.isNaN(sustainP)) return sustainP;
+      if (lc == 2 && !Double.isNaN(sustainS)) return sustainS;
+      return s > 0 ? sustainF : sustainR;
+    }
     /** @return wheel travel in mm during dt ms */
-    double step(double pwm, double dt) {
+    double step(double pwm, double dt) { return step(pwm, pwm, dt); }
+    double step(double pwm, double other, double dt) {
       int s = pwm > 0 ? 1 : pwm < 0 ? -1 : 0; double m = Math.abs(pwm);
-      if (moving && (s != sign || m < (sign > 0 ? sustainF : sustainR))) { moving = false; newRest(); }
+      int lc = loadCase(pwm, other);
+      if (moving && (s != sign || m < sustainFor(sign, lc))) { moving = false; newRest(); }
       if (!moving) {
-        if (s != 0 && m >= (s > 0 ? thrF : thrR)) { held += dt; if (held >= breakMs) { moving = true; sign = s; } }
+        if (s != 0 && m >= startFor(s, lc)) { held += dt; if (held >= breakMs) { moving = true; sign = s; } }
         else held = 0;
         if (s != 0 && !moving) stuckMs += dt;
       }
@@ -156,7 +185,7 @@ public class FeedbackRollouts {
           setVariant.invoke(core, Enum.valueOf(vc.asSubclass(Enum.class), variant));
         }
         AblationPolicy.lastStatus = 0;
-        r.resetForRun(0, 0, route.yaw, 0, 0);  // same start as OfflineRollouts and UserRouteReplay
+        r.resetForRun((float) prop("start.x_mm", 0), (float) prop("start.y_mm", 0), route.yaw, 0, 0);  // same start as OfflineRollouts and UserRouteReplay
         double[][] m = new double[pts.length][2];
         for (int j = 0; j < pts.length; j++) { m[j][0] = (float) pts[j][0] / 1000.0d; m[j][1] = (float) pts[j][1] / 1000.0d; }
         if (!core.loadPath(m)) throw new AssertionError(core.error);
@@ -246,8 +275,8 @@ public class FeedbackRollouts {
             // --- physics (mirror of RobotSimulation_c.updatePhysics, with true geometry) ---
             r.motors.update();
             if (dzModel) {  // replace the wheel speeds by the extended dead-zone model
-              r.motors.left.speedMmPerMs = (float) (dzL.step(r.motors.left.pwm, 10) / 10.0);
-              r.motors.right.speedMmPerMs = (float) (dzR.step(r.motors.right.pwm, 10) / 10.0);
+              r.motors.left.speedMmPerMs = (float) (dzL.step(r.motors.left.pwm, r.motors.right.pwm, 10) / 10.0);
+              r.motors.right.speedMmPerMs = (float) (dzR.step(r.motors.right.pwm, r.motors.left.pwm, 10) / 10.0);
             }
             if (reverseMirror > 0 && !dynamics.equals("ideal") && !dzModel) {  // the ideal model is already symmetric
               if (r.motors.left.pwm < 0 && r.motors.left.speedMmPerMs != 0)

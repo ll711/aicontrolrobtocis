@@ -30,8 +30,9 @@ int main() {
                 const double b = -rnd(350) / 10.0, d = (rnd(801) - 400) / 10.0, cap = rnd(350) / 10.0;
                 r = allocateReverse(b, d, pl, pr, cap, &fb, &st, 100, true);
             }
-            std::printf("%d %d %d %d %d %d %d %d %d %d %d\n", run, k, r.left, r.right, static_cast<int>(r.status), r.boostLeft,
-                        r.boostRight, r.learnedLeft, r.learnedRight, r.synced ? 1 : 0, r.abort ? 1 : 0);
+            std::printf("%d %d %d %d %d %d %d %d %d %d %d %d %d %d\n", run, k, r.left, r.right, static_cast<int>(r.status), r.boostLeft,
+                        r.boostRight, r.learnedLeft, r.learnedRight, r.synced ? 1 : 0, r.abort ? 1 : 0,
+                        static_cast<int>(st.infeasible), static_cast<int>(st.pivotStall), static_cast<int>(st.pivotHold));
             if (r.abort || rnd(40) == 0) { st.reset(); pl = pr = 0; continue; }
             pl = r.left; pr = r.right;
         }

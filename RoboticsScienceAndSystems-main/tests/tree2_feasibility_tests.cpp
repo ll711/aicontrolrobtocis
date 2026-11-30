@@ -312,7 +312,7 @@ void deadZoneCompensation() {
         std::int16_t a4 = -26, b4 = 30; bool ab4 = false; int k4 = 0;
         for (; k4 < 40 && !ab4; ++k4) { const Result q = allocateRotation(-35, 35, a4, b4, &half, &st4, 100); ab4 = q.abort; a4 = q.left; b4 = q.right; }
         require(ab4 && k4 == C.wheelAbortDecisions && -a4 <= REVERSE_LIMITS.left.start + C.stallBoostMax, "one-wheel spin with an unrecoverable partner aborts, boost bounded");
-        MotionState st3; Feedback mv; mv.valid = true; mv.left = 1; mv.right = 1;
+        MotionState st3; Feedback mv; mv.valid = true; mv.left = 3; mv.right = 3;
         for (int j = 0; j < 2 * C.abortDecisions; ++j) require(!allocateForward(30, 0, 30, 30, 45, &mv, &st3, 100).abort, "wheels that move never trigger the abort");
     }
     // 6. Stateless calls (parity tests) are unaffected by compensation.
@@ -358,6 +358,101 @@ void sweep() {
     }
     require(cases > 5000, "grid size");
 }
+
+// Real-vehicle feedback round (experiments/real_vehicle_feedback_control_v2): the two
+// ground failures of 2026-11-30 (firmware 04a9f5a4a, stampc3_pwm45).
+void realVehicleFeedback() {
+    const Compensation& C = DEPLOYED_COMPENSATION;
+    require(C.movingCounts == 2 && C.pivotFallbackDecisions == 2 && C.pivotFallbackHold == 10 &&
+            C.compCeiling == 45, "deployed real-vehicle feedback parameters");
+    Compensation previousRound = C;
+    previousRound.movingCounts = 1; previousRound.pivotFallbackDecisions = 0; previousRound.compCeiling = 0;
+    // Scenario A: ROTATE 35/-35 from rest, both wheels stalled; after 6 decisions the right
+    // wheel shows a single count (-1) of jitter. Previous round: the right boost is cleared
+    // and the synchronised-spin rule caps the right wheel to its sustain floor (-25).
+    for (int variant = 0; variant < 2; ++variant) {
+        const Compensation& comp = variant == 0 ? previousRound : C;
+        MotionState st; Feedback fb; fb.valid = true;
+        std::int16_t pl = 0, pr = 0; Result r;
+        for (int k = 0; k < 7; ++k) {
+            fb.left = 0; fb.right = k == 6 ? -1 : 0;
+            r = allocateRotation(35, -35, pl, pr, k ? &fb : nullptr, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, comp);
+            pl = r.left; pr = r.right;
+        }
+        if (variant == 0) {
+            require(r.movingRight && r.synced && r.right == -25, "previous round: 1-count jitter capped the stalled right wheel to -25");
+        } else {
+            require(!r.movingRight && !r.synced && r.right <= -37, "1-count jitter is not motion: right wheel keeps its boosted command");
+            require(st.boost[1] > 0, "1-count jitter does not clear the boost");
+        }
+    }
+    // Moving wheel (>= 2 counts) still clears the boost.
+    {
+        MotionState st; Feedback fb; fb.valid = true; std::int16_t pl = 0, pr = 0; Result r;
+        for (int k = 0; k < 5; ++k) { r = allocateRotation(35, -35, pl, pr, k ? &fb : nullptr, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, C); pl = r.left; pr = r.right; }
+        require(st.boost[0] > 0, "stalled rotation builds a boost");
+        fb.left = 2; fb.right = -2;
+        r = allocateRotation(35, -35, pl, pr, &fb, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, C);
+        require(r.movingLeft && r.movingRight && st.boost[0] == 0 && st.boost[1] == 0, "2 counts prove motion and clear the boost");
+    }
+    // Scenario B: FORWARD corner, base 11.2, difference 18.6 (Tree 2 at the 180 mm square corner).
+    {
+        MotionState st; Feedback fb; fb.valid = true; fb.left = 0; fb.right = 0;
+        std::int16_t pl = 29, pr = 26; Result r;
+        r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
+        require(r.status == Status::Pivot && r.left == 0 && r.right >= 25, "corner request pivots on the left wheel");
+        require(st.infeasible == 1, "pivot counts as curvature-infeasible");
+        pl = r.left; pr = r.right;
+        r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
+        require(r.status == Status::Pivot && st.pivotStall == 1, "first stalled pivot decision");
+        pl = r.left; pr = r.right;
+        r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
+        require(r.status == Status::LiftFallback, "outer wheel still for 2 decisions: two-wheel LIFT fallback");
+        require(r.left >= r.minLeft && r.right >= r.minRight && r.left > 0 && r.right > r.left,
+                "fallback drives both wheels forward, right faster (left turn kept)");
+        require(r.left <= 45 && r.right <= 45, "fallback respects the compensation ceiling");
+        require(st.infeasible == 3, "fallback still reported as curvature-infeasible");
+        int fallback = 1;
+        for (int k = 0; k < 20; ++k) {
+            pl = r.left; pr = r.right; fb.left = 4; fb.right = 6;  // the fallback arc moves
+            r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
+            if (r.status == Status::LiftFallback) ++fallback; else break;
+        }
+        require(fallback == C.pivotFallbackHold, "fallback held for pivotFallbackHold decisions");
+        require(r.status == Status::Pivot || r.status == Status::Lifted, "after the hold the normal allocation resumes");
+        // A feasible request resets the infeasible counter.
+        r = allocateForward(40, 2, r.left, r.right, 45, &fb, &st, 100, true, C);
+        require(st.infeasible == 0 && st.pivotStall == 0 && st.pivotHold == 0, "feasible decision clears the infeasible report");
+        // A rotation also clears it.
+        st.infeasible = 9;
+        allocateRotation(35, -35, 0, 0, nullptr, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, C);
+        require(st.infeasible == 0, "rotation clears the infeasible report");
+    }
+    // Pivot whose outer wheel moves never falls back.
+    {
+        MotionState st; Feedback fb; fb.valid = true; std::int16_t pl = 29, pr = 26; Result r;
+        for (int k = 0; k < 15; ++k) {
+            fb.left = 0; fb.right = k ? 5 : 0;
+            r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
+            require(r.status == Status::Pivot, "moving pivot is kept");
+            pl = r.left; pr = r.right;
+        }
+        require(st.infeasible == 15, "persistent pivot is reported");
+    }
+    // Compensation ceiling: the boosted minimum never exceeds max(|nominal|, 45).
+    {
+        MotionState st; st.learned[1][0] = 10; st.boost[1] = 12; st.stalled[1] = 5;
+        Feedback fb; fb.valid = true; fb.left = 3; fb.right = 0;
+        Result r = allocateRotation(35, 35, 35, 35, &fb, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, C);
+        require(r.right == 45, "rotation floor 27+10+12 capped at the 45 PWM ceiling");
+        MotionState st2; st2.learned[1][0] = 10; st2.boost[1] = 12; st2.stalled[1] = 5;
+        Result r2 = allocateRotation(35, 35, 35, 35, &fb, &st2, 100, FORWARD_LIMITS, REVERSE_LIMITS, previousRound);
+        require(r2.right > 45, "without the ceiling the same state exceeds 45");
+        MotionState st3; st3.learned[1][0] = 10; st3.boost[1] = 12; st3.stalled[1] = 5;
+        Result r3 = allocateRotation(60, 60, 60, 60, &fb, &st3, 100, FORWARD_LIMITS, REVERSE_LIMITS, C);
+        require(r3.right == 60, "ceiling never reduces a nominal Tree 2 command");
+    }
+}
 }  // namespace
 #endif
 
@@ -368,7 +463,7 @@ int main() {
 #else
     physicalStallInputs(); anomalyTable(); feasibleRequestsUntouched(); startVersusSustain();
     stallRecovery(); nearGoal(); adapterBranches(); reverseAndSpin(); deadZoneCompensation();
-    sweep();
+    sweep(); realVehicleFeedback();
     std::printf("PASS: %d Tree2 feasibility checks\n", checks);
     return 0;
 #endif

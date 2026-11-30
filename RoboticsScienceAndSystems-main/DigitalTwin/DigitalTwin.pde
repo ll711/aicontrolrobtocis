@@ -36,6 +36,14 @@ PhysicalTcpLogger physicalLogger;
 final String PHYSICAL_LOG_DIR =
   "D:/github/aicontrolrobtocis/experiments/real_vehicle_validation";
 
+/** @brief L-key guard (real-vehicle feedback round): the 2026-11-30 folder holds many
+ * 3-15 line recordings because an OS key auto-repeat / double press toggled the
+ * recording off again. A toggle now needs a fresh key press (not an auto-repeat)
+ * and at least L_KEY_DEBOUNCE_MS since the previous toggle. */
+final int L_KEY_DEBOUNCE_MS = 800;
+boolean lKeyHeld = false;
+int lastLToggleMs = -100000;
+
 
 /* =========================================================
    Application settings
@@ -132,6 +140,14 @@ void keyPressed() {
   // L: start or stop physical robot recording.
   if (key == 'l' || key == 'L') {
 
+    // Ignore auto-repeat while the key is held and presses inside the debounce window.
+    if (lKeyHeld || millis() - lastLToggleMs < L_KEY_DEBOUNCE_MS) {
+      lKeyHeld = true;
+      return;
+    }
+    lKeyHeld = true;
+    lastLToggleMs = millis();
+
     if (physicalLogger.isRecording()) {
 
       physicalLogger.stop();
@@ -161,6 +177,12 @@ void keyPressed() {
 
   // Preserve all original keyboard controls.
   simulator.handleKey(key, keyCode);
+}
+
+
+/** @brief Releases the L-key auto-repeat guard. */
+void keyReleased() {
+  if (key == 'l' || key == 'L') lKeyHeld = false;
 }
 
 
@@ -199,6 +221,16 @@ void recordPhysicalTcpLine(String line) {
   }
 }
 
+/** @brief Records one OUTGOING command (STOP, ROUTE_BEGIN/POINT/END, START, RESET_POSE,
+ * PING) as "TX <command>" in the same TSV, so route coordinates and the command
+ * sequence are saved with the robot's replies. Old converters file it under events. */
+void recordPhysicalTxLine(String command) {
+
+  if (physicalLogger != null) {
+    physicalLogger.recordTx(command);
+  }
+}
+
 
 /* =========================================================
    Physical robot data logger
@@ -215,6 +247,13 @@ public class PhysicalTcpLogger {
   private long recordedLines = 0;
 
   private final int FLUSH_INTERVAL_MS = 250;
+
+  // Real-vehicle feedback round: per-kind counters, last CFG line, sidecar metadata.
+  private String experimentId = "";
+  private String startedAt = "";
+  private String lastConfigLine = "";
+  private long txLines = 0, debugLines = 0, extendedLines = 0, ackLines = 0,
+    statusLines = 0, errorLines = 0, telemetryLines = 0, otherLines = 0;
 
 
   /** @brief Returns whether a recording is active. */
@@ -258,6 +297,12 @@ public class PhysicalTcpLogger {
 
       recordedLines = 0;
       lastFlushMs = millis();
+      txLines = debugLines = extendedLines = ackLines = statusLines = errorLines = telemetryLines = otherLines = 0;
+      lastConfigLine = "";
+      startedAt = LocalDateTime.now().toString();
+      String name = logPath.getFileName().toString();
+      experimentId = name.substring(0, name.length() - 4);
+      writeMetadata("recording");
 
       println("========================================");
       println("PHYSICAL RECORDING STARTED");
@@ -302,6 +347,7 @@ public class PhysicalTcpLogger {
       writer.newLine();
 
       recordedLines++;
+      countKind(raw);
 
     }
     catch (IOException error) {
@@ -310,6 +356,104 @@ public class PhysicalTcpLogger {
       println(error.getMessage());
 
       stop();
+    }
+  }
+
+
+  /** @brief Records one outgoing command as "TX <command>". */
+  public synchronized void recordTx(String command) {
+
+    if (writer == null || command == null) {
+      return;
+    }
+
+    try {
+
+      String raw = command.trim();
+      writer.write(Integer.toString(millis()));
+      writer.write("\tTX ");
+      writer.write(raw);
+      writer.newLine();
+      recordedLines++;
+      txLines++;
+    }
+    catch (IOException error) {
+
+      println("ERROR: Physical recording write failed.");
+      println(error.getMessage());
+
+      stop();
+    }
+  }
+
+
+  private void countKind(String raw) {
+    if (raw.startsWith("DBG,")) debugLines++;
+    else if (raw.startsWith("DBX,")) extendedLines++;
+    else if (raw.startsWith("CFG,")) { lastConfigLine = raw; otherLines++; }
+    else if (raw.startsWith("ACK")) ackLines++;
+    else if (raw.startsWith("STATUS")) {
+      statusLines++;
+      if (raw.indexOf("error=none") < 0 && raw.indexOf("error=") >= 0) errorLines++;
+    }
+    else if (raw.startsWith("ERR") || raw.startsWith("NACK")) errorLines++;
+    else if (raw.length() > 0 && Character.isDigit(raw.charAt(0))) telemetryLines++;
+    else otherLines++;
+  }
+
+
+  private String jsonEscape(String v) {
+    StringBuilder b = new StringBuilder();
+    for (int i = 0; i < v.length(); i++) {
+      char c = v.charAt(i);
+      if (c == '"' || c == '\\') b.append('\\').append(c);
+      else if (c < 0x20) b.append(' ');
+      else b.append(c);
+    }
+    return b.toString();
+  }
+
+
+  /** @brief Writes <run>.meta.json beside the TSV (experiment id, route as uploaded,
+   * firmware CFG line, line counts). Overwritten at start and at stop. */
+  private void writeMetadata(String state) {
+
+    if (logPath == null) {
+      return;
+    }
+
+    try {
+
+      StringBuilder route = new StringBuilder("[");
+      if (simulator != null && simulator.routeEditor != null) {
+        java.util.ArrayList<PVector> pts = simulator.routeEditor.uploadPoints;
+        for (int i = 0; i < pts.size(); i++) {
+          if (i > 0) route.append(", ");
+          route.append(String.format(java.util.Locale.US, "[%.3f, %.3f]", pts.get(i).x, pts.get(i).y));
+        }
+      }
+      route.append("]");
+      String json = "{\n" +
+        "  \"experiment_id\": \"" + jsonEscape(experimentId) + "\",\n" +
+        "  \"state\": \"" + state + "\",\n" +
+        "  \"started_at\": \"" + jsonEscape(startedAt) + "\",\n" +
+        "  \"written_at\": \"" + LocalDateTime.now().toString() + "\",\n" +
+        "  \"tsv\": \"" + jsonEscape(logPath.getFileName().toString()) + "\",\n" +
+        "  \"route_mm_last_upload\": " + route + ",\n" +
+        "  \"route_note\": \"route as last uploaded by this GUI; the authoritative copy is the TX ROUTE_POINT lines (metres)\",\n" +
+        "  \"firmware_cfg_line\": \"" + jsonEscape(lastConfigLine) + "\",\n" +
+        "  \"firmware_cfg_note\": \"empty: firmware before the real-vehicle feedback round (no CFG line), e.g. 04a9f5a4a / stampc3_pwm45\",\n" +
+        "  \"lines\": {\"total\": " + recordedLines + ", \"tx\": " + txLines + ", \"telemetry\": " + telemetryLines +
+        ", \"dbg\": " + debugLines + ", \"dbx\": " + extendedLines + ", \"ack\": " + ackLines +
+        ", \"status\": " + statusLines + ", \"errors\": " + errorLines + ", \"other\": " + otherLines + "}\n" +
+        "}\n";
+      String name = logPath.getFileName().toString();
+      Path meta = logPath.resolveSibling(name.substring(0, name.length() - 4) + ".meta.json");
+      Files.write(meta, json.getBytes(StandardCharsets.UTF_8));
+    }
+    catch (Exception error) {
+
+      println("WARNING: metadata not written: " + error.getMessage());
     }
   }
 
@@ -351,6 +495,7 @@ public class PhysicalTcpLogger {
 
     BufferedWriter closingWriter = writer;
     writer = null;
+    writeMetadata("stopped");
 
     try {
 

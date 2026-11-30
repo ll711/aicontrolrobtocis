@@ -1,0 +1,1 @@
+﻿host_ms,type,timestamp_ms,status,nominal_left,nominal_right,min_left,min_right,learned_left,learned_right,boost_left,boost_right,final_left,final_right,comp_ceiling,stall_left,stall_right,no_motion,pivot_stall,pivot_hold,infeasible,speed_mm_s,supervisor,feas_rotation,feas_cooldown,reason,supervisor_name

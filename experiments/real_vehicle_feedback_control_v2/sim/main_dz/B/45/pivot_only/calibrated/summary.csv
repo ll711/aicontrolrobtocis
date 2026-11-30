@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.55,2.939477,3.486648,3.000000,Reached endpoint,11,true,321.132,3192.735,false,20.0,20.0
+team_dz_straight_300,true,true,true,2.30,2.112612,2.753733,3.000000,Reached endpoint,46,true,135.803,2069.108,false,20.0,20.0
+team_dz_turn90,false,false,false,300.00,150.415007,150.352148,157.000000,timeout,6000,true,6.641,2773.682,false,40.0,298650.0
+team_dz_uturn,false,false,false,300.00,149.047831,148.985227,197.000000,timeout,6000,true,2.068,1297.056,false,40.0,298650.0
+team_dz_hairpin,false,false,false,300.00,133.676484,133.492247,133.214627,timeout,6000,true,2.747,2017.280,false,40.0,297680.0
+team_dz_rot_start_90,false,false,false,300.00,148.367612,148.428934,148.000000,timeout,6000,true,3.149,3237.390,false,20.0,299330.0
+team_dz_reverse_start_135,false,false,false,300.00,113.435560,113.247290,113.421356,timeout,6000,true,3.384,2663.303,false,20.0,299480.0
+team_dz_reverse_300,true,true,true,3.00,3.742230,4.025936,4.000000,Reached endpoint,60,true,1.905,15.399,false,20.0,20.0
+team_dz_reverse_corner,false,false,false,300.00,52.566723,52.666672,52.000000,timeout,6000,true,2.440,2221.907,false,297380.0,40.0
+team_dz_final_corner_15,false,false,false,300.00,17.627440,17.721368,24.000000,timeout,6000,true,3.678,3265.253,false,40.0,298450.0
+team_dz_final_corner_25,false,false,false,300.00,26.745112,26.804390,34.000000,timeout,6000,true,2.366,1372.750,false,40.0,298450.0
+team_dz_final_corner_40,false,false,false,300.00,41.196633,41.232486,49.000000,timeout,6000,true,2.072,1007.638,false,40.0,298450.0
+team_dz_final_corner_60,false,false,false,300.00,60.879482,60.901353,69.000000,timeout,6000,true,2.460,4262.752,false,40.0,298450.0
+team_dz_final_corner_135,false,false,false,300.00,35.493249,35.326044,35.426407,timeout,6000,true,2.828,2040.143,false,40.0,297530.0
+team_dz_final_corner_ccw_25,false,false,false,300.00,27.559078,27.641319,35.000000,timeout,6000,true,2.561,1228.496,false,298580.0,40.0

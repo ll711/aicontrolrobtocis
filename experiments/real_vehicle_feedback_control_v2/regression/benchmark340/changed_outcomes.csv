@@ -1,0 +1,2 @@
+config,dynamics,controller,scenario,success,success_old,reason,seconds,seconds_old,goal_error_mm,goal_error_mm_old
+C_80_45,deadzone_harsh,fix_v2_path,closed_square,False,True,Tree1 STOP before geometric endpoint,17.4,138.8,5.018157079,4.928230171

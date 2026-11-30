@@ -1,0 +1,14 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_rv_A_rec,true,true,true,7.25,4.062302,4.457859,4.000000,Reached endpoint,145,true,96.875,3119.496,false,1070.0,820.0
+team_rv_B_square180,true,true,true,10.55,2.331542,2.654778,3.000000,Reached endpoint,211,true,10.753,91.253,false,1380.0,1060.0
+team_rv_B_square180_cw,true,true,true,11.85,3.163293,3.385304,3.000000,Reached endpoint,237,true,6.834,65.454,false,1880.0,890.0
+team_rv_start_heading_100,true,true,true,3.40,3.717683,4.204802,4.000511,Reached endpoint,68,true,37.907,2269.147,false,420.0,320.0
+team_rv_start_heading_60,true,true,true,3.00,3.993467,4.083907,3.999932,Reached endpoint,60,true,4.739,19.607,false,400.0,250.0
+team_rv_corner45,true,true,true,4.40,4.382747,4.914004,4.999984,Reached endpoint,88,true,4.315,28.855,false,780.0,650.0
+team_rv_corner135,true,true,true,5.45,4.232199,4.471103,3.999978,Reached endpoint,109,true,2.563,13.786,false,910.0,870.0
+team_rv_last_corner90_short,true,true,true,3.50,4.064795,4.246358,4.000000,Reached endpoint,70,true,2.931,13.064,false,100.0,510.0
+team_rv_S,true,true,true,9.35,1.738199,2.355050,2.274170,Reached endpoint,187,true,13.048,1868.668,false,2170.0,1030.0
+team_rv_crossing,true,true,true,11.50,4.091433,4.322453,4.000000,Reached endpoint,230,true,12.077,2120.616,false,1360.0,1270.0
+team_rv_hairpin,true,true,true,7.00,4.702602,4.865495,5.000000,Reached endpoint,140,true,2.929,21.290,false,650.0,750.0
+team_rv_reverse_line,true,true,true,2.05,2.089843,2.343770,2.000000,Reached endpoint,41,true,3.244,24.497,false,20.0,20.0
+team_rv_reverse_corner,true,true,true,6.10,4.326748,4.577917,4.000000,Reached endpoint,122,true,51.613,5017.321,false,1850.0,720.0

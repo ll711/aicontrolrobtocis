@@ -10,6 +10,13 @@
 #include "TaskTimer.h"
 #include "OdometryModel.h"
 
+// Firmware tag reported in the CFG line after START (override with -DTREE_FIRMWARE_TAG=\"...\").
+#ifndef TREE_FIRMWARE_TAG
+#define TREE_FIRMWARE_TAG "real_vehicle_feedback_v2"
+#endif
+#ifndef TREE2_DEBUG_EXTENDED
+#define TREE2_DEBUG_EXTENDED 1
+#endif
 #ifndef TREE2_DEBUG_TELEMETRY
 #define TREE2_DEBUG_TELEMETRY 1
 #endif
@@ -99,6 +106,11 @@ private:
     // line is unchanged, so existing CSV loggers ignore these lines.
     void publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned long now,
                       int32_t delta_left, int32_t delta_right, const char* reason);
+    // "DBX,..." line after each DBG line (TREE2_DEBUG_EXTENDED): PWM tiers, learned
+    // floors, stall counters and the Tree 1 mode-switch reason. A separate prefix, so
+    // parsers that read the 36-field DBG line are unaffected.
+    bool publishConfig(RobotWifiAP_c& server);
+    void publishDebugExtended(Robot_c& robot, RobotWifiAP_c& server, unsigned long now, const char* reason);
     void stopWithError(Robot_c& robot, const char* message);
     // Original 14 CSV columns: x/y in mm, theta CCW radians. Final signal is
     // start state, not the model direction; inspect lastDecision() for direction.

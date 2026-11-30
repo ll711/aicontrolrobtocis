@@ -1,0 +1,2488 @@
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorFeasibility.h
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree2MotorFeasibility.h
+@@ -128,6 +128,39 @@
+ #ifndef TREE2_DZ_WHEEL_ABORT_DECISIONS
+ #define TREE2_DZ_WHEEL_ABORT_DECISIONS 20
+ #endif
++// ---------------------------------------------------------------------------------
++// Real-vehicle feedback round (experiments/real_vehicle_feedback_control_v2), from the
++// 2026-11-30 ground runs on firmware 04a9f5a4a / stampc3_pwm45:
++//  * Moving evidence: a wheel counts as turning in a direction only with >= movingCounts
++//    encoder counts in one decision. In the ROTATE stall a single count of jitter (-1 on
++//    the right wheel) cleared that wheel's boost and let the synchronised-spin rule cap it
++//    from -39 to -25 while it was not turning. At the 22/25 sustain floors a turning wheel
++//    gives about 9 counts per decision, so 2 counts cannot hide real motion.
++//  * Pivot fallback: a one-wheel pivot whose outer wheel stays still for
++//    pivotFallbackDecisions decisions is replaced, for pivotFallbackHold decisions, by the
++//    two-wheel LIFT arc (both wheels at their minimums, Tree 2 difference kept). On the
++//    ground the pivot outer wheel did not move at 27-41 PWM, while two-wheel forward
++//    motion at 26-29 PWM did, moments earlier on the same run.
++//  * Compensation ceiling: dead-zone compensation never raises a wheel above
++//    max(|nominal Tree 2 command|, compCeiling). Default 45 = the nominal forward PWM of
++//    stampc3_pwm45 and the highest PWM in the ground calibration logs; it is NOT a
++//    calibrated break-away value. The hardware command range (PWM_LIMIT 100) is unchanged.
++//  * infeasible: consecutive FORWARD/REVERSE decisions in which the requested curvature
++//    was not executable by a two-wheel arc (PIVOT, or its fallback). Reported to the
++//    Tree 1 supervisor (Tree1PathController::setMotionReport).
++// ---------------------------------------------------------------------------------
++#ifndef TREE2_DZ_MOVING_COUNTS
++#define TREE2_DZ_MOVING_COUNTS 2
++#endif
++#ifndef TREE2_DZ_PIVOT_FALLBACK_DECISIONS
++#define TREE2_DZ_PIVOT_FALLBACK_DECISIONS 2
++#endif
++#ifndef TREE2_DZ_PIVOT_FALLBACK_HOLD
++#define TREE2_DZ_PIVOT_FALLBACK_HOLD 10
++#endif
++#ifndef TREE2_DZ_COMP_CEILING
++#define TREE2_DZ_COMP_CEILING 45
++#endif
+ 
+ struct Compensation {
+     bool enabled;
+@@ -138,12 +171,17 @@
+     bool syncSpin;
+     std::uint16_t abortDecisions;
+     std::uint8_t wheelAbortDecisions;
++    std::uint8_t movingCounts;            // counts per decision that prove motion (1 = previous round)
++    std::uint8_t pivotFallbackDecisions;  // 0 disables the pivot fallback
++    std::uint8_t pivotFallbackHold;
++    std::int16_t compCeiling;             // 0 disables the compensation ceiling
+ };
+-inline constexpr Compensation NO_COMPENSATION{false, 0, 0, 0, 0, 0, 0, false, 0, 0};
++inline constexpr Compensation NO_COMPENSATION{false, 0, 0, 0, 0, 0, 0, false, 0, 0, 1, 0, 0, 0};
+ inline constexpr Compensation DEPLOYED_COMPENSATION{
+     TREE2_DZ_COMPENSATION != 0, TREE2_DZ_STALL_CYCLES, TREE2_DZ_STALL_STEP, TREE2_DZ_STALL_BOOST_MAX,
+     TREE2_DZ_LEARN_STEP, TREE2_DZ_LEARN_MAX, TREE2_DZ_LEARN_DECAY, TREE2_DZ_SYNC_SPIN != 0,
+-    TREE2_DZ_ABORT_DECISIONS, TREE2_DZ_WHEEL_ABORT_DECISIONS};
++    TREE2_DZ_ABORT_DECISIONS, TREE2_DZ_WHEEL_ABORT_DECISIONS, TREE2_DZ_MOVING_COUNTS,
++    TREE2_DZ_PIVOT_FALLBACK_DECISIONS, TREE2_DZ_PIVOT_FALLBACK_HOLD, TREE2_DZ_COMP_CEILING};
+ 
+ enum class Status : std::uint8_t {
+     NotApplied = 0,  // STOP, or the layer is disabled for this branch
+@@ -151,7 +189,8 @@
+     Lifted = 2,      // base raised to base_min, difference kept
+     Pivot = 3,       // curvature unreachable with both wheels moving along: inner wheel stopped
+     Idle = 4,        // the policy asked for (0,0): never create motion
+-    Spin = 5         // in-place rotation, both wheels opposite and above their minimum
++    Spin = 5,        // in-place rotation, both wheels opposite and above their minimum
++    LiftFallback = 6 // pivot outer wheel did not move: two-wheel LIFT arc instead
+ };
+ 
+ inline const char* statusName(Status s) {
+@@ -161,6 +200,7 @@
+         case Status::Pivot: return "PIVOT_INFEASIBLE_CURVATURE";
+         case Status::Idle: return "IDLE_ZERO_REQUEST";
+         case Status::Spin: return "SPIN_IN_PLACE";
++        case Status::LiftFallback: return "LIFT_PIVOT_FALLBACK";
+         default: return "NOT_APPLIED";
+     }
+ }
+@@ -181,7 +221,12 @@
+     std::uint16_t smooth[2][2] = {{0, 0}, {0, 0}};
+     bool wasMoving[2][2] = {{false, false}, {false, false}};
+     std::uint16_t noMotion = 0;
++    std::uint8_t pivotStall = 0;    // pivot decisions whose outer wheel did not move
++    std::uint8_t pivotHold = 0;     // remaining pivot-fallback decisions
++    std::int8_t lastPivotOuter = -1; // outer wheel of the previous decision's pivot (-1: none)
++    std::uint16_t infeasible = 0;   // consecutive curvature-infeasible travel decisions
+     void reset() {
++        pivotStall = 0; pivotHold = 0; lastPivotOuter = -1; infeasible = 0;
+         stalled[0] = stalled[1] = 0; boost[0] = boost[1] = 0;
+         for (int i = 0; i < 2; ++i)
+             for (int d = 0; d < 2; ++d) { learned[i][d] = 0; smooth[i][d] = 0; wasMoving[i][d] = false; }
+@@ -218,6 +263,7 @@
+     const WheelLimit wheel = i == 0 ? lim.left : lim.right;
+     const int d = &lim == &REVERSE_LIMITS ? 1 : 0;   // physical direction set of these limits
+     const bool dz = comp.enabled && state;
++    const int movingMin = dz && comp.movingCounts > 1 ? comp.movingCounts : 1;
+     const std::int16_t learned = dz ? state->learned[i][d] : 0;
+     const std::int16_t sustain = static_cast<std::int16_t>(wheel.sustain + learned);
+     std::int16_t start = wheel.start > wheel.sustain ? wheel.start : wheel.sustain;
+@@ -228,7 +274,7 @@
+     const std::int16_t boostMax = dz ? comp.stallBoostMax : lim.stallBoostMax;
+     if (feedback && feedback->valid) {
+         const std::int32_t delta = sign * (i == 0 ? feedback->left : feedback->right);
+-        moving = delta >= 1;  // motion in this direction only; coasting the other way must restart
++        moving = delta >= movingMin;  // motion in this direction only; coasting the other way must restart
+         if (state) {
+             if (moving) {
+                 state->stalled[i] = 0;
+@@ -291,6 +337,17 @@
+ inline void escalateWheelStall(const MotionState* state, const Compensation& comp, Result& r) {
+     if (comp.enabled && state && state->noMotion == 65535) r.abort = true;
+ }
++// Compensation ceiling: a wheel raised above its nominal Tree 2 command never exceeds
++// max(|nominal|, compCeiling). Returns true if it acted. Applied only with a motion state
++// (the firmware path); stateless calls (parity tests) are unchanged.
++inline bool applyCeiling(std::int16_t& out, std::int16_t nominal, const Compensation& comp) {
++    if (!comp.enabled || comp.compCeiling <= 0) return false;
++    const int a = out < 0 ? -out : out, n = nominal < 0 ? -nominal : nominal;
++    if (a <= n || a <= comp.compCeiling) return false;
++    const int lim = n > comp.compCeiling ? n : comp.compCeiling;
++    out = static_cast<std::int16_t>(out < 0 ? -lim : lim);
++    return true;
++}
+ 
+ // Opposite-sign wheel commands (in-place rotation): each wheel keeps its sign and
+ // is raised to max(|request|, its minimum for that direction).
+@@ -302,6 +359,7 @@
+     Result r;
+     r.left = left0; r.right = right0;
+     trackNoMotion(previousLeft, previousRight, feedback, state, comp, r);
++    if (state && comp.enabled) { state->infeasible = 0; state->pivotStall = 0; state->pivotHold = 0; state->lastPivotOuter = -1; }
+     if (left0 == 0 && right0 == 0) { r.status = Status::Idle; return r; }
+     const int sl = left0 > 0 ? 1 : -1, sr = right0 > 0 ? 1 : -1;
+     bool ml = false, mr = false;
+@@ -334,6 +392,7 @@
+     const int al = capLeft ? r.minLeft : (sl * left0 > r.minLeft ? sl * left0 : r.minLeft);
+     const int ar = capRight ? r.minRight : (sr * right0 > r.minRight ? sr * right0 : r.minRight);
+     r.left = roundPwm(sl * al, pwmLimit); r.right = roundPwm(sr * ar, pwmLimit);
++    if (state) { applyCeiling(r.left, left0, comp); applyCeiling(r.right, right0, comp); }
+     r.status = Status::Spin;
+     return r;
+ }
+@@ -385,8 +444,29 @@
+     r.minLeft = minimum[0]; r.minRight = minimum[1];
+     r.boostLeft = state ? state->boost[0] : 0; r.boostRight = state ? state->boost[1] : 0;
+     r.left = left0; r.right = right0;
+-    if (left0 == 0 && right0 == 0) { r.status = Status::Idle; return r; }
+-    if (left0 >= minimum[0] && right0 >= minimum[1]) { r.status = Status::Unchanged; return r; }
++    const bool track = state && comp.enabled;
++    if (track && comp.pivotFallbackDecisions > 0) {
++        // Did the previous decision's pivot move its outer wheel?
++        const int o = state->lastPivotOuter;
++        if (o >= 0 && feedback && feedback->valid && previous[o] >= 1 && !moving[o]) {
++            if (state->pivotStall < 255) ++state->pivotStall;
++        } else if (o >= 0) {
++            state->pivotStall = 0;
++        }
++    }
++    // Bookkeeping shared by every exit: curvature-infeasible counter and pivot memory.
++    auto finish = [&](Status status, int pivotOuter) {
++        r.status = status;
++        if (track) {
++            const bool infeasible = status == Status::Pivot || status == Status::LiftFallback;
++            state->infeasible = infeasible ? static_cast<std::uint16_t>(state->infeasible < 65535 ? state->infeasible + 1 : 65535) : 0;
++            state->lastPivotOuter = static_cast<std::int8_t>(pivotOuter);
++            if (status != Status::Pivot && status != Status::LiftFallback) { state->pivotStall = 0; state->pivotHold = 0; }
++        }
++        return r;
++    };
++    if (left0 == 0 && right0 == 0) return finish(Status::Idle, -1);
++    if (left0 >= minimum[0] && right0 >= minimum[1]) return finish(Status::Unchanged, -1);
+ 
+     const double creep = minimum[0] > minimum[1] ? minimum[0] : minimum[1];
+     r.baseMin = std::fmax(minimum[0] + difference / 2.0, minimum[1] - difference / 2.0);
+@@ -396,24 +476,40 @@
+     const bool liftWithinCap = r.baseMin <= r.baseCap + 1e-9;
+     const bool liftCloser = r.curvatureRequested <= 1.0 &&
+         r.curvatureRequested * r.curvatureRequested <= r.curvatureLift + 1e-12;
+-    if (liftWithinCap && (liftCloser || magnitude < 0.5)) {
++    auto lift = [&]() {
+         std::int16_t left = roundPwm(r.baseMin - difference / 2.0, pwmLimit);
+         std::int16_t right = roundPwm(r.baseMin + difference / 2.0, pwmLimit);
+         if (left < minimum[0]) left = minimum[0];
+         if (right < minimum[1]) right = minimum[1];
+-        r.left = left; r.right = right; r.status = Status::Lifted;
+-        return r;
++        if (track) { applyCeiling(left, left0, comp); applyCeiling(right, right0, comp); }
++        r.left = left; r.right = right;
++    };
++    if (liftWithinCap && (liftCloser || magnitude < 0.5)) {
++        lift();
++        return finish(Status::Lifted, -1);
+     }
+     // Curvature not reachable with both wheels moving along inside the speed cap.
++    if (track && comp.pivotFallbackDecisions > 0 &&
++        (state->pivotHold > 0 || state->pivotStall >= comp.pivotFallbackDecisions)) {
++        // The pivot outer wheel did not move on the ground: two-wheel arc instead.
++        if (state->pivotHold == 0) { state->pivotHold = comp.pivotFallbackHold; state->pivotStall = 0; }
++        --state->pivotHold;
++        lift();
++        return finish(Status::LiftFallback, -1);
++    }
++    int outerWheel;
+     if (difference > 0) {
+         const std::int16_t outer = roundPwm(difference, pwmLimit);
+         r.left = 0; r.right = outer > minimum[1] ? outer : minimum[1];
++        if (track) applyCeiling(r.right, right0, comp);
++        outerWheel = 1;
+     } else {
+         const std::int16_t outer = roundPwm(-difference, pwmLimit);
+         r.right = 0; r.left = outer > minimum[0] ? outer : minimum[0];
++        if (track) applyCeiling(r.left, left0, comp);
++        outerWheel = 0;
+     }
+-    r.status = Status::Pivot;
+-    return r;
++    return finish(Status::Pivot, outerWheel);
+ }
+ 
+ // FORWARD request (base >= 0).
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.h
+@@ -80,6 +80,32 @@
+ #ifndef TREE1_FB_FINAL_MAX_DECISIONS
+ #define TREE1_FB_FINAL_MAX_DECISIONS 200
+ #endif
++// Tree 2 -> Tree 1 feasibility feedback (real-vehicle feedback round, 2026-11-30 logs).
++// On the ground a FORWARD corner with |heading error| 9-27 deg (below the 40 deg gate)
++// was answered by Tree 2 with a one-wheel pivot that never moved; Tree 1 kept FORWARD
++// until the motor-stall safe stop. With this feedback, Tree 1 switches FORWARD/REVERSE
++// to a supervised in-place rotation when ALL hold:
++//   * Tree 2 reported >= FEAS_DECISIONS consecutive curvature-infeasible decisions,
++//   * the encoder-odometry speed stayed < FEAS_SPEED_MPS for >= FEAS_SLOW_DECISIONS,
++//   * |heading error| > exit band, outside the final approach, no cooldown pending.
++// The rotation is held at least FEAS_MIN_HOLD decisions (no residual settle in that
++// time) and is followed by FEAS_COOLDOWN decisions in which it cannot re-trigger.
++// The 40 deg gate itself is unchanged. FEAS_DECISIONS 0 disables the feedback.
++#ifndef TREE1_FB_FEAS_DECISIONS
++#define TREE1_FB_FEAS_DECISIONS 6
++#endif
++#ifndef TREE1_FB_FEAS_SPEED_MPS
++#define TREE1_FB_FEAS_SPEED_MPS 0.010
++#endif
++#ifndef TREE1_FB_FEAS_SLOW_DECISIONS
++#define TREE1_FB_FEAS_SLOW_DECISIONS 4
++#endif
++#ifndef TREE1_FB_FEAS_MIN_HOLD
++#define TREE1_FB_FEAS_MIN_HOLD 4
++#endif
++#ifndef TREE1_FB_FEAS_COOLDOWN
++#define TREE1_FB_FEAS_COOLDOWN 20
++#endif
+ 
+ namespace tree1_embedded {
+ 
+@@ -105,6 +131,11 @@
+     double end_min_scale = 1;          // Lowest endpoint approach demand.
+     unsigned final_max_decisions = 0;  // Final-approach watchdog (0: off).
+     double settle_residual_deg = 0;    // Rotation-end settle band when nearly stopped (0: off).
++    unsigned feas_decisions = 0;       // Tree 2 infeasible decisions that arm the switch (0: off).
++    double feas_speed_mps = 0;         // "Not moving" speed bound from encoder odometry.
++    unsigned feas_slow_decisions = 0;  // Consecutive slow decisions required.
++    unsigned feas_min_hold = 0;        // Minimum supervised rotation length.
++    unsigned feas_cooldown = 0;        // Decisions without re-trigger after the rotation.
+     static HeadingFeedbackConfig off() { return HeadingFeedbackConfig{}; }
+     static HeadingFeedbackConfig deployed() {
+         HeadingFeedbackConfig c;
+@@ -117,12 +148,16 @@
+         c.end_zone_m = TREE1_FB_END_ZONE_M; c.end_min_scale = TREE1_FB_END_MIN_SCALE;
+         c.final_max_decisions = TREE1_FB_FINAL_MAX_DECISIONS;
+         c.settle_residual_deg = TREE1_FB_SETTLE_RESIDUAL_DEG;
++        c.feas_decisions = TREE1_FB_FEAS_DECISIONS; c.feas_speed_mps = TREE1_FB_FEAS_SPEED_MPS;
++        c.feas_slow_decisions = TREE1_FB_FEAS_SLOW_DECISIONS; c.feas_min_hold = TREE1_FB_FEAS_MIN_HOLD;
++        c.feas_cooldown = TREE1_FB_FEAS_COOLDOWN;
+         return c;
+     }
+ };
+ 
+ // Supervisor action recorded in Output::supervisor (telemetry/debug only).
+-enum class Supervisor : std::uint8_t { None = 0, Gate = 1, Hold = 2, Settled = 3, Released = 4, Coast = 5, FinalTimeout = 6 };
++enum class Supervisor : std::uint8_t { None = 0, Gate = 1, Hold = 2, Settled = 3, Released = 4, Coast = 5, FinalTimeout = 6,
++                                       Feasibility = 7 };
+ 
+ struct Point {
+     double x = 0;
+@@ -162,6 +197,9 @@
+     double predicted_delta = 0;        // delta - heading_rate * tau (clockwise radians).
+     double lookahead_m = 0;
+     Supervisor supervisor = Supervisor::None;
++    double speed_mps = 0;              // encoder-odometry speed used by the feasibility feedback
++    bool feasibility_rotation = false; // current rotation was started by Tree 2 feasibility feedback
++    unsigned feasibility_cooldown = 0;
+ };
+ 
+ enum class ProgressMode {
+@@ -194,6 +232,9 @@
+     bool step(Pose pose, Output& output);
+     bool stepAt(Pose pose, unsigned long now_ms, Output& output);
+     void setHeadingFeedback(const HeadingFeedbackConfig& config) { feedback_ = config; }
++    // Tree 2 feasibility report for the next decision: consecutive curvature-infeasible
++    // travel decisions (tree2_feasibility::MotionState::infeasible).
++    void setMotionReport(unsigned infeasible_decisions) { infeasible_report_ = infeasible_decisions; }
+     const HeadingFeedbackConfig& headingFeedback() const { return feedback_; }
+     bool ready() const { return count_ >= 2; }
+     std::size_t sampleCount() const { return count_; }
+@@ -222,6 +263,11 @@
+     std::size_t latched_target_ = 0;
+     bool have_latch_ = false;
+     unsigned final_decisions_ = 0;
++    unsigned infeasible_report_ = 0;
++    unsigned slow_decisions_ = 0;
++    bool feas_rotation_ = false;
++    unsigned feas_hold_ = 0;
++    unsigned feas_cooldown_ = 0;
+     const char* error_ = "no path loaded";
+ 
+     bool stepImpl(Pose pose, bool have_time, unsigned long now_ms, Output& output);
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Tree1PathController.cpp
+@@ -41,6 +41,11 @@
+     rotate_decisions_ = 0;
+     have_latch_ = false;
+     final_decisions_ = 0;
++    infeasible_report_ = 0;
++    slow_decisions_ = 0;
++    feas_rotation_ = false;
++    feas_hold_ = 0;
++    feas_cooldown_ = 0;
+     error_ = ready() ? "" : "no path loaded";
+ }
+ 
+@@ -355,19 +360,38 @@
+         supervise = false;
+         final_timeout = true;
+     }
++    // Tree 2 feasibility feedback: slow-decision counter and cooldown.
++    const bool feas_on = continuous && feedback_.feas_decisions > 0 && feedback_.hysteresis;
++    if (feas_on) {
++        if (rate_valid && speed < feedback_.feas_speed_mps) { if (slow_decisions_ < 65535) ++slow_decisions_; }
++        else slow_decisions_ = 0;
++        if (feas_cooldown_ > 0) --feas_cooldown_;
++    }
+     if (!supervise) {
+         rotating_ = false;
+         rotate_decisions_ = 0;
++        feas_rotation_ = false;
++        feas_hold_ = 0;
+     } else {
+         const bool travel_mode = mode == tree1_model::Action::FORWARD || mode == tree1_model::Action::REVERSE;
+         bool rotate = mode == tree1_model::Action::ROTATE;
+         if (gate > 0 && travel_mode && std::abs(delta) > gate) {
+             rotate = true;
+             supervisor = Supervisor::Gate;
++        } else if (feas_on && travel_mode && !rotating_ && feas_cooldown_ == 0 &&
++                   infeasible_report_ >= feedback_.feas_decisions &&
++                   slow_decisions_ >= feedback_.feas_slow_decisions && std::abs(delta) > exit_band) {
++            // Tree 2 cannot execute the requested curvature and the robot is not moving.
++            rotate = true;
++            supervisor = Supervisor::Feasibility;
++            feas_rotation_ = true;
++            feas_hold_ = feedback_.feas_min_hold;
+         }
+         if (feedback_.hysteresis) {
+             if (rotate) rotating_ = true;
+             if (rotating_) {
++                const bool holding = feas_rotation_ && feas_hold_ > 0;
++                if (holding) --feas_hold_;
+                 const bool rate_ok = !rate_valid || feedback_.exit_rate_deg_s <= 0 ||
+                     std::abs(rate_cw) <= feedback_.exit_rate_deg_s * kPi / 180.0;
+                 // Nearly stopped inside the residual band: the remaining error is left to the
+@@ -375,11 +399,13 @@
+                 const bool residual = feedback_.settle_residual_deg > 0 && feedback_.exit_rate_deg_s > 0 &&
+                     rate_valid && std::abs(rate_cw) <= feedback_.exit_rate_deg_s * kPi / 180.0 &&
+                     std::abs(delta) <= feedback_.settle_residual_deg * kPi / 180.0;
+-                if (mode != tree1_model::Action::ROTATE && (std::abs(predicted) <= exit_band || residual) && rate_ok) {
++                if (mode != tree1_model::Action::ROTATE &&
++                    (std::abs(predicted) <= exit_band || (residual && !holding)) && rate_ok) {
+                     rotating_ = false;
+                     rotate_decisions_ = 0;
+                     rotate = false;
+                     supervisor = Supervisor::Settled;
++                    if (feas_rotation_) { feas_rotation_ = false; feas_hold_ = 0; feas_cooldown_ = feedback_.feas_cooldown; }
+                 } else if (feedback_.max_rotate_decisions > 0 &&
+                            ++rotate_decisions_ > feedback_.max_rotate_decisions) {
+                     // Safety release: hand control back to the tree's own choice.
+@@ -387,6 +413,7 @@
+                     rotate_decisions_ = 0;
+                     rotate = mode == tree1_model::Action::ROTATE;
+                     supervisor = Supervisor::Released;
++                    if (feas_rotation_) { feas_rotation_ = false; feas_hold_ = 0; feas_cooldown_ = feedback_.feas_cooldown; }
+                 } else {
+                     rotate = true;
+                     if (supervisor == Supervisor::None) supervisor = Supervisor::Hold;
+@@ -451,6 +478,9 @@
+     output.predicted_delta = predicted;
+     output.lookahead_m = preview;
+     output.supervisor = supervisor;
++    output.speed_mps = speed;
++    output.feasibility_rotation = feas_rotation_;
++    output.feasibility_cooldown = feas_cooldown_;
+     output.mode = mode;
+     output.signal = tree1_model::signal(mode);
+     output.delta_theta = delta;
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.h
+@@ -10,6 +10,13 @@
+ #include "TaskTimer.h"
+ #include "OdometryModel.h"
+ 
++// Firmware tag reported in the CFG line after START (override with -DTREE_FIRMWARE_TAG=\"...\").
++#ifndef TREE_FIRMWARE_TAG
++#define TREE_FIRMWARE_TAG "real_vehicle_feedback_v2"
++#endif
++#ifndef TREE2_DEBUG_EXTENDED
++#define TREE2_DEBUG_EXTENDED 1
++#endif
+ #ifndef TREE2_DEBUG_TELEMETRY
+ #define TREE2_DEBUG_TELEMETRY 1
+ #endif
+@@ -99,6 +106,11 @@
+     // line is unchanged, so existing CSV loggers ignore these lines.
+     void publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned long now,
+                       int32_t delta_left, int32_t delta_right, const char* reason);
++    // "DBX,..." line after each DBG line (TREE2_DEBUG_EXTENDED): PWM tiers, learned
++    // floors, stall counters and the Tree 1 mode-switch reason. A separate prefix, so
++    // parsers that read the 36-field DBG line are unaffected.
++    bool publishConfig(RobotWifiAP_c& server);
++    void publishDebugExtended(Robot_c& robot, RobotWifiAP_c& server, unsigned long now, const char* reason);
+     void stopWithError(Robot_c& robot, const char* message);
+     // Original 14 CSV columns: x/y in mm, theta CCW radians. Final signal is
+     // start state, not the model direction; inspect lastDecision() for direction.
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/Controller.cpp
+@@ -1,4 +1,5 @@
+ #include "Controller.h"
++#include <cstring>
+ 
+ const unsigned long Controller_c::UPDATE_INTERVAL_MS;
+ const unsigned long Controller_c::MODEL_INTERVAL_MS;
+@@ -85,6 +86,12 @@
+             loseRemoteConnection(robot, server, "remote response write failed; upload route again");
+             return;
+         }
++        // Configuration snapshot after each acknowledged START, so every logged run
++        // records the firmware tag and the PWM / feasibility parameters it ran with.
++        if (std::strncmp(command_parser.lastResponse(), "ACK START", 9) == 0 && !publishConfig(server)) {
++            loseRemoteConnection(robot, server, "remote config write failed; upload route again");
++            return;
++        }
+         changed = true;
+     }
+     if ((isRunning() || remote_route_ready || command_parser.uploading()) &&
+@@ -104,6 +111,21 @@
+     }
+ }
+ 
++bool Controller_c::publishConfig(RobotWifiAP_c& server) {
++    const auto& c = tree2_feasibility::DEPLOYED_COMPENSATION;
++    const auto& h = path_controller.headingFeedback();
++    return server.printf("CFG,fw=%s,fwd=%.0f,rev=%.0f,rot=%.0f,floors=%d/%d/%d/%d,dz=%d,move=%u,"
++                         "pivot_fb=%u/%u,ceil=%d,wheel_abort=%u,abort=%u,gate=%.0f,feas=%u/%.3f/%u/%u/%u\n",
++        TREE_FIRMWARE_TAG, tree2_motor::FORWARD_PWM, tree2_motor::REVERSE_PWM, tree2_motor::ROTATE_PWM_LIMIT,
++        static_cast<int>(tree2_feasibility::FORWARD_LIMITS.left.start), static_cast<int>(tree2_feasibility::FORWARD_LIMITS.left.sustain),
++        static_cast<int>(tree2_feasibility::FORWARD_LIMITS.right.start), static_cast<int>(tree2_feasibility::FORWARD_LIMITS.right.sustain),
++        c.enabled ? 1 : 0, static_cast<unsigned>(c.movingCounts),
++        static_cast<unsigned>(c.pivotFallbackDecisions), static_cast<unsigned>(c.pivotFallbackHold),
++        static_cast<int>(c.compCeiling), static_cast<unsigned>(c.wheelAbortDecisions),
++        static_cast<unsigned>(c.abortDecisions), h.gate_deg, h.feas_decisions, h.feas_speed_mps,
++        h.feas_slow_decisions, h.feas_min_hold, h.feas_cooldown);
++}
++
+ bool Controller_c::publishStatus(RobotWifiAP_c& server) {
+     const char* action = decision.mode == tree1_model::Action::FORWARD ? "FORWARD" :
+         decision.mode == tree1_model::Action::REVERSE ? "REVERSE" :
+@@ -216,6 +238,8 @@
+         odometry.pose.x * 0.001, odometry.pose.y * 0.001, odometry.pose.theta
+     };
+     // The decision timestamp lets Tree 1 measure the heading rate over the real interval.
++    // Tree 2 -> Tree 1 feasibility report from the previous decision.
++    path_controller.setMotionReport(motion_state.infeasible);
+     if (!path_controller.stepAt(pose, now, decision)) {
+         stopWithError(robot, path_controller.lastError());
+         return;
+@@ -239,7 +263,9 @@
+                                                     : "invalid Tree 2 input or output");
+         return;
+     }
+-    const char* reason = decision.mode != last_action ? "TREE1_ACTION_CHANGE" :
++    const char* reason =
++        (decision.supervisor == tree1_embedded::Supervisor::Feasibility) ? "TREE2_INFEASIBLE_ROTATE" :
++        decision.mode != last_action ? "TREE1_ACTION_CHANGE" :
+         diagnostics.feasibility.status != last_status ? "FEASIBILITY_STATUS_CHANGE" :
+         (diagnostics.feasibility.boostLeft || diagnostics.feasibility.boostRight) ? "STALL_RECOVERY_BOOST" : "-";
+     last_action = decision.mode;
+@@ -251,6 +277,9 @@
+     }
+ #if TREE2_DEBUG_TELEMETRY
+     publishDebug(robot, server, now, feedback.left, feedback.right, reason);
++#if TREE2_DEBUG_EXTENDED
++    if (isRunning() || mode == STOPPED) publishDebugExtended(robot, server, now, reason);
++#endif
+ #else
+     (void)server; (void)now; (void)reason;
+ #endif
+@@ -290,6 +319,33 @@
+ #undef TREE2_DEBUG_ARGS
+ }
+ 
++void Controller_c::publishDebugExtended(Robot_c& robot, RobotWifiAP_c& server, unsigned long now,
++                                        const char* reason) {
++    const auto& d = diagnostics;
++    const auto& f = d.feasibility;
++    const auto& m = motion_state;
++    // DBX,t_ms,status,nominal_left,nominal_right,min_left,min_right,learned_left,
++    // learned_right,boost_left,boost_right,final_left,final_right,comp_ceiling,
++    // stall_left,stall_right,no_motion,pivot_stall,pivot_hold,infeasible,
++    // speed_mm_s,supervisor,feas_rotation,feas_cooldown,reason
++    // nominal = Tree 2 command before feasibility; min = minimum effective PWM
++    // (sustain/start floor + learned + boost); final = command written to the motors.
++    const char* format = "DBX,%lu,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%u,%u,%u,%u,%u,%u,%.1f,%u,%d,%u,%s\n";
++#define TREE2_DBX_ARGS now, tree2_feasibility::statusName(f.status), d.preLeft, d.preRight, \
++        f.minLeft, f.minRight, f.learnedLeft, f.learnedRight, f.boostLeft, f.boostRight, \
++        d.finalLeft, d.finalRight, static_cast<int>(TREE2_DZ_COMP_CEILING), \
++        static_cast<unsigned>(m.stalled[0]), static_cast<unsigned>(m.stalled[1]), \
++        static_cast<unsigned>(m.noMotion == 65535 ? 9999 : m.noMotion), static_cast<unsigned>(m.pivotStall), \
++        static_cast<unsigned>(m.pivotHold), static_cast<unsigned>(m.infeasible), decision.speed_mps * 1000.0, \
++        static_cast<unsigned>(decision.supervisor), decision.feasibility_rotation ? 1 : 0, \
++        decision.feasibility_cooldown, reason
++    if (remote_connected && !server.printf(format, TREE2_DBX_ARGS)) {
++        loseRemoteConnection(robot, server, "remote debug write failed; upload route again");
++    }
++    if (Serial) Serial.printf(format, TREE2_DBX_ARGS);
++#undef TREE2_DBX_ARGS
++}
++
+ void Controller_c::publishTelemetry(Robot_c &robot, RobotWifiAP_c &server, unsigned long timestamp_ms) {
+   const bool sent = server.printf(
+     "%lu,%.2f,%.2f,%.5f,%d,%d,%ld,%ld,%u,%u,%u,%u,%u,%u\n",
+--- a/RoboticsScienceAndSystems-main/StampC3_Template/RobotWifiAP.cpp
++++ b/RoboticsScienceAndSystems-main/StampC3_Template/RobotWifiAP.cpp
+@@ -1,169 +1,172 @@
+-#include "RobotWifiAP.h"
+-#include <cstring>
+-#include <lwip/sockets.h>
+-
+-RobotWifiAP_c::RobotWifiAP_c(const char* ssid, const char* password, uint16_t port)
+-  : _ssid(ssid), _password(password), _port(port), _server(port) {
+-}
+-
+-bool RobotWifiAP_c::begin() {
+-  WiFi.mode(WIFI_AP);
+-
+-  if (!WiFi.softAP(_ssid, _password)) {
+-    return false;
+-  }
+-
+-  _server.begin();
+-  _server.setNoDelay(true);
+-  _started = true;
+-  return true;
+-}
+-
+-void RobotWifiAP_c::update() {
+-  if (!_started) {
+-    return; // not ready
+-  }
+-
+-  if (_client && !_client.connected()) {
+-    _client.stop();
+-  }
+-
+-  if ((!_client || !_client.connected()) && shouldCheckAccept()) {
+-    _lastAcceptCheckMs = millis();
+-
+-    WiFiClient newClient = _server.accept();
+-    if (newClient) {
+-      _client = newClient;
+-      _client.setNoDelay(true);
+-      ++_connectionGeneration;
+-    }
+-  }
+-
+-}
+-
+-bool RobotWifiAP_c::clientConnected() {
+-  return _client && _client.connected();
+-}
+-
+-size_t RobotWifiAP_c::available() {
+-  if (!clientConnected()) {
+-    return 0;
+-  }
+-  return _client.available();
+-}
+-
+-int RobotWifiAP_c::read() {
+-  if (!clientConnected() || !_client.available()) {
+-    return -1;
+-  }
+-  return _client.read();
+-}
+-
+-size_t RobotWifiAP_c::readBytes(char* buffer, size_t maxLen) {
+-  if (!clientConnected() || buffer == nullptr || maxLen == 0) {
+-    return 0;
+-  }
+-
+-  size_t count = 0;
+-  while (count < maxLen && _client.available()) {
+-    int c = _client.read();
+-    if (c < 0) {
+-      break;
+-    }
+-    buffer[count++] = (char)c;
+-  }
+-  return count;
+-}
+-
+-bool RobotWifiAP_c::send(const char* msg) {
+-  if (!clientConnected() || msg == nullptr) {
+-    return false;
+-  }
+-
+-  return sendBuffer(reinterpret_cast<const uint8_t*>(msg), std::strlen(msg));
+-}
+-
+-bool RobotWifiAP_c::sendLine(const char* msg) {
+-  if (!clientConnected() || msg == nullptr) {
+-    return false;
+-  }
+-
+-  return send(msg) && sendBuffer(reinterpret_cast<const uint8_t*>("\n"), 1);
+-}
+-
+-bool RobotWifiAP_c::sendBuffer(const uint8_t* data, size_t len) {
+-  if (!clientConnected() || data == nullptr || len == 0) {
+-    return false;
+-  }
+-
+-  // WiFiClient::write can retry for seconds when a peer stops reading. Do not
+-  // stall motor control or its heartbeat watchdog behind telemetry traffic.
+-  const int written = ::send(_client.fd(), data, len, MSG_DONTWAIT);
+-  if (written < 0 || static_cast<size_t>(written) != len) {
+-    _client.stop(); // Never continue a stream containing a partial ACK/record.
+-    return false;
+-  }
+-  return true;
+-}
+-
+-void RobotWifiAP_c::disconnectClient() {
+-  if (_client) {
+-    _client.stop();
+-  }
+-}
+-
+-IPAddress RobotWifiAP_c::ip() const {
+-  return WiFi.softAPIP();
+-}
+-
+-int RobotWifiAP_c::stationCount() const {
+-  return WiFi.softAPgetStationNum();
+-}
+-
+-void RobotWifiAP_c::setAcceptIntervalMs(unsigned long intervalMs) {
+-  _acceptIntervalMs = intervalMs;
+-}
+-
+-bool RobotWifiAP_c::printf(const char* format, ...) {
+-  if (!clientConnected() || format == nullptr) {
+-    return false;
+-  }
+-
+-  char buffer[256];
+-  va_list args;
+-  va_start(args, format);
+-  int len = vsnprintf(buffer, sizeof(buffer), format, args);
+-  va_end(args);
+-
+-  if (len <= 0) {
+-    return false;
+-  }
+-  if ((size_t)len >= sizeof(buffer)) return false;
+-  return sendBuffer(reinterpret_cast<const uint8_t*>(buffer), len);
+-}
+-
+-bool RobotWifiAP_c::printlnf(const char* format, ...) {
+-  if (!clientConnected() || format == nullptr) {
+-    return false;
+-  }
+-
+-  char buffer[256];
+-  va_list args;
+-  va_start(args, format);
+-  int len = vsnprintf(buffer, sizeof(buffer) - 1, format, args);
+-  va_end(args);
+-
+-  if (len <= 0) {
+-    return false;
+-  }
+-  if (len > (int)(sizeof(buffer) - 2)) return false;
+-
+-  buffer[len++] = '\n';
+-  buffer[len] = '\0';
+-
+-  return sendBuffer(reinterpret_cast<const uint8_t*>(buffer), len);
+-}
+-
+-bool RobotWifiAP_c::shouldCheckAccept() const {
+-  return (millis() - _lastAcceptCheckMs) >= _acceptIntervalMs;
+-}
++#include "RobotWifiAP.h"
++#include <cstring>
++#include <lwip/sockets.h>
++
++RobotWifiAP_c::RobotWifiAP_c(const char* ssid, const char* password, uint16_t port)
++  : _ssid(ssid), _password(password), _port(port), _server(port) {
++}
++
++bool RobotWifiAP_c::begin() {
++  WiFi.mode(WIFI_AP);
++
++  if (!WiFi.softAP(_ssid, _password)) {
++    return false;
++  }
++
++  _server.begin();
++  _server.setNoDelay(true);
++  _started = true;
++  return true;
++}
++
++void RobotWifiAP_c::update() {
++  if (!_started) {
++    return; // not ready
++  }
++
++  if (_client && !_client.connected()) {
++    _client.stop();
++  }
++
++  if ((!_client || !_client.connected()) && shouldCheckAccept()) {
++    _lastAcceptCheckMs = millis();
++
++    WiFiClient newClient = _server.accept();
++    if (newClient) {
++      _client = newClient;
++      _client.setNoDelay(true);
++      ++_connectionGeneration;
++    }
++  }
++
++}
++
++bool RobotWifiAP_c::clientConnected() {
++  return _client && _client.connected();
++}
++
++size_t RobotWifiAP_c::available() {
++  if (!clientConnected()) {
++    return 0;
++  }
++  return _client.available();
++}
++
++int RobotWifiAP_c::read() {
++  if (!clientConnected() || !_client.available()) {
++    return -1;
++  }
++  return _client.read();
++}
++
++size_t RobotWifiAP_c::readBytes(char* buffer, size_t maxLen) {
++  if (!clientConnected() || buffer == nullptr || maxLen == 0) {
++    return 0;
++  }
++
++  size_t count = 0;
++  while (count < maxLen && _client.available()) {
++    int c = _client.read();
++    if (c < 0) {
++      break;
++    }
++    buffer[count++] = (char)c;
++  }
++  return count;
++}
++
++bool RobotWifiAP_c::send(const char* msg) {
++  if (!clientConnected() || msg == nullptr) {
++    return false;
++  }
++
++  return sendBuffer(reinterpret_cast<const uint8_t*>(msg), std::strlen(msg));
++}
++
++bool RobotWifiAP_c::sendLine(const char* msg) {
++  if (!clientConnected() || msg == nullptr) {
++    return false;
++  }
++
++  return send(msg) && sendBuffer(reinterpret_cast<const uint8_t*>("\n"), 1);
++}
++
++bool RobotWifiAP_c::sendBuffer(const uint8_t* data, size_t len) {
++  if (!clientConnected() || data == nullptr || len == 0) {
++    return false;
++  }
++
++  // WiFiClient::write can retry for seconds when a peer stops reading. Do not
++  // stall motor control or its heartbeat watchdog behind telemetry traffic.
++  const int written = ::send(_client.fd(), data, len, MSG_DONTWAIT);
++  if (written < 0 || static_cast<size_t>(written) != len) {
++    _client.stop(); // Never continue a stream containing a partial ACK/record.
++    return false;
++  }
++  return true;
++}
++
++void RobotWifiAP_c::disconnectClient() {
++  if (_client) {
++    _client.stop();
++  }
++}
++
++IPAddress RobotWifiAP_c::ip() const {
++  return WiFi.softAPIP();
++}
++
++int RobotWifiAP_c::stationCount() const {
++  return WiFi.softAPgetStationNum();
++}
++
++void RobotWifiAP_c::setAcceptIntervalMs(unsigned long intervalMs) {
++  _acceptIntervalMs = intervalMs;
++}
++
++bool RobotWifiAP_c::printf(const char* format, ...) {
++  if (!clientConnected() || format == nullptr) {
++    return false;
++  }
++
++  // 384 bytes: the 36-field DBG line reaches 282 characters with long reason and
++  // status names and large numbers (worst case measured in the real-vehicle feedback
++  // round); with 256 bytes such a line returned false and dropped the remote session.
++  char buffer[384];
++  va_list args;
++  va_start(args, format);
++  int len = vsnprintf(buffer, sizeof(buffer), format, args);
++  va_end(args);
++
++  if (len <= 0) {
++    return false;
++  }
++  if ((size_t)len >= sizeof(buffer)) return false;
++  return sendBuffer(reinterpret_cast<const uint8_t*>(buffer), len);
++}
++
++bool RobotWifiAP_c::printlnf(const char* format, ...) {
++  if (!clientConnected() || format == nullptr) {
++    return false;
++  }
++
++  char buffer[256];
++  va_list args;
++  va_start(args, format);
++  int len = vsnprintf(buffer, sizeof(buffer) - 1, format, args);
++  va_end(args);
++
++  if (len <= 0) {
++    return false;
++  }
++  if (len > (int)(sizeof(buffer) - 2)) return false;
++
++  buffer[len++] = '\n';
++  buffer[len] = '\0';
++
++  return sendBuffer(reinterpret_cast<const uint8_t*>(buffer), len);
++}
++
++bool RobotWifiAP_c::shouldCheckAccept() const {
++  return (millis() - _lastAcceptCheckMs) >= _acceptIntervalMs;
++}
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/MotorFeasibility.java
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/MotorFeasibility.java
+@@ -14,18 +14,23 @@
+    * -Dtree2.dz.* override single parameters (ablation). Defaults = TREE2_DZ_* macros. */
+   public static final class Comp {
+     public final boolean enabled, syncSpin; public final int stallCycles, stallStep, stallBoostMax, learnStep, learnMax, learnDecay, abortDecisions, wheelAbortDecisions;
+-    Comp(boolean e,int c,int s,int m,int ls,int lm,int ld,boolean sy,int ab,int wa){enabled=e;stallCycles=c;stallStep=s;stallBoostMax=m;learnStep=ls;learnMax=lm;learnDecay=ld;syncSpin=sy;abortDecisions=ab;wheelAbortDecisions=wa;}
++    /** Real-vehicle feedback round (see C++ header): moving evidence, pivot fallback, compensation ceiling. */
++    public final int movingCounts, pivotFallbackDecisions, pivotFallbackHold, compCeiling;
++    Comp(boolean e,int c,int s,int m,int ls,int lm,int ld,boolean sy,int ab,int wa){this(e,c,s,m,ls,lm,ld,sy,ab,wa,1,0,0,0);}
++    Comp(boolean e,int c,int s,int m,int ls,int lm,int ld,boolean sy,int ab,int wa,int mc,int pf,int ph,int cc){enabled=e;stallCycles=c;stallStep=s;stallBoostMax=m;learnStep=ls;learnMax=lm;learnDecay=ld;syncSpin=sy;abortDecisions=ab;wheelAbortDecisions=wa;
++      movingCounts=mc;pivotFallbackDecisions=pf;pivotFallbackHold=ph;compCeiling=cc;}
+     static int p(String k,int d){return Integer.parseInt(System.getProperty("tree2.dz."+k,String.valueOf(d)));}
+     static Comp fromProperties(){
+       if(!Boolean.parseBoolean(System.getProperty("tree2.dz","true"))) return NONE;
+       return new Comp(true,p("stallCycles",2),p("stallStep",3),p("stallBoostMax",12),p("learnStep",2),p("learnMax",10),
+-                      p("learnDecay",40),Boolean.parseBoolean(System.getProperty("tree2.dz.syncSpin","true")),p("abortDecisions",60),p("wheelAbortDecisions",20));
++                      p("learnDecay",40),Boolean.parseBoolean(System.getProperty("tree2.dz.syncSpin","true")),p("abortDecisions",60),p("wheelAbortDecisions",20),
++                      p("movingCounts",2),p("pivotFallbackDecisions",2),p("pivotFallbackHold",10),p("compCeiling",45));
+     }
+   }
+   public static final Comp NONE=new Comp(false,0,0,0,0,0,0,false,0,0);
+   public static final Comp DEPLOYED=Comp.fromProperties();
+-  public static final int NOT_APPLIED=0, UNCHANGED=1, LIFTED=2, PIVOT=3, IDLE=4, SPIN=5;
+-  public static final String[] NAMES={"NOT_APPLIED","UNCHANGED","LIFT_DEADZONE","PIVOT_INFEASIBLE_CURVATURE","IDLE_ZERO_REQUEST","SPIN_IN_PLACE"};
++  public static final int NOT_APPLIED=0, UNCHANGED=1, LIFTED=2, PIVOT=3, IDLE=4, SPIN=5, LIFT_FALLBACK=6;
++  public static final String[] NAMES={"NOT_APPLIED","UNCHANGED","LIFT_DEADZONE","PIVOT_INFEASIBLE_CURVATURE","IDLE_ZERO_REQUEST","SPIN_IN_PLACE","LIFT_PIVOT_FALLBACK"};
+   /** Encoder counts since the previous decision; forward positive. */
+   public static final class Feedback {
+     public final boolean valid; public final int left, right;
+@@ -35,7 +40,8 @@
+     public final int[] stalled=new int[2], boost=new int[2];
+     public final int[][] learned=new int[2][2], smooth=new int[2][2]; public final boolean[][] wasMoving=new boolean[2][2];
+     public int noMotion=0;
+-    public void reset(){stalled[0]=stalled[1]=0;boost[0]=boost[1]=0;
++    public int pivotStall=0, pivotHold=0, lastPivotOuter=-1, infeasible=0;
++    public void reset(){stalled[0]=stalled[1]=0;boost[0]=boost[1]=0; pivotStall=0;pivotHold=0;lastPivotOuter=-1;infeasible=0;
+       for(int i=0;i<2;i++)for(int d=0;d<2;d++){learned[i][d]=0;smooth[i][d]=0;wasMoving[i][d]=false;} noMotion=0;}
+   }
+   public static final class Result {
+@@ -54,7 +60,8 @@
+     int commanded=sign*previous;
+     int cycles=dz?c.stallCycles:STALL_CYCLES, step=dz?c.stallStep:STALL_STEP, boostMax=dz?c.stallBoostMax:STALL_BOOST_MAX;
+     if(fb!=null && fb.valid){
+-      int delta=sign*(i==0?fb.left:fb.right); moving[i]=delta>=1;
++      int movingMin=dz && c.movingCounts>1?c.movingCounts:1;
++      int delta=sign*(i==0?fb.left:fb.right); moving[i]=delta>=movingMin;
+       if(st!=null){
+         if(moving[i]){st.stalled[i]=0;st.boost[i]=0;
+           if(dz){st.wasMoving[i][d]=true; if(++st.smooth[i][d]>=c.learnDecay){st.smooth[i][d]=0; if(st.learned[i][d]>0)st.learned[i][d]--;}}}
+@@ -76,10 +83,18 @@
+     if(c.abortDecisions>0 && st.noMotion>=c.abortDecisions) r.abort=true;
+   }
+   static void escalateWheelStall(State st,Comp c,Result r){ if(c.enabled && st!=null && st.noMotion==65535) r.abort=true; }
++  /** Compensation ceiling: a raised wheel never exceeds max(|nominal|, compCeiling). */
++  static int ceiling(int out,int nominal,Comp c){
++    if(!c.enabled || c.compCeiling<=0) return out;
++    int a=Math.abs(out), n=Math.abs(nominal);
++    if(a<=n || a<=c.compCeiling) return out;
++    int lim=Math.max(n,c.compCeiling); return out<0?-lim:lim;
++  }
+ 
+   static Result rotation(int l0,int r0,int prevL,int prevR,Feedback fb,State st,int limit,int[][] along,int[][] against,Comp c){
+     Result r=new Result(); r.left=l0; r.right=r0;
+     trackNoMotion(prevL,prevR,fb,st,c,r);
++    if(st!=null && c.enabled){st.infeasible=0;st.pivotStall=0;st.pivotHold=0;st.lastPivotOuter=-1;}
+     if(l0==0 && r0==0){r.status=IDLE;return r;}
+     int sl=l0>0?1:-1, sr=r0>0?1:-1; boolean[] mv=new boolean[2];
+     r.minLeft=wheelMinimum(0,sl,prevL,fb,st,along,against,mv,c);
+@@ -100,6 +115,7 @@
+     if(!r.synced && sl*l0>=r.minLeft && sr*r0>=r.minRight){r.status=UNCHANGED;return r;}
+     int al=capL?r.minLeft:Math.max(sl*l0,r.minLeft), ar=capR?r.minRight:Math.max(sr*r0,r.minRight);
+     r.left=round(sl*al,limit); r.right=round(sr*ar,limit);
++    if(st!=null){r.left=ceiling(r.left,l0,c); r.right=ceiling(r.right,r0,c);}
+     r.status=SPIN; return r;
+   }
+   /** ROTATE commands: per-wheel floor in each wheel's own direction. */
+@@ -133,8 +149,14 @@
+     r.movingLeft=mv[0];r.movingRight=mv[1];r.minLeft=min[0];r.minRight=min[1];
+     r.boostLeft=st!=null?st.boost[0]:0;r.boostRight=st!=null?st.boost[1]:0;
+     r.left=l0;r.right=r0;
+-    if(l0==0 && r0==0){r.status=IDLE;return r;}
+-    if(l0>=min[0] && r0>=min[1]){r.status=UNCHANGED;return r;}
++    boolean track=st!=null && c.enabled;
++    if(track && c.pivotFallbackDecisions>0){
++      int o=st.lastPivotOuter;
++      if(o>=0 && fb!=null && fb.valid && prev[o]>=1 && !mv[o]){ if(st.pivotStall<255) st.pivotStall++; }
++      else if(o>=0) st.pivotStall=0;
++    }
++    if(l0==0 && r0==0) return finish(r,st,track,IDLE,-1);
++    if(l0>=min[0] && r0>=min[1]) return finish(r,st,track,UNCHANGED,-1);
+     double creep=Math.max(min[0],min[1]);
+     r.baseMin=Math.max(min[0]+difference/2.0,min[1]-difference/2.0);
+     r.baseCap=Math.max(straightCap,creep);
+@@ -143,13 +165,35 @@
+     boolean liftWithinCap=r.baseMin<=r.baseCap+1e-9;
+     boolean liftCloser=r.curvatureRequested<=1.0 && r.curvatureRequested*r.curvatureRequested<=r.curvatureLift+1e-12;
+     if(liftWithinCap && (liftCloser || magnitude<0.5)){
+-      r.left=Math.max(round(r.baseMin-difference/2.0,limit),min[0]);
+-      r.right=Math.max(round(r.baseMin+difference/2.0,limit),min[1]);
+-      r.status=LIFTED;return r;
+-    }
+-    if(difference>0){r.left=0;r.right=Math.max(round(difference,limit),min[1]);}
+-    else{r.right=0;r.left=Math.max(round(-difference,limit),min[0]);}
+-    r.status=PIVOT;return r;
++      lift(r,difference,limit,min,l0,r0,track,c);
++      return finish(r,st,track,LIFTED,-1);
++    }
++    if(track && c.pivotFallbackDecisions>0 && (st.pivotHold>0 || st.pivotStall>=c.pivotFallbackDecisions)){
++      if(st.pivotHold==0){st.pivotHold=c.pivotFallbackHold; st.pivotStall=0;}
++      st.pivotHold--;
++      lift(r,difference,limit,min,l0,r0,track,c);
++      return finish(r,st,track,LIFT_FALLBACK,-1);
++    }
++    int outer;
++    if(difference>0){r.left=0;r.right=Math.max(round(difference,limit),min[1]); if(track) r.right=ceiling(r.right,r0,c); outer=1;}
++    else{r.right=0;r.left=Math.max(round(-difference,limit),min[0]); if(track) r.left=ceiling(r.left,l0,c); outer=0;}
++    return finish(r,st,track,PIVOT,outer);
++  }
++  static void lift(Result r,double difference,int limit,int[] min,int l0,int r0,boolean track,Comp c){
++    int left=Math.max(round(r.baseMin-difference/2.0,limit),min[0]);
++    int right=Math.max(round(r.baseMin+difference/2.0,limit),min[1]);
++    if(track){left=ceiling(left,l0,c); right=ceiling(right,r0,c);}
++    r.left=left; r.right=right;
++  }
++  static Result finish(Result r,State st,boolean track,int status,int pivotOuter){
++    r.status=status;
++    if(track){
++      boolean inf=status==PIVOT || status==LIFT_FALLBACK;
++      st.infeasible=inf?Math.min(65535,st.infeasible+1):0;
++      st.lastPivotOuter=pivotOuter;
++      if(!inf){st.pivotStall=0; st.pivotHold=0;}
++    }
++    return r;
+   }
+   public static Result allocateForward(double base,double difference,int prevL,int prevR,double straightCap,
+                                        Feedback fb,State st,int limit) {
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
+@@ -36,6 +36,9 @@
+     public int finalMaxDecisions=0;
+     /** Rotation-end settle band when nearly stopped (TREE1_FB_SETTLE_RESIDUAL_DEG; 0 = off). */
+     public double settleResidualDeg=0;
++    /** Tree 2 -> Tree 1 feasibility feedback (TREE1_FB_FEAS_*; feasDecisions 0 = off). */
++    public int feasDecisions=0, feasSlowDecisions=0, feasMinHold=0, feasCooldown=0;
++    public double feasSpeedMps=0;
+     public static HeadingFeedback off() { return new HeadingFeedback(); }
+     private static double p(String k,double d) { return Double.parseDouble(System.getProperty("tree1.fb."+k,String.valueOf(d))); }
+     public static HeadingFeedback fromProperties() {
+@@ -53,14 +56,18 @@
+       c.endZoneM=p("endZoneM",0.08); c.endMinScale=p("endMinScale",0.35);
+       c.finalMaxDecisions=(int)p("finalMaxDecisions",200);
+       c.settleResidualDeg=p("settleResidualDeg",15);
++      c.feasDecisions=(int)p("feasDecisions",6); c.feasSpeedMps=p("feasSpeedMps",0.010);
++      c.feasSlowDecisions=(int)p("feasSlowDecisions",4); c.feasMinHold=(int)p("feasMinHold",4);
++      c.feasCooldown=(int)p("feasCooldown",20);
+       return c;
+     }
+   }
+-  public static final int SUP_NONE=0, SUP_GATE=1, SUP_HOLD=2, SUP_SETTLED=3, SUP_RELEASED=4, SUP_COAST=5, SUP_FINAL_TIMEOUT=6;
++  public static final int SUP_NONE=0, SUP_GATE=1, SUP_HOLD=2, SUP_SETTLED=3, SUP_RELEASED=4, SUP_COAST=5, SUP_FINAL_TIMEOUT=6, SUP_FEASIBILITY=7;
+   public HeadingFeedback headingFeedback=HeadingFeedback.fromProperties();
+   private double previousYaw=0; private long previousTimeMs=0;
+   private boolean havePreviousTime=false, rotating=false;
+   private int rotateDecisions=0;
++  private int slowDecisions=0, feasHold=0, feasCooldownLeft=0; private boolean feasRotation=false;
+   /** Committed preview target: with hysteresis the target index never moves back along the route. */
+   private int latchedTarget=0;
+   private boolean haveLatch=false;
+@@ -112,6 +119,8 @@
+     public double targetHeading=0;
+     public boolean rateValid=false;
+     public int supervisor=SUP_NONE;
++    /** Feasibility feedback diagnostics (mirror of tree1_embedded::Output). */
++    public double speedMps=0; public boolean feasibilityRotation=false; public int feasibilityCooldown=0;
+     /** Dead-zone compensation stall abort (no encoder motion while driven): the run must stop. */
+     public boolean stallAbort=false;
+     public String name() { return new String[]{"FORWARD","REVERSE","ROTATE","STOP"}[action]; }
+@@ -132,6 +141,7 @@
+   public void reset() {
+     progress=0; havePrevious=false; credit=0; finishDecisions=0; motionState.reset();
+     previousYaw=0; havePreviousTime=false; rotating=false; rotateDecisions=0; haveLatch=false; finalDecisions=0;
++    slowDecisions=0; feasHold=0; feasCooldownLeft=0; feasRotation=false;
+   }
+   public boolean ready() { return count>=2; }
+   public int sampleCount() { return count; }
+@@ -287,21 +297,35 @@
+       // ends in a safe, non-terminal STOP instead of running until the route timeout.
+       out.action=TreeModels.STOP; out.angle=0; out.targetHeading=heading; supervise=false; finalTimeout=true;
+     }
+-    if(!supervise) { rotating=false; rotateDecisions=0; }
++    boolean feasOn=fb.feasDecisions>0 && fb.hysteresis;
++    if(feasOn) {
++      if(rateValid && speed<fb.feasSpeedMps) { if(slowDecisions<65535) slowDecisions++; } else slowDecisions=0;
++      if(feasCooldownLeft>0) feasCooldownLeft--;
++    }
++    if(!supervise) { rotating=false; rotateDecisions=0; feasRotation=false; feasHold=0; }
+     else {
+       boolean travelMode=out.action==TreeModels.FORWARD || out.action==TreeModels.REVERSE;
+       boolean rotate=out.action==TreeModels.ROTATE;
+       if(gate>0 && travelMode && Math.abs(delta)>gate) { rotate=true; supervisor=SUP_GATE; }
++      else if(feasOn && travelMode && !rotating && feasCooldownLeft==0 && motionState.infeasible>=fb.feasDecisions &&
++              slowDecisions>=fb.feasSlowDecisions && Math.abs(delta)>exitBand) {
++        // Tree 2 cannot execute the requested curvature and the robot is not moving.
++        rotate=true; supervisor=SUP_FEASIBILITY; feasRotation=true; feasHold=fb.feasMinHold;
++      }
+       if(fb.hysteresis) {
+         if(rotate) rotating=true;
+         if(rotating) {
++          boolean holding=feasRotation && feasHold>0;
++          if(holding) feasHold--;
+           boolean rateOk=!rateValid || fb.exitRateDegS<=0 || Math.abs(rateCw)<=fb.exitRateDegS*Math.PI/180.0;
+           boolean residual=fb.settleResidualDeg>0 && fb.exitRateDegS>0 && rateValid &&
+             Math.abs(rateCw)<=fb.exitRateDegS*Math.PI/180.0 && Math.abs(delta)<=fb.settleResidualDeg*Math.PI/180.0;
+-          if(out.action!=TreeModels.ROTATE && (Math.abs(predicted)<=exitBand || residual) && rateOk) {
++          if(out.action!=TreeModels.ROTATE && (Math.abs(predicted)<=exitBand || (residual && !holding)) && rateOk) {
+             rotating=false; rotateDecisions=0; rotate=false; supervisor=SUP_SETTLED;
++            if(feasRotation) { feasRotation=false; feasHold=0; feasCooldownLeft=fb.feasCooldown; }
+           } else if(fb.maxRotateDecisions>0 && ++rotateDecisions>fb.maxRotateDecisions) {
+             rotating=false; rotateDecisions=0; rotate=out.action==TreeModels.ROTATE; supervisor=SUP_RELEASED;
++            if(feasRotation) { feasRotation=false; feasHold=0; feasCooldownLeft=fb.feasCooldown; }
+           } else {
+             rotate=true; if(supervisor==SUP_NONE) supervisor=SUP_HOLD;
+           }
+@@ -341,6 +365,7 @@
+     else if(out.action==TreeModels.STOP) haveLatch=false;
+     out.tree1Speed=tree1Speed; out.headingRate=rateCw; out.rateValid=rateValid;
+     out.predicted=predicted; out.lookahead=preview; out.supervisor=supervisor;
++    out.speedMps=speed; out.feasibilityRotation=feasRotation; out.feasibilityCooldown=feasCooldownLeft;
+     out.progress=nextProgress;out.target=target;out.targetX=px[target];out.targetY=py[target];
+     if(!havePrevious) credit=limit;
+     // With hysteresis, unused credit (earned only by movement) may build up to 4 x the
+@@ -356,6 +381,9 @@
+   private boolean motors(Decision out,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
+     if(experimentalMotorPolicy!=null) return experimentalMotorPolicy.apply(out,prevL,prevR,feedback,motionState);
+     if(out.action==TreeModels.STOP) { motionState.reset(); return true; }
++    // Mirror of tree2_motor::predict(decision, left, right, command): a call without encoder
++    // feedback has no per-run motion state either (stateless allocation, as in C++).
++    final MotorFeasibility.State motionState=feedback==null?null:this.motionState;
+     double a=out.angle%(2*Math.PI);
+     if(a<=-Math.PI) a+=2*Math.PI; if(a>Math.PI) a-=2*Math.PI;
+     if(out.action==TreeModels.ROTATE) {
+@@ -366,7 +394,7 @@
+         if(r.abort){out.left=out.right=0;out.stallAbort=true;return false;}
+         out.left=r.left;out.right=r.right;out.feasibility=r.status;
+         out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
+-      } else motionState.reset();
++      } else if(motionState!=null) motionState.reset();
+       return true;
+     }
+     if(Math.abs(prevL)>100 || Math.abs(prevR)>100) return false;
+@@ -386,7 +414,7 @@
+       MotorFeasibility.Result r=null;
+       if(signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,FORWARD_PWM*distance*demand,feedback,motionState,100,SPIN);
+       else if(REVERSE_FEASIBILITY) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,REVERSE_PWM*distance*demand,feedback,motionState,100,SPIN);
+-      else motionState.reset();
++      else if(motionState!=null) motionState.reset();
+       if(r!=null && r.abort){out.left=out.right=0;out.stallAbort=true;return false;}
+       if(r!=null) {
+         out.left=r.left;out.right=r.right;out.feasibility=r.status;
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/DigitalTwin.pde
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/DigitalTwin.pde
+@@ -1,379 +1,524 @@
+-
+-import processing.net.*;
+-import processing.core.PApplet;
+-import java.net.*;
+-import java.io.BufferedWriter;
+-import java.io.IOException;
+-import java.nio.file.Files;
+-import java.nio.file.Path;
+-import java.nio.file.Paths;
+-import java.nio.charset.StandardCharsets;
+-import java.time.LocalDateTime;
+-import java.time.format.DateTimeFormatter;
+-
+-/** @brief Initial application-window width in screen pixels. */
+-final int WINDOW_WIDTH = 1000;
+-
+-/** @brief Initial application-window height in screen pixels. */
+-final int WINDOW_HEIGHT = 800;
+-
+-/** @brief Initial surface-image x offset from the world origin, in mm. */
+-final float SURFACE_OFFSET_X_MM = 135.0;
+-
+-/** @brief Initial surface-image y offset from the world origin, in mm. */
+-final float SURFACE_OFFSET_Y_MM = 0.0;
+-
+-/** @brief Application-level owner of the simulated robot and UI. */
+-Simulator simulator;
+-
+-/** @brief Optional scripted UI actions used for reproducible GUI runs. */
+-Automation_c automation;
+-
+-/** @brief Physical robot TCP data logger. */
+-PhysicalTcpLogger physicalLogger;
+-
+-/** @brief Physical experiment data directory. */
+-final String PHYSICAL_LOG_DIR =
+-  "D:/github/aicontrolrobtocis/experiments/real_vehicle_validation";
+-
+-
+-/* =========================================================
+-   Application settings
+-   ========================================================= */
+-
+-void settings() {
+-  int canvasWidth = WINDOW_WIDTH;
+-  int canvasHeight = WINDOW_HEIGHT;
+-
+-  String override = System.getenv("DIGITALTWIN_SIZE");
+-
+-  if (override != null && override.indexOf('x') > 0) {
+-    String[] parts = override.trim().split("x");
+-
+-    try {
+-      canvasWidth = Integer.parseInt(parts[0].trim());
+-      canvasHeight = Integer.parseInt(parts[1].trim());
+-    }
+-    catch (Exception ignored) {
+-      canvasWidth = WINDOW_WIDTH;
+-      canvasHeight = WINDOW_HEIGHT;
+-    }
+-  }
+-
+-  size(canvasWidth, canvasHeight);
+-}
+-
+-
+-/* =========================================================
+-   Application setup
+-   ========================================================= */
+-
+-void setup() {
+-
+-  surface.setResizable(true);
+-
+-  surface.setTitle(
+-    "Robot Route Studio - Two-tree simulation / physical robot"
+-  );
+-
+-  simulator = new Simulator(
+-    this,
+-    SURFACE_OFFSET_X_MM,
+-    SURFACE_OFFSET_Y_MM
+-  );
+-
+-  automation = new Automation_c(simulator);
+-
+-  // Initialise physical robot data logger.
+-  physicalLogger = new PhysicalTcpLogger();
+-
+-  // Close the recording file when Processing exits.
+-  registerMethod("dispose", physicalLogger);
+-
+-  println("========================================");
+-  println("Physical robot data logger ready.");
+-  println("Press L to start / stop recording.");
+-  println("Log directory: " + PHYSICAL_LOG_DIR);
+-  println("========================================");
+-}
+-
+-
+-/* =========================================================
+-   Main application loop
+-   ========================================================= */
+-
+-void draw() {
+-
+-  simulator.update();
+-  automation.update();
+-  simulator.draw();
+-
+-  if (physicalLogger != null) {
+-
+-    // Stop physical recording when returning to simulation.
+-    if (simulator.simulationMode &&
+-        physicalLogger.isRecording()) {
+-
+-      physicalLogger.stop();
+-    }
+-
+-    // Periodically flush buffered telemetry.
+-    physicalLogger.flushIfDue();
+-  }
+-}
+-
+-
+-/* =========================================================
+-   Keyboard controls
+-   ========================================================= */
+-
+-void keyPressed() {
+-
+-  // L: start or stop physical robot recording.
+-  if (key == 'l' || key == 'L') {
+-
+-    if (physicalLogger.isRecording()) {
+-
+-      physicalLogger.stop();
+-
+-      surface.setTitle(
+-        "Robot Route Studio - Recording stopped"
+-      );
+-
+-    } else {
+-
+-      if (simulator.simulationMode) {
+-        println("Recording unavailable in simulation mode.");
+-        return;
+-      }
+-
+-      physicalLogger.start();
+-
+-      if (physicalLogger.isRecording()) {
+-        surface.setTitle(
+-          "Robot Route Studio - RECORDING PHYSICAL ROBOT"
+-        );
+-      }
+-    }
+-
+-    return;
+-  }
+-
+-  // Preserve all original keyboard controls.
+-  simulator.handleKey(key, keyCode);
+-}
+-
+-
+-/* =========================================================
+-   Original mouse controls
+-   ========================================================= */
+-
+-void mousePressed() {
+-  simulator.routeEditor.mousePressed();
+-}
+-
+-void mouseDragged() {
+-  simulator.routeEditor.mouseDragged();
+-}
+-
+-void mouseReleased() {
+-  simulator.routeEditor.mouseReleased();
+-}
+-
+-void mouseWheel(processing.event.MouseEvent event) {
+-  simulator.routeEditor.mouseWheel(event.getCount());
+-}
+-
+-
+-/* =========================================================
+-   TCP recording interface
+-
+-   Called by Simulator.updateTcpConnection() before parsing
+-   any incoming robot telemetry.
+-   ========================================================= */
+-
+-void recordPhysicalTcpLine(String line) {
+-
+-  if (physicalLogger != null) {
+-    physicalLogger.record(line);
+-  }
+-}
+-
+-
+-/* =========================================================
+-   Physical robot data logger
+-   ========================================================= */
+-
+-public class PhysicalTcpLogger {
+-
+-  private BufferedWriter writer = null;
+-
+-  private Path logPath = null;
+-
+-  private int lastFlushMs = 0;
+-
+-  private long recordedLines = 0;
+-
+-  private final int FLUSH_INTERVAL_MS = 250;
+-
+-
+-  /** @brief Returns whether a recording is active. */
+-  public synchronized boolean isRecording() {
+-    return writer != null;
+-  }
+-
+-
+-  /** @brief Starts a new independent physical experiment log. */
+-  public synchronized void start() {
+-
+-    if (writer != null) {
+-      return;
+-    }
+-
+-    try {
+-
+-      Path directory = Paths.get(PHYSICAL_LOG_DIR);
+-
+-      Files.createDirectories(directory);
+-
+-      String timestamp = LocalDateTime.now().format(
+-        DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS")
+-      );
+-
+-      // Generate a unique filename without overwriting old data.
+-      logPath = Files.createTempFile(
+-        directory,
+-        "run_" + timestamp + "_",
+-        ".tsv"
+-      );
+-
+-      writer = Files.newBufferedWriter(
+-        logPath,
+-        StandardCharsets.UTF_8
+-      );
+-
+-      writer.write("host_ms\traw_tcp_line");
+-      writer.newLine();
+-      writer.flush();
+-
+-      recordedLines = 0;
+-      lastFlushMs = millis();
+-
+-      println("========================================");
+-      println("PHYSICAL RECORDING STARTED");
+-      println("File: " + logPath.toString());
+-      println("========================================");
+-
+-    }
+-    catch (IOException error) {
+-
+-      println("ERROR: Unable to start recording.");
+-      println(error.getMessage());
+-
+-      stop();
+-    }
+-  }
+-
+-
+-  /** @brief Records one complete incoming TCP line. */
+-  public synchronized void record(String line) {
+-
+-    if (writer == null || line == null) {
+-      return;
+-    }
+-
+-    try {
+-
+-      // Remove only the transport line terminators.
+-      String raw = line;
+-
+-      if (raw.endsWith("\n")) {
+-        raw = raw.substring(0, raw.length() - 1);
+-      }
+-
+-      if (raw.endsWith("\r")) {
+-        raw = raw.substring(0, raw.length() - 1);
+-      }
+-
+-      // Preserve the original robot record.
+-      writer.write(Integer.toString(millis()));
+-      writer.write("\t");
+-      writer.write(raw);
+-      writer.newLine();
+-
+-      recordedLines++;
+-
+-    }
+-    catch (IOException error) {
+-
+-      println("ERROR: Physical recording write failed.");
+-      println(error.getMessage());
+-
+-      stop();
+-    }
+-  }
+-
+-
+-  /** @brief Periodically flushes telemetry to disk. */
+-  public synchronized void flushIfDue() {
+-
+-    if (writer == null) {
+-      return;
+-    }
+-
+-    int now = millis();
+-
+-    if (now - lastFlushMs >= FLUSH_INTERVAL_MS) {
+-
+-      try {
+-
+-        writer.flush();
+-        lastFlushMs = now;
+-
+-      }
+-      catch (IOException error) {
+-
+-        println("ERROR: Physical recording flush failed.");
+-        println(error.getMessage());
+-
+-        stop();
+-      }
+-    }
+-  }
+-
+-
+-  /** @brief Stops recording and closes the current file. */
+-  public synchronized void stop() {
+-
+-    if (writer == null) {
+-      return;
+-    }
+-
+-    BufferedWriter closingWriter = writer;
+-    writer = null;
+-
+-    try {
+-
+-      closingWriter.close();
+-
+-      println("========================================");
+-      println("PHYSICAL RECORDING STOPPED");
+-      println("Recorded lines: " + recordedLines);
+-      println("Saved file: " + logPath.toString());
+-      println("========================================");
+-
+-    }
+-    catch (IOException error) {
+-
+-      println("ERROR: Unable to close recording cleanly.");
+-      println(error.getMessage());
+-    }
+-  }
+-
+-
+-  /** @brief Processing shutdown callback. */
+-  public synchronized void dispose() {
+-
+-    stop();
+-  }
+-}
++
++import processing.net.*;
++import processing.core.PApplet;
++import java.net.*;
++import java.io.BufferedWriter;
++import java.io.IOException;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.nio.file.Paths;
++import java.nio.charset.StandardCharsets;
++import java.time.LocalDateTime;
++import java.time.format.DateTimeFormatter;
++
++/** @brief Initial application-window width in screen pixels. */
++final int WINDOW_WIDTH = 1000;
++
++/** @brief Initial application-window height in screen pixels. */
++final int WINDOW_HEIGHT = 800;
++
++/** @brief Initial surface-image x offset from the world origin, in mm. */
++final float SURFACE_OFFSET_X_MM = 135.0;
++
++/** @brief Initial surface-image y offset from the world origin, in mm. */
++final float SURFACE_OFFSET_Y_MM = 0.0;
++
++/** @brief Application-level owner of the simulated robot and UI. */
++Simulator simulator;
++
++/** @brief Optional scripted UI actions used for reproducible GUI runs. */
++Automation_c automation;
++
++/** @brief Physical robot TCP data logger. */
++PhysicalTcpLogger physicalLogger;
++
++/** @brief Physical experiment data directory. */
++final String PHYSICAL_LOG_DIR =
++  "D:/github/aicontrolrobtocis/experiments/real_vehicle_validation";
++
++/** @brief L-key guard (real-vehicle feedback round): the 2026-11-30 folder holds many
++ * 3-15 line recordings because an OS key auto-repeat / double press toggled the
++ * recording off again. A toggle now needs a fresh key press (not an auto-repeat)
++ * and at least L_KEY_DEBOUNCE_MS since the previous toggle. */
++final int L_KEY_DEBOUNCE_MS = 800;
++boolean lKeyHeld = false;
++int lastLToggleMs = -100000;
++
++
++/* =========================================================
++   Application settings
++   ========================================================= */
++
++void settings() {
++  int canvasWidth = WINDOW_WIDTH;
++  int canvasHeight = WINDOW_HEIGHT;
++
++  String override = System.getenv("DIGITALTWIN_SIZE");
++
++  if (override != null && override.indexOf('x') > 0) {
++    String[] parts = override.trim().split("x");
++
++    try {
++      canvasWidth = Integer.parseInt(parts[0].trim());
++      canvasHeight = Integer.parseInt(parts[1].trim());
++    }
++    catch (Exception ignored) {
++      canvasWidth = WINDOW_WIDTH;
++      canvasHeight = WINDOW_HEIGHT;
++    }
++  }
++
++  size(canvasWidth, canvasHeight);
++}
++
++
++/* =========================================================
++   Application setup
++   ========================================================= */
++
++void setup() {
++
++  surface.setResizable(true);
++
++  surface.setTitle(
++    "Robot Route Studio - Two-tree simulation / physical robot"
++  );
++
++  simulator = new Simulator(
++    this,
++    SURFACE_OFFSET_X_MM,
++    SURFACE_OFFSET_Y_MM
++  );
++
++  automation = new Automation_c(simulator);
++
++  // Initialise physical robot data logger.
++  physicalLogger = new PhysicalTcpLogger();
++
++  // Close the recording file when Processing exits.
++  registerMethod("dispose", physicalLogger);
++
++  println("========================================");
++  println("Physical robot data logger ready.");
++  println("Press L to start / stop recording.");
++  println("Log directory: " + PHYSICAL_LOG_DIR);
++  println("========================================");
++}
++
++
++/* =========================================================
++   Main application loop
++   ========================================================= */
++
++void draw() {
++
++  simulator.update();
++  automation.update();
++  simulator.draw();
++
++  if (physicalLogger != null) {
++
++    // Stop physical recording when returning to simulation.
++    if (simulator.simulationMode &&
++        physicalLogger.isRecording()) {
++
++      physicalLogger.stop();
++    }
++
++    // Periodically flush buffered telemetry.
++    physicalLogger.flushIfDue();
++  }
++}
++
++
++/* =========================================================
++   Keyboard controls
++   ========================================================= */
++
++void keyPressed() {
++
++  // L: start or stop physical robot recording.
++  if (key == 'l' || key == 'L') {
++
++    // Ignore auto-repeat while the key is held and presses inside the debounce window.
++    if (lKeyHeld || millis() - lastLToggleMs < L_KEY_DEBOUNCE_MS) {
++      lKeyHeld = true;
++      return;
++    }
++    lKeyHeld = true;
++    lastLToggleMs = millis();
++
++    if (physicalLogger.isRecording()) {
++
++      physicalLogger.stop();
++
++      surface.setTitle(
++        "Robot Route Studio - Recording stopped"
++      );
++
++    } else {
++
++      if (simulator.simulationMode) {
++        println("Recording unavailable in simulation mode.");
++        return;
++      }
++
++      physicalLogger.start();
++
++      if (physicalLogger.isRecording()) {
++        surface.setTitle(
++          "Robot Route Studio - RECORDING PHYSICAL ROBOT"
++        );
++      }
++    }
++
++    return;
++  }
++
++  // Preserve all original keyboard controls.
++  simulator.handleKey(key, keyCode);
++}
++
++
++/** @brief Releases the L-key auto-repeat guard. */
++void keyReleased() {
++  if (key == 'l' || key == 'L') lKeyHeld = false;
++}
++
++
++/* =========================================================
++   Original mouse controls
++   ========================================================= */
++
++void mousePressed() {
++  simulator.routeEditor.mousePressed();
++}
++
++void mouseDragged() {
++  simulator.routeEditor.mouseDragged();
++}
++
++void mouseReleased() {
++  simulator.routeEditor.mouseReleased();
++}
++
++void mouseWheel(processing.event.MouseEvent event) {
++  simulator.routeEditor.mouseWheel(event.getCount());
++}
++
++
++/* =========================================================
++   TCP recording interface
++
++   Called by Simulator.updateTcpConnection() before parsing
++   any incoming robot telemetry.
++   ========================================================= */
++
++void recordPhysicalTcpLine(String line) {
++
++  if (physicalLogger != null) {
++    physicalLogger.record(line);
++  }
++}
++
++/** @brief Records one OUTGOING command (STOP, ROUTE_BEGIN/POINT/END, START, RESET_POSE,
++ * PING) as "TX <command>" in the same TSV, so route coordinates and the command
++ * sequence are saved with the robot's replies. Old converters file it under events. */
++void recordPhysicalTxLine(String command) {
++
++  if (physicalLogger != null) {
++    physicalLogger.recordTx(command);
++  }
++}
++
++
++/* =========================================================
++   Physical robot data logger
++   ========================================================= */
++
++public class PhysicalTcpLogger {
++
++  private BufferedWriter writer = null;
++
++  private Path logPath = null;
++
++  private int lastFlushMs = 0;
++
++  private long recordedLines = 0;
++
++  private final int FLUSH_INTERVAL_MS = 250;
++
++  // Real-vehicle feedback round: per-kind counters, last CFG line, sidecar metadata.
++  private String experimentId = "";
++  private String startedAt = "";
++  private String lastConfigLine = "";
++  private long txLines = 0, debugLines = 0, extendedLines = 0, ackLines = 0,
++    statusLines = 0, errorLines = 0, telemetryLines = 0, otherLines = 0;
++
++
++  /** @brief Returns whether a recording is active. */
++  public synchronized boolean isRecording() {
++    return writer != null;
++  }
++
++
++  /** @brief Starts a new independent physical experiment log. */
++  public synchronized void start() {
++
++    if (writer != null) {
++      return;
++    }
++
++    try {
++
++      Path directory = Paths.get(PHYSICAL_LOG_DIR);
++
++      Files.createDirectories(directory);
++
++      String timestamp = LocalDateTime.now().format(
++        DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS")
++      );
++
++      // Generate a unique filename without overwriting old data.
++      logPath = Files.createTempFile(
++        directory,
++        "run_" + timestamp + "_",
++        ".tsv"
++      );
++
++      writer = Files.newBufferedWriter(
++        logPath,
++        StandardCharsets.UTF_8
++      );
++
++      writer.write("host_ms\traw_tcp_line");
++      writer.newLine();
++      writer.flush();
++
++      recordedLines = 0;
++      lastFlushMs = millis();
++      txLines = debugLines = extendedLines = ackLines = statusLines = errorLines = telemetryLines = otherLines = 0;
++      lastConfigLine = "";
++      startedAt = LocalDateTime.now().toString();
++      String name = logPath.getFileName().toString();
++      experimentId = name.substring(0, name.length() - 4);
++      writeMetadata("recording");
++
++      println("========================================");
++      println("PHYSICAL RECORDING STARTED");
++      println("File: " + logPath.toString());
++      println("========================================");
++
++    }
++    catch (IOException error) {
++
++      println("ERROR: Unable to start recording.");
++      println(error.getMessage());
++
++      stop();
++    }
++  }
++
++
++  /** @brief Records one complete incoming TCP line. */
++  public synchronized void record(String line) {
++
++    if (writer == null || line == null) {
++      return;
++    }
++
++    try {
++
++      // Remove only the transport line terminators.
++      String raw = line;
++
++      if (raw.endsWith("\n")) {
++        raw = raw.substring(0, raw.length() - 1);
++      }
++
++      if (raw.endsWith("\r")) {
++        raw = raw.substring(0, raw.length() - 1);
++      }
++
++      // Preserve the original robot record.
++      writer.write(Integer.toString(millis()));
++      writer.write("\t");
++      writer.write(raw);
++      writer.newLine();
++
++      recordedLines++;
++      countKind(raw);
++
++    }
++    catch (IOException error) {
++
++      println("ERROR: Physical recording write failed.");
++      println(error.getMessage());
++
++      stop();
++    }
++  }
++
++
++  /** @brief Records one outgoing command as "TX <command>". */
++  public synchronized void recordTx(String command) {
++
++    if (writer == null || command == null) {
++      return;
++    }
++
++    try {
++
++      String raw = command.trim();
++      writer.write(Integer.toString(millis()));
++      writer.write("\tTX ");
++      writer.write(raw);
++      writer.newLine();
++      recordedLines++;
++      txLines++;
++    }
++    catch (IOException error) {
++
++      println("ERROR: Physical recording write failed.");
++      println(error.getMessage());
++
++      stop();
++    }
++  }
++
++
++  private void countKind(String raw) {
++    if (raw.startsWith("DBG,")) debugLines++;
++    else if (raw.startsWith("DBX,")) extendedLines++;
++    else if (raw.startsWith("CFG,")) { lastConfigLine = raw; otherLines++; }
++    else if (raw.startsWith("ACK")) ackLines++;
++    else if (raw.startsWith("STATUS")) {
++      statusLines++;
++      if (raw.indexOf("error=none") < 0 && raw.indexOf("error=") >= 0) errorLines++;
++    }
++    else if (raw.startsWith("ERR") || raw.startsWith("NACK")) errorLines++;
++    else if (raw.length() > 0 && Character.isDigit(raw.charAt(0))) telemetryLines++;
++    else otherLines++;
++  }
++
++
++  private String jsonEscape(String v) {
++    StringBuilder b = new StringBuilder();
++    for (int i = 0; i < v.length(); i++) {
++      char c = v.charAt(i);
++      if (c == '"' || c == '\\') b.append('\\').append(c);
++      else if (c < 0x20) b.append(' ');
++      else b.append(c);
++    }
++    return b.toString();
++  }
++
++
++  /** @brief Writes <run>.meta.json beside the TSV (experiment id, route as uploaded,
++   * firmware CFG line, line counts). Overwritten at start and at stop. */
++  private void writeMetadata(String state) {
++
++    if (logPath == null) {
++      return;
++    }
++
++    try {
++
++      StringBuilder route = new StringBuilder("[");
++      if (simulator != null && simulator.routeEditor != null) {
++        java.util.ArrayList<PVector> pts = simulator.routeEditor.uploadPoints;
++        for (int i = 0; i < pts.size(); i++) {
++          if (i > 0) route.append(", ");
++          route.append(String.format(java.util.Locale.US, "[%.3f, %.3f]", pts.get(i).x, pts.get(i).y));
++        }
++      }
++      route.append("]");
++      String json = "{\n" +
++        "  \"experiment_id\": \"" + jsonEscape(experimentId) + "\",\n" +
++        "  \"state\": \"" + state + "\",\n" +
++        "  \"started_at\": \"" + jsonEscape(startedAt) + "\",\n" +
++        "  \"written_at\": \"" + LocalDateTime.now().toString() + "\",\n" +
++        "  \"tsv\": \"" + jsonEscape(logPath.getFileName().toString()) + "\",\n" +
++        "  \"route_mm_last_upload\": " + route + ",\n" +
++        "  \"route_note\": \"route as last uploaded by this GUI; the authoritative copy is the TX ROUTE_POINT lines (metres)\",\n" +
++        "  \"firmware_cfg_line\": \"" + jsonEscape(lastConfigLine) + "\",\n" +
++        "  \"firmware_cfg_note\": \"empty: firmware before the real-vehicle feedback round (no CFG line), e.g. 04a9f5a4a / stampc3_pwm45\",\n" +
++        "  \"lines\": {\"total\": " + recordedLines + ", \"tx\": " + txLines + ", \"telemetry\": " + telemetryLines +
++        ", \"dbg\": " + debugLines + ", \"dbx\": " + extendedLines + ", \"ack\": " + ackLines +
++        ", \"status\": " + statusLines + ", \"errors\": " + errorLines + ", \"other\": " + otherLines + "}\n" +
++        "}\n";
++      String name = logPath.getFileName().toString();
++      Path meta = logPath.resolveSibling(name.substring(0, name.length() - 4) + ".meta.json");
++      Files.write(meta, json.getBytes(StandardCharsets.UTF_8));
++    }
++    catch (Exception error) {
++
++      println("WARNING: metadata not written: " + error.getMessage());
++    }
++  }
++
++
++  /** @brief Periodically flushes telemetry to disk. */
++  public synchronized void flushIfDue() {
++
++    if (writer == null) {
++      return;
++    }
++
++    int now = millis();
++
++    if (now - lastFlushMs >= FLUSH_INTERVAL_MS) {
++
++      try {
++
++        writer.flush();
++        lastFlushMs = now;
++
++      }
++      catch (IOException error) {
++
++        println("ERROR: Physical recording flush failed.");
++        println(error.getMessage());
++
++        stop();
++      }
++    }
++  }
++
++
++  /** @brief Stops recording and closes the current file. */
++  public synchronized void stop() {
++
++    if (writer == null) {
++      return;
++    }
++
++    BufferedWriter closingWriter = writer;
++    writer = null;
++    writeMetadata("stopped");
++
++    try {
++
++      closingWriter.close();
++
++      println("========================================");
++      println("PHYSICAL RECORDING STOPPED");
++      println("Recorded lines: " + recordedLines);
++      println("Saved file: " + logPath.toString());
++      println("========================================");
++
++    }
++    catch (IOException error) {
++
++      println("ERROR: Unable to close recording cleanly.");
++      println(error.getMessage());
++    }
++  }
++
++
++  /** @brief Processing shutdown callback. */
++  public synchronized void dispose() {
++
++    stop();
++  }
++}
+--- a/RoboticsScienceAndSystems-main/DigitalTwin/RouteEditor.pde
++++ b/RoboticsScienceAndSystems-main/DigitalTwin/RouteEditor.pde
+@@ -72,6 +72,7 @@
+     if (!online) return;
+     if (now - lastPingAt >= HEARTBEAT_MS) {
+       lastPingAt = now;
++      recordPhysicalTxLine("PING");
+       sim.telemetryClient.write("PING\n");
+     }
+     if (phase != IDLE && now - sentAt > COMMAND_TIMEOUT_MS) {
+@@ -81,6 +82,7 @@
+     int replyReference = lastReplyAt >= 0 ? lastReplyAt : connectedAt;
+     if (now - replyReference > COMMAND_TIMEOUT_MS) {
+       uploaded = false;
++      recordPhysicalTxLine("STOP");
+       sim.telemetryClient.write("STOP\n");
+       sim.telemetryClient.stop();
+       message = "Robot replies timed out; disconnected and Start disabled.";
+@@ -90,6 +92,7 @@
+   void send(String command, String expected, int nextPhase) {
+     if (!connected()) { message = "Offline: command not sent."; return; }
+     pending = expected; phase = nextPhase; sentAt = millis();
++    recordPhysicalTxLine(command);
+     sim.telemetryClient.write(command + "\n");
+   }
+ 
+@@ -405,7 +408,7 @@
+       }
+     } else if(index==8 || index==9) {
+       if(!sim.simulationMode && sim.telemetryClient!=null) {
+-        sim.telemetryClient.write("STOP\n");sim.telemetryClient.stop();sim.telemetryClient=null;
++        recordPhysicalTxLine("STOP");sim.telemetryClient.write("STOP\n");sim.telemetryClient.stop();sim.telemetryClient=null;
+       }
+       sim.controller.reset();sim.robot.setMotorPWM(0,0);
+       sim.simulationMode=index==8;uploaded=false;uploadedRevision=-1;wasConnected=false;
+--- a/RoboticsScienceAndSystems-main/tests/tree2_feasibility_tests.cpp
++++ b/RoboticsScienceAndSystems-main/tests/tree2_feasibility_tests.cpp
+@@ -312,7 +312,7 @@
+         std::int16_t a4 = -26, b4 = 30; bool ab4 = false; int k4 = 0;
+         for (; k4 < 40 && !ab4; ++k4) { const Result q = allocateRotation(-35, 35, a4, b4, &half, &st4, 100); ab4 = q.abort; a4 = q.left; b4 = q.right; }
+         require(ab4 && k4 == C.wheelAbortDecisions && -a4 <= REVERSE_LIMITS.left.start + C.stallBoostMax, "one-wheel spin with an unrecoverable partner aborts, boost bounded");
+-        MotionState st3; Feedback mv; mv.valid = true; mv.left = 1; mv.right = 1;
++        MotionState st3; Feedback mv; mv.valid = true; mv.left = 3; mv.right = 3;
+         for (int j = 0; j < 2 * C.abortDecisions; ++j) require(!allocateForward(30, 0, 30, 30, 45, &mv, &st3, 100).abort, "wheels that move never trigger the abort");
+     }
+     // 6. Stateless calls (parity tests) are unaffected by compensation.
+@@ -358,6 +358,101 @@
+     }
+     require(cases > 5000, "grid size");
+ }
++
++// Real-vehicle feedback round (experiments/real_vehicle_feedback_control_v2): the two
++// ground failures of 2026-11-30 (firmware 04a9f5a4a, stampc3_pwm45).
++void realVehicleFeedback() {
++    const Compensation& C = DEPLOYED_COMPENSATION;
++    require(C.movingCounts == 2 && C.pivotFallbackDecisions == 2 && C.pivotFallbackHold == 10 &&
++            C.compCeiling == 45, "deployed real-vehicle feedback parameters");
++    Compensation previousRound = C;
++    previousRound.movingCounts = 1; previousRound.pivotFallbackDecisions = 0; previousRound.compCeiling = 0;
++    // Scenario A: ROTATE 35/-35 from rest, both wheels stalled; after 6 decisions the right
++    // wheel shows a single count (-1) of jitter. Previous round: the right boost is cleared
++    // and the synchronised-spin rule caps the right wheel to its sustain floor (-25).
++    for (int variant = 0; variant < 2; ++variant) {
++        const Compensation& comp = variant == 0 ? previousRound : C;
++        MotionState st; Feedback fb; fb.valid = true;
++        std::int16_t pl = 0, pr = 0; Result r;
++        for (int k = 0; k < 7; ++k) {
++            fb.left = 0; fb.right = k == 6 ? -1 : 0;
++            r = allocateRotation(35, -35, pl, pr, k ? &fb : nullptr, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, comp);
++            pl = r.left; pr = r.right;
++        }
++        if (variant == 0) {
++            require(r.movingRight && r.synced && r.right == -25, "previous round: 1-count jitter capped the stalled right wheel to -25");
++        } else {
++            require(!r.movingRight && !r.synced && r.right <= -37, "1-count jitter is not motion: right wheel keeps its boosted command");
++            require(st.boost[1] > 0, "1-count jitter does not clear the boost");
++        }
++    }
++    // Moving wheel (>= 2 counts) still clears the boost.
++    {
++        MotionState st; Feedback fb; fb.valid = true; std::int16_t pl = 0, pr = 0; Result r;
++        for (int k = 0; k < 5; ++k) { r = allocateRotation(35, -35, pl, pr, k ? &fb : nullptr, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, C); pl = r.left; pr = r.right; }
++        require(st.boost[0] > 0, "stalled rotation builds a boost");
++        fb.left = 2; fb.right = -2;
++        r = allocateRotation(35, -35, pl, pr, &fb, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, C);
++        require(r.movingLeft && r.movingRight && st.boost[0] == 0 && st.boost[1] == 0, "2 counts prove motion and clear the boost");
++    }
++    // Scenario B: FORWARD corner, base 11.2, difference 18.6 (Tree 2 at the 180 mm square corner).
++    {
++        MotionState st; Feedback fb; fb.valid = true; fb.left = 0; fb.right = 0;
++        std::int16_t pl = 29, pr = 26; Result r;
++        r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
++        require(r.status == Status::Pivot && r.left == 0 && r.right >= 25, "corner request pivots on the left wheel");
++        require(st.infeasible == 1, "pivot counts as curvature-infeasible");
++        pl = r.left; pr = r.right;
++        r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
++        require(r.status == Status::Pivot && st.pivotStall == 1, "first stalled pivot decision");
++        pl = r.left; pr = r.right;
++        r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
++        require(r.status == Status::LiftFallback, "outer wheel still for 2 decisions: two-wheel LIFT fallback");
++        require(r.left >= r.minLeft && r.right >= r.minRight && r.left > 0 && r.right > r.left,
++                "fallback drives both wheels forward, right faster (left turn kept)");
++        require(r.left <= 45 && r.right <= 45, "fallback respects the compensation ceiling");
++        require(st.infeasible == 3, "fallback still reported as curvature-infeasible");
++        int fallback = 1;
++        for (int k = 0; k < 20; ++k) {
++            pl = r.left; pr = r.right; fb.left = 4; fb.right = 6;  // the fallback arc moves
++            r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
++            if (r.status == Status::LiftFallback) ++fallback; else break;
++        }
++        require(fallback == C.pivotFallbackHold, "fallback held for pivotFallbackHold decisions");
++        require(r.status == Status::Pivot || r.status == Status::Lifted, "after the hold the normal allocation resumes");
++        // A feasible request resets the infeasible counter.
++        r = allocateForward(40, 2, r.left, r.right, 45, &fb, &st, 100, true, C);
++        require(st.infeasible == 0 && st.pivotStall == 0 && st.pivotHold == 0, "feasible decision clears the infeasible report");
++        // A rotation also clears it.
++        st.infeasible = 9;
++        allocateRotation(35, -35, 0, 0, nullptr, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, C);
++        require(st.infeasible == 0, "rotation clears the infeasible report");
++    }
++    // Pivot whose outer wheel moves never falls back.
++    {
++        MotionState st; Feedback fb; fb.valid = true; std::int16_t pl = 29, pr = 26; Result r;
++        for (int k = 0; k < 15; ++k) {
++            fb.left = 0; fb.right = k ? 5 : 0;
++            r = allocateForward(11.2, 18.6, pl, pr, 27.9, &fb, &st, 100, true, C);
++            require(r.status == Status::Pivot, "moving pivot is kept");
++            pl = r.left; pr = r.right;
++        }
++        require(st.infeasible == 15, "persistent pivot is reported");
++    }
++    // Compensation ceiling: the boosted minimum never exceeds max(|nominal|, 45).
++    {
++        MotionState st; st.learned[1][0] = 10; st.boost[1] = 12; st.stalled[1] = 5;
++        Feedback fb; fb.valid = true; fb.left = 3; fb.right = 0;
++        Result r = allocateRotation(35, 35, 35, 35, &fb, &st, 100, FORWARD_LIMITS, REVERSE_LIMITS, C);
++        require(r.right == 45, "rotation floor 27+10+12 capped at the 45 PWM ceiling");
++        MotionState st2; st2.learned[1][0] = 10; st2.boost[1] = 12; st2.stalled[1] = 5;
++        Result r2 = allocateRotation(35, 35, 35, 35, &fb, &st2, 100, FORWARD_LIMITS, REVERSE_LIMITS, previousRound);
++        require(r2.right > 45, "without the ceiling the same state exceeds 45");
++        MotionState st3; st3.learned[1][0] = 10; st3.boost[1] = 12; st3.stalled[1] = 5;
++        Result r3 = allocateRotation(60, 60, 60, 60, &fb, &st3, 100, FORWARD_LIMITS, REVERSE_LIMITS, C);
++        require(r3.right == 60, "ceiling never reduces a nominal Tree 2 command");
++    }
++}
+ }  // namespace
+ #endif
+ 
+@@ -368,7 +463,7 @@
+ #else
+     physicalStallInputs(); anomalyTable(); feasibleRequestsUntouched(); startVersusSustain();
+     stallRecovery(); nearGoal(); adapterBranches(); reverseAndSpin(); deadZoneCompensation();
+-    sweep();
++    sweep(); realVehicleFeedback();
+     std::printf("PASS: %d Tree2 feasibility checks\n", checks);
+     return 0;
+ #endif
+--- a/RoboticsScienceAndSystems-main/tests/tree1_feedback_tests.cpp
++++ b/RoboticsScienceAndSystems-main/tests/tree1_feedback_tests.cpp
+@@ -358,6 +358,101 @@
+     o.speed_scale = 3.0;
+     require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, half, &dh) && dh.demandScale == 1.0, "demand clamped to 1");
+ }
++
++// Tree 2 -> Tree 1 feasibility feedback (real-vehicle feedback round). Scenario B on the
++// ground: FORWARD with a heading error below the 40 deg gate, Tree 2 pivoting without
++// motion, robot stationary.
++HeadingFeedbackConfig feasibilityConfig(unsigned decisions) {
++    HeadingFeedbackConfig c = reference();
++    c.settle_residual_deg = 15;
++    c.feas_decisions = decisions; c.feas_speed_mps = 0.010; c.feas_slow_decisions = 4;
++    c.feas_min_hold = 4; c.feas_cooldown = 20;
++    return c;
++}
++
++void feasibilityFeedback() {
++    const double x = 0.05, yaw = -12;  // 12 deg heading error, inside the 15 deg residual band
++    // Disabled, or report below the threshold: FORWARD is kept (gate unchanged).
++    for (unsigned report : {0u, 5u}) {
++        static Tree1PathController p;
++        require(p.loadPath(kStraight, 2), "straight loads");
++        p.setHeadingFeedback(feasibilityConfig(6));
++        for (unsigned long k = 0; k < 30; ++k) {
++            p.setMotionReport(report);
++            Output o = at(p, yaw, 50 * k, x);
++            require(o.mode == Action::FORWARD && o.supervisor != Supervisor::Feasibility, "no feasibility rotation below the report threshold");
++        }
++    }
++    {
++        static Tree1PathController p;
++        require(p.loadPath(kStraight, 2), "straight loads");
++        p.setHeadingFeedback(feasibilityConfig(0));
++        for (unsigned long k = 0; k < 30; ++k) {
++            p.setMotionReport(100);
++            require(at(p, yaw, 50 * k, x).mode == Action::FORWARD, "feas_decisions 0 disables the feedback");
++        }
++    }
++    // Enabled: rotation after 4 slow decisions (the first decision has no speed yet).
++    static Tree1PathController p;
++    require(p.loadPath(kStraight, 2), "straight loads");
++    p.setHeadingFeedback(feasibilityConfig(6));
++    unsigned long t = 0;
++    Output o;
++    int k = 0;
++    for (; k < 10; ++k, t += 50) {
++        p.setMotionReport(6);
++        o = at(p, yaw, t, x);
++        if (o.mode == Action::ROTATE) break;
++    }
++    require(k == 4 && o.supervisor == Supervisor::Feasibility && o.feasibility_rotation,
++            "stationary + 6 infeasible decisions: supervised rotation on the 5th decision");
++    require(o.delta_theta != 0 && (o.delta_theta > 0) == (o.predicted_delta > 0), "rotation towards the target heading");
++    // Minimum hold: 12 deg is inside the 15 deg residual band, but the rotation is held.
++    int held = 0;
++    for (; held < 10; ++held) {
++        t += 50; p.setMotionReport(0);
++        o = at(p, yaw, t, x);
++        if (o.mode != Action::ROTATE) break;
++    }
++    // The triggering decision counts as the first of the 4 held decisions.
++    require(held == 3 && o.mode == Action::FORWARD && o.supervisor == Supervisor::Settled,
++            "residual settle suppressed for the 4-decision minimum hold, then settled");
++    require(o.feasibility_cooldown == 20, "cooldown armed after the feasibility rotation");
++    // Cooldown: no re-trigger for 20 decisions although Tree 2 reports infeasible again.
++    int quiet = 0;
++    for (; quiet < 40; ++quiet) {
++        t += 50; p.setMotionReport(50);
++        o = at(p, yaw, t, x);
++        if (o.mode == Action::ROTATE) break;
++    }
++    // The settling decision is the first of the 20 decisions without re-trigger.
++    require(quiet == 19 && o.supervisor == Supervisor::Feasibility, "re-trigger only after the 20-decision cooldown");
++    // A moving robot never triggers it.
++    static Tree1PathController q;
++    require(q.loadPath(kStraight, 2), "straight loads");
++    q.setHeadingFeedback(feasibilityConfig(6));
++    for (int j = 0; j < 30; ++j) {
++        q.setMotionReport(50);
++        o = at(q, yaw, 50 * j, 0.02 + 0.001 * j);  // 20 mm/s
++        require(o.mode == Action::FORWARD, "moving robot keeps FORWARD");
++    }
++    // Inside the exit band: no rotation (nothing to correct).
++    static Tree1PathController r;
++    require(r.loadPath(kStraight, 2), "straight loads");
++    r.setHeadingFeedback(feasibilityConfig(6));
++    for (int j = 0; j < 30; ++j) {
++        r.setMotionReport(50);
++        require(at(r, -5, 50 * j, x).mode == Action::FORWARD, "|error| inside the exit band keeps FORWARD");
++    }
++    // Final approach (near the goal): excluded.
++    static Tree1PathController g;
++    require(g.loadPath(kStraight, 2), "straight loads");
++    g.setHeadingFeedback(feasibilityConfig(6));
++    for (int j = 0; j < 30; ++j) {
++        g.setMotionReport(50);
++        require(at(g, yaw, 50 * j, 0.285).supervisor != Supervisor::Feasibility, "final approach excluded");
++    }
++}
+ }  // namespace
+ 
+ int main() {
+@@ -379,6 +474,7 @@
+     finalApproachWatchdog();
+     offIsNeutral();
+     tree2SpeedDemand();
++    feasibilityFeedback();
+     std::printf("PASS: %d Tree 1 heading-feedback checks\n", checks);
+     return 0;
+ }
+--- a/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
++++ b/RoboticsScienceAndSystems-main/tests/controller_cycle_tests.cpp
+@@ -378,6 +378,42 @@
+     require(telemetryCount(f.server) == 2, "command/status records preserve CSV telemetry cadence");
+ }
+ 
++// Real-vehicle feedback round: CFG after START, DBX after DBG, unchanged 36-field DBG,
++// every line inside the firmware's 384-byte printf buffer.
++void diagnosticLines() {
++    Fixture f;
++    f.controller.odometry.reset(100, 0, 0);
++    f.robot.left_count = f.robot.right_count = 16000;
++    f.wire(uploaded_route, 5);
++    f.wire("START\n", 6);
++    f.cycle(10);
++    for (unsigned long t = 60; t <= 400; t += 50) f.cycle(t);
++    std::size_t dbg = 0, dbx = 0, cfg = 0, longest = 0;
++    bool dbx_follows_dbg = true;
++    for (std::size_t i = 0; i < f.server.records.size(); ++i) {
++        const std::string& r = f.server.records[i];
++        longest = std::max(longest, r.size());
++        if (r.rfind("CFG,fw=", 0) == 0) {
++            ++cfg;
++            require(i > 0 && f.server.records[i - 1].rfind("ACK START", 0) == 0, "CFG directly follows ACK START");
++        }
++        if (r.rfind("DBG,", 0) == 0) {
++            ++dbg;
++            require(std::count(r.begin(), r.end(), ',') == 35, "DBG keeps its 35 fields (36 tokens with the prefix)");
++            dbx_follows_dbg = dbx_follows_dbg && i + 1 < f.server.records.size() &&
++                              f.server.records[i + 1].rfind("DBX,", 0) == 0;
++        }
++        if (r.rfind("DBX,", 0) == 0) {
++            ++dbx;
++            require(std::count(r.begin(), r.end(), ',') == 24, "DBX has 24 fields (25 tokens with the prefix)");
++        }
++    }
++    require(cfg == 1, "one CFG line per START");
++    require(dbg > 0 && dbg == dbx && dbx_follows_dbg, "one DBX line after every DBG line");
++    require(longest < 384, "all records fit the 384-byte firmware printf buffer");
++    require(telemetryCount(f.server) > 0, "telemetry unchanged");
++}
++
+ void remoteOwnershipAndReconnect() {
+     Fixture f;
+     f.start();
+@@ -722,6 +758,9 @@
+     motorAngleAndSaturationRegressions();
+     remoteSendFailures();
+     tree2ZeroErrorAndMirrorRegressions();
++#if TREE2_DEBUG_TELEMETRY && TREE2_DEBUG_EXTENDED
++    diagnosticLines();
++#endif
+ #if !defined(TREE1_KEEP_ROUTE_DIRECTION) || TREE1_KEEP_ROUTE_DIRECTION
+     routeTravelDirectionRegression();
+     approachingEndpointRegression();
+--- a/RoboticsScienceAndSystems-main/tests/dz_sequence_parity.cpp
++++ b/RoboticsScienceAndSystems-main/tests/dz_sequence_parity.cpp
+@@ -30,8 +30,9 @@
+                 const double b = -rnd(350) / 10.0, d = (rnd(801) - 400) / 10.0, cap = rnd(350) / 10.0;
+                 r = allocateReverse(b, d, pl, pr, cap, &fb, &st, 100, true);
+             }
+-            std::printf("%d %d %d %d %d %d %d %d %d %d %d\n", run, k, r.left, r.right, static_cast<int>(r.status), r.boostLeft,
+-                        r.boostRight, r.learnedLeft, r.learnedRight, r.synced ? 1 : 0, r.abort ? 1 : 0);
++            std::printf("%d %d %d %d %d %d %d %d %d %d %d %d %d %d\n", run, k, r.left, r.right, static_cast<int>(r.status), r.boostLeft,
++                        r.boostRight, r.learnedLeft, r.learnedRight, r.synced ? 1 : 0, r.abort ? 1 : 0,
++                        static_cast<int>(st.infeasible), static_cast<int>(st.pivotStall), static_cast<int>(st.pivotHold));
+             if (r.abort || rnd(40) == 0) { st.reset(); pl = pr = 0; continue; }
+             pl = r.left; pr = r.right;
+         }
+--- a/RoboticsScienceAndSystems-main/tests/DzSequenceParity.java
++++ b/RoboticsScienceAndSystems-main/tests/DzSequenceParity.java
+@@ -19,7 +19,8 @@
+         else { double b=-rnd(350)/10.0, d=(rnd(801)-400)/10.0, cap=rnd(350)/10.0; r=MotorFeasibility.allocateReverse(b,d,pl,pr,cap,fb,st,100,true); }
+         sb.append(run).append(' ').append(k).append(' ').append(r.left).append(' ').append(r.right).append(' ').append(r.status).append(' ')
+           .append(r.boostLeft).append(' ').append(r.boostRight).append(' ').append(r.learnedLeft).append(' ').append(r.learnedRight).append(' ')
+-          .append(r.synced?1:0).append(' ').append(r.abort?1:0).append('\n');
++          .append(r.synced?1:0).append(' ').append(r.abort?1:0).append(' ')
++          .append(st.infeasible).append(' ').append(st.pivotStall).append(' ').append(st.pivotHold).append('\n');
+         if(r.abort || rnd(40)==0){ st.reset(); pl=pr=0; continue; }
+         pl=r.left; pr=r.right;
+       }
+--- a/RoboticsScienceAndSystems-main/tests/offline_sim/FeedbackRollouts.java
++++ b/RoboticsScienceAndSystems-main/tests/offline_sim/FeedbackRollouts.java
+@@ -38,6 +38,12 @@
+  *                                      start / sustain thresholds, breakaway time, random break-away tail,
+  *                                      first-order speed lag (coast). Parameters dz.* (defaults = the
+  *                                      real-data medians of experiments/tree2_deadzone_compensation).
++ *   dz.<wheel>.pivot.start/.sustain    LOAD-DEPENDENT thresholds (real-vehicle feedback round): used while
++ *   dz.<wheel>.spin.start/.sustain     the OTHER wheel is commanded 0 (one-wheel pivot) or the opposite
++ *                                      sign (spin in place). Defaults = the straight thresholds, so the
++ *                                      model is unchanged unless they are set. Interval values from the
++ *                                      2026-11-30 ground logs: experiments/real_vehicle_feedback_control_v2.
++ *   start.x_mm / start.y_mm            robot start position (default 0, 0) for reconstructed ground routes
+  *   routes = bench | team | all        team vertices from -Dteam.routes=<csv>
+  */
+ public class FeedbackRollouts {
+@@ -51,6 +57,8 @@
+    * (coast after a zero command). */
+   static final class WheelDZ {
+     final double startF, sustainF, startR, sustainR, tailProb, tailMax, breakMs, tauMs, revScale; final boolean left;
++    final double startP, sustainP, startS, sustainS;  // one-wheel pivot / spin-in-place (load-dependent)
++    double tail;
+     boolean moving = false; int sign = 0; double held = 0, v = 0, thrF, thrR, stuckMs = 0; final Random rng;
+     WheelDZ(String w, boolean left, Random rng) {
+       this.left = left; this.rng = rng;
+@@ -58,19 +66,40 @@
+       startR = prop("dz." + w + ".rev.start", startF); sustainR = prop("dz." + w + ".rev.sustain", sustainF);
+       tailProb = prop("dz." + w + ".tailProb", left ? 0.07 : 0.15); tailMax = prop("dz.tailMax", 11);
+       breakMs = prop("dz.breakawayMs", 30); tauMs = prop("dz.tauMs", 25); revScale = prop("dz.reverseScale", 1.0);
++      startP = prop("dz." + w + ".pivot.start", Double.NaN); sustainP = prop("dz." + w + ".pivot.sustain", Double.NaN);
++      startS = prop("dz." + w + ".spin.start", Double.NaN); sustainS = prop("dz." + w + ".spin.sustain", Double.NaN);
+       newRest();
+     }
+     void newRest() {
+       thrF = startF + (rng.nextDouble() < tailProb ? 1 + rng.nextDouble() * (tailMax - 1) : 0);
+       thrR = startR + (rng.nextDouble() < tailProb ? 1 + rng.nextDouble() * (tailMax - 1) : 0);
++      tail = (thrF - startF);
+       held = 0;
+     }
++    /** Load case from the pair of commands: 0 straight/arc, 1 one-wheel pivot (other wheel at 0), 2 spin. */
++    static int loadCase(double pwm, double other) {
++      if (pwm == 0) return 0;
++      if (other == 0) return 1;
++      return (pwm > 0) != (other > 0) ? 2 : 0;
++    }
++    double startFor(int s, int lc) {
++      if (lc == 1 && !Double.isNaN(startP)) return startP + tail;
++      if (lc == 2 && !Double.isNaN(startS)) return startS + tail;
++      return s > 0 ? thrF : thrR;
++    }
++    double sustainFor(int s, int lc) {
++      if (lc == 1 && !Double.isNaN(sustainP)) return sustainP;
++      if (lc == 2 && !Double.isNaN(sustainS)) return sustainS;
++      return s > 0 ? sustainF : sustainR;
++    }
+     /** @return wheel travel in mm during dt ms */
+-    double step(double pwm, double dt) {
++    double step(double pwm, double dt) { return step(pwm, pwm, dt); }
++    double step(double pwm, double other, double dt) {
+       int s = pwm > 0 ? 1 : pwm < 0 ? -1 : 0; double m = Math.abs(pwm);
+-      if (moving && (s != sign || m < (sign > 0 ? sustainF : sustainR))) { moving = false; newRest(); }
++      int lc = loadCase(pwm, other);
++      if (moving && (s != sign || m < sustainFor(sign, lc))) { moving = false; newRest(); }
+       if (!moving) {
+-        if (s != 0 && m >= (s > 0 ? thrF : thrR)) { held += dt; if (held >= breakMs) { moving = true; sign = s; } }
++        if (s != 0 && m >= startFor(s, lc)) { held += dt; if (held >= breakMs) { moving = true; sign = s; } }
+         else held = 0;
+         if (s != 0 && !moving) stuckMs += dt;
+       }
+@@ -156,7 +185,7 @@
+           setVariant.invoke(core, Enum.valueOf(vc.asSubclass(Enum.class), variant));
+         }
+         AblationPolicy.lastStatus = 0;
+-        r.resetForRun(0, 0, route.yaw, 0, 0);  // same start as OfflineRollouts and UserRouteReplay
++        r.resetForRun((float) prop("start.x_mm", 0), (float) prop("start.y_mm", 0), route.yaw, 0, 0);  // same start as OfflineRollouts and UserRouteReplay
+         double[][] m = new double[pts.length][2];
+         for (int j = 0; j < pts.length; j++) { m[j][0] = (float) pts[j][0] / 1000.0d; m[j][1] = (float) pts[j][1] / 1000.0d; }
+         if (!core.loadPath(m)) throw new AssertionError(core.error);
+@@ -246,8 +275,8 @@
+             // --- physics (mirror of RobotSimulation_c.updatePhysics, with true geometry) ---
+             r.motors.update();
+             if (dzModel) {  // replace the wheel speeds by the extended dead-zone model
+-              r.motors.left.speedMmPerMs = (float) (dzL.step(r.motors.left.pwm, 10) / 10.0);
+-              r.motors.right.speedMmPerMs = (float) (dzR.step(r.motors.right.pwm, 10) / 10.0);
++              r.motors.left.speedMmPerMs = (float) (dzL.step(r.motors.left.pwm, r.motors.right.pwm, 10) / 10.0);
++              r.motors.right.speedMmPerMs = (float) (dzR.step(r.motors.right.pwm, r.motors.left.pwm, 10) / 10.0);
+             }
+             if (reverseMirror > 0 && !dynamics.equals("ideal") && !dzModel) {  // the ideal model is already symmetric
+               if (r.motors.left.pwm < 0 && r.motors.left.speedMmPerMs != 0)

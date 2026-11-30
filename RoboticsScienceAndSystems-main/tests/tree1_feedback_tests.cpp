@@ -358,6 +358,101 @@ void tree2SpeedDemand() {
     o.speed_scale = 3.0;
     require(tree2_motor::predict(o, 0, 0, nullptr, nullptr, half, &dh) && dh.demandScale == 1.0, "demand clamped to 1");
 }
+
+// Tree 2 -> Tree 1 feasibility feedback (real-vehicle feedback round). Scenario B on the
+// ground: FORWARD with a heading error below the 40 deg gate, Tree 2 pivoting without
+// motion, robot stationary.
+HeadingFeedbackConfig feasibilityConfig(unsigned decisions) {
+    HeadingFeedbackConfig c = reference();
+    c.settle_residual_deg = 15;
+    c.feas_decisions = decisions; c.feas_speed_mps = 0.010; c.feas_slow_decisions = 4;
+    c.feas_min_hold = 4; c.feas_cooldown = 20;
+    return c;
+}
+
+void feasibilityFeedback() {
+    const double x = 0.05, yaw = -12;  // 12 deg heading error, inside the 15 deg residual band
+    // Disabled, or report below the threshold: FORWARD is kept (gate unchanged).
+    for (unsigned report : {0u, 5u}) {
+        static Tree1PathController p;
+        require(p.loadPath(kStraight, 2), "straight loads");
+        p.setHeadingFeedback(feasibilityConfig(6));
+        for (unsigned long k = 0; k < 30; ++k) {
+            p.setMotionReport(report);
+            Output o = at(p, yaw, 50 * k, x);
+            require(o.mode == Action::FORWARD && o.supervisor != Supervisor::Feasibility, "no feasibility rotation below the report threshold");
+        }
+    }
+    {
+        static Tree1PathController p;
+        require(p.loadPath(kStraight, 2), "straight loads");
+        p.setHeadingFeedback(feasibilityConfig(0));
+        for (unsigned long k = 0; k < 30; ++k) {
+            p.setMotionReport(100);
+            require(at(p, yaw, 50 * k, x).mode == Action::FORWARD, "feas_decisions 0 disables the feedback");
+        }
+    }
+    // Enabled: rotation after 4 slow decisions (the first decision has no speed yet).
+    static Tree1PathController p;
+    require(p.loadPath(kStraight, 2), "straight loads");
+    p.setHeadingFeedback(feasibilityConfig(6));
+    unsigned long t = 0;
+    Output o;
+    int k = 0;
+    for (; k < 10; ++k, t += 50) {
+        p.setMotionReport(6);
+        o = at(p, yaw, t, x);
+        if (o.mode == Action::ROTATE) break;
+    }
+    require(k == 4 && o.supervisor == Supervisor::Feasibility && o.feasibility_rotation,
+            "stationary + 6 infeasible decisions: supervised rotation on the 5th decision");
+    require(o.delta_theta != 0 && (o.delta_theta > 0) == (o.predicted_delta > 0), "rotation towards the target heading");
+    // Minimum hold: 12 deg is inside the 15 deg residual band, but the rotation is held.
+    int held = 0;
+    for (; held < 10; ++held) {
+        t += 50; p.setMotionReport(0);
+        o = at(p, yaw, t, x);
+        if (o.mode != Action::ROTATE) break;
+    }
+    // The triggering decision counts as the first of the 4 held decisions.
+    require(held == 3 && o.mode == Action::FORWARD && o.supervisor == Supervisor::Settled,
+            "residual settle suppressed for the 4-decision minimum hold, then settled");
+    require(o.feasibility_cooldown == 20, "cooldown armed after the feasibility rotation");
+    // Cooldown: no re-trigger for 20 decisions although Tree 2 reports infeasible again.
+    int quiet = 0;
+    for (; quiet < 40; ++quiet) {
+        t += 50; p.setMotionReport(50);
+        o = at(p, yaw, t, x);
+        if (o.mode == Action::ROTATE) break;
+    }
+    // The settling decision is the first of the 20 decisions without re-trigger.
+    require(quiet == 19 && o.supervisor == Supervisor::Feasibility, "re-trigger only after the 20-decision cooldown");
+    // A moving robot never triggers it.
+    static Tree1PathController q;
+    require(q.loadPath(kStraight, 2), "straight loads");
+    q.setHeadingFeedback(feasibilityConfig(6));
+    for (int j = 0; j < 30; ++j) {
+        q.setMotionReport(50);
+        o = at(q, yaw, 50 * j, 0.02 + 0.001 * j);  // 20 mm/s
+        require(o.mode == Action::FORWARD, "moving robot keeps FORWARD");
+    }
+    // Inside the exit band: no rotation (nothing to correct).
+    static Tree1PathController r;
+    require(r.loadPath(kStraight, 2), "straight loads");
+    r.setHeadingFeedback(feasibilityConfig(6));
+    for (int j = 0; j < 30; ++j) {
+        r.setMotionReport(50);
+        require(at(r, -5, 50 * j, x).mode == Action::FORWARD, "|error| inside the exit band keeps FORWARD");
+    }
+    // Final approach (near the goal): excluded.
+    static Tree1PathController g;
+    require(g.loadPath(kStraight, 2), "straight loads");
+    g.setHeadingFeedback(feasibilityConfig(6));
+    for (int j = 0; j < 30; ++j) {
+        g.setMotionReport(50);
+        require(at(g, yaw, 50 * j, 0.285).supervisor != Supervisor::Feasibility, "final approach excluded");
+    }
+}
 }  // namespace
 
 int main() {
@@ -379,6 +474,7 @@ int main() {
     finalApproachWatchdog();
     offIsNeutral();
     tree2SpeedDemand();
+    feasibilityFeedback();
     std::printf("PASS: %d Tree 1 heading-feedback checks\n", checks);
     return 0;
 }

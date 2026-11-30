@@ -1,0 +1,16 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_dz_straight_60,true,true,true,0.90,1.678588,2.344682,2.000000,Reached endpoint,18,true,687.569,6202.505,false,20.0,20.0
+team_dz_straight_300,true,true,true,2.85,3.724594,4.281322,4.000000,Reached endpoint,57,true,55.728,1834.523,false,260.0,60.0
+team_dz_turn90,false,false,false,300.00,151.326599,151.306596,163.000000,timeout,6000,true,6.413,3375.301,false,80.0,298940.0
+team_dz_uturn,false,false,false,300.00,143.452883,143.258825,203.000000,timeout,6000,true,5.906,3253.631,false,80.0,298940.0
+team_dz_hairpin,false,false,false,16.25,11.376206,11.348974,11.214627,Tree1 STOP before geometric endpoint,325,true,25.257,1667.809,false,12550.0,280.0
+team_dz_rot_start_90,false,false,false,14.40,6.991473,6.988162,7.000000,Tree1 STOP before geometric endpoint,288,true,10.190,1253.012,false,12090.0,360.0
+team_dz_reverse_start_135,false,false,false,11.80,5.080303,5.028064,5.421356,Tree1 STOP before geometric endpoint,236,true,12.706,2042.718,false,9930.0,80.0
+team_dz_reverse_300,true,true,true,3.00,3.779549,4.048487,4.000000,Reached endpoint,60,true,2.420,22.673,false,20.0,20.0
+team_dz_reverse_corner,false,false,false,300.00,81.489155,81.465553,96.000000,timeout,6000,true,3.607,3230.146,false,298130.0,20.0
+team_dz_final_corner_15,false,false,false,300.00,21.584431,21.761076,31.000000,timeout,6000,true,4.749,2123.712,false,630.0,297860.0
+team_dz_final_corner_25,false,false,false,300.00,29.131438,29.195287,40.000000,timeout,6000,true,3.456,2008.373,false,20.0,298380.0
+team_dz_final_corner_40,false,false,false,300.00,42.897286,42.855819,54.000000,timeout,6000,true,1.793,1284.282,false,20.0,298480.0
+team_dz_final_corner_60,false,false,false,300.00,61.483880,61.501821,72.000000,timeout,6000,true,1.721,1088.301,false,100.0,298560.0
+team_dz_final_corner_135,false,false,false,300.00,34.443899,34.357989,56.426407,timeout,6000,true,1.010,24.717,false,40.0,298450.0
+team_dz_final_corner_ccw_25,false,false,false,300.00,28.911392,29.039921,40.000000,timeout,6000,true,1.128,1007.728,false,298400.0,40.0

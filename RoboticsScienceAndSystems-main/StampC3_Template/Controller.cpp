@@ -1,4 +1,5 @@
 #include "Controller.h"
+#include <cstring>
 
 const unsigned long Controller_c::UPDATE_INTERVAL_MS;
 const unsigned long Controller_c::MODEL_INTERVAL_MS;
@@ -85,6 +86,12 @@ void Controller_c::serviceRemote(Robot_c& robot, RobotWifiAP_c& server, unsigned
             loseRemoteConnection(robot, server, "remote response write failed; upload route again");
             return;
         }
+        // Configuration snapshot after each acknowledged START, so every logged run
+        // records the firmware tag and the PWM / feasibility parameters it ran with.
+        if (std::strncmp(command_parser.lastResponse(), "ACK START", 9) == 0 && !publishConfig(server)) {
+            loseRemoteConnection(robot, server, "remote config write failed; upload route again");
+            return;
+        }
         changed = true;
     }
     if ((isRunning() || remote_route_ready || command_parser.uploading()) &&
@@ -102,6 +109,21 @@ void Controller_c::serviceRemote(Robot_c& robot, RobotWifiAP_c& server, unsigned
         }
         last_status_ms = now;
     }
+}
+
+bool Controller_c::publishConfig(RobotWifiAP_c& server) {
+    const auto& c = tree2_feasibility::DEPLOYED_COMPENSATION;
+    const auto& h = path_controller.headingFeedback();
+    return server.printf("CFG,fw=%s,fwd=%.0f,rev=%.0f,rot=%.0f,floors=%d/%d/%d/%d,dz=%d,move=%u,"
+                         "pivot_fb=%u/%u,ceil=%d,wheel_abort=%u,abort=%u,gate=%.0f,feas=%u/%.3f/%u/%u/%u\n",
+        TREE_FIRMWARE_TAG, tree2_motor::FORWARD_PWM, tree2_motor::REVERSE_PWM, tree2_motor::ROTATE_PWM_LIMIT,
+        static_cast<int>(tree2_feasibility::FORWARD_LIMITS.left.start), static_cast<int>(tree2_feasibility::FORWARD_LIMITS.left.sustain),
+        static_cast<int>(tree2_feasibility::FORWARD_LIMITS.right.start), static_cast<int>(tree2_feasibility::FORWARD_LIMITS.right.sustain),
+        c.enabled ? 1 : 0, static_cast<unsigned>(c.movingCounts),
+        static_cast<unsigned>(c.pivotFallbackDecisions), static_cast<unsigned>(c.pivotFallbackHold),
+        static_cast<int>(c.compCeiling), static_cast<unsigned>(c.wheelAbortDecisions),
+        static_cast<unsigned>(c.abortDecisions), h.gate_deg, h.feas_decisions, h.feas_speed_mps,
+        h.feas_slow_decisions, h.feas_min_hold, h.feas_cooldown);
 }
 
 bool Controller_c::publishStatus(RobotWifiAP_c& server) {
@@ -216,6 +238,8 @@ void Controller_c::runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsig
         odometry.pose.x * 0.001, odometry.pose.y * 0.001, odometry.pose.theta
     };
     // The decision timestamp lets Tree 1 measure the heading rate over the real interval.
+    // Tree 2 -> Tree 1 feasibility report from the previous decision.
+    path_controller.setMotionReport(motion_state.infeasible);
     if (!path_controller.stepAt(pose, now, decision)) {
         stopWithError(robot, path_controller.lastError());
         return;
@@ -239,7 +263,9 @@ void Controller_c::runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsig
                                                     : "invalid Tree 2 input or output");
         return;
     }
-    const char* reason = decision.mode != last_action ? "TREE1_ACTION_CHANGE" :
+    const char* reason =
+        (decision.supervisor == tree1_embedded::Supervisor::Feasibility) ? "TREE2_INFEASIBLE_ROTATE" :
+        decision.mode != last_action ? "TREE1_ACTION_CHANGE" :
         diagnostics.feasibility.status != last_status ? "FEASIBILITY_STATUS_CHANGE" :
         (diagnostics.feasibility.boostLeft || diagnostics.feasibility.boostRight) ? "STALL_RECOVERY_BOOST" : "-";
     last_action = decision.mode;
@@ -251,6 +277,9 @@ void Controller_c::runDecisionTrees(Robot_c& robot, RobotWifiAP_c& server, unsig
     }
 #if TREE2_DEBUG_TELEMETRY
     publishDebug(robot, server, now, feedback.left, feedback.right, reason);
+#if TREE2_DEBUG_EXTENDED
+    if (isRunning() || mode == STOPPED) publishDebugExtended(robot, server, now, reason);
+#endif
 #else
     (void)server; (void)now; (void)reason;
 #endif
@@ -288,6 +317,33 @@ void Controller_c::publishDebug(Robot_c& robot, RobotWifiAP_c& server, unsigned 
     }
     if (Serial) Serial.printf(format, TREE2_DEBUG_ARGS);
 #undef TREE2_DEBUG_ARGS
+}
+
+void Controller_c::publishDebugExtended(Robot_c& robot, RobotWifiAP_c& server, unsigned long now,
+                                        const char* reason) {
+    const auto& d = diagnostics;
+    const auto& f = d.feasibility;
+    const auto& m = motion_state;
+    // DBX,t_ms,status,nominal_left,nominal_right,min_left,min_right,learned_left,
+    // learned_right,boost_left,boost_right,final_left,final_right,comp_ceiling,
+    // stall_left,stall_right,no_motion,pivot_stall,pivot_hold,infeasible,
+    // speed_mm_s,supervisor,feas_rotation,feas_cooldown,reason
+    // nominal = Tree 2 command before feasibility; min = minimum effective PWM
+    // (sustain/start floor + learned + boost); final = command written to the motors.
+    const char* format = "DBX,%lu,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%u,%u,%u,%u,%u,%u,%.1f,%u,%d,%u,%s\n";
+#define TREE2_DBX_ARGS now, tree2_feasibility::statusName(f.status), d.preLeft, d.preRight, \
+        f.minLeft, f.minRight, f.learnedLeft, f.learnedRight, f.boostLeft, f.boostRight, \
+        d.finalLeft, d.finalRight, static_cast<int>(TREE2_DZ_COMP_CEILING), \
+        static_cast<unsigned>(m.stalled[0]), static_cast<unsigned>(m.stalled[1]), \
+        static_cast<unsigned>(m.noMotion == 65535 ? 9999 : m.noMotion), static_cast<unsigned>(m.pivotStall), \
+        static_cast<unsigned>(m.pivotHold), static_cast<unsigned>(m.infeasible), decision.speed_mps * 1000.0, \
+        static_cast<unsigned>(decision.supervisor), decision.feasibility_rotation ? 1 : 0, \
+        decision.feasibility_cooldown, reason
+    if (remote_connected && !server.printf(format, TREE2_DBX_ARGS)) {
+        loseRemoteConnection(robot, server, "remote debug write failed; upload route again");
+    }
+    if (Serial) Serial.printf(format, TREE2_DBX_ARGS);
+#undef TREE2_DBX_ARGS
 }
 
 void Controller_c::publishTelemetry(Robot_c &robot, RobotWifiAP_c &server, unsigned long timestamp_ms) {

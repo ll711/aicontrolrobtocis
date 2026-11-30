@@ -72,6 +72,7 @@ class RouteEditor_c {
     if (!online) return;
     if (now - lastPingAt >= HEARTBEAT_MS) {
       lastPingAt = now;
+      recordPhysicalTxLine("PING");
       sim.telemetryClient.write("PING\n");
     }
     if (phase != IDLE && now - sentAt > COMMAND_TIMEOUT_MS) {
@@ -81,6 +82,7 @@ class RouteEditor_c {
     int replyReference = lastReplyAt >= 0 ? lastReplyAt : connectedAt;
     if (now - replyReference > COMMAND_TIMEOUT_MS) {
       uploaded = false;
+      recordPhysicalTxLine("STOP");
       sim.telemetryClient.write("STOP\n");
       sim.telemetryClient.stop();
       message = "Robot replies timed out; disconnected and Start disabled.";
@@ -90,6 +92,7 @@ class RouteEditor_c {
   void send(String command, String expected, int nextPhase) {
     if (!connected()) { message = "Offline: command not sent."; return; }
     pending = expected; phase = nextPhase; sentAt = millis();
+    recordPhysicalTxLine(command);
     sim.telemetryClient.write(command + "\n");
   }
 
@@ -405,7 +408,7 @@ class RouteEditor_c {
       }
     } else if(index==8 || index==9) {
       if(!sim.simulationMode && sim.telemetryClient!=null) {
-        sim.telemetryClient.write("STOP\n");sim.telemetryClient.stop();sim.telemetryClient=null;
+        recordPhysicalTxLine("STOP");sim.telemetryClient.write("STOP\n");sim.telemetryClient.stop();sim.telemetryClient=null;
       }
       sim.controller.reset();sim.robot.setMotorPWM(0,0);
       sim.simulationMode=index==8;uploaded=false;uploadedRevision=-1;wasConnected=false;

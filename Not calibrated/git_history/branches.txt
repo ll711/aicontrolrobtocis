@@ -1,0 +1,5 @@
+  codex/tree2-measured-forward-v1                faacd8816 [origin/codex/tree2-measured-forward-v1] Train and integrate measured forward Tree2 with firmware and validation results
+* main                                           9d78928a9 [origin/main] code
+  remotes/origin/HEAD                            -> origin/main
+  remotes/origin/codex/tree2-measured-forward-v1 faacd8816 Train and integrate measured forward Tree2 with firmware and validation results
+  remotes/origin/main                            9d78928a9 code

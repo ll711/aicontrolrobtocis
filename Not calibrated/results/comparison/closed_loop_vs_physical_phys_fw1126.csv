@@ -1,0 +1,15 @@
+source,scenario,traj_rmse_vs_phys_calibrated_mm,end_gap_vs_phys_calibrated_mm,lin_vel_err_vs_phys_calibrated_mm_s,ang_vel_err_vs_phys_calibrated_deg_s,traj_rmse_vs_phys_uncalibrated_mm,end_gap_vs_phys_uncalibrated_mm
+uncalibrated twin,Rectangle,46.465,73.953,65.764,55.841,61.384,4.146
+uncalibrated twin,S-shaped Path,32.902,7.249,52.200,36.917,28.123,2.693
+uncalibrated twin,Crossing,41.984,55.678,114.421,78.329,48.197,4.376
+uncalibrated twin,Straight,23.297,13.363,36.390,8.713,13.338,2.402
+uncalibrated twin,Reverse,23.159,18.979,22.887,7.384,13.768,3.124
+uncalibrated twin,Rotate Start,37.499,25.709,55.346,39.792,38.404,0.762
+uncalibrated twin,Left Turn,15.292,13.492,39.414,35.512,9.761,4.705
+calibrated twin,Rectangle,16.317,4.667,38.883,30.957,43.245,65.790
+calibrated twin,S-shaped Path,24.456,2.800,46.163,32.315,20.691,7.463
+calibrated twin,Crossing,41.313,88.453,110.865,69.790,53.075,131.666
+calibrated twin,Straight,20.571,1.549,33.854,11.130,11.551,16.773
+calibrated twin,Reverse,22.626,1.490,31.076,6.424,13.468,14.366
+calibrated twin,Rotate Start,34.525,1.281,51.649,40.396,37.782,26.781
+calibrated twin,Left Turn,12.374,6.308,37.110,39.255,7.940,4.645

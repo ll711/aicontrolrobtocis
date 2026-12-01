@@ -1,0 +1,8 @@
+scenario,success,terminal,seconds,goal_error_mm,reason,decisions
+team_square,false,false,2.80,189.066446,motor stall: no encoder motion while driven (safe stop),56
+team_s_curve,false,false,2.10,278.993469,motor stall: no encoder motion while driven (safe stop),42
+team_crossing,false,false,2.05,254.590272,motor stall: no encoder motion while driven (safe stop),41
+team_straight,true,true,2.90,2.354508,Reached endpoint,58
+team_reverse,false,false,1.05,300.000000,motor stall: no encoder motion while driven (safe stop),21
+team_rotate_start,false,false,1.05,175.000000,motor stall: no encoder motion while driven (safe stop),21
+team_left_angle,false,false,3.10,115.621615,motor stall: no encoder motion while driven (safe stop),62

@@ -1,0 +1,23 @@
+{
+  "description": "Everything that is identical for both twins (current project, HEAD 1212a0112, copied into simulation/src)",
+  "controller": "TwoTreeController deployed (Tree1 frozen HAT tree + heading-feedback supervisor + direction lock; Tree2 measured-forward CART + feasibility layer + dead-zone compensation + real-vehicle feedback V2)",
+  "pwm": {"forward": 45, "reverse": 35, "rotate_limit": 35, "note": "firmware env stampc3_pwm45 = Java defaults since 2026-12-01; the 2026-11-26 physical runs used 45 forward / 35 rotate"},
+  "harness": "tests/offline_sim/FeedbackRollouts.java (10 ms physics, 50 ms decisions, integer encoder feedback, 30000-step timeout = 300 s)",
+  "estimator_mode": "est=counts (firmware integer-count odometry)",
+  "motor_dynamics": "calibrated (DigitalTwin/MotorCalibration.java static PWM->speed fit, reverse fallback 1.25*PWM)",
+  "dead_zone_model": "off (dz.model not set)",
+  "routes": "odometry_data/route_vertices.csv (the seven team routes of 2026-11-26), initial pose (0, 0, 0)",
+  "success": "Tree1 terminal STOP AND true pose within 5 mm of the last vertex (unchanged)",
+  "seed": 20261130,
+  "conditions": {
+    "native": "estimator geometry = plant geometry of each twin (the twin as built)",
+    "fw1126": "estimator 16 / 90 for both twins = the firmware that ran the 2026-11-26 physical runs; only the plant differs",
+    "combined": "native + reverse speed 0.9 x forward + 50 ms actuation delay + left/right gain 1.059 (the 'combined' condition of the calibrated campaign, dt_campaign.py)",
+    "combined_stress": "combined + heading noise 1 deg, position noise 0.5 mm, slip p=0.2 max 0.3, heading drift 0.5 deg/s, seed 20261130 (dt_campaign.py 'combined_stress')",
+    "phys": "PHYSICAL ENVIRONMENT (simulation/gui/DigitalTwin/PhysicalEnvironment.java): measured motor map + dead-zone wheels (team-log medians: start 23/25, sustain 20/23, tail 7/15 %, 30 ms break-away, 25 ms lag) + reverse 0.9 + 50 ms actuation delay + left gain 1.059 + encoder-count odometry, native estimator geometry",
+    "phys_fw1126": "phys with estimator 16 / 90 for both twins (the firmware of the 2026-11-26 physical runs)",
+    "phys_s1130": "phys with the 2026-11-30 load-dependent thresholds (straight 47/41, pivot 42/27, spin 40/30, no tail)",
+    "phys_stress": "phys + heading noise 1 deg, position noise 0.5 mm, slip p=0.2 max 0.3, heading drift 0.5 deg/s"
+  },
+  "environment_note": "dz.model on / pert.reverseMirror is replaced by dz.reverseScale 0.9 when the dead-zone wheel model is on (FeedbackRollouts)"
+}

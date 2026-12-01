@@ -1,0 +1,8 @@
+scenario,success,terminal,seconds,goal_error_mm,reason,decisions
+team_square,true,true,21.70,4.561369,Reached endpoint,434
+team_s_curve,true,true,19.20,4.434941,Reached endpoint,384
+team_crossing,true,true,22.80,3.607009,Reached endpoint,456
+team_straight,true,true,6.05,4.948819,Reached endpoint,121
+team_reverse,true,true,6.90,4.687469,Reached endpoint,138
+team_rotate_start,true,true,5.80,4.921719,Reached endpoint,116
+team_left_angle,true,true,9.30,3.912292,Reached endpoint,186

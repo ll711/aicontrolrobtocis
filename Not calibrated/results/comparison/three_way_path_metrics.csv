@@ -1,0 +1,71 @@
+scenario,source,rmse_mm,mean_cte_mm,max_cte_mm,final_position_error_mm,final_heading_error_deg,rms_heading_error_deg,completion_time_s,path_completion_pct,completed
+Straight,Physical robot (counts x calibrated geometry),6.112,3.528,11.350,11.350,-2.630,1.448,2.124,100.000,n/a (no external position reference)
+Straight,Physical robot (counts x uncalibrated geometry = logged pose),0.249,0.233,0.426,4.377,-2.419,1.331,2.124,98.547,n/a (no external position reference)
+Straight,"Uncalibrated twin, ideal env., native",0.460,0.406,0.716,3.618,0.692,0.427,2.600,98.797,True
+Straight,"Calibrated twin, ideal env., native",0.485,0.430,0.738,3.899,1.365,0.502,2.650,98.703,True
+Straight,"Uncalibrated twin, ideal env., firmware of 2026-11-26",0.460,0.406,0.716,3.618,0.692,0.427,2.600,98.797,True
+Straight,"Calibrated twin, ideal env., firmware of 2026-11-26",2.468,1.131,12.999,12.999,0.671,0.499,2.750,100.000,False
+Straight,"Uncalibrated twin, physical env., native",1.309,1.150,2.167,2.017,1.606,1.215,2.650,99.332,True
+Straight,"Calibrated twin, physical env., native",1.299,1.141,2.204,2.846,1.148,1.212,2.700,99.068,True
+Straight,"Uncalibrated twin, physical env., firmware of 2026-11-26",1.309,1.150,2.167,2.017,1.606,1.215,2.650,99.332,True
+Straight,"Calibrated twin, physical env., firmware of 2026-11-26",2.721,1.756,12.396,12.396,0.055,1.258,2.850,100.000,False
+Reverse,Physical robot (counts x calibrated geometry),7.043,3.859,14.489,14.489,-1.364,1.161,3.028,100.000,n/a (no external position reference)
+Reverse,Physical robot (counts x uncalibrated geometry = logged pose),0.459,0.387,0.875,1.404,-1.250,1.065,3.028,99.543,n/a (no external position reference)
+Reverse,"Uncalibrated twin, ideal env., native",0.000,0.000,0.000,4.688,0.000,0.000,6.900,98.439,True
+Reverse,"Calibrated twin, ideal env., native",0.000,0.000,0.000,4.750,0.000,0.000,6.900,98.418,True
+Reverse,"Uncalibrated twin, ideal env., firmware of 2026-11-26",0.000,0.000,0.000,4.688,0.000,0.000,6.900,98.439,True
+Reverse,"Calibrated twin, ideal env., firmware of 2026-11-26",1.743,0.358,12.000,12.000,0.000,0.000,7.300,100.000,False
+Reverse,"Uncalibrated twin, physical env., native",0.813,0.681,1.377,4.507,0.856,1.046,3.300,98.503,True
+Reverse,"Calibrated twin, physical env., native",0.837,0.694,1.436,4.609,0.766,1.130,3.300,98.470,True
+Reverse,"Uncalibrated twin, physical env., firmware of 2026-11-26",0.813,0.681,1.377,4.507,0.856,1.046,3.300,98.503,True
+Reverse,"Calibrated twin, physical env., firmware of 2026-11-26",2.332,1.180,12.999,12.999,0.673,1.204,3.500,100.000,False
+Rotate Start,Physical robot (counts x calibrated geometry),16.353,12.829,25.790,24.808,2.358,30.315,3.022,100.000,n/a (no external position reference)
+Rotate Start,Physical robot (counts x uncalibrated geometry = logged pose),5.087,3.812,10.314,2.680,-5.333,30.975,3.022,98.707,n/a (no external position reference)
+Rotate Start,"Uncalibrated twin, ideal env., native",10.160,8.003,18.207,5.048,-0.695,30.319,3.600,97.118,False
+Rotate Start,"Calibrated twin, ideal env., native",9.811,7.705,17.579,4.662,3.268,30.093,3.500,97.342,True
+Rotate Start,"Uncalibrated twin, ideal env., firmware of 2026-11-26",10.160,8.003,18.207,5.048,-0.695,30.319,3.600,97.118,False
+Rotate Start,"Calibrated twin, ideal env., firmware of 2026-11-26",18.842,17.331,26.173,26.173,10.228,31.292,3.900,100.000,False
+Rotate Start,"Uncalibrated twin, physical env., native",1.514,1.157,3.256,2.195,0.133,33.554,2.650,98.775,True
+Rotate Start,"Calibrated twin, physical env., native",1.623,1.113,3.793,1.931,-0.682,33.538,2.600,98.925,True
+Rotate Start,"Uncalibrated twin, physical env., firmware of 2026-11-26",1.514,1.157,3.256,2.195,0.133,33.554,2.650,98.775,True
+Rotate Start,"Calibrated twin, physical env., firmware of 2026-11-26",12.143,8.084,25.224,25.224,8.253,32.976,2.750,100.000,False
+Left Turn,Physical robot (counts x calibrated geometry),10.771,8.885,18.810,11.274,-35.923,27.263,4.836,100.000,n/a (no external position reference)
+Left Turn,Physical robot (counts x uncalibrated geometry = logged pose),4.775,3.479,10.915,4.520,-40.467,23.505,4.836,99.060,n/a (no external position reference)
+Left Turn,"Uncalibrated twin, ideal env., native",1.869,1.355,4.366,3.928,-0.243,16.236,4.150,98.795,True
+Left Turn,"Calibrated twin, ideal env., native",1.682,1.262,3.790,3.670,3.420,15.524,4.150,98.875,True
+Left Turn,"Uncalibrated twin, ideal env., firmware of 2026-11-26",1.869,1.355,4.366,3.928,-0.243,16.236,4.150,98.795,True
+Left Turn,"Calibrated twin, ideal env., firmware of 2026-11-26",6.732,4.588,13.854,6.501,8.460,24.441,4.350,100.000,False
+Left Turn,"Uncalibrated twin, physical env., native",2.175,1.660,4.787,4.227,6.412,17.329,4.300,98.759,True
+Left Turn,"Calibrated twin, physical env., native",1.731,1.497,3.249,4.285,3.536,16.133,4.150,98.725,True
+Left Turn,"Uncalibrated twin, physical env., firmware of 2026-11-26",2.175,1.660,4.787,4.227,6.412,17.329,4.300,98.759,True
+Left Turn,"Calibrated twin, physical env., firmware of 2026-11-26",6.234,4.252,14.235,5.092,14.847,16.448,4.600,100.000,False
+Rectangle,Physical robot (counts x calibrated geometry),18.183,13.990,41.862,70.422,-84.209,44.699,10.989,96.171,n/a (no external position reference)
+Rectangle,Physical robot (counts x uncalibrated geometry = logged pose),5.336,4.165,10.668,3.330,-107.430,35.845,10.989,99.535,n/a (no external position reference)
+Rectangle,"Uncalibrated twin, ideal env., native",2.333,1.694,5.456,4.851,0.529,17.951,9.750,99.327,True
+Rectangle,"Calibrated twin, ideal env., native",2.082,1.557,4.420,4.142,-0.231,17.957,9.550,99.425,True
+Rectangle,"Uncalibrated twin, ideal env., firmware of 2026-11-26",2.333,1.694,5.456,4.851,0.529,17.951,9.750,99.327,True
+Rectangle,"Calibrated twin, ideal env., firmware of 2026-11-26",12.939,9.507,41.351,66.644,-63.059,39.039,10.200,96.080,False
+Rectangle,"Uncalibrated twin, physical env., native",2.145,1.664,5.255,4.398,8.113,17.601,9.300,99.413,True
+Rectangle,"Calibrated twin, physical env., native",2.075,1.602,5.055,4.918,-2.507,17.282,9.500,99.320,True
+Rectangle,"Uncalibrated twin, physical env., firmware of 2026-11-26",2.145,1.664,5.255,4.398,8.113,17.601,9.300,99.413,True
+Rectangle,"Calibrated twin, physical env., firmware of 2026-11-26",12.941,9.140,40.952,66.230,-68.969,41.116,11.300,96.155,False
+Crossing,Physical robot (counts x calibrated geometry),20.593,15.227,52.959,52.959,-172.151,120.097,10.597,100.000,n/a (no external position reference)
+Crossing,Physical robot (counts x uncalibrated geometry = logged pose),4.319,3.470,9.939,1.350,172.012,110.767,10.597,100.000,n/a (no external position reference)
+Crossing,"Uncalibrated twin, ideal env., native",12.981,8.948,28.544,3.273,1.328,40.152,12.200,99.535,True
+Crossing,"Calibrated twin, ideal env., native",12.201,8.502,26.608,3.491,3.482,38.833,11.900,99.504,True
+Crossing,"Uncalibrated twin, ideal env., firmware of 2026-11-26",12.981,8.948,28.544,3.273,1.328,40.152,12.200,99.535,True
+Crossing,"Calibrated twin, ideal env., firmware of 2026-11-26",42.898,29.121,135.006,135.006,34.257,66.212,12.850,100.000,False
+Crossing,"Uncalibrated twin, physical env., native",3.219,2.393,8.061,3.424,3.661,35.756,10.000,99.533,True
+Crossing,"Calibrated twin, physical env., native",3.770,3.040,9.234,3.582,12.340,34.872,10.950,99.503,True
+Crossing,"Uncalibrated twin, physical env., firmware of 2026-11-26",3.219,2.393,8.061,3.424,3.661,35.756,10.000,99.533,True
+Crossing,"Calibrated twin, physical env., firmware of 2026-11-26",45.183,28.048,132.987,132.987,40.068,60.965,10.900,100.000,False
+S-shaped Path,Physical robot (counts x calibrated geometry),9.259,8.343,16.404,10.864,-8.094,24.682,10.477,97.933,n/a (no external position reference)
+S-shaped Path,Physical robot (counts x uncalibrated geometry = logged pose),5.761,4.708,11.362,2.250,-4.638,21.893,10.477,99.589,n/a (no external position reference)
+S-shaped Path,"Uncalibrated twin, ideal env., native",3.492,2.578,8.498,2.603,-0.908,20.403,8.950,99.424,True
+S-shaped Path,"Calibrated twin, ideal env., native",3.651,2.798,8.644,4.241,5.398,21.294,8.700,99.064,True
+S-shaped Path,"Uncalibrated twin, ideal env., firmware of 2026-11-26",3.492,2.578,8.498,2.603,-0.908,20.403,8.950,99.424,True
+S-shaped Path,"Calibrated twin, ideal env., firmware of 2026-11-26",5.885,5.045,10.840,6.973,1.756,21.433,9.300,98.642,False
+S-shaped Path,"Uncalibrated twin, physical env., native",3.902,3.164,8.079,4.370,-6.145,22.948,9.750,99.035,True
+S-shaped Path,"Calibrated twin, physical env., native",3.754,3.011,7.931,3.225,-2.948,21.389,9.300,99.293,True
+S-shaped Path,"Uncalibrated twin, physical env., firmware of 2026-11-26",3.902,3.164,8.079,4.370,-6.145,22.948,9.750,99.035,True
+S-shaped Path,"Calibrated twin, physical env., firmware of 2026-11-26",7.659,6.771,13.585,9.576,-4.709,25.287,10.300,97.971,False

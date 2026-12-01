@@ -1,0 +1,15 @@
+source,reading,condition,scenario,route,rmse_mm,mean_cte_mm,max_cte_mm,final_position_error_mm,final_heading_error_deg,rms_heading_error_deg,completion_time_s,completed,path_completion_pct
+physical,encoder counts x uncalibrated geometry,2026-11-26 run,Straight,straight,0.2495,0.2328,0.4265,4.3773,-2.4190,1.3310,2.1240,n/a (no external position reference),98.5466
+physical,encoder counts x calibrated geometry,2026-11-26 run,Straight,straight,6.1118,3.5277,11.3498,11.3498,-2.6300,1.4476,2.1240,n/a (no external position reference),100.0000
+physical,encoder counts x uncalibrated geometry,2026-11-26 run,Reverse,reverse,0.4588,0.3865,0.8754,1.4037,-1.2503,1.0648,3.0280,n/a (no external position reference),99.5434
+physical,encoder counts x calibrated geometry,2026-11-26 run,Reverse,reverse,7.0432,3.8593,14.4888,14.4888,-1.3639,1.1615,3.0280,n/a (no external position reference),100.0000
+physical,encoder counts x uncalibrated geometry,2026-11-26 run,Rotate Start,rotate_start,5.0870,3.8120,10.3143,2.6798,-5.3335,30.9747,3.0220,n/a (no external position reference),98.7066
+physical,encoder counts x calibrated geometry,2026-11-26 run,Rotate Start,rotate_start,16.3534,12.8291,25.7898,24.8080,2.3579,30.3147,3.0220,n/a (no external position reference),100.0000
+physical,encoder counts x uncalibrated geometry,2026-11-26 run,Left Turn,left_angle,4.7752,3.4791,10.9148,4.5200,-40.4665,23.5045,4.8360,n/a (no external position reference),99.0603
+physical,encoder counts x calibrated geometry,2026-11-26 run,Left Turn,left_angle,10.7711,8.8847,18.8096,11.2742,-35.9231,27.2627,4.8360,n/a (no external position reference),100.0000
+physical,encoder counts x uncalibrated geometry,2026-11-26 run,Rectangle,square,5.3358,4.1654,10.6681,3.3299,-107.4296,35.8453,10.9890,n/a (no external position reference),99.5353
+physical,encoder counts x calibrated geometry,2026-11-26 run,Rectangle,square,18.1827,13.9898,41.8622,70.4216,-84.2093,44.6985,10.9890,n/a (no external position reference),96.1715
+physical,encoder counts x uncalibrated geometry,2026-11-26 run,Crossing,crossing,4.3194,3.4696,9.9388,1.3499,172.0122,110.7666,10.5970,n/a (no external position reference),100.0000
+physical,encoder counts x calibrated geometry,2026-11-26 run,Crossing,crossing,20.5935,15.2273,52.9589,52.9589,-172.1506,120.0970,10.5970,n/a (no external position reference),100.0000
+physical,encoder counts x uncalibrated geometry,2026-11-26 run,S-shaped Path,s_curve,5.7608,4.7076,11.3620,2.2498,-4.6375,21.8934,10.4770,n/a (no external position reference),99.5890
+physical,encoder counts x calibrated geometry,2026-11-26 run,S-shaped Path,s_curve,9.2590,8.3427,16.4035,10.8642,-8.0937,24.6818,10.4770,n/a (no external position reference),97.9328

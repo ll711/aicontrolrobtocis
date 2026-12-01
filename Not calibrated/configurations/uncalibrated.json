@@ -1,0 +1,16 @@
+{
+  "twin": "uncalibrated",
+  "description": "Digital Twin plant and firmware odometry exactly as before the first real-robot odometry calibration",
+  "source": {
+    "commit": "0a54d0eb35e35ff43779418dca396302c17a1e71",
+    "commit_date": "2026-11-30T14:32:51+00:00",
+    "files": {
+      "firmware odometry": "RoboticsScienceAndSystems-main/StampC3_Template/OdometryModel.h: OdometryModel_c(float wheelRadiusMm = 16.0, float separationMm = 90.0, float countsPerRevolution = 358.3); Controller.cpp uses the defaults",
+      "twin plant": "RoboticsScienceAndSystems-main/DigitalTwin/Simulator.pde: new RobotSimulation_c(16.0, 90.00, ...); RobotSimulation.pde: encoderCountsPerRevolution = 358.3",
+      "motor map": "RoboticsScienceAndSystems-main/DigitalTwin/MotorCalibration.java (57b0a6300, unchanged in every later commit)"
+    }
+  },
+  "plant": {"wheel_radius_mm": 16.0, "wheel_separation_mm": 90.0, "counts_per_revolution": 358.3},
+  "estimator": {"wheel_radius_mm": 16.0, "wheel_separation_mm": 90.0, "counts_per_revolution": 358.3},
+  "jvm_properties": {"truth.radius": 16.0, "truth.separation": 90.0, "est.radius": 16.0, "est.separation": 90.0}
+}

@@ -18,6 +18,9 @@ class RobotSimulation_c {
   final float surfaceOffsetY;
   RobotSurface_c surface = new RobotSurface_c();
   MotorsModel_c motors = new MotorsModel_c();
+  /** Twin geometry and ideal / physical environment (PhysicalEnvironment.java, 2026-12-01).
+   * null or environment "ideal" = the original course behaviour of this class. */
+  PhysicalEnvironment env = null;
   OdometryModel_c odometry;
   SurfaceSensorModel_c[] sensors = new SurfaceSensorModel_c[5];
 
@@ -70,8 +73,17 @@ class RobotSimulation_c {
    * @param rightPwm Requested right PWM, nominally -200 to +200.
    */
   void setMotorPWM(float leftPwm, float rightPwm) {
+    if (env != null && env.physical) {
+      // Physical environment: the command reaches the wheels after the actuation delay.
+      if (env.command(simulationMillis, (int) leftPwm, (int) rightPwm)) motors.setPWM(leftPwm, rightPwm);
+      return;
+    }
     motors.setPWM(leftPwm, rightPwm);
   }
+
+  /** Last PWM written by the controller (the firmware reports this, not the delayed wheel value). */
+  int lastCommandLeft() { return env != null && env.physical && env.actuationDelayMs > 0 ? env.cmdL : (int) motors.left.pwm; }
+  int lastCommandRight() { return env != null && env.physical && env.actuationDelayMs > 0 ? env.cmdR : (int) motors.right.pwm; }
 
   /** @brief Resets pose and encoder state for a controlled run.
    * @param x Initial x position in mm.
@@ -83,13 +95,26 @@ class RobotSimulation_c {
   void resetForRun(float x, float y, float theta, float leftEncoder,
     float rightEncoder) {
     odometry.reset(x, y, theta, leftEncoder, rightEncoder);
-    setMotorPWM(0, 0);
+    motors.setPWM(0, 0);
+    if (env != null) env.reset(x, y, theta, (long) Math.floor(leftEncoder), (long) Math.floor(rightEncoder));
   }
 
   /** @brief Advances motor response and differential-drive odometry.
    * @param dtMs Fixed simulation step in milliseconds.
    */
   void updatePhysics(int dtMs) {
+    if (env != null && env.physical) {
+      // Same order and arithmetic as tests/offline_sim/FeedbackRollouts (dz.model=on).
+      long[] due = env.due(simulationMillis);
+      if (due != null) motors.setPWM(due[1], due[2]);
+      motors.update();
+      motors.left.speedMmPerMs = (float) (env.dzL.step(motors.left.pwm, motors.right.pwm, dtMs) / dtMs);
+      motors.right.speedMmPerMs = (float) (env.dzR.step(motors.right.pwm, motors.left.pwm, dtMs) / dtMs);
+      float leftTravel = (float) (motors.left.speedMmPerMs * env.leftGain) * dtMs;
+      float rightTravel = motors.right.speedMmPerMs * dtMs;
+      odometry.update(leftTravel, rightTravel, wheelSeparationMm);
+      return;
+    }
     motors.update();
     float leftDistance = motors.left.speedMmPerMs * dtMs;
     float rightDistance = motors.right.speedMmPerMs * dtMs;

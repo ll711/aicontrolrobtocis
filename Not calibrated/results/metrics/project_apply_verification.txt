@@ -1,0 +1,25 @@
+Applied to RoboticsScienceAndSystems-main/DigitalTwin on 2026-12-01 (scripts/apply_physical_environment_to_project.py)
+Backups of the three patched files: historical_source/project_DigitalTwin_before_physical_environment/
+
+1) Project GUI loop == Not calibrated GUI copy (== FeedbackRollouts, see gui_equivalence.csv):
+GUI loop uncalibrated ideal data passes=7/7
+  uncalibrated_ideal_data: 8 files, 0 differ from the Not calibrated GUI copy
+GUI loop uncalibrated physical data passes=7/7
+  uncalibrated_physical_data: 8 files, 0 differ from the Not calibrated GUI copy
+GUI loop uncalibrated physical s1130 passes=1/7
+  uncalibrated_physical_s1130: 8 files, 0 differ from the Not calibrated GUI copy
+GUI loop calibrated ideal data passes=7/7
+  calibrated_ideal_data: 8 files, 0 differ from the Not calibrated GUI copy
+GUI loop calibrated physical data passes=7/7
+  calibrated_physical_data: 8 files, 0 differ from the Not calibrated GUI copy
+GUI loop calibrated physical s1130 passes=1/7
+  calibrated_physical_s1130: 8 files, 0 differ from the Not calibrated GUI copy
+
+2) Headless tools unchanged (env not set): new project build vs pre-change copy
+OfflineRollouts off_ideal: 19 files, 0 differ
+OfflineRollouts off_calibrated: 19 files, 0 differ
+OfflineRollouts off_deadzone: 19 files, 0 differ
+FeedbackRollouts team routes dz.model=on est=counts: 9 files, 0 differ
+FeedbackRollouts bench routes calibrated: 19 files, 0 differ
+
+3) Java/C++ parity (pwm45, 11070 cases): passed

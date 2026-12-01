@@ -27,15 +27,28 @@ class Controller_c {
     status=loaded?"Ready":core.error;return loaded;
   }
   int getSignal() { return signal; }
+  /** Physical environment of the robot being controlled (null: original behaviour). */
+  PhysicalEnvironment env=null;
   void setSignal(int requested) {
     if(requested==0) { reset(); return; }
-    if(core.ready() && !running) { core.reset();signal=1;running=true;status="Running"; }
+    if(core.ready() && !running) { core.reset();signal=1;running=true;status="Running"; startEnvironment=true; }
   }
+  boolean startEnvironment=false;
   void update(RobotSimulation_c robot) {
     long now=robot.getMillis();
     if(now-lastUpdateMs<UPDATE_INTERVAL_MS) return;
     lastUpdateMs=now;
     robot.getSurfaceSensors();robot.getEncoders();robot.getPose();
+    env=robot.env;
+    boolean physical=env!=null && env.physical;
+    if(physical && startEnvironment) {
+      // New run: fresh wheel rest states and random stream, estimator at the current pose and counts.
+      env.reset(robot.odometry.pose.x,robot.odometry.pose.y,robot.odometry.pose.theta,
+        (long)Math.floor(robot.odometry.encoders.left),(long)Math.floor(robot.odometry.encoders.right));
+    }
+    startEnvironment=false;
+    // Firmware odometry: integer encoder counts every 10 ms with the twin's estimator geometry.
+    if(physical) env.estimate((long)Math.floor(robot.odometry.encoders.left),(long)Math.floor(robot.odometry.encoders.right));
     if(!running) { robot.setMotorPWM(0,0);return; }
     if(now-lastModelMs<MODEL_INTERVAL_MS) return;
     lastModelMs=now;
@@ -44,8 +57,11 @@ class Controller_c {
     MotorFeasibility.Feedback feedback=new MotorFeasibility.Feedback(decisionCountsValid,
       (int)(leftCount-decisionLeftCount),(int)(rightCount-decisionRightCount));
     decisionLeftCount=leftCount;decisionRightCount=rightCount;decisionCountsValid=true;
-    decision=core.step(p.x/1000.0d,p.y/1000.0d,p.theta,
-      (int)robot.motors.left.pwm,(int)robot.motors.right.pwm,feedback,now);
+    if(physical)
+      decision=core.step(env.ex/1000.0d,env.ey/1000.0d,env.eth,robot.lastCommandLeft(),robot.lastCommandRight(),feedback,now);
+    else
+      decision=core.step(p.x/1000.0d,p.y/1000.0d,p.theta,
+        (int)robot.motors.left.pwm,(int)robot.motors.right.pwm,feedback,now);
     if(!decision.valid) { running=false;status=core.error;robot.setMotorPWM(0,0);return; }
     robot.setMotorPWM(decision.left,decision.right);
     if(decision.action==TreeModels.STOP) {

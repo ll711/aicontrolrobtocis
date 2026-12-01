@@ -1,0 +1,8 @@
+uncalibrated native | independent re-run: compared 9 files, 0 differ | vs first run: compared 9 files, 0 differ
+uncalibrated fw1126 | independent re-run: compared 9 files, 0 differ | vs first run: compared 9 files, 0 differ
+uncalibrated combined | independent re-run: compared 9 files, 0 differ | vs first run: compared 9 files, 0 differ
+uncalibrated combined_stress | independent re-run: compared 9 files, 0 differ | vs first run: compared 9 files, 0 differ
+calibrated native | independent re-run: compared 9 files, 0 differ | vs first run: compared 9 files, 0 differ
+calibrated fw1126 | independent re-run: compared 9 files, 0 differ | vs first run: compared 9 files, 0 differ
+calibrated combined | independent re-run: compared 9 files, 0 differ | vs first run: compared 9 files, 0 differ
+calibrated combined_stress | independent re-run: compared 9 files, 0 differ | vs first run: compared 9 files, 0 differ

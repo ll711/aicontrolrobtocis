@@ -80,8 +80,7 @@ class Simulator {
     ellipseMode(RADIUS);
     strokeJoin(ROUND);
     surfaceImage = loadSurfaceImage();
-    robot = new RobotSimulation_c(16.0, 90.00, surfaceImage,
-      surfaceOffsetX, surfaceOffsetY);
+    robot = createRobot(PhysicalEnvironment.fromSettings());
     controller = new Controller_c();
     controller.reset();
     robot.resetForRun(0,0,0,0,0);
@@ -101,6 +100,28 @@ class Simulator {
     encoderGraph.addSeries("TCP L", color(145, 60, 190));
     encoderGraph.addSeries("TCP R", color(20, 150, 150));
     routeEditor = new RouteEditor_c(this);
+  }
+
+  /** The simulated robot for one twin and one environment (PhysicalEnvironment.java). Default: calibrated
+   * twin (r 16.85 mm, B 86.888 mm) in the physical environment. */
+  RobotSimulation_c createRobot(PhysicalEnvironment environment) {
+    RobotSimulation_c r = new RobotSimulation_c((float) environment.plantRadius, (float) environment.plantSeparation,
+      surfaceImage, surfaceOffsetX, surfaceOffsetY);
+    r.env = environment;
+    if (environment.physical) r.motors.setMode("calibrated");
+    println("Digital Twin: " + environment.label());
+    return r;
+  }
+
+  /** Keys 1-4 (simulation stopped): 1 uncalibrated/ideal, 2 uncalibrated/physical, 3 calibrated/ideal,
+   * 4 calibrated/physical. The pose returns to the origin; load the route into the simulation again. */
+  void selectTwin(char pressedKey) {
+    if (!simulationMode || controller.running) return;
+    String twin = pressedKey == '1' || pressedKey == '2' ? "uncalibrated" : "calibrated";
+    String environment = pressedKey == '1' || pressedKey == '3' ? "ideal" : "physical";
+    robot = createRobot(PhysicalEnvironment.create(twin, environment, robot.env.profile, robot.env.seed));
+    controller.reset();
+    robot.resetForRun(0, 0, 0, 0, 0);
   }
 
   /** @brief Updates TCP, advances fixed-step model time, and records graphs. */
@@ -288,6 +309,7 @@ class Simulator {
     if ((pressedKey == 'b' || pressedKey == 'B') && simulationMode) {
       if(controller.running) routeEditor.stop(); else routeEditor.activate(5);
     }
+    if (pressedKey >= '1' && pressedKey <= '4') selectTwin(pressedKey);
     if (pressedKey == 'g' || pressedKey == 'G') showTelemetry = !showTelemetry;
     if (pressedKey == 't' || pressedKey == 'T') trackRobot = !trackRobot;
     if (pressedKey == 'm' || pressedKey == 'M') routeEditor.activate(simulationMode?9:8);
@@ -340,7 +362,8 @@ class Simulator {
   }
 
   String liveStatus() {
-    return simulationMode?"Two-tree simulation: "+controller.status+" | 10 ms physics / 50 ms control"
+    return simulationMode?"Two-tree simulation: "+controller.status+" | "+robot.env.twin+" twin, "+robot.env.environment
+      +" environment (keys 1-4 switch)"
       :"Physical robot: mouse upload and live WiFi/TCP telemetry";
   }
 

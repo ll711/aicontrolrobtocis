@@ -1,0 +1,8 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_square,false,true,true,10.20,66.644340,4.304014,4.000000,Reached endpoint,204,true,183.111,24005.496,false,0.0,0.0
+team_s_curve,false,true,true,9.30,6.973346,2.153717,2.144493,Reached endpoint,186,true,12.337,915.494,false,0.0,0.0
+team_crossing,false,true,true,12.85,135.006234,3.899057,4.112887,Reached endpoint,257,true,14.563,2536.523,false,0.0,0.0
+team_straight,false,true,true,2.75,12.998701,2.826498,2.698281,Reached endpoint,55,true,30.869,1470.585,false,0.0,0.0
+team_reverse,false,true,true,7.30,11.999969,3.710022,3.210315,Reached endpoint,146,true,2.711,20.078,false,0.0,0.0
+team_rotate_start,false,true,true,3.90,26.173113,1.848800,2.000000,Reached endpoint,78,true,4.670,34.155,false,0.0,0.0
+team_left_angle,false,true,true,4.35,6.501110,4.943326,4.835095,Reached endpoint,87,true,3.892,18.585,false,0.0,0.0

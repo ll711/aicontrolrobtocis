@@ -1,0 +1,7 @@
+environment,twin,count_err_left_pct,count_err_right_pct,wheel_speed_rmse_counts_s,pos_rmse_vs_calibrated_mm,final_pos_err_vs_calibrated_mm,abs_final_heading_err_vs_calibrated_deg,lin_vel_rmse_vs_calibrated_mm_s,ang_vel_rmse_vs_calibrated_deg_s,pos_rmse_vs_uncalibrated_mm,ang_vel_rmse_vs_uncalibrated_deg_s
+measured motor map only (no dead zone / delay / asymmetry),calibrated,25.643,24.469,82.560,57.715,93.481,15.439,21.092,9.785,44.796,8.254
+measured motor map only (no dead zone / delay / asymmetry),uncalibrated,23.747,22.800,79.974,62.224,100.052,17.736,21.092,10.318,49.200,8.439
+"physical environment, profile data",calibrated,4.679,7.438,65.559,26.884,40.313,14.443,13.926,12.506,25.328,12.458
+"physical environment, profile data",uncalibrated,8.061,4.248,65.634,29.196,45.387,16.485,13.925,12.330,22.359,11.952
+"physical environment, profile s1130",calibrated,77.001,53.024,221.733,185.919,304.676,107.443,51.355,47.680,177.702,45.669
+"physical environment, profile s1130",uncalibrated,76.004,51.228,221.514,183.559,301.347,108.108,51.354,46.907,175.192,44.839

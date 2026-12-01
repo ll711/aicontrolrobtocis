@@ -1,0 +1,3 @@
+trial_id,marked_wheel,observed_revolutions,delta_left_counts,delta_right_counts,counts_per_revolution
+wheel-left,left,3,1083,1,361.0
+wheel-right,right,3,0,1071,357.0

@@ -1,0 +1,5 @@
+condition,model,n,rmse_mm
+100 mm bidirectional,default,10,4.875428947649182
+100 mm bidirectional,effective,10,1.5445780189778229
+200 mm forward,default,5,9.499178866078728
+200 mm forward,effective,5,1.1874090766339818

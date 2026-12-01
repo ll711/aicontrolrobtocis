@@ -1,0 +1,8 @@
+scenario,success,success_est,terminal,seconds,goal_error_mm,goal_error_est_mm,remaining_mm,reason,decisions,timed_step,step_us_mean,step_us_max,safe_stop,stuck_ms_left,stuck_ms_right
+team_square,false,false,false,2.85,189.066446,188.929308,531.000000,motor stall: no encoder motion while driven (safe stop),56,true,347.722,16321.190,false,1170.0,1070.0
+team_s_curve,false,false,false,2.15,278.993469,279.015900,396.332293,motor stall: no encoder motion while driven (safe stop),42,true,30.692,204.307,false,1670.0,1140.0
+team_crossing,false,false,false,2.10,254.590272,254.634752,643.657395,motor stall: no encoder motion while driven (safe stop),41,true,84.813,1968.898,false,1720.0,1020.0
+team_straight,true,true,true,2.95,1.617956,1.693577,2.698281,Reached endpoint,58,true,48.426,2026.036,false,170.0,70.0
+team_reverse,false,false,false,1.10,300.000000,300.000000,300.210315,motor stall: no encoder motion while driven (safe stop),21,true,7.994,32.120,false,1000.0,1000.0
+team_rotate_start,false,false,false,1.10,175.000000,175.000000,175.000000,motor stall: no encoder motion while driven (safe stop),21,true,5.744,16.842,false,1000.0,1000.0
+team_left_angle,false,false,false,3.15,114.418423,114.591872,115.835095,motor stall: no encoder motion while driven (safe stop),62,true,41.661,1738.452,false,1370.0,930.0

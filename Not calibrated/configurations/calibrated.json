@@ -1,0 +1,17 @@
+{
+  "twin": "calibrated",
+  "description": "Current Digital Twin with the real-robot odometry calibration (hand-pushed ruler / paper-axis trials, 2026-11-24/25)",
+  "source": {
+    "commit": "8bbd9cc02950bcc20d669da48a92a28e677a2961 (first commit containing the calibration); identical at HEAD 1212a0112",
+    "commit_date": "2026-11-30T14:36:13+00:00",
+    "files": {
+      "firmware odometry": "RoboticsScienceAndSystems-main/StampC3_Template/Controller.h: ODOMETRY_CALIBRATED_GEOMETRY 1 -> ODOMETRY_WHEEL_RADIUS_MM 16.85f, ODOMETRY_WHEEL_SEPARATION_MM 86.888f",
+      "twin plant / estimator": "experiments/digital_twin_tree1_validation/scripts/dt_campaign.py: REAL_GEOM = truth.radius 16.85, truth.separation 86.888; CAL = est.radius 16.85, est.separation 86.888 (tests/offline_sim/FeedbackRollouts.java)",
+      "calibration record": "里程计全部数据_20261126(1).zip: 02_report_evidence/model.json (effective_radius_mm 16.85, frozen_effective_wheelbase_mm 86.88825006977393)",
+      "motor map": "RoboticsScienceAndSystems-main/DigitalTwin/MotorCalibration.java (57b0a6300; not changed by the odometry calibration)"
+    }
+  },
+  "plant": {"wheel_radius_mm": 16.85, "wheel_separation_mm": 86.888, "counts_per_revolution": 358.3},
+  "estimator": {"wheel_radius_mm": 16.85, "wheel_separation_mm": 86.888, "counts_per_revolution": 358.3},
+  "jvm_properties": {"truth.radius": 16.85, "truth.separation": 86.888, "est.radius": 16.85, "est.separation": 86.888}
+}

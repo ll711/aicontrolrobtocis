@@ -1,0 +1,11 @@
+trial_id,direction,reference_deg,delta_left_counts,delta_right_counts,single_trial_wheelbase_mm
+turn-fit-ccw01,CCW,90,-239,224,87.09517164387385
+turn-fit-cw01,CW,-90,235,-236,88.60005581914598
+turn-fit-ccw02,CCW,90,-243,221,87.28328216578286
+turn-fit-cw02,CW,-90,224,-243,87.84761373150992
+turn-fit-ccw03,CCW,90,-216,244,86.53084007814681
+turn-fit-cw03,CW,-90,237,-198,81.82807703042144
+turn-fit-ccw04,CCW,90,-239,220,86.3427295562378
+turn-fit-cw04,CW,-90,235,-227,86.90706112196483
+turn-fit-ccw05,CCW,90,-225,252,89.72871895060007
+turn-fit-cw05,CW,-90,224,-237,86.71895060005582

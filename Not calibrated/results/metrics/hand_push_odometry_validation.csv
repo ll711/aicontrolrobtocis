@@ -1,0 +1,9 @@
+twin,dataset,n,quantity,rmse,mean_error,note
+uncalibrated,straight_100,10,distance (mm),4.8754,-0.2220,independent validation
+uncalibrated,straight_200,5,distance (mm),9.4992,-9.4528,new runs at the distance used for the radius fit
+uncalibrated,turn_180,10,heading (deg),15.6641,-0.5895,independent validation
+uncalibrated,turn_90,10,heading (deg),7.7211,0.4823,used to fit the wheelbase
+calibrated,straight_100,10,distance (mm),1.5441,-0.2277,independent validation
+calibrated,straight_200,5,distance (mm),1.1765,0.6490,new runs at the distance used for the radius fit
+calibrated,turn_180,10,heading (deg),1.8905,-0.6430,independent validation
+calibrated,turn_90,10,heading (deg),2.0239,0.5261,used to fit the wheelbase

@@ -2,6 +2,32 @@
 
 默认运行 **Simulation**。灰色小车由 Tree 1 + Tree 2 控制，紫色线显示仿真运动轨迹；课程原有的二维差速运动模型保留。物理更新周期 10 ms，双树决策周期 50 ms。地图上的黑线不决定路线，也不代表障碍物。
 
+## 物理环境（2026-12-01 起为默认）
+
+Simulation 默认使用**校准孪生体 + 物理环境**（`PhysicalEnvironment.java`）。课程原来的理想模型——线性电机、16/90 几何、直接读真值位姿——仍可按键切回。
+
+物理环境包含以下内容，全部取自已有记录：
+
+* 实测电机速度表 `MotorCalibration`；
+* 死区：起步 23/25、维持 20/23、起步长尾，30 ms 起步、25 ms 速度滞后；
+* 倒车速度为前进的 0.9 倍；
+* 50 ms 执行延迟；
+* 左轮速度 ×1.059；
+* 位姿由整数编码器计数积分得到，与固件相同。
+
+仿真停止时按键切换（切换后重新 Load into sim）：
+
+| 键 | 孪生体 | 环境 |
+|---|---|---|
+| 1 | 未校准（r 16 mm, B 90 mm） | 理想 |
+| 2 | 未校准 | 物理 |
+| 3 | 校准（r 16.85 mm, B 86.888 mm） | 理想 |
+| 4 | 校准 | 物理（默认） |
+
+启动前也可以用环境变量设置：`DIGITALTWIN_TWIN=uncalibrated|calibrated`、`DIGITALTWIN_ENV=ideal|physical`、`DIGITALTWIN_PHYS_PROFILE=data|s1130`。`s1130` 使用 2026-11-30 实车日志中更高的、与负载相关的起步阈值。
+
+界面中的物理环境与离线工具 `tests/offline_sim/FeedbackRollouts.java`（`est=counts dz.model=on dz.reverseScale=0.9 pert.actuationDelayMs=50 pert.leftGain=1.059`）逐决策一致。离线工具和自动测试不设置环境时，行为与以前完全相同。详见 `../../Not calibrated/reports/Uncalibrated_Digital_Twin_Reconstruction_Report.md` §10。
+
 ## 打开与操作
 
 用 Processing 4 打开 `DigitalTwin.pde` 并点击运行。当前电脑也可以在上一级目录的 PowerShell 中运行 `./RunSimulation.ps1`，使用项目 `.tools` 内已从本机安装包解出的 Processing 4.5.7；无需安装 Gazebo。

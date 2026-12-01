@@ -29,6 +29,13 @@ C++（固件）与 Java（数字孪生）同步修改；Java/C++ 一致性测试
 * `Controller.cpp`：每个决策前 `path_controller.setMotionReport(motion_state.infeasible)`；切换原因 `TREE2_INFEASIBLE_ROTATE`。
 * Java `TwoTreeController.java`：同一逻辑，读取共享的 `motionState.infeasible`（`-Dtree1.fb.feas*` 可单独关闭）。另：无编码器反馈的 `step()` 调用不再携带运动状态，与 C++ `predict(decision, l, r, cmd)` 的无状态重载一致（发现于一致性测试，见 REGRESSION §2）。
 
+## 4b. 仿真 PWM 与实车一致（2026-12-01）
+
+* `TwoTreeController.java` 的默认 `FORWARD_PWM / REVERSE_PWM / ROTATE_PWM_LIMIT` 从 80 / 35 / 60（固件默认环境 `stampc3`）改为 **45 / 35 / 35**（实车所用的 `stampc3_pwm45`）。Processing 界面中的仿真不传 JVM 参数，所以此前它前进用 80，实车用 45。
+* 固件未改：`platformio.ini` 中 `stampc3` 仍为 80/35/60，`stampc3_pwm45` 为 45/35/35。
+* 验证：仿真默认控制器与显式 45/35 策略逐字节相同（OfflineRollouts 理想 / 标定模型各 17 条；FeedbackRollouts 计数里程计 + 死区模型 13 条）；Java 默认值与 C++ `pwm45` 构建 11,070 例一致；Java 默认值与 C++ 80 构建对比会失败（反向检查，确认默认值确实改了）。
+* 本轮批量仿真、消融、WHAT-IF 与 340 组基准都显式指定 PWM，不受影响。
+
 ## 5. 遥测与缓冲区
 
 * `RobotWifiAP.cpp`：`printf` 缓冲区 256 → 384 字节（DBG 最坏 284 字节；超出时原实现返回 false 并断开会话）。

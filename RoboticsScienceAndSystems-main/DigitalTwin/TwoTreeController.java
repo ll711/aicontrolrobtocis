@@ -17,10 +17,13 @@ public final class TwoTreeController {
   public static final boolean REVERSE_FEASIBILITY=FEASIBILITY && Boolean.parseBoolean(System.getProperty("tree2.feasibility.reverse","true"));
   private static final boolean KEEP_ROUTE_DIRECTION=Boolean.parseBoolean(System.getProperty("tree1.keepRouteDirection",
     FEASIBILITY && !Boolean.getBoolean("tree2.legacy")?"true":"false"));
-  /** Mirror tree2_motor::FORWARD_PWM / REVERSE_PWM / ROTATE_PWM_LIMIT in Tree2MotorController.h. */
-  public static final double FORWARD_PWM=Double.parseDouble(System.getProperty("tree2.forwardPwm","80")),
+  /** Mirror tree2_motor::FORWARD_PWM / REVERSE_PWM / ROTATE_PWM_LIMIT of the firmware build that runs on the
+   * physical robot: env stampc3_pwm45 (-DTREE2_FORWARD_PWM=45 -DTREE2_REVERSE_PWM=35 -DTREE2_ROTATE_PWM_LIMIT=35).
+   * Until 2026-12-01 these defaults were 80/35/60 (the default env stampc3), so GUI simulations drove forward at
+   * 80 while the robot drove at 45. For the 80/35/60 build pass -Dtree2.forwardPwm=80 -Dtree2.rotatePwmLimit=60. */
+  public static final double FORWARD_PWM=Double.parseDouble(System.getProperty("tree2.forwardPwm","45")),
     REVERSE_PWM=Double.parseDouble(System.getProperty("tree2.reversePwm","35")),
-    ROTATE_PWM_LIMIT=Double.parseDouble(System.getProperty("tree2.rotatePwmLimit","60"));
+    ROTATE_PWM_LIMIT=Double.parseDouble(System.getProperty("tree2.rotatePwmLimit","35"));
   /** Mirror of tree1_embedded::HeadingFeedbackConfig (Tree1PathController.h). Each part is
    * disabled by its neutral value; -Dtree1.feedback=false gives off(). Properties
    * tree1.fb.* override single parameters for ablation runs. */

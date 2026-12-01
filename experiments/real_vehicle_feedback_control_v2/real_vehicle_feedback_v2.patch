@@ -1021,7 +1021,24 @@
                                         Feedback fb,State st,int limit) {
 --- a/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
 +++ b/RoboticsScienceAndSystems-main/DigitalTwin/TwoTreeController.java
-@@ -36,6 +36,9 @@
+@@ -17,10 +17,13 @@
+   public static final boolean REVERSE_FEASIBILITY=FEASIBILITY && Boolean.parseBoolean(System.getProperty("tree2.feasibility.reverse","true"));
+   private static final boolean KEEP_ROUTE_DIRECTION=Boolean.parseBoolean(System.getProperty("tree1.keepRouteDirection",
+     FEASIBILITY && !Boolean.getBoolean("tree2.legacy")?"true":"false"));
+-  /** Mirror tree2_motor::FORWARD_PWM / REVERSE_PWM / ROTATE_PWM_LIMIT in Tree2MotorController.h. */
+-  public static final double FORWARD_PWM=Double.parseDouble(System.getProperty("tree2.forwardPwm","80")),
++  /** Mirror tree2_motor::FORWARD_PWM / REVERSE_PWM / ROTATE_PWM_LIMIT of the firmware build that runs on the
++   * physical robot: env stampc3_pwm45 (-DTREE2_FORWARD_PWM=45 -DTREE2_REVERSE_PWM=35 -DTREE2_ROTATE_PWM_LIMIT=35).
++   * Until 2026-12-01 these defaults were 80/35/60 (the default env stampc3), so GUI simulations drove forward at
++   * 80 while the robot drove at 45. For the 80/35/60 build pass -Dtree2.forwardPwm=80 -Dtree2.rotatePwmLimit=60. */
++  public static final double FORWARD_PWM=Double.parseDouble(System.getProperty("tree2.forwardPwm","45")),
+     REVERSE_PWM=Double.parseDouble(System.getProperty("tree2.reversePwm","35")),
+-    ROTATE_PWM_LIMIT=Double.parseDouble(System.getProperty("tree2.rotatePwmLimit","60"));
++    ROTATE_PWM_LIMIT=Double.parseDouble(System.getProperty("tree2.rotatePwmLimit","35"));
+   /** Mirror of tree1_embedded::HeadingFeedbackConfig (Tree1PathController.h). Each part is
+    * disabled by its neutral value; -Dtree1.feedback=false gives off(). Properties
+    * tree1.fb.* override single parameters for ablation runs. */
+@@ -36,6 +39,9 @@
      public int finalMaxDecisions=0;
      /** Rotation-end settle band when nearly stopped (TREE1_FB_SETTLE_RESIDUAL_DEG; 0 = off). */
      public double settleResidualDeg=0;
@@ -1031,7 +1048,7 @@
      public static HeadingFeedback off() { return new HeadingFeedback(); }
      private static double p(String k,double d) { return Double.parseDouble(System.getProperty("tree1.fb."+k,String.valueOf(d))); }
      public static HeadingFeedback fromProperties() {
-@@ -53,14 +56,18 @@
+@@ -53,14 +59,18 @@
        c.endZoneM=p("endZoneM",0.08); c.endMinScale=p("endMinScale",0.35);
        c.finalMaxDecisions=(int)p("finalMaxDecisions",200);
        c.settleResidualDeg=p("settleResidualDeg",15);
@@ -1051,7 +1068,7 @@
    /** Committed preview target: with hysteresis the target index never moves back along the route. */
    private int latchedTarget=0;
    private boolean haveLatch=false;
-@@ -112,6 +119,8 @@
+@@ -112,6 +122,8 @@
      public double targetHeading=0;
      public boolean rateValid=false;
      public int supervisor=SUP_NONE;
@@ -1060,7 +1077,7 @@
      /** Dead-zone compensation stall abort (no encoder motion while driven): the run must stop. */
      public boolean stallAbort=false;
      public String name() { return new String[]{"FORWARD","REVERSE","ROTATE","STOP"}[action]; }
-@@ -132,6 +141,7 @@
+@@ -132,6 +144,7 @@
    public void reset() {
      progress=0; havePrevious=false; credit=0; finishDecisions=0; motionState.reset();
      previousYaw=0; havePreviousTime=false; rotating=false; rotateDecisions=0; haveLatch=false; finalDecisions=0;
@@ -1068,7 +1085,7 @@
    }
    public boolean ready() { return count>=2; }
    public int sampleCount() { return count; }
-@@ -287,21 +297,35 @@
+@@ -287,21 +300,35 @@
        // ends in a safe, non-terminal STOP instead of running until the route timeout.
        out.action=TreeModels.STOP; out.angle=0; out.targetHeading=heading; supervise=false; finalTimeout=true;
      }
@@ -1106,7 +1123,7 @@
            } else {
              rotate=true; if(supervisor==SUP_NONE) supervisor=SUP_HOLD;
            }
-@@ -341,6 +365,7 @@
+@@ -341,6 +368,7 @@
      else if(out.action==TreeModels.STOP) haveLatch=false;
      out.tree1Speed=tree1Speed; out.headingRate=rateCw; out.rateValid=rateValid;
      out.predicted=predicted; out.lookahead=preview; out.supervisor=supervisor;
@@ -1114,7 +1131,7 @@
      out.progress=nextProgress;out.target=target;out.targetX=px[target];out.targetY=py[target];
      if(!havePrevious) credit=limit;
      // With hysteresis, unused credit (earned only by movement) may build up to 4 x the
-@@ -356,6 +381,9 @@
+@@ -356,6 +384,9 @@
    private boolean motors(Decision out,int prevL,int prevR,MotorFeasibility.Feedback feedback) {
      if(experimentalMotorPolicy!=null) return experimentalMotorPolicy.apply(out,prevL,prevR,feedback,motionState);
      if(out.action==TreeModels.STOP) { motionState.reset(); return true; }
@@ -1124,7 +1141,7 @@
      double a=out.angle%(2*Math.PI);
      if(a<=-Math.PI) a+=2*Math.PI; if(a>Math.PI) a-=2*Math.PI;
      if(out.action==TreeModels.ROTATE) {
-@@ -366,7 +394,7 @@
+@@ -366,7 +397,7 @@
          if(r.abort){out.left=out.right=0;out.stallAbort=true;return false;}
          out.left=r.left;out.right=r.right;out.feasibility=r.status;
          out.minLeft=r.minLeft;out.minRight=r.minRight;out.boostLeft=r.boostLeft;out.boostRight=r.boostRight;
@@ -1133,7 +1150,7 @@
        return true;
      }
      if(Math.abs(prevL)>100 || Math.abs(prevR)>100) return false;
-@@ -386,7 +414,7 @@
+@@ -386,7 +417,7 @@
        MotorFeasibility.Result r=null;
        if(signal>0) r=MotorFeasibility.allocateForward(base,diff,prevL,prevR,FORWARD_PWM*distance*demand,feedback,motionState,100,SPIN);
        else if(REVERSE_FEASIBILITY) r=MotorFeasibility.allocateReverse(base,diff,prevL,prevR,REVERSE_PWM*distance*demand,feedback,motionState,100,SPIN);

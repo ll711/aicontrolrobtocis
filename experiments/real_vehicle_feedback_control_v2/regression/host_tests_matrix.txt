@@ -6,3 +6,4 @@
 ## odo0 (-DTREE2_USE_LEGACY=0 -DTREE2_MOTOR_FEASIBILITY=1 -DODOMETRY_CALIBRATED_GEOMETRY=0) PASS: 337 controller cycle checks using actual Controller.cpp and odometry PASS: 1685 Tree 1 heading-feedback checks PASS: 402 route protocol checks PASS: 42694 Tree2 feasibility checks 
 ## rvoff (new features disabled: MOVING_COUNTS=1 PIVOT_FALLBACK=0 COMP_CEILING=0 FEAS=0 EXTENDED=0) with the PRE-CHANGE test sources: PASS 317 controller cycle, PASS 1284 Tree1 feedback, PASS 42658 Tree2 feasibility
 ## v1 FAIL 'predict refuses (safe stop) after a stall abort' reproduced with the pre-change sources and tests (pre-existing)
+## pwm45_fboff: PASS 347 / 1685 / 402 / 41983

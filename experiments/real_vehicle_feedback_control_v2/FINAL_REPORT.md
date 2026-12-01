@@ -32,6 +32,7 @@
 | 补偿天花板 max(名义, 45) | 四层 PWM 明确分离，补偿有上界 |
 | 发送缓冲区 384、DBX/CFG 行 | 6 + 诊断 |
 | Processing：L 键去抖、TX 命令与路线、meta.json；`convert_tsv_v2.py` | 7 |
+| 仿真默认 PWM 80/35/60 → 45/35/35，与实车 `stampc3_pwm45` 一致（2026-12-01） | GUI 仿真与实车不可比 |
 
 ## 4. 结果（SIM-ONLY，ABLATION_REPORT.md）
 
